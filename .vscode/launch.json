@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "StradaOS Prueba → Emulador Automotive",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/.vscode/run-emulator.js",
+      "args": [
+        "--avd",
+        "Automotive_1408p_landscape_with_Google_Play"
+      ],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Compilar StradaOS Debug",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "StradaOS Prueba → Emulador Automotive (sin recompilar)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/.vscode/run-emulator.js",
+      "args": [
+        "--avd",
+        "Automotive_1408p_landscape_with_Google_Play"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    }
+  ]
+}

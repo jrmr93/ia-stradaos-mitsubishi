@@ -1,0 +1,2026 @@
+# StradaOS · traducción ar (árabe). Formato: español<TAB>traducción. Ver I18n.java. Números con dígitos latinos (0-9).
+Radio	الراديو
+Cámara	الكاميرا
+Archivos	الملفات
+Ajustes	الإعدادات
+Música	الموسيقى
+Navegación	الملاحة
+Navegador	المتصفح
+Navegador web	متصفح الويب
+Equipo	جهاز السيارة
+Elige primero la app de música Bluetooth	اختر أولاً تطبيق موسيقى البلوتوث
+Música Bluetooth	موسيقى البلوتوث
+No se pudo abrir la app	تعذّر فتح التطبيق
+Mi app	تطبيقي
+Mi vehículo	مركبتي
+Toca para poner la foto de tu vehículo	اضغط لإضافة صورة مركبتك
+Velocidad	السرعة
+Diagnóstico del mapa	تشخيص الخريطة
+Buscando GPS…	جارٍ البحث عن GPS…
+Buscando GPS	البحث عن GPS
+En vivo · sin internet	مباشر · بلا إنترنت
+Última posición · sin internet	آخر موقع · بلا إنترنت
+Mapa en vivo	خريطة مباشرة
+Última posición conocida	آخر موقع معروف
+Nada sonando	لا شيء قيد التشغيل
+Radio, Bluetooth o USB	راديو أو بلوتوث أو USB
+Internet desde la pantalla	الإنترنت على الشاشة
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	تعذّر فتح «{}». اضغط عليه مطولاً لاختيار تطبيق آخر.
+Botón {} · {}	الزر {} · {}
+Cambiar app o función	تغيير التطبيق أو الوظيفة
+Cambiar el nombre	إعادة التسمية
+Restablecer ({})	استعادة الافتراضي ({})
+Botón restablecido	تمت استعادة الزر
+Cerrar	إغلاق
+Cerrar  ✕	إغلاق  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  وظائف StradaOS (الموسيقى، الملاحة، Android Auto…)
+¿Qué abre el botón {}?	ماذا يفتح الزر {}؟
+Función del botón {}	وظيفة الزر {}
+Nombre del botón {} (vacío = el de la app)	اسم الزر {} (فارغ = اسم التطبيق)
+Guardar	حفظ
+Cancelar	إلغاء
+Guardado: {}	تم الحفظ: {}
+Elige tu app de música	اختر تطبيق الموسيقى
+Elige tu app de navegación	اختر تطبيق الملاحة
+Automático · {}	تلقائي · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	صباح الخير
+Buenas tardes	مساء الخير
+Buenas noches	مساء الخير
+Diagnóstico del reproductor	تشخيص المشغّل
+Accesibilidad	إمكانية الوصول
+Activa «Carátula de Android Auto» (StradaOS)	فعّل «غلاف ألبوم Android Auto» (StradaOS)
+No se pudo abrir Accesibilidad	تعذّر فتح إعدادات إمكانية الوصول
+Activa «Pista actual de AA» en Open Headunit	فعّل «المقطع الحالي لـ AA» في Open Headunit
+«Ninguna aplic. funciona con este accesorio USB»	«لا توجد تطبيقات مثبّتة تعمل مع ملحق USB هذا»
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	سبب هذه الرسالة تطبيق نسخ شاشة من المصنع (EasyConnection/CarbitLink) يستحوذ على USB قبل التطبيق الذي اخترته.\n\n1. افصل الهاتف.\n2. الإعدادات ← التطبيقات ← EasyConnection ← «مسح البيانات».\n3. أطفئ السيارة ثم شغّلها.\n4. في Open Headunit ← USB، إذا ظهر هاتفك كـ«متجاهَل»، اضغط عليه للسماح به.
+Abrir EasyConnection	فتح EasyConnection
+No hay apps de espejo instaladas	لا توجد تطبيقات نسخ شاشة مثبّتة
+Exportando… puede tardar un minuto	جارٍ التصدير… قد يستغرق دقيقة
+Diagnóstico listo	التشخيص جاهز
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	تم الحفظ في:\n{}\n\nانسخ مجلد StradaDiag إلى ذاكرة USB وأرفقه في بلاغ (issue) في مستودع StradaOS على GitHub.
+12 horas	12 ساعة
+24 horas	24 ساعة
+Automático	تلقائي
+Automática	تلقائية
+Auto	تلقائي
+12 horas (a.m./p.m.)	12 ساعة (ص/م)
+Formato de hora	تنسيق الوقت
+Se aplicará al reiniciar StradaOS	يُطبَّق عند إعادة تشغيل StradaOS
+Rojo	أحمر
+Naranja	برتقالي
+Amarillo	أصفر
+Verde	أخضر
+Turquesa	فيروزي
+Azul	أزرق
+Morado	بنفسجي
+Rosa	وردي
+Plata	فضي
+Bienvenido a StradaOS	مرحباً بك في StradaOS
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	لنضبط الواجهة على ذوقك: اسمك، مركبتك، اللون والصورة. يستغرق ذلك أقل من دقيقة ويمكنك تغييره لاحقاً من الترس ⚙.
+Empezar	ابدأ
+¿Cómo te llamas?	ما اسمك؟
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	اسم المركبة (مثال: Mazda 2، Spark GT)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	وسم قصير (الفئة أو رقم اللوحة). اتركه فارغاً إن لم ترغب
+Después	لاحقاً
+No encontrada	غير موجود
+¿Qué app abre cada botón?	ماذا يفتح كل زر؟
+Están bien	تبدو جيدة
+Siguiente	التالي
+Color de acento	لون التمييز
+Elegir otra foto	اختيار صورة أخرى
+Quitar la foto	إزالة الصورة
+Elegir foto	اختيار صورة
+Foto del vehículo	صورة المركبة
+¿De dónde sacamos la foto?	من أين نأخذ الصورة؟
+Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	نصيحة: استخدم صورة للسيارة من الجانب أو من الأمام على خلفية سادة (بيضاء أو رمادية أو سماء). تُزال الخلفية تلقائياً.
+Memoria / USB	الذاكرة / USB
+Galería	المعرض
+Elige la foto	اختر الصورة
+Buscando fotos…	جارٍ البحث عن الصور…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	لم أجد صوراً (.jpg/.png). انسخها إلى ذاكرة USB أو إلى مجلد Download.
+Quitando el fondo…	جارٍ إزالة الخلفية…
+No se pudo abrir la imagen	تعذّر فتح الصورة
+No se pudo abrir la imagen: {}	تعذّر فتح الصورة: {}
+La foto ya trae fondo transparente	الصورة ذات خلفية شفافة أصلاً
+No se detectó un fondo liso (se usará tal cual)	لم تُكتشف خلفية سادة (ستُستخدم كما هي)
+Vista previa · nivel {} de 4	معاينة · المستوى {} من 4
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	معاينة · المستوى {} من 4 (يزيل أيضاً انعكاس الأرضية)
+Usar esta	استخدم هذه
+Foto guardada	تم حفظ الصورة
+No se pudo guardar la foto	تعذّر حفظ الصورة
+Quitar más fondo	إزالة المزيد من الخلفية
+Quitando más fondo…	جارٍ إزالة المزيد من الخلفية…
+No es una imagen válida	ليست صورة صالحة
+App elegida	التطبيق المختار
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	يحتاج CarPlay إلى شريحة مصادقة من Apple داخل جهاز السيارة، لذلك لا يمكن تفعيله بتطبيق فقط.\n\n• إذا كانت شاشتك تتضمن CarPlay مدمجاً، اضغط على هذا الزر مطولاً واختر تطبيقه (ZLink، CarLink، TLink…).\n• وإلا يمكنك استخدام محوّل CarPlay عبر USB لشاشات Android (مثل Carlinkit/AutoKit): ثبّت تطبيقه وسيفتحه هذا الزر.
+Entendido	فهمت
+Elegir app	اختيار تطبيق
+Volver al inicio	العودة إلى الرئيسية
+Tu vehículo	مركبتك
+Apariencia	المظهر
+Conexión	الاتصال
+Accesos y apps	الاختصارات والتطبيقات
+Mapa y clima	الخريطة والطقس
+Sistema	النظام
+Acerca de	حول
+Datos	التفاصيل
+Tu nombre	اسمك
+Aparece en el saludo de la pantalla de inicio	يظهر في التحية على الشاشة الرئيسية
+Nombre del vehículo	اسم المركبة
+Etiqueta	الوسم
+Versión o placa. Déjala vacía para ocultarla	الفئة أو رقم اللوحة. اتركه فارغاً لإخفائه
+Etiqueta (vacío para ocultarla)	الوسم (فارغ لإخفائه)
+Foto	الصورة
+Se recorta y se le quita el fondo automáticamente	تُقص وتُزال خلفيتها تلقائياً
+Configurada	مضبوطة
+Sin foto	بلا صورة
+Idioma	اللغة
+Automático: el del sistema	تلقائي: لغة النظام
+Tema	السمة
+Modo	الوضع
+Automático: claro de 6 a.m. a 6 p.m.	تلقائي: فاتح من 6 صباحاً إلى 6 مساءً
+Oscuro	داكن
+Claro	فاتح
+Color	اللون
+Botones, anillo del reproductor, ruta y etiquetas	الأزرار وحلقة المشغّل والمسار والوسوم
+Reloj	الساعة
+Celular	الهاتف
+Cómo conectar el celular	طريقة توصيل الهاتف
+La app que se abre al conectar por USB	التطبيق الذي يُفتح عند التوصيل عبر USB
+Preguntar	اسألني
+App de Android Auto	تطبيق Android Auto
+Botón naranja de la tarjeta central	الزر البرتقالي في البطاقة الوسطى
+App de CarPlay	تطبيق CarPlay
+Requiere pantalla con CarPlay o un adaptador	يتطلب شاشة تدعم CarPlay أو محوّلاً
+Ninguna	لا شيء
+Ninguno	لا شيء
+Ayuda	مساعدة
+El celular dice «Ninguna aplic. funciona…»	الهاتف يقول «لا توجد تطبيقات مثبّتة تعمل…»
+Cómo evitar que EasyConnection tome el USB	كيف تمنع EasyConnection من الاستحواذ على USB
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	الشريط السفلي (اضغط عليها مطولاً في الرئيسية لتغييرها)
+App: {}	تطبيق: {}
+Función: {}	وظيفة: {}
+Apps preferidas	التطبيقات المفضلة
+Se abre al tocar el reproductor	يُفتح عند الضغط على المشغّل
+Toca para elegir	اضغط للاختيار
+Se abre con el botón del mapa	يُفتح بزر الخريطة
+Apps de cada función	تطبيق كل وظيفة
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	التطبيق الذي يشغّل صوت البلوتوث (يُستخدم لتحويل الصوت)
+Revisar todos los botones	مراجعة كل الأزرار
+Lista rápida de qué abre cada uno, como en el asistente	قائمة سريعة بما يفتحه كل زر، كما في معالج الإعداد
+Restablecer	استعادة الافتراضي
+Restablecer accesos	استعادة الاختصارات
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	يعود الشريط إلى الوضع الافتراضي ويُعاد البحث عن تطبيقات المصنع
+Accesos restablecidos	تمت استعادة الاختصارات
+Clima	الطقس
+Mostrar el clima	إظهار الطقس
+Arriba, junto al saludo (necesita internet)	في الأعلى بجانب التحية (يحتاج إنترنت)
+Unidad	الوحدة
+Ciudad	المدينة
+Vacío = automática por GPS	فارغ = تلقائية عبر GPS
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	المدينة (فارغ = تلقائية عبر GPS)
+App de navegación preferida	تطبيق الملاحة المفضل
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	يُفتح بزر الخريطة (Waze، Maps، OsmAnd…)
+Mapa	الخريطة
+Brillo del mapa	سطوع الخريطة
+Solo en modo oscuro	في الوضع الداكن فقط
+Bajo	منخفض
+Medio	متوسط
+Alto	مرتفع
+Fuentes probadas y errores	المصادر المجرّبة والأخطاء
+Mapa no disponible	الخريطة غير متاحة
+Fuente del mapa (avanzado)	مصدر الخريطة (متقدم)
+URL propia con {z}/{x}/{y}	رابط مخصص بصيغة {z}/{x}/{y}
+Personalizada	مخصص
+URL de teselas {z}/{x}/{y} (vacío = automático)	رابط البلاطات {z}/{x}/{y} (فارغ = تلقائي)
+© colaboradores de OpenStreetMap	© المساهمون في OpenStreetMap
+App de música	تطبيق الموسيقى
+App de música preferida	تطبيق الموسيقى المفضل
+Se abre al tocar el reproductor del inicio	يُفتح عند الضغط على المشغّل في الشاشة الرئيسية
+Pista en reproducción	قيد التشغيل الآن
+Carátula de Android Auto	غلاف ألبوم Android Auto
+Lee la notificación de Open Headunit (accesibilidad)	يقرأ إشعار Open Headunit (إمكانية الوصول)
+Activada	مفعّلة
+Desactivada	معطّلة
+Activado	مفعّل
+Desactivado	معطّل
+Música de cualquier app	موسيقى من أي تطبيق
+Android 5+: acceso a notificaciones	Android 5+: الوصول إلى الإشعارات
+No se pudo abrir el ajuste	تعذّر فتح الإعداد
+Fuente activa, lector de notificaciones y Bluetooth	المصدر النشط وقارئ الإشعارات والبلوتوث
+Audio Bluetooth	صوت البلوتوث
+Volver al Bluetooth al desconectar Android Auto	العودة إلى البلوتوث عند فصل Android Auto
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	عند نزع الكابل، يفتح تطبيق موسيقى البلوتوث للحظة كي يستمر الصوت عبر البلوتوث
+Escuchar el Bluetooth	الاستماع إلى البلوتوث
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	في هذه الشاشة، اضغط ▶ في الرئيسية: يحوّل StradaOS الصوت إلى البلوتوث (مثلاً إذا كنت تستمع إلى الراديو)
+Pasar a Bluetooth al dar play en el celular (en prueba)	التحويل إلى البلوتوث عند التشغيل من الهاتف (تجريبي)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	يفتح «صوت البلوتوث» للحظة ثم يعود. بعض الشاشات لا تكتشف التشغيل من الهاتف
+Probar ahora	جرّب الآن
+Abre «Audio Bluetooth» un instante y vuelve al inicio	يفتح «صوت البلوتوث» للحظة ثم يعود إلى الرئيسية
+Abrir la app de música Bluetooth al conectar el celular	فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	للشاشات التي لا تشغّل البلوتوث إلا وتطبيقها مفتوح: يفتحه للحظة ثم يعود إلى الرئيسية
+App de música Bluetooth	تطبيق موسيقى البلوتوث
+La que hace sonar el Bluetooth en esta pantalla	التطبيق الذي يشغّل البلوتوث في هذه الشاشة
+Tiempo antes de volver al inicio	المدة قبل العودة إلى الرئيسية
+Súbelo si el audio se corta al volver	زِدها إذا انقطع الصوت عند العودة
+Abre la app de música Bluetooth y vuelve al inicio	يفتح تطبيق موسيقى البلوتوث ثم يعود إلى الرئيسية
+Avanzado	متقدم
+Avisos extra de música	بثّ موسيقى إضافي
+Nombres de avisos (broadcast) de otros equipos	أسماء البثّ (broadcast) من أجهزة أخرى
+Configurados	مضبوطة
+Acciones de aviso extra (separadas por coma)	إجراءات بثّ إضافية (مفصولة بفاصلة)
+Ajustes del equipo	إعدادات جهاز السيارة
+Los ajustes de la pantalla (los de la marca si los tiene)	إعدادات الشاشة (إعدادات الشركة المصنّعة إن وُجدت)
+Asistente de configuración inicial	معالج الإعداد الأولي
+Nombre, vehículo, color y foto	الاسم والمركبة واللون والصورة
+Compatibilidad	التوافق
+Qué funciona en esta pantalla	ما الذي يعمل على هذه الشاشة
+Cada función, desde qué Android sirve y su estado aquí	كل ميزة، وإصدار Android الذي تحتاجه، وحالتها هنا
+Soporte	الدعم
+Exportar diagnóstico	تصدير التشخيص
+Guarda información de las apps de audio en la memoria interna	يحفظ معلومات عن تطبيقات الصوت في الذاكرة الداخلية
+Esta pantalla:	هذه الشاشة:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	انتبه: الشاشة تقول Android {}، لكنها من الداخل {}.
+Requiere:	يتطلب:
+Aquí:	هنا:
+Inicio, mapa, clima, velocímetro	الرئيسية، الخريطة، الطقس، عدّاد السرعة
+Pista y carátula por Bluetooth	المقطع وغلاف الألبوم عبر البلوتوث
+app Bluetooth de fábrica detectada	تم اكتشاف تطبيق بلوتوث المصنع
+depende de la marca	يعتمد على الشركة المصنّعة
+Botón ▶ del inicio pasa el sonido a Bluetooth	زر ▶ في الرئيسية يحوّل الصوت إلى البلوتوث
+Pantallas Clinkway / Autochips	شاشات Clinkway / Autochips
+funciona aunque vengas de la radio	يعمل حتى لو كنت على الراديو
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	في الشركات الأخرى: «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف»
+activado	مفعّل
+activada	مفعّلة
+desactivado; en algunas pantallas no detecta el play del celular	معطّل؛ بعض الشاشات لا تكتشف التشغيل من الهاتف
+Carátula de Android Auto (Open Headunit)	غلاف ألبوم Android Auto (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · إمكانية الوصول
+falta activar la accesibilidad	لم تُفعَّل إمكانية الوصول بعد
+Música de cualquier app (Spotify, YouTube…)	موسيقى من أي تطبيق (Spotify، YouTube…)
+falta dar acceso a notificaciones	لم يُمنح الوصول إلى الإشعارات بعد
+no disponible en {}	غير متاح على {}
+Android Auto con Open Headunit	Android Auto عبر Open Headunit
+Android 4.1+ · cable USB	Android 4.1+ · كابل USB
+Open Headunit instalado	Open Headunit مثبّت
+falta instalar Open Headunit	لم يُثبَّت Open Headunit بعد
+Android Auto / CarPlay de la pantalla	Android Auto / CarPlay الخاص بالشاشة
+Si la pantalla lo trae	إذا كانت الشاشة تتضمنه
+no detectado	لم يُكتشف
+Pantalla con CarPlay o adaptador USB	شاشة تدعم CarPlay أو محوّل USB
+Mapa con internet seguro (TLS 1.2)	خريطة عبر إنترنت آمن (TLS 1.2)
+Android 4.1+ (StradaOS lo activa)	Android 4.1+ (يفعّله StradaOS)
+en Android 4.x solo algunos servidores de mapas responden	على Android 4.x تستجيب بعض خوادم الخرائط فقط
+Instalar actualizaciones desde la app	تثبيت التحديثات من التطبيق
+pide permiso «Instalar apps desconocidas»	يطلب إذن «تثبيت تطبيقات غير معروفة»
+No hay fallos registrados	لا توجد أعطال مسجّلة
+Registro de fallos	سجل الأعطال
+Borrar	مسح
+Registro borrado	تم مسح السجل
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	مجاني ومفتوح المصدر. حياة جديدة لشاشات Android في السيارة.
+Versión	الإصدار
+Android de la pantalla	إصدار Android في الشاشة
+Real: {} · ver qué funciona aquí	الفعلي: {} · شاهد ما يعمل هنا
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	الإغلاقات المفاجئة أو تجمّد StradaOS على هذه الشاشة
+Sin fallos	لا أعطال
+Ver	عرض
+Actualizaciones	التحديثات
+Instalado desde {}	مثبّت من {}
+Las actualizaciones llegan por esa app	تصل التحديثات عبر ذلك التطبيق
+Avisar también de versiones en GitHub	التنبيه أيضاً بالإصدارات على GitHub
+Comprobar actualizaciones automáticamente	التحقق من التحديثات تلقائياً
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	اختياري: تنزيلات GitHub لا تمر بمراجعة المتجر
+Al abrir StradaOS con internet, una vez al día	عند فتح StradaOS مع وجود إنترنت، مرة يومياً
+Actualizaciones desde GitHub	التحديثات من GitHub
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	لقد ثبّت StradaOS من {}. إذا فعّلت هذا، سيتحقق StradaOS مرة يومياً من الإصدارات المنشورة على github.com/{} ويعرض عليك تنزيلها من هناك.\n\nهذه التنزيلات لا تمر بمراجعة المتجر. قد يتوفر الإصدار على GitHub قبل المتجر بقليل.
+Activar	تفعيل
+Canal de actualizaciones	قناة التحديثات
+Buscar actualizaciones	البحث عن تحديثات
+Aún no se ha comprobado	لم يتم التحقق بعد
+Última comprobación: {}	آخر تحقق: {}
+Comunidad	المجتمع
+Dar una estrella en GitHub	امنحه نجمة على GitHub
+Ayuda a que más personas encuentren StradaOS	يساعد المزيد من الناس على اكتشاف StradaOS
+Dar una estrella ⭐	امنحه نجمة ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	افتح المستودع واضغط «Star». شكراً!
+Donar	تبرّع
+Si StradaOS revivió tu pantalla, invítame un café	إذا أعاد StradaOS الحياة إلى شاشتك، ادعُني على فنجان قهوة
+Apoya el proyecto ☕	ادعم المشروع ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOS مجاني. التبرعات تساعد على صيانته وتجربته على المزيد من الشاشات.
+Reportar un problema o sugerir algo	الإبلاغ عن مشكلة أو اقتراح شيء
+Crea un «issue» en GitHub (adjunta el diagnóstico)	أنشئ بلاغاً (issue) على GitHub (أرفق التشخيص)
+Reportar un problema	الإبلاغ عن مشكلة
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	اذكر طراز شاشتك وإصدار Android فيها. يمكنك إرفاق مجلد StradaDiag (النظام ← تصدير التشخيص).
+Código fuente	الشيفرة المصدرية
+Licencia GPL-3.0	رخصة GPL-3.0
+Créditos y licencias	الشكر والتراخيص
+Licencia	الرخصة
+Mapas	الخرائط
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© المساهمون في OpenStreetMap وOpenTopoMap وEsri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto علامة تجارية لـ Google
+Códigos QR	رموز QR
+Íconos	الأيقونات
+Certificados raíz	شهادات الجذر
+Buscando actualizaciones…	جارٍ البحث عن تحديثات…
+No se pudo comprobar	تعذّر التحقق
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	لم تتمكن هذه الشاشة من الاتصال بـ GitHub ({}). يمكنك مراجعة الإصدارات من هاتفك:
+Tienes la última versión ({})	لديك أحدث إصدار ({})
+Fuentes consultadas:\n{}	المصادر التي فُحصت:\n{}
+cifrado no compatible	تشفير غير متوافق
+sin internet	لا يوجد إنترنت
+sin internet / DNS	لا يوجد إنترنت / DNS
+tiempo agotado	انتهت المهلة
+error de red	خطأ في الشبكة
+tu tienda de apps	متجر التطبيقات لديك
+Tienes la {} · nueva: {}	لديك {} · الجديد: {}
+Mejoras y correcciones.	تحسينات وإصلاحات.
+Nueva versión de StradaOS	إصدار جديد من StradaOS
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	لديك {} · على GitHub: {}\nحدّث من {} عند وصوله. التنزيل من GitHub يتجاوز مراجعة المتجر.
+Ver en GitHub	عرض على GitHub
+Descarga desde GitHub:	التنزيل من GitHub:
+Descargar e instalar	تنزيل وتثبيت
+Descarga la nueva versión desde:	نزّل الإصدار الجديد من:
+Omitir esta versión	تخطّي هذا الإصدار
+Más tarde	لاحقاً
+Descargando StradaOS {}…	جارٍ تنزيل StradaOS {}…
+Descárgala desde tu celular	نزّله من هاتفك
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	لم تتمكن هذه الشاشة من تنزيل الملف. امسح الرمز، ونزّل ملف APK، وانقله عبر USB.
+¿Disfrutando StradaOS?	هل يعجبك StradaOS؟
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	إذا أعجبك استخدام StradaOS، امنحه نجمة على GitHub. وإذا أعاد الحياة إلى شاشتك، فكّر في دعوتي على فنجان قهوة ☕
+Dar una estrella	امنحه نجمة
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOS مجاني. التبرعات تساعد على صيانته.
+Escanéalo con la cámara de tu celular o entra a:	امسحه بكاميرا هاتفك أو ادخل إلى:
+Abrir aquí	افتح هنا
+No hay navegador disponible	لا يوجد متصفح متاح
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	اضغط للتثبيت
+Pantalla o adaptador	الشاشة أو المحوّل
+Elige la app de ajustes de tu pantalla	اختر تطبيق إعدادات شاشتك
+No se pudieron abrir los ajustes	تعذّر فتح الإعدادات
+No encontré la app de {}. Elígela de la lista.	لم أجد تطبيق {}. اختره من القائمة.
+↺  Automático (por defecto)	↺  تلقائي (افتراضي)
+¿Qué app abre «{}»?	ما التطبيق الذي يفتح «{}»؟
+Restablecido	تمت الاستعادة
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	هذه الشاشة لا تتضمن Android Auto مدمجاً.\n\nثبّت التطبيق المجاني «Open Headunit» (github.com/andreknieriem/headunit-revived): انسخ ملف APK الخاص به إلى ذاكرة USB أو إلى مجلد Download ثم اضغط الزر مجدداً. بعد ذلك صِل الهاتف بكابل USB.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto عبر كابل USB (يحتاج تطبيق Android Auto على الهاتف)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	نسخ الشاشة (يحتاج تطبيق CarbitLink على الهاتف)
+Android Auto / CarPlay integrados en la pantalla	Android Auto / CarPlay مدمج في الشاشة
+Otra app…	تطبيق آخر…
+¿Cómo quieres conectar tu celular?	كيف تريد توصيل هاتفك؟
+Conexión: {}. Cámbiala dejando presionado el botón.	الاتصال: {}. غيّره بالضغط المطوّل على الزر.
+el navegador	المتصفح
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	«{}» يحتاج إصدار Android أحدث من الموجود في هذه الشاشة. سأفتح متصفح المصنع.
+No encontré un navegador. Déjalo presionado para elegir uno.	لم أجد متصفحاً. اضغط عليه مطولاً لاختيار واحد.
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	اسمح بـ«تثبيت تطبيقات غير معروفة» لـ StradaOS ثم اضغط مجدداً.
+Activa «Orígenes desconocidos» y vuelve a tocar.	فعّل «مصادر غير معروفة» ثم اضغط مجدداً.
+No se pudo preparar {}	تعذّر تجهيز {}
+No se pudo abrir el instalador para {}	تعذّر فتح المثبّت لـ {}
+Aplicaciones  ·  Android {} (API {})	التطبيقات  ·  Android {} (API {})
+Despejado	صافٍ
+Parcialmente nublado	غائم جزئياً
+Nublado	غائم
+Niebla	ضباب
+Llovizna	رذاذ
+Lluvia	مطر
+Nieve	ثلج
+Tormenta	عاصفة
+Mapa en vivo apagado	الخريطة المباشرة متوقفة
+Rendimiento	الأداء
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	أوقفها إذا كانت الشاشة بطيئة: تبقى خريطة للزينة ويستمر عدّاد السرعة في العمل
+StradaOS aún no es tu pantalla de inicio	StradaOS ليس شاشتك الرئيسية بعد
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	لهذا تظهر قائمة المصنع عند تشغيل السيارة أو الضغط على زر الرئيسية.\n\nاضغط «تعيين الآن»، واختر StradaOS ثم «دائماً».
+Fijar ahora	تعيين الآن
+Ahora no	ليس الآن
+No volver a preguntar	لا تسألني مرة أخرى
+Elige StradaOS y toca «Siempre»	اختر StradaOS واضغط «دائماً»
+Listo: StradaOS es tu pantalla de inicio	تم: StradaOS هو شاشتك الرئيسية
+Fijar StradaOS a mano	تعيين StradaOS يدوياً
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	بعض الشاشات لا تعرض قائمة الاختيار. جرّب ما يلي:\n\n1. اضغط زر الرئيسية (البيت) في الشاشة. إذا سألك أي تطبيق تستخدم، اختر StradaOS ← دائماً.\n2. إذا لم يسأل: في إعدادات الشاشة ابحث عن التطبيقات ← التطبيقات الافتراضية ← الشاشة الرئيسية (أو «تطبيق الرئيسية») واختر StradaOS.\n3. على Android 10 أو أحدث، لا تختره من وضع المصنع في الشاشة («Launcher» أو «Interface» أو «UI»): في بعض الشركات يمنع ذلك باقي التطبيقات من الفتح. على Android 4 إلى 9 يمكنك استخدام هذا الخيار.\n\nإذا كانت شاشتك تعود دائماً إلى قائمة المصنع عند التشغيل، فعّل «فتح StradaOS عند التشغيل» في الإعدادات ← النظام.
+Pantalla de inicio	الشاشة الرئيسية
+La que aparece al encender y al tocar Inicio	التي تظهر عند التشغيل وعند الضغط على زر الرئيسية
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	أخرى · اضغط للتغيير
+Abrir StradaOS al encender	فتح StradaOS عند التشغيل
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	للشاشات التي تبدأ دائماً بقائمة المصنع (Android 4 إلى 9)
+¿La música Bluetooth se corta o no aparece?	هل تنقطع موسيقى البلوتوث أو لا تظهر؟
+Qué hacer en cada caso	ماذا تفعل في كل حالة
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• تنقطع عند الخروج من تطبيق البلوتوث: اخرج بزر الرئيسية (البيت)، لا بزر الرجوع. زر الرجوع يغلق تطبيق المصنع ومعه الموسيقى.\n\n• لا يعمل الصوت حتى تفتح تطبيق البلوتوث: فعّل «فتح تطبيق موسيقى البلوتوث عند توصيل الهاتف» (هنا مباشرة). يفتح التطبيق للحظة ثم يعود إلى الرئيسية.\n\n• الأغنية لا تظهر في الرئيسية (Android 5 أو أحدث): فعّل «موسيقى من أي تطبيق» في الأعلى وامنح StradaOS الوصول إلى الإشعارات.\n\n• تحقق في الإعدادات ← الاختصارات والتطبيقات أن «موسيقى البلوتوث» هو تطبيق البلوتوث الخاص بشاشتك.
+Sin permiso	بلا إذن
+GPS apagado	GPS متوقف
+Unidades	الوحدات
+Automático: mph en EE. UU. y Reino Unido	تلقائي: mph في الولايات المتحدة والمملكة المتحدة
+Permisos → Ubicación → Permitir	الأذونات ← الموقع ← السماح
+Activa la ubicación para StradaOS en los ajustes de la pantalla	فعّل الموقع لـ StradaOS في إعدادات الشاشة
+Activa la ubicación (GPS)	فعّل الموقع (GPS)
+Activa la ubicación (GPS) en los ajustes de la pantalla	فعّل الموقع (GPS) في إعدادات الشاشة
+Sin permiso de ubicación · toca aquí	لا يوجد إذن الموقع · اضغط هنا
+Ubicación apagada · toca aquí	الموقع متوقف · اضغط هنا
+Sin señal GPS · toca aquí	لا توجد إشارة GPS · اضغط هنا
+Versión de prueba	نسخة تجريبية
+Simular pantalla	محاكاة الشاشة
+Para probar otros tamaños en una tablet o celular	لتجربة مقاسات أخرى على جهاز لوحي أو هاتف
+Real	الفعلي
+Aceite	الزيت
+Configurar	إعداد
+¡Cambiar!	غيّره!
+Kilometraje estimado	عدّاد المسافة التقديري
+Próximo cambio	التغيير القادم
+Faltan {}	متبقٍ {}
+¡Ya toca!	حان الوقت!
+Cambio de aceite	تغيير الزيت
+Ya hice el cambio de aceite	لقد غيّرت الزيت
+Corregir el kilometraje actual	تصحيح عدّاد المسافة الحالي
+Cambiar cada cuánto se hace	تغيير عدد مرات التغيير
+Desactivar el recordatorio	إيقاف التذكير
+Recordatorio de cambio de aceite	تذكير تغيير الزيت
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	لا يستطيع StradaOS قراءة عدّاد المسافة في لوحة عدادات السيارة. أدخله مرة واحدة وسيضيف StradaOS إليه المسافة التي تقطعها عبر GPS، لينبّهك عندما يحين موعد التغيير.\n\nيمكنك تصحيحه من حين لآخر بالقراءة الفعلية من لوحة العدادات.
+¿A cuántos {} fue el último cambio de aceite?	عدّاد المسافة عند آخر تغيير زيت ({})
+Kilometraje actual del tablero	عدّاد المسافة الحالي في لوحة العدادات
+¿Cada cuántos {} cambias el aceite?	كل كم {} تغيّر الزيت؟
+Escribe un número válido	أدخل رقماً صالحاً
+Kilometraje del tablero al hacer el cambio	عدّاد المسافة عند التغيير
+Es hora del cambio de aceite	حان وقت تغيير الزيت
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	عدّاد المسافة التقديري ≈ {} وقد حان وقت تغيير الزيت (كل {}).
+¿Ya lo hiciste?	هل غيّرته؟
+Ya lo hice	نعم، غيّرته
+Aún no	ليس بعد
+Se muestra al lado de la velocidad y avisa cuando toca	يظهر بجانب السرعة وينبّهك عند حلول الموعد
+Kilometraje actual	عدّاد المسافة الحالي
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	تقديري عبر GPS. صحّحه بقراءة لوحة العدادات متى شئت
+Cada cuánto	كل كم
+Orientación del mapa	اتجاه الخريطة
+El mapa apunta	اتجاه الخريطة
+Según tu dirección: gira con el carro mientras te mueves	حسب اتجاهك: تدور مع السيارة أثناء القيادة
+Norte arriba	الشمال للأعلى
+Según tu dirección	حسب اتجاهك
+# 2.13: aceite (último cambio, unidad) y apps ocultas del cajón
+Último cambio	آخر تغيير
+Corregir el último cambio	تصحيح آخر تغيير
+¿Tu tablero marca kilómetros o millas?	هل تعرض لوحة عداداتك الكيلومترات أم الأميال؟
+Kilómetros (km)	كيلومترات (km)
+Millas (mi)	أميال (mi)
+Revisa el último cambio	راجع آخر تغيير
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	آخر تغيير ({}) أعلى من عدّاد المسافة الحالي ({}). هل أدخلته بوحدة مختلفة؟
+Corregir	تصحيح
+Guardar igual	احفظ على أي حال
+Kilometraje del tablero cuando se hizo	عدّاد المسافة عند إجرائه
+Ocultas: {}	مخفية: {}
+Ocultar del cajón	إخفاء من الدرج
+Información de la app	معلومات التطبيق
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	مخفي. لإظهاره مجدداً: الإعدادات ← الاختصارات والتطبيقات ← التطبيقات المخفية
+Cajón de apps	درج التطبيقات
+Apps ocultas	التطبيقات المخفية
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	لا تظهر في الدرج، لكنها ما زالت مثبّتة ويمكن وضعها في الأزرار
+Buscar app	البحث عن تطبيق
+Apps ocultas en el cajón	التطبيقات المخفية من الدرج
+Se muestran todas las apps	تظهر كل التطبيقات
+Apps ocultas: {}	التطبيقات المخفية: {}
+# 2.14: desinstalar desde el cajón
+Desinstalar	إلغاء التثبيت
+# 2.14: salir de StradaOS (issue #9)
+Salir de StradaOS	الخروج من StradaOS
+Abrir el launcher de fábrica	فتح واجهة المصنع
+Sale de StradaOS sin desinstalarlo	يخرج من StradaOS دون إلغاء تثبيته
+Desactivar StradaOS	تعطيل StradaOS
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	إذا علقت الشاشة في StradaOS: يتعطل تلقائياً دون نوافذ Android
+Desinstalar StradaOS	إلغاء تثبيت StradaOS
+Android pide confirmar	سيطلب Android التأكيد
+No encontré otra pantalla de inicio en este equipo	لم أجد شاشة رئيسية أخرى على هذا الجهاز
+¿Cuál es el launcher de fábrica?	ما هي واجهة المصنع؟
+No se pudo abrir	تعذّر الفتح
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	لم أجد شاشة رئيسية أخرى: لا يمكن تعطيل StradaOS على هذا الجهاز
+¿Desactivar StradaOS?	تعطيل StradaOS؟
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	يتوقف StradaOS عن كونه الشاشة الرئيسية، ولا يُفتح عند التشغيل، وتعود واجهة المصنع. لا يحتاج إلى تأكيدات Android، لذلك يعمل حتى لو علقت الشاشة.\n\nلاستخدامه مجدداً لاحقاً: ألغِ تثبيته من إعدادات الشاشة ثم ثبّته من جديد.
+Desactivar	تعطيل
+# 2.15: diseño del inicio
+Diseño del inicio	تخطيط الرئيسية
+Reproductor de música	مشغّل الموسيقى
+Ponlo del lado del conductor para tenerlo a la mano	ضعه في جهة السائق ليكون في متناول يدك
+Derecha	يمين
+Izquierda	يسار
+Tarjeta del vehículo	بطاقة المركبة
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	إذا أخفيتها، تنتقل السرعة إلى الأعلى وتحصل الخريطة والمشغّل على مساحة أكبر
+Barra de botones	شريط الأزرار
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات القصيرة مثل 1280×480
+Normal	عادي
+Compacta	مضغوط
+Lateral	جانبي
+Aceite: configurar	الزيت: إعداد
+¡Cambiar aceite!	غيّر الزيت!
+Aceite: {}	الزيت: {}
+Mapa sin conexión	خريطة بلا اتصال
+Archivo del mapa	ملف الخريطة
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	ملف بصيغة map (مثل colombia.map) في ذاكرة الشاشة أو على ذاكرة USB: تعمل الخريطة دون إنترنت
+Error	خطأ
+No se pudo abrir: {}	تعذّر الفتح: {}
+Toca para dejar de usarlo	اضغط لإيقاف استخدامه
+Mapa sin conexión quitado	تمت إزالة الخريطة بلا اتصال
+¿Dónde consigo el mapa?	من أين أحصل على الخريطة؟
+Mapas gratis de OpenStreetMap por país	خرائط OpenStreetMap مجانية حسب الدولة
+Buscando mapas…	جارٍ البحث عن الخرائط…
+No se encontró ningún mapa	لم يُعثر على أي خريطة
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	لا توجد ملفات بصيغة map في ذاكرة الشاشة ولا على ذواكر USB الموصولة. اضغط «طريقة الحصول عليها» لمعرفة مصدر تنزيلها.
+Cómo conseguirlo	طريقة الحصول عليها
+Elige el mapa	اختر الخريطة
+No se pudo usar este archivo	لا يمكن استخدام هذا الملف
+Debe ser un mapa de mapsforge (.map) copiado completo.	يجب أن تكون خريطة mapsforge بصيغة map منسوخة بالكامل.
+Mapa sin conexión listo: {}	الخريطة بلا اتصال جاهزة: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	لا يمكن البحث عن الخرائط دون إذن التخزين
+Última posición · mapa sin conexión	آخر موقع · خريطة بلا اتصال
+no se encuentra el archivo	الملف غير موجود
+sin permiso para leer el archivo	لا يوجد إذن لقراءة الملف
+no es un mapa de mapsforge (.map)	ليست خريطة mapsforge بصيغة map
+el archivo está incompleto (¿se copió entero?)	الملف غير مكتمل (هل نُسخ بالكامل؟)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. من حاسوب أو هاتف، نزّل خريطة بلدك (بصيغة mapsforge، مجاناً):\ndownload.mapsforge.org/maps/v5\n\nكولومبيا:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. انسخها إلى ذاكرة USB أو إلى مجلد Download في الشاشة.\n\n3. في الإعدادات ← الخريطة والطقس ← خريطة بلا اتصال، اضغط «ملف الخريطة» واخترها.\n\nتُستخدم الخريطة في الرئيسية حتى مع وجود إنترنت. لتحديثها، نزّل خريطة جديدة واستبدل الملف.
+Toca para dejar de usarlo o borrarlo	اضغط لإيقاف استخدامه أو حذفه
+Descargar un mapa	تنزيل خريطة
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	اختر بلدك: تُنزَّل مجاناً من OpenStreetMap (mapsforge) وتعمل دون إنترنت
+Cargando la lista de mapas…	جارٍ تحميل قائمة الخرائط…
+No se pudo cargar la lista de mapas	تعذّر تحميل قائمة الخرائط
+Revisa la conexión a internet e inténtalo de nuevo.	تحقق من اتصالك بالإنترنت وحاول مجدداً.
+por regiones	حسب المناطق
+Elige el continente	اختر القارة
+Tamaño	الحجم
+Se guarda en	يُحفظ في
+Espacio libre	المساحة الفارغة
+memoria	الذاكرة
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	يستهلك البيانات: الأفضل عبر WiFi أو باقة كبيرة. يمكنك مواصلة استخدام الشاشة؛ إذا انقطعت الإشارة أو أطفأتها، يستأنف التنزيل لاحقاً.
+No hay espacio suficiente en la memoria.	لا توجد مساحة كافية في الذاكرة.
+Descargar	تنزيل
+Descargando el mapa… puedes seguir usando la pantalla	جارٍ تنزيل الخريطة… يمكنك مواصلة استخدام الشاشة
+Descarga en curso	التنزيل جارٍ
+Descarga en pausa	التنزيل متوقف مؤقتاً
+Pausar	إيقاف مؤقت
+Continuar	استئناف
+Cancelar descarga	إلغاء التنزيل
+Descarga cancelada	تم إلغاء التنزيل
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	نزّل StradaOS هذه الخريطة. يمكنك إيقاف استخدامها أو حذفها لتحرير المساحة.
+Puedes dejar de usar este mapa (el archivo no se borra).	يمكنك إيقاف استخدام هذه الخريطة (لن يُحذف الملف).
+Dejar de usarlo	إيقاف استخدامها
+Borrar el archivo	حذف الملف
+Mapa borrado	تم حذف الخريطة
+Mapa descargado y listo: {}	تم تنزيل الخريطة وهي جاهزة: {}
+Descargando	جارٍ التنزيل
+África	أفريقيا
+Australia y Oceanía	أستراليا وأوقيانوسيا
+Centroamérica y el Caribe	أمريكا الوسطى والكاريبي
+Europa	أوروبا
+Norteamérica	أمريكا الشمالية
+Rusia	روسيا
+Sudamérica	أمريكا الجنوبية
+sin conexión, reintentando…	لا يوجد اتصال، جارٍ إعادة المحاولة…
+el archivo quedó incompleto	الملف غير مكتمل
+no se pudo guardar el archivo	تعذّر حفظ الملف
+no hay espacio suficiente	لا توجد مساحة كافية
+se cortó la descarga	انقطع التنزيل
+Sin señal GPS · mapa sin conexión	لا توجد إشارة GPS · خريطة بلا اتصال
+Sin señal GPS ni internet	لا توجد إشارة GPS ولا إنترنت
+Sin señal GPS · última posición	لا توجد إشارة GPS · آخر موقع
+# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة (بعض الشاشات تغيّره عند تشغيل الأضواء)
+Oscuro desde	داكن من
+Claro desde	فاتح من
+Íconos de Wi-Fi y Bluetooth	أيقونات Wi-Fi والبلوتوث
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	في الأعلى بجانب الطقس. اضغط للتشغيل أو الإيقاف؛ اضغط مطولاً لفتح الإعدادات
+¿Apagar el Wi-Fi?	إيقاف Wi-Fi؟
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	ستفقد الشاشة الاتصال بالإنترنت (الخريطة المباشرة والطقس والتحديثات).
+Apagar	إيقاف
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	هذه الشاشة لا تسمح لتطبيق آخر بتغيير Wi-Fi: سيتم فتح الإعدادات
+Encendiendo el Wi-Fi…	جارٍ تشغيل Wi-Fi…
+Wi-Fi apagado	تم إيقاف Wi-Fi
+¿Apagar el Bluetooth?	إيقاف البلوتوث؟
+Se desconecta el celular (música y llamadas).	سينقطع اتصال الهاتف (الموسيقى والمكالمات).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	هذه الشاشة لا تسمح لتطبيق آخر بتغيير البلوتوث: سيتم فتح الإعدادات
+Encendiendo el Bluetooth…	جارٍ تشغيل البلوتوث…
+Bluetooth apagado	تم إيقاف البلوتوث
+Lado de la barra lateral	جانب الشريط الجانبي
+Automático: del lado del reproductor	تلقائي: في جهة المشغّل
+Nombres de los botones	أسماء الأزرار
+Debajo de cada ícono de la barra	أسفل كل أيقونة في الشريط
+Permiso de ubicación: {}	إذن الموقع: {}
+NO (toca el letrero del mapa)	لا (اضغط على شارة الخريطة)
+sí	نعم
+GPS del equipo: {} · ubicación por red: {}	GPS الجهاز: {} · الموقع عبر الشبكة: {}
+no encontrado	غير موجود
+encendido	مفعّل
+apagado	معطّل
+encendida	مفعّلة
+apagada	معطّلة
+Última señal: {}	آخر إشارة: {}
+ninguna desde que abrió StradaOS	لا شيء منذ فتح StradaOS
+hace {} s	منذ {} ث
+hace {} min	منذ {} د
+Buscando desde hace {} min	جارٍ البحث منذ {} د
+Posición: {}	الموقع: {}
+sin GPS	بدون GPS
+Zoom: {}	التكبير: {}
+Mapa sin conexión: {}	الخريطة بلا اتصال: {}
+ninguno	لا يوجد
+error: {}	خطأ: {}
+{} · en uso	{} · قيد الاستخدام
+{} · fuera del área del archivo	{} · خارج منطقة الملف
+Teselas dibujadas desde el archivo: {} · {} ms cada una	بلاطات مرسومة من الملف: {} · {} ms لكل منها
+Proveedor: {}	المزوّد: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · لم يستجب أي مصدر ({} جولات)
+Teselas descargadas: {} · en caché: {}	بلاطات تم تنزيلها: {} · في الذاكرة المؤقتة: {}
+Errores seguidos: {}	أخطاء متتالية: {}
+Último error: {}	آخر خطأ: {}
+Fuentes probadas:	المصادر المجرّبة:
+• {}: {}	• {}: {}
+sin probar	لم يُجرَّب
+certificado	الشهادة
+OSM Alemania	OSM ألمانيا
+OSM Francia	OSM فرنسا
+OSM Humanitario	OSM الإنساني
+Esri gris oscuro	Esri رمادي داكن
+sin iniciar	لم يبدأ
+TLS listo ({}), {} raíces	TLS جاهز ({})، {} جذور
+TLS listo ({}), {} raíces, {} omitidas	TLS جاهز ({})، {} جذور، {} متخطّاة
+TLS no disponible: {}	TLS غير متاح: {}
+Íconos de Wi-Fi y Bluetooth arriba	أيقونات Wi-Fi والبلوتوث في الأعلى
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	البلوتوث: حالة الهاتف من تطبيق المصنع؛ اضغط لفتحه
+Tema según el modo oscuro del sistema	سمة تتبع الوضع الداكن للنظام
+Pantallas que lo cambian (p. ej. con las luces)	الشاشات التي تغيّره (مثلًا مع الأضواء)
+el sistema está en modo oscuro	النظام في الوضع الداكن
+el sistema está en modo claro	النظام في الوضع الفاتح
+# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
+Cargando…	جارٍ التحميل…
+Esperando la ubicación…	في انتظار الموقع…
+Máx {} · Mín {}	العظمى {} · الصغرى {}
+Sensación {}	المحسوسة {}
+Humedad {}	الرطوبة {}
+Viento {}	الرياح {}
+PRÓXIMAS HORAS	الساعات القادمة
+PRÓXIMOS DÍAS	الأيام القادمة
+Ahora	الآن
+Hoy	اليوم
+El clima está apagado en Ajustes → Mapa y clima	الطقس متوقف في الإعدادات ← الخريطة والطقس
+Esperando la ubicación para el clima…	في انتظار الموقع لعرض الطقس…
+Cargando el clima…	جارٍ تحميل الطقس…
+Velocidad y servicio	السرعة والصيانة
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	في بطاقة المركبة (أو في الأعلى إذا أخفيتها). أوقفه إذا لم يكن في سيارتك أو شاشتك GPS: ستشغل الصورة تلك المساحة
+Aceite en el inicio	الزيت في الشاشة الرئيسية
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	بجانب السرعة. حتى لو أخفيته، سيظل تنبيه تغيير الزيت يظهر
+Tarjeta del reproductor	بطاقة المشغّل
+Si la ocultas, el mapa gana espacio	إذا أخفيتها، تحصل الخريطة على مساحة أكبر
+Botones de conexión	أزرار الاتصال
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	مع زر واحد أو بدون أزرار، يملأ الطقس المساحة الفارغة في الخريطة
+Android Auto y CarPlay	Android Auto وCarPlay
+Solo Android Auto	Android Auto فقط
+Solo CarPlay	CarPlay فقط
+Botón del navegador	زر الملاحة
+El botón redondo del mapa que abre tu app de navegación	زر الخريطة الدائري الذي يفتح تطبيق الملاحة
+Grande	كبير
+Muy grande	كبير جدًا
+Oculto	مخفي
+Lado del botón del navegador	جانب زر الملاحة
+Automático: del lado del reproductor (el del conductor)	تلقائي: في جهة المشغّل (جهة السائق)
+Usar la foto original, sin recortar ni quitar el fondo	استخدم الصورة الأصلية دون قص أو إزالة الخلفية
+Se le quita el fondo automáticamente, o la puedes usar tal cual	تتم إزالة الخلفية تلقائيًا، أو يمكنك استخدامها كما هي
+Lluvia {}	مطر {}
+Abriendo la foto…	جارٍ فتح الصورة…
+Vista previa	معاينة
+Sin fondo · nivel {} de 4	بدون خلفية · المستوى {} من 4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	بدون خلفية · المستوى {} من 4 (يزيل أيضًا انعكاس الأرضية)
+Usar la foto original, con fondo	استخدم الصورة الأصلية مع الخلفية
+Quitar el fondo	إزالة الخلفية
+No se detectó un fondo liso: se usa la foto tal cual	لم يتم العثور على خلفية سادة: ستُستخدم الصورة كما هي
+Se usa tal cual; si quieres, le puedes quitar el fondo	تُستخدم كما هي؛ ويمكنك إزالة الخلفية إن أردت
+# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
+Cantidad de botones	عدد الأزرار
+«Apps» siempre queda al final	يبقى «التطبيقات» دائمًا في النهاية
+Tamaño de los íconos	حجم الأيقونات
+Pequeño	صغير
+Pequeña	صغير
+Íconos de la barra	أيقونات الشريط
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	التطبيقات: أيقونة التطبيق الذي يفتحه كل زر (الراديو، الكاميرا…)
+Pack de íconos	حزمة الأيقونات
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	ثبّت حزمة (حزم Nova أو ADW تعمل) واخترها هنا
+Cambia los íconos de la barra y del cajón de apps	يغيّر أيقونات الشريط ودرج التطبيقات
+Ninguno (íconos de siempre)	لا شيء (الأيقونات المعتادة)
+No hay packs de íconos instalados	لا توجد حزم أيقونات مثبتة
+Ese pack no trae la lista de íconos (appfilter)	هذه الحزمة لا تحتوي على قائمة الأيقونات (appfilter)
+Pack listo: {} íconos	الحزمة جاهزة: {} أيقونة
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	جانبي: تنتقل الأزرار إلى الجانب ويبدو كل شيء أكبر في الشاشات المنخفضة مثل 1280×480. مخفي: ينتقل زر التطبيقات إلى الأعلى
+Oculta	مخفي
+Tamaño de la letra	حجم الخط
+Para leer mejor de lejos o que quepa más	للقراءة بشكل أفضل من بعيد أو لاحتواء المزيد
+# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
+Velocímetro	عداد السرعة
+En la tarjeta del vehículo. Toma el color de acento	في بطاقة المركبة. يستخدم لون التمييز
+Digital	رقمي
+Analógico	تناظري
+Mixto	مختلط
+Velocímetro sobre el mapa	عداد السرعة على الخريطة
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	دائري، في زاوية الخريطة (بدلًا من السرعة في الأعلى)
+Mantenimiento	صيانة
+Otros mantenimientos	صيانة أخرى
+Agregar mantenimiento	إضافة صيانة
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	فلاتر، شمعات، فرامل، سير، تأمين… يذكّرك حسب المسافة أو الوقت أو أيهما أقرب
+Filtro de aire	فلتر الهواء
+Bujías	شمعات الإشعال
+Pastillas de freno	فحمات الفرامل
+Líquido de frenos	سائل الفرامل
+Refrigerante	سائل التبريد
+Correa de distribución	سير التوقيت
+Rotación de llantas	تدوير الإطارات
+Alineación y balanceo	الترصيص والموازنة
+Revisión de la batería	فحص البطارية
+Seguro obligatorio (SOAT)	التأمين الإلزامي
+Revisión técnico-mecánica	الفحص الفني للمركبة
+Otro (escribe el nombre)	أخرى (اكتب الاسم)
+Nombre del mantenimiento	اسم الصيانة
+Por kilómetros	حسب المسافة
+Por tiempo	حسب الوقت
+Lo que llegue primero	أيهما أقرب
+¿Cada cuántos meses?	كل كم شهرًا؟
+¿Cada cuántos {}?	كل كم {}؟
+¿A cuántos {} fue la última vez?	عند كم {} كانت آخر مرة؟
+¿Cuándo fue la última vez?	متى كانت آخر مرة؟
+Kilometraje del tablero	عداد المسافة في لوحة القيادة
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	لا يستطيع StradaOS قراءة عداد السيارة. اكتبه مرة واحدة وسيضيف StradaOS ما تقطعه عبر GPS.
+Escribirlo	اكتبه
+Última vez	آخر مرة
+Cambiar cada cuánto	تغيير المدة
+Corregir la última vez	تصحيح آخر مرة
+¿Borrar «{}»?	حذف «{}»؟
+Kilometraje del tablero al hacerlo	عداد المسافة عند التنفيذ
+Es hora de: {}	حان وقت: {}
+¡Toca: {}!	مستحق: {}!
+Cada {}	كل {}
+cada {} mes	كل {} شهر
+cada {} meses	كل {} أشهر
+¿Cada cuánto tiempo?	كل كم من الوقت؟
+Días	أيام
+Semanas	أسابيع
+Meses	أشهر
+cada día	كل يوم
+cada semana	كل أسبوع
+cada mes	كل شهر
+cada {} días	كل {} أيام
+cada {} semanas	كل {} أسابيع
+(lo primero)	(أيهما أقرب)
+{} meses	{} أشهر
+{} día	{} يوم
+{} días	{} أيام
+# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
+Mantenimientos	الصيانة
+Barra de apps	شريط التطبيقات
+Tarjetas	البطاقات
+Barra de arriba	الشريط العلوي
+Diseño de la barra	تصميم الشريط
+Botones (déjalos presionados en el inicio para cambiarlos)	الأزرار (اضغط عليها مطولًا في الشاشة الرئيسية لتغييرها)
+Texto	النص
+Kilometraje	عداد المسافة
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	اكتبه مرة واحدة وسيضيف StradaOS ما تقطعه عبر GPS
+Avisa cuando toca el cambio	ينبهك عندما يحين وقت التغيير
+En el inicio	في الشاشة الرئيسية
+Mantenimiento en el inicio	الصيانة في الشاشة الرئيسية
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	بجانب السرعة يظهر الأقرب (الزيت أو غيره). تستمر التنبيهات حتى لو أخفيته
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	يظهر بجانب السرعة: فعّل «السرعة والصيانة» في الشاشة الرئيسية
+Aceite, filtros, SOAT y más	الزيت والفلاتر والتأمين والمزيد
+Ahora están en su propia sección	أصبح لها قسم خاص الآن
+Al encender	عند التشغيل
+Launcher predeterminado	المشغّل الافتراضي
+Esquina del velocímetro	زاوية عداد السرعة
+Automático: arriba, en el lado contrario al botón del navegador	تلقائي: في الأعلى، عكس جهة زر الملاحة
+Arriba a la izquierda	أعلى اليسار
+Arriba a la derecha	أعلى اليمين
+Abajo a la izquierda	أسفل اليسار
+Abajo a la derecha	أسفل اليمين
+Tamaño del velocímetro	حجم عداد السرعة
+En pantallas bajas se limita para no tapar el mapa	في الشاشات المنخفضة يُحدّ حتى لا يغطي الخريطة
+Elige un ícono	اختر أيقونة
+Cambiar el ícono	تغيير الأيقونة
+Filtro de combustible	فلتر الوقود
+Aire acondicionado	التكييف
+Lavado	غسيل السيارة
+# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
+Fuente: {}	المصدر: {}
+Pista: {}	المقطع: {}
+Carátula: {}	غلاف الألبوم: {}
+Lector de notificaciones (accesibilidad): {}	قارئ الإشعارات (إمكانية الوصول): {}
+ACTIVO	مفعّل
+Última notificación de Open Headunit: {}	آخر إشعار من Open Headunit: {}
+ninguna	لا شيء
+{} s, carátula {}, textos {}	{} ث، غلاف الألبوم {}، النصوص {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit يعمل: {} · الهاتف عبر USB في وضع Android Auto: {}
+no se sabe	غير معروف
+Android Auto conectado (para StradaOS): {}	Android Auto متصل (بالنسبة إلى StradaOS): {}
+App Bluetooth conectada: {}	تطبيق البلوتوث متصل: {}
+Audio Bluetooth automático: {}	صوت البلوتوث التلقائي: {}
+desactivado	معطّل
+no aplica (otra marca)	لا ينطبق (علامة تجارية أخرى)
+App de música Bluetooth: {} · abrir al conectar: {}	تطبيق موسيقى البلوتوث: {} · الفتح عند الاتصال: {}
+no encontrada	غير موجود
+Sonido en Bluetooth (estimado): {} · app al frente: {}	الصوت على البلوتوث (تقديري): {} · التطبيق في الواجهة: {}
+Activaciones: {}	مرات التفعيل: {}
+Eventos Bluetooth:	أحداث البلوتوث:
+(sin eventos)	(لا توجد أحداث)
+no	لا
+conectado a la app Bluetooth	تم الاتصال بتطبيق البلوتوث
+la app Bluetooth se cerró	أُغلق تطبيق البلوتوث
+se reinicia muy seguido: pausa de 15 min	يُعاد تشغيله كثيرًا: توقف لمدة 15 دقيقة
+activar audio: el celular no está conectado por Bluetooth	تفعيل الصوت: الهاتف غير متصل عبر البلوتوث
+activar audio: el celular está en pausa	تفعيل الصوت: الهاتف متوقف مؤقتًا
+modo de audio Bluetooth solicitado	تم طلب وضع صوت البلوتوث
+activar audio falló: {}	فشل تفعيل الصوت: {}
+el celular empezó a sonar	بدأ الهاتف بالتشغيل
+revisión falló: {}	فشل الفحص: {}
+otra fuente al frente: {}	مصدر آخر في الواجهة: {}
+no se cambió: StradaOS acaba de arrancar	لم يتم التبديل: StradaOS بدأ للتو
+no se cambió: llamada en curso	لم يتم التبديل: مكالمة جارية
+no se cambió: Android Auto tiene el sonido	لم يتم التبديل: الصوت لدى Android Auto
+el sonido ya es Bluetooth	الصوت على البلوتوث بالفعل
+celular conectado por Bluetooth	الهاتف متصل عبر البلوتوث
+no se abrió la app BT: cámara de reversa al frente	لم يُفتح تطبيق البلوتوث: كاميرا الرجوع للخلف في الواجهة
+no se abrió la app BT: no sé qué app está al frente	لم يُفتح تطبيق البلوتوث: لا يُعرف أي تطبيق في الواجهة
+no se abrió la app BT: ajustes abiertos	لم يُفتح تطبيق البلوتوث: الإعدادات مفتوحة
+abierta {} para tomar el sonido (luego vuelve a {})	تم فتح {} لأخذ الصوت (ثم العودة إلى {})
+abierta {} para tomar el sonido	تم فتح {} لأخذ الصوت
+no se volvió: el usuario abrió {}	لم تتم العودة: المستخدم فتح {}
+Android Auto se desconectó	انقطع اتصال Android Auto
+Registro técnico para enviar al desarrollador (se guarda en español).	سجل تقني لإرساله إلى المطوّر (يُحفظ بالإسبانية).
+Preparando {}…	جارٍ تجهيز {}…
+Copia de seguridad	النسخ الاحتياطي
+Guardar una copia	حفظ نسخة احتياطية
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	الإعدادات والصيانة وعداد المسافة وصورة المركبة في ملف واحد، على الشاشة أو على ذاكرة USB. لا يُرفع أي شيء إلى الإنترنت
+Restaurar una copia	استعادة نسخة احتياطية
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	استرجع كل شيء بعد إعادة ضبط الشاشة، أو انقله إلى شاشة أخرى
+Copia automática	نسخ احتياطي تلقائي
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	في كل مرة تغيّر شيئًا، تُحدَّث نسخة احتياطية على الشاشة وعلى ذاكرة USB المتصلة
+Memoria de la pantalla	ذاكرة الشاشة
+Memoria USB	ذاكرة USB
+Elegir otra carpeta…	اختيار مجلد آخر…
+¿Dónde guardar la copia?	أين تريد حفظ النسخة الاحتياطية؟
+No se pudo abrir el selector de archivos	تعذّر فتح منتقي الملفات
+No se pudo guardar la copia	تعذّر حفظ النسخة الاحتياطية
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	هذه الذاكرة لم تسمح بكتابة الملف. جرّب ذاكرة أخرى أو «اختيار مجلد آخر…».
+Copia guardada	تم حفظ النسخة الاحتياطية
+Se guardó en:	تم الحفظ في:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	إعادة ضبط المصنع للشاشة قد تمسح ذاكرتها أيضًا: احتفظ بنسخة احتياطية أخرى على ذاكرة USB للأمان.
+No se pudo leer el archivo	تعذّرت قراءة الملف
+Buscando copias…	جارٍ البحث عن النسخ الاحتياطية…
+No se encontró ninguna copia	لم يُعثر على أي نسخة احتياطية
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	لا توجد نسخ احتياطية لـ StradaOS في ذاكرة الشاشة ولا على ذواكر USB المتصلة. اسم الملف «StradaOS-backup» وينتهي بـ .json.
+automática	تلقائية
+Buscar el archivo…	البحث عن الملف…
+Elige la copia	اختر النسخة الاحتياطية
+No se pudo restaurar	تعذّرت الاستعادة
+Este archivo no es una copia de seguridad de StradaOS	هذا الملف ليس نسخة احتياطية من StradaOS
+Copia del	نسخة بتاريخ
+Pantalla:	الشاشة:
+Ajustes guardados:	الإعدادات المحفوظة:
+con la foto del vehículo	مع صورة المركبة
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	تُستبدل جميع إعدادات StradaOS الحالية بإعدادات النسخة الاحتياطية.
+¿Restaurar esta copia?	هل تريد استعادة هذه النسخة؟
+Restaurar	استعادة
+Copia restaurada	تمت استعادة النسخة الاحتياطية
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	أُنشئت هذه النسخة بإصدار أحدث من StradaOS. حدّث StradaOS ثم حاول مجددًا
+No se pudo guardar la configuración	تعذّر حفظ الإعدادات
+La copia está dañada o incompleta	النسخة الاحتياطية تالفة أو غير مكتملة
+Abrir una app al encender	فتح تطبيق عند التشغيل
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	يفتحه StradaOS للحظة عند بدء التشغيل (مثل الراديو ليبدأ بالتشغيل) ثم يعود إلى الشاشة الرئيسية
+Copia de seguridad en un archivo (pantalla o USB)	نسخ احتياطي إلى ملف (الشاشة أو USB)
+en Android 10+ la carpeta se elige con el selector de archivos	في Android 10+ يُختار المجلد عبر منتقي الملفات
+Diseño vertical	التخطيط العمودي
+Pantallas en vertical (tipo Tesla)	الشاشات العمودية (على غرار Tesla)
+en uso	قيد الاستخدام
+esta pantalla es horizontal	هذه الشاشة أفقية
+# 2.21.1: PR #26 (wsx79)
+Pantalla completa	ملء الشاشة
+Ocultar la barra del sistema	إخفاء شريط النظام
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	يخفي أيضًا شريط التنقل في شاشتك (في الأسفل أو على الجانب). اسحب من الحافة لرؤيته للحظة
+Corrección del velocímetro	تصحيح عداد السرعة
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	يضيف إلى سرعة GPS أو يطرح منها لتطابق لوحة عدادات سيارتك
+# 2.22: diseño forzado, tema por amanecer, orden de apps y pantalla en reposo
+Diseño	التخطيط
+Diseño de la pantalla	تخطيط الشاشة
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	تلقائي: حسب شكل الشاشة. اختر عمودي إذا كانت شاشتك عمودية وتظهر صغيرة في الوسط
+Horizontal	أفقي
+Vertical	عمودي
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	يمكن اختياره من الإعدادات ← الشاشة الرئيسية ← التخطيط
+Área útil de la pantalla:	المساحة الصالحة للشاشة:
+Horario	الجدول
+Amanecer y atardecer: se calcula con el GPS, sin internet	الشروق والغروب: يُحسب بالـ GPS دون إنترنت
+Horas fijas	ساعات ثابتة
+Amanecer y atardecer	الشروق والغروب
+Amanecer	الشروق
+Atardecer	الغروب
+oscuro desde el atardecer hasta el amanecer	داكن من الغروب حتى الشروق
+Esperando la ubicación del GPS	في انتظار موقع GPS
+Mientras tanto usa las horas fijas	يستخدم الساعات الثابتة في هذه الأثناء
+Orden	الترتيب
+Usadas recientemente	المستخدمة مؤخرًا
+Instaladas recientemente	المثبتة مؤخرًا
+A mano	يدوي
+Orden de las apps	ترتيب التطبيقات
+Deja presionada una app y elige «Mover» para cambiarla de lugar	اضغط مطولًا على تطبيق واختر «نقل» لتغيير مكانه
+Mover	نقل
+Toca el lugar donde quieres poner «{}»	المس المكان الذي تريد وضع «{}» فيه
+Pantalla en reposo	شاشة السكون
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	إذا لم تلمس الشاشة لفترة، تصبح سوداء مع الوقت والتاريخ والسرعة. لمسة واحدة تزيلها
+1 minuto	دقيقة واحدة
+{} minutos	{} دقائق
+Después de	بعد
+Tiempo sin tocar la pantalla	مدة عدم لمس الشاشة
+Con el diseño de velocímetro que prefieras	بنمط عداد السرعة الذي تفضله
+Sin velocidad	بدون سرعة
+Color de la letra	لون الخط
+Blanco	أبيض
+Gris suave	رمادي هادئ
+Ámbar	كهرماني
+Ver ahora	عرض الآن
+Toca la pantalla para volver	المس الشاشة للعودة
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	اذهب إلى…
+Recalculando…	جارٍ إعادة الحساب…
+Llegaste a tu destino	لقد وصلت إلى وجهتك
+Activa el mapa en vivo en Ajustes → Mapa y clima	فعّل الخريطة المباشرة من الإعدادات ← الخريطة والطقس
+Escribe una dirección o lugar	اكتب عنوانًا أو مكانًا
+RECIENTES	الأخيرة
+¿A dónde vamos?	إلى أين نذهب؟
+Buscar	بحث
+Detener	إيقاف
+Buscando…	جارٍ البحث…
+No se pudo buscar	تعذّر البحث
+No se encontraron resultados	لم يتم العثور على نتائج
+Resultados	النتائج
+Esperando señal GPS para calcular la ruta	في انتظار إشارة GPS لحساب المسار
+Calculando ruta…	جارٍ حساب المسار…
+No se pudo calcular la ruta	تعذّر حساب المسار
+Cambiar destino	تغيير الوجهة
+Silenciar voz de guía	كتم التوجيه الصوتي
+Activar voz de guía	تشغيل التوجيه الصوتي
+Vista Norte arriba	الشمال للأعلى
+Vista en dirección de marcha	باتجاه السير
+Abrir en otra app	فتح في تطبيق آخر
+Detener navegación	إيقاف الملاحة
+Navegación en el mapa	الملاحة على الخريطة
+Voz activada	الصوت مفعّل
+Voz silenciada	الصوت مكتوم
+En el mapa de StradaOS	على خريطة StradaOS
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	تُفتح بزر الخريطة (Waze أو Maps أو OsmAnd… أو مدمجة في الخريطة)
+Voz de navegación	صوت الملاحة
+Indicaciones paso a paso habladas durante el recorrido	إرشادات صوتية خطوة بخطوة أثناء الرحلة
+★  En el mapa de StradaOS (integrada)	★  على خريطة StradaOS (مدمجة)
+Guardado: Navegación en el mapa	تم الحفظ: الملاحة على الخريطة
+Coordenadas	الإحداثيات
+No se encontró ruta	لم يتم العثور على مسار
+Ruta recalculada	تمت إعادة حساب المسار
+Sal por {}	انطلق عبر {}
+Inicia el recorrido	ابدأ الرحلة
+En la rotonda, salida {} hacia {}	عند الدوار، المخرج {} باتجاه {}
+En la rotonda, toma la salida {}	عند الدوار، اسلك المخرج {}
+En la rotonda, sigue hacia {}	عند الدوار، تابع باتجاه {}
+En la rotonda, toma la salida	عند الدوار، اسلك المخرج
+Haz un giro en U en {}	استدر للخلف في {}
+Haz un giro en U	استدر للخلف
+Gira levemente a la derecha en {}	انعطف قليلًا إلى اليمين إلى {}
+Gira levemente a la derecha	انعطف قليلًا إلى اليمين
+Gira a la derecha en {}	انعطف يمينًا إلى {}
+Gira a la derecha	انعطف يمينًا
+Gira fuerte a la derecha en {}	انعطف بحدة إلى اليمين إلى {}
+Gira fuerte a la derecha	انعطف بحدة إلى اليمين
+Gira levemente a la izquierda en {}	انعطف قليلًا إلى اليسار إلى {}
+Gira levemente a la izquierda	انعطف قليلًا إلى اليسار
+Gira a la izquierda en {}	انعطف يسارًا إلى {}
+Gira a la izquierda	انعطف يسارًا
+Gira fuerte a la izquierda en {}	انعطف بحدة إلى اليسار إلى {}
+Gira fuerte a la izquierda	انعطف بحدة إلى اليسار
+Incorpórate a {}	اندمج في {}
+Toma el desvío	اسلك المنحدر
+Continúa por {}	تابع على {}
+Sigue recto	تابع مباشرة
+En {}	بعد {}
+Sin conexión · vuelve a la ruta	بدون اتصال · عُد إلى المسار
+Casa	المنزل
+Trabajo	العمل
+Toca para guardar GPS	المس لحفظ موقع GPS
+Ir ahora	اذهب الآن
+Actualizar con GPS actual	تحديث بموقع GPS الحالي
+Eliminado	تم الحذف
+Esperando señal GPS para guardar ubicación	في انتظار إشارة GPS لحفظ الموقع
+Guardado en Casa	تم الحفظ كمنزل
+Guardado en Trabajo	تم الحفظ كعمل
+Gasolina	وقود
+Salud	صحة
+Parqueo	موقف
+Comida	طعام
+FAVORITOS	المفضلة
+Quitar de favoritos	إزالة من المفضلة
+Añadir a favoritos	إضافة إلى المفضلة
+Guardar como Casa	حفظ كمنزل
+Guardar como Trabajo	حفظ كعمل
+Añadido a favoritos	أُضيف إلى المفضلة
+Quitado de favoritos	أُزيل من المفضلة
+Ruta aproximada (mapa local sin conexión)	مسار تقريبي (خريطة محلية بدون اتصال)
+Ruta guardada (sin conexión)	مسار محفوظ (بدون اتصال)
+Recalcular ruta	إعادة حساب المسار
+ruta guardada	مسار محفوظ
+sin conexión · aproximada	بدون اتصال · تقريبي
+aproximada	تقريبي
+Para rutas largas o sin mapa local hace falta internet	المسارات الطويلة أو بدون خريطة محلية تحتاج إلى الإنترنت
+Mapa local	خريطة محلية
+Pueblo	بلدة
+Barrio	حي
+Calle	شارع
+Estación de servicio	محطة وقود
+Hospital	مستشفى
+Clínica	عيادة
+Farmacia	صيدلية
+Parqueadero	موقف سيارات
+Restaurante	مطعم
+Cafetería	مقهى
+Supermercado	سوبرماركت
+Hotel	فندق
+Aeropuerto	مطار
+Estación	محطة
+Lugar	مكان
+con tráfico	مع حركة المرور
+Tráfico en vivo activado	تم تفعيل حركة المرور المباشرة
+Tráfico en vivo	حركة المرور المباشرة
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	تعرض الازدحام على الخريطة وتتجنبه (تستخدم مفتاح TomTom مجانيًا)
+Clave gratis de TomTom	مفتاح TomTom المجاني
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	لطبقات حركة المرور والمسارات معها (تسجيل مجاني في developer.tomtom.com)
+Clave API gratis de TomTom	مفتاح API مجاني من TomTom
+Capa de tráfico propia (avanzado)	طبقة حركة مرور مخصصة (متقدم)
+URL transparente de tráfico con {z}/{x}/{y}	رابط شفاف لحركة المرور مع {z}/{x}/{y}
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	رابط طبقة حركة المرور {z}/{x}/{y} (فارغ = تلقائي)
+Servidor de rutas OSRM (avanzado)	خادم مسارات OSRM (متقدم)
+URL propia compatible con OSRM (vacío = automático)	رابط مخصص متوافق مع OSRM (فارغ = تلقائي)
+URL servidor OSRM (vacío = automático)	رابط خادم OSRM (فارغ = تلقائي)
+Compatibilidad TLS en rutas	توافق TLS للمسارات
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	للأجهزة القديمة التي يفشل فيها HTTPS للمسارات أو البحث
+Mostrando hora de llegada	عرض وقت الوصول
+Mostrando tiempo restante	عرض الوقت المتبقي
+Ir a Casa	اذهب إلى المنزل
+Ir a Trabajo	اذهب إلى العمل
+Configura «{}» primero en Navegación	اضبط «{}» أولًا في الملاحة
+PARADAS	المحطات
+Limpiar	مسح
+Modo parada activo: elige una parada	وضع المحطة مفعّل: اختر محطة
+Buscar parada intermedia	ابحث عن محطة على الطريق
+Añadir parada en ruta	أضف محطة على المسار
+Elegir destino final	اختر الوجهة النهائية
+Añadir como parada	أضف كمحطة
+Parada añadida	تمت إضافة المحطة
+Elegir parada	اختر محطة
+Elegir ruta	اختر المسار
+Ruta	المسار
+Más rápida	الأسرع
+Mostrar tiempo restante	عرض الوقت المتبقي
+Mostrar hora de llegada	عرض وقت الوصول
+Evitar peajes	تجنب الطرق ذات الرسوم
+Intenta evitar vías de peaje al calcular la ruta	تحاول تجنب الطرق ذات الرسوم عند حساب المسار
+Evitar autopistas	تجنب الطرق السريعة
+Intenta evitar autopistas o vías rápidas	تحاول تجنب الطرق السريعة
+Rutas alternativas	مسارات بديلة
+Muestra 2 o 3 opciones de ruta antes de iniciar	تعرض خيارين أو ثلاثة للمسار قبل البدء
+Muestra la hora estimada en lugar del tiempo restante	تعرض وقت الوصول المتوقع بدل الوقت المتبقي
+En 500 metros	بعد 500 متر
+En 150 metros	بعد 150 مترًا
+En 500 pies	بعد 500 قدم
+En un cuarto de milla	بعد ربع ميل
+Parada intermedia	محطة على الطريق
+# 2.24: Personalización (temas)
+Personalización	التخصيص
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	غيّر مظهر الشاشة الرئيسية بلمسة واحدة. يمكنك ضبط كل تفصيل في الأقسام الأخرى.
+Temas gratis	سمات مجانية
+Temas premium	سمات مميزة
+Próximamente	قريبًا
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	سمات حصرية لمن يدعم StradaOS بتبرع. كل الميزات تبقى مجانية.
+En uso	مستخدم
+Tema aplicado:	تم تطبيق السمة:
+Clásico	كلاسيكي
+Música a la izquierda	الموسيقى على اليسار
+Mapa amplio	خريطة واسعة
+Minimalista	بسيط
+Vehículo a la izquierda, mapa en el centro y música a la derecha	المركبة على اليسار والخريطة في الوسط والموسيقى على اليمين
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	الخريطة في الأعلى؛ وفي الأسفل المركبة على اليسار والموسيقى على اليمين
+Música a la izquierda, mapa en el centro y vehículo a la derecha	الموسيقى على اليسار والخريطة في الوسط والمركبة على اليمين
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	الخريطة في الأعلى؛ وفي الأسفل الموسيقى على اليسار والمركبة على اليمين
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	بدون بطاقة المركبة: خريطة أعرض وعداد السرعة أسفل اليسار والموسيقى على اليمين
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	بدون بطاقة المركبة: خريطة أطول مع عداد السرعة أسفل اليسار والموسيقى بعرض الشاشة
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	الموسيقى على اليسار وعداد السرعة أسفل اليمين ولوحة الاتصال مطوية وشريط مضغوط
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	خريطة شبه كاملة: عداد السرعة أسفل اليمين ولوحة الاتصال مطوية والموسيقى بعرض الشاشة وشريط مضغوط
+Cada tema se adapta solo a la orientación de la pantalla.	يتكيف كل مظهر تلقائيًا مع اتجاه الشاشة.
+Tema premium	سمة مميزة
+Aurora en uso	Aurora قيد الاستخدام
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	السمة ترتب الشاشة الرئيسية. تُستخدم البطاقات والشريط وعداد السرعة هنا مجددًا عند إزالتها من التخصيص.
+Tema premium quitado	تمت إزالة السمة المميزة
+Premium	مميز
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	خلفية بقوس لوني ناعم ومحبب، وبطاقات شفافة، والساعة كبيرة مع الموسيقى والمركبة والطقس في الأعلى، والخريطة بعرض الشاشة وشريط على شكل كبسولة. زر «الخريطة فقط» يكبّر الخريطة.
+Sigue el modo claro u oscuro de Apariencia.	تتبع الوضع الفاتح أو الداكن من المظهر.
+Quitar el tema premium	إزالة السمة المميزة
+Aplicar	تطبيق
+Versión de prueba: se puede aplicar sin código.	نسخة تجريبية: يمكن تطبيقها دون رمز.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	قريبًا مع تبرع. تبقى كل الميزات مجانية.
+Cobalto	كوبالت
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	أزرق ليلي في ثلاثة أعمدة: تتلاشى الخريطة حتى مشغّل الموسيقى ذي الغلاف الدائري، وتعرض مركبتك عداد السرعة في الأعلى وصورتها في الوسط والصيانة في الأسفل. درجة الحرارة فوق الخريطة.
+Gratis	مجاني
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	مجاني للجميع. ستُفتح السمات المميزة القادمة بتبرع.
+Radar	رادار
++ Añadir parada intermedia	+ إضافة محطة توقف
+incidente	حادث
+incidentes	حوادث
+incidente en la ruta	حادث على المسار
+incidentes en la ruta	حوادث على المسار
+Incidentes en la ruta	حوادث على المسار
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	يتحقق من الإغلاقات أو الحوادث مرة واحدة عند حساب المسار (TomTom)
+Límite y alerta de velocidad	حد السرعة والتنبيه
+Muestra la señal de límite en el mapa y avisa al excederlo	يعرض لافتة حد السرعة على الخريطة وينبّه عند تجاوزه
+Tolerancia de exceso	هامش التجاوز
+Margen sobre el límite antes de activar alerta	الهامش فوق الحد قبل تفعيل التنبيه
+Sonido al exceder límite	صوت عند تجاوز الحد
+Pitido de alerta cuando superas la tolerancia	صفارة تنبيه عند تجاوز الهامش
+Alertas de radares sin conexión	تنبيهات الرادار دون اتصال
+Avisa al acercarse a radares del mapa local .map	ينبّه عند الاقتراب من رادارات الخريطة المحلية .map
+Vía cerrada	طريق مغلق
+Carril cerrado	مسار مغلق
+Accidente	حادث سير
+Obras en la vía	أعمال طرق
+Tráfico detenido	حركة مرور متوقفة
+Incidente en la vía	حادث على الطريق
+Radar de velocidad adelante	رادار سرعة أمامك
+Brillo de la pantalla	سطوع الشاشة
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	الشروق والغروب: يُحسب بالـ GPS دون إنترنت. السطوع: للشاشات التي يقل سطوعها عند تشغيل الأضواء
+Brillo actual	السطوع الحالي
+Prende y apaga las luces del carro para ver cuánto cambia	شغّل أضواء السيارة وأطفئها لترى مقدار التغيّر
+Oscuro con brillo menor a	داكن عندما يكون السطوع أقل من
+Elige un nivel entre el brillo de día y el de noche	اختر مستوى بين سطوع النهار وسطوع الليل
+Esta pantalla no informa su brillo	هذه الشاشة لا تُبلغ عن سطوعها
+Países del Golfo	دول الخليج
+Irlanda del Norte	أيرلندا الشمالية
+Islas Canarias	جزر الكناري
+Tiempo en StradaOS: {}	الوقت في StradaOS: {}
+Último tiempo por Bluetooth: {}	آخر وقت عبر البلوتوث: {}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	خلفية فحمية (أو لؤلؤية في الوضع الفاتح) مع شعاع ضوء قطري. على اليسار عدّاد السرعة وسيارة من الأعلى تُشعل مصابيحها الأمامية ليلاً؛ في الوسط الخريطة مندمجة مع الخلفية؛ وعلى اليمين الطقس بالساعة وصياناتك القادمة، مع المشغّل وشريط التطبيقات في الأسفل.
+Color del carro	لون السيارة
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Faro، من الأعلى. يمكنك تغييرها أيضًا بالضغط المطوّل على السيارة.
+Intensidad del mapa	شدة الخريطة
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	مدى وضوح الخريطة فوق الخلفية. «تلقائي» يجعلها أقوى على الشاشات البسيطة لأجهزة راديو السيارات وأنعم على الشاشات الراقية. ارفعها إذا لم تكن واضحة تحت الشمس.
+Baja	منخفضة
+Media	متوسطة
+Alta	عالية
+Negro	أسود
+Sin mantenimientos programados	لا توجد صيانة مجدولة
+Toca para agregar uno	اضغط لإضافة واحدة
+Navegar	تنقّل
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	موسيقى قيد التشغيل
+Toca para ver la canción	اضغط لرؤية الأغنية
+Ver la canción de tus apps	عرض أغنية تطبيقاتك
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	لعرض الأغنية والفنان والغلاف من Spotify وYouTube Music وتطبيقات أخرى، يحتاج StradaOS إلى «الوصول إلى الإشعارات». يستخدمه فقط لقراءة ما يتم تشغيله: لا يحفظ أو يرسل أي شيء.
+No volver a mostrar	عدم الإظهار مرة أخرى
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	هذه الشاشة لا تحتوي على إعداد «الوصول إلى الإشعارات». يمكن تفعيله مرة واحدة من كمبيوتر باستخدام ADB:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify وYouTube Music وتطبيقات أخرى على الشاشة (الوصول إلى الإشعارات)
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	مضاءة
+Apagadas	مطفأة
+Espera para pasar a oscuro	مهلة قبل التحويل إلى الداكن
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	المدة التي يجب أن يستمر فيها التغيير (الأضواء مضاءة، سطوع منخفض…) قبل التحويل إلى الداكن
+Espera para pasar a claro	مهلة قبل التحويل إلى الفاتح
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	مفيد إذا انطفأت الأضواء عند إطفاء السيارة ليلاً وتحولت الشاشة فجأة إلى الفاتح
+Sin espera	بدون مهلة
+Marca de la pantalla	علامة الشاشة
+Genérica	عامة
+Detectada:	تم الكشف:
+No se detectó una marca con funciones propias	لم يتم الكشف عن علامة لها وظائف خاصة
+Datos del carro	بيانات السيارة
+Lectura actual	القراءة الحالية
+Servicio com.syu.ms:	خدمة com.syu.ms:
+sin caja CAN	بدون صندوق CAN
+Esperando datos	في انتظار البيانات
+Luces del carro	أضواء السيارة
+Sin datos	لا توجد بيانات
+sin conectar	غير متصل
+conectando	جارٍ الاتصال
+conectado	متصل
+desconectado	انقطع الاتصال
+no se encontró com.syu.ms	لم يتم العثور على com.syu.ms
+com.syu.ms no respondió	لم يستجب com.syu.ms
+com.syu.ms se reinició	أُعيد تشغيل com.syu.ms
+Tema según las luces, batería y temperatura exterior	السمة حسب الأضواء، والبطارية ودرجة الحرارة الخارجية
+Pantallas FYT (com.syu.ms)	شاشات FYT (com.syu.ms)
+luces detectadas	تم الكشف عن الأضواء
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	تلقائي: حسب الجدول. النظام: يتبع أضواء السيارة (شاشة FYT)
+Espera para cambiar de tema	مهلة لتغيير السمة
+Evita cambios de golpe, p. ej. al apagar el carro de noche	يتجنب التغييرات المفاجئة، مثلاً عند إطفاء السيارة ليلاً
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	لاتباعها، اختر المظهر ← السمة ← الوضع ← النظام
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	اختر بيانات السيارة التي تظهر في الأعلى بجانب Wi-Fi
+Tensión de la batería	جهد البطارية
+Medida por la pantalla; no necesita la caja CAN	تقيسه الشاشة؛ لا يحتاج إلى صندوق CAN
+Temperatura exterior	درجة الحرارة الخارجية
+Del sensor del carro; necesita la caja CAN	من حساس السيارة؛ يحتاج إلى صندوق CAN
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	تم الكشف عن شاشة FYT: اخترها في مركبتك ← جهاز السيارة
+esta pantalla no informa las luces	هذه الشاشة لا تُبلغ عن الأضواء
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	ماسح OBD-II
+Enciende el monitor del motor en «Escáner OBD-II»	شغّل مراقب المحرك في «ماسح OBD-II»
+Conectando…	جارٍ الاتصال…
+Monitor del motor	مراقب المحرك
+Está apagado: enciéndelo para conectar el escáner	إنه متوقف: شغّله لتوصيل الماسح
+Estado	الحالة
+Abrir el panel del vehículo	فتح لوحة المركبة
+Medidores, alertas y códigos encima del tema que tengas	مؤشرات وتنبيهات ورموز فوق السمة التي تستخدمها
+Diagnóstico	التشخيص
+Qué vigila StradaOS y cuándo avisa por voz	ما يراقبه StradaOS ومتى ينبّه بالصوت
+Todo normal	كل شيء طبيعي
+Qué significan y qué hacer; borrarlos con el motor apagado	ما معناها وما العمل؛ امسحها والمحرك مطفأ
+Cada dato que entrega tu auto, con gráficos	كل قيمة تقدمها سيارتك، مع الرسوم البيانية
+Más	المزيد
+Opcional: explica los códigos para tu auto en particular	اختياري: يشرح الرموز لسيارتك تحديدًا
+Motor, protocolo, panel y escaneo completo	المحرك والبروتوكول واللوحة والفحص الكامل
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	بلوتوث مقترن أو Wi-Fi (IP والمنفذ) أو سيارة محاكاة للتجربة
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	اقرن الماسح دون مغادرة StradaOS (الرمز 1234 أو 0000)
+Reconectar	إعادة الاتصال
+Conectar al iniciar StradaOS	الاتصال عند بدء StradaOS
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	تعمل التنبيهات حتى وأنت في تطبيق آخر (مع إشعار دائم)
+Cómo conectar el escáner	كيفية توصيل الماسح
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. صِل ماسح ELM327 بمنفذ OBD (تحت المقود) وشغّل الإشعال.\n2. بلوتوث: اقرنه بالرمز 1234 أو 0000. Wi-Fi: صِل جهاز السيارة بشبكة الماسح واكتب عنوان IP والمنفذ (غالبًا 192.168.0.10:35000).\n3. اختره أعلاه في «الماسح».
+Lo que respondió el escáner (para reportar un problema)	ما ردّ به الماسح (للإبلاغ عن مشكلة)
+Todo normal por ahora	كل شيء طبيعي حتى الآن
+Alerta	تنبيه
+Aviso	تحذير
+Avisos	تحذيرات
+Habla aunque estés en Waze o con música	يتحدث حتى وأنت في Waze أو تستمع إلى الموسيقى
+Abrir el panel con una alerta grave	فتح اللوحة عند تنبيه خطير
+Por ejemplo, el motor muy caliente o la batería que no carga	مثلًا، المحرك ساخن جدًا أو البطارية لا تشحن
+Más de 4 °C por minuto con el motor caliente	أكثر من 4 °م في الدقيقة والمحرك ساخن
+Cuándo avisa cada dato	متى تنبّه كل قيمة
+Códigos guardados en el auto	الرموز المخزنة في السيارة
+El auto no tiene códigos guardados	لا توجد رموز مخزنة في السيارة
+Se revisan al conectar y cada 30 segundos	تُفحص عند الاتصال وكل 30 ثانية
+Luz del motor encendida	لمبة المحرك مضاءة
+El computador del motor confirmó una falla	أكد حاسوب المحرك وجود عطل
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	والمحرك مطفأ والإشعال مشغّل. دوّن الرموز أولًا: لا يمكن التراجع
+Conecta el escáner para ver los datos	صِل الماسح لرؤية البيانات
+Gráficos	الرسوم البيانية
+Hasta 3 datos a la vez, de 1 a 30 minutos	حتى 3 قيم في آن واحد، من 1 إلى 30 دقيقة
+La tuya: cada consulta la cobra tu proveedor	مفتاحك الخاص: يحاسبك مزودك على كل استعلام
+Privacidad	الخصوصية
+Qué se envía	ما الذي يُرسل
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	الرمز والمركبة التي تكتبها وبيانات المحرك في تلك اللحظة فقط؛ لا يُرسل موقعك أبدًا. تُحفظ الإجابات في جهاز السيارة
+Tu vehículo (para la IA)	مركبتك (للذكاء الاصطناعي)
+Marca, modelo, año, motor y caja	العلامة والطراز والسنة والمحرك وناقل الحركة
+Identifica tu auto de forma única. Apagado por defecto	يحدد سيارتك بشكل فريد. متوقف افتراضيًا
+Probar	تجربة
+Pregunta por un código de ejemplo	يسأل عن رمز مثال
+Motor	المحرك
+Para calcular el consumo en motores sin sensor MAF	لحساب الاستهلاك في المحركات التي لا تحتوي على حساس MAF
+Automático casi siempre; fuerza uno si el escáner no lo detecta	تلقائي في الغالب؛ اختر واحدًا إذا لم يكتشفه الماسح
+Panel del vehículo	لوحة المركبة
+Lado del panel	جهة اللوحة
+Pestaña en el borde	لسان على الحافة
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	المس اللسان أو اسحبه لفتح اللوحة. بدونه، افتحها بزر في الشريط
+Informe de cada dato estándar y los propios de la marca. Solo lee	تقرير بكل قيمة قياسية وبقيم العلامة الخاصة. قراءة فقط
+Ver el último informe	عرض آخر تقرير
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	بماسح ELM327 عبر Wi-Fi أو بلوتوث: الحرارة والبطارية والتنبيهات الصوتية ورموز الأعطال
+También con la pestaña del borde o con un botón de la barra	وأيضًا باللسان على الحافة أو بزر في الشريط
+Vehículo (OBD-II)	المركبة (OBD-II)
+Sin elegir	غير محدد
+Apagada	متوقف
+Alerta sobre	تنبيه فوق
+Alerta bajo	تنبيه تحت
+Alerta sobre ±	تنبيه فوق ±
+No	لا
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	لكي يشرح الذكاء الاصطناعي الرموز، أدخل مفتاح API الخاص بك (Claude أو Groq أو Gemini أو غيرها) في الإعدادات ← مركبتك ← ماسح OBD-II ← الذكاء الاصطناعي. تُحفظ الشروح في الجهاز وتعمل بعدها دون إنترنت.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	تنطفئ لمبة المحرك وتُمحى البيانات التي يستخدمها الورشة للتشخيص؛ كما يُعاد ضبط مراقبات الانبعاثات. لا يمكن التراجع، وإذا استمر العطل سيعود الرمز. دوّن الرموز أولًا.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	مثال: Kia Picanto 2019 1.2 بنزين يدوي
+Sin poner	غير محدد
+Escaneando… el avance se ve en el estado del escáner	جارٍ الفحص… يظهر التقدم في حالة الماسح
+Todavía no hay un informe	لا يوجد تقرير بعد
+Sin monitor activo	لا يوجد مراقب نشط
+Sin códigos guardados	لا توجد رموز مخزنة
+Se revisan al conectar	تُفحص عند الاتصال
+Ver todo	عرض الكل
+1 activa	1 نشط
+{} activas	{} نشطة
+Vehículo	المركبة
+Monitor del vehículo	مراقب المركبة
+Batería	البطارية
+Carga del motor	حمل المحرك
+Acelerador	دواسة الوقود
+Aire de admisión	هواء السحب
+Combustible	الوقود
+Mezcla corta	تصحيح الخليط القصير
+Mezcla larga	تصحيح الخليط الطويل
+Flujo de aire	تدفق الهواء
+Presión del múltiple	ضغط مجمع السحب
+Consumo del motor	استهلاك المحرك
+Consumo por hora	الاستهلاك في الساعة
+Aceite del motor	زيت المحرك
+Datos del motor	بيانات المحرك
+Cilindrada del motor	سعة المحرك
+Cilindrada del motor (litros)	سعة المحرك (لتر)
+Protocolo	البروتوكول
+CAN 11 bits · 500 kbps	CAN 11 بت · 500 كيلوبت/ث
+CAN 29 bits · 500 kbps	CAN 29 بت · 500 كيلوبت/ث
+CAN 11 bits · 250 kbps	CAN 11 بت · 250 كيلوبت/ث
+CAN 29 bits · 250 kbps	CAN 29 بت · 250 كيلوبت/ث
+Escribe un número entre 0,5 y 8	اكتب رقمًا بين 0.5 و8
+Conectando con el escáner…	جارٍ الاتصال بالماسح…
+Conectado	متصل
+Esperando al auto (¿contacto apagado?)	في انتظار السيارة (هل الإشعال مطفأ؟)
+Escáner conectado. Vigilando el motor.	الماسح متصل. جارٍ مراقبة المحرك.
+Se perdió la conexión con el escáner.	انقطع الاتصال بالماسح.
+Códigos borrados.	تم مسح الرموز.
+El auto no aceptó borrar los códigos.	لم تقبل السيارة مسح الرموز.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	لا يستطيع الماسح التواصل مع السيارة. هل الإشعال مشغّل؟
+El escáner no responde	الماسح لا يستجيب
+El escáner cerró la conexión	أغلق الماسح الاتصال
+El Bluetooth está apagado	البلوتوث متوقف
+Este equipo no tiene Bluetooth	هذا الجهاز لا يحتوي على بلوتوث
+No se pudo conectar	تعذر الاتصال
+Motor sobrecalentado: {}	ارتفاع حرارة المحرك: {}
+Refrigerante alto: {}	سائل التبريد مرتفع: {}
+El refrigerante sube rápido: {} °C	سائل التبريد يرتفع بسرعة: {} °م
+Voltaje alto: {}	الجهد مرتفع: {}
+Voltaje bajo: {}	الجهد منخفض: {}
+RPM muy altas: {}	دورات المحرك مرتفعة جدًا: {}
+Motor muy exigido: {}	المحرك يعمل بجهد كبير: {}
+Aire de admisión muy caliente: {}	هواء السحب ساخن جدًا: {}
+Poco combustible: {}	الوقود منخفض: {}
+Aceite del motor muy caliente: {}	زيت المحرك ساخن جدًا: {}
+Código de falla {}	رمز عطل {}
+Código pendiente {}	رمز معلّق {}
+revisa el detalle en la pantalla	راجع التفاصيل على الشاشة
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء الرادياتير وهو ساخن. انتظر حتى يبرد ثم افحص مستوى سائل التبريد والمروحة والسير.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	خفف الحمل: استخدم ترسًا أدنى وأطفئ المكيف، وإذا استمر الارتفاع شغّل التدفئة على الأقصى وابحث عن مكان للتوقف.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	خفف الحمل: استخدم ترسًا أدنى وأطفئ المكيف وتأكد من تشغيل مروحة الرادياتير.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	الدينامو يشحن أكثر من اللازم وقد يتلف البطارية. افحصه قريبًا.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	الدينامو لا يشحن جيدًا: أطفئ ما لا تحتاجه (المكيف، الأضواء الإضافية) وتوجّه إلى ورشة قبل أن تفرغ البطارية. افحص السير.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	خفف السرعة أو استخدم ترسًا أعلى. في المنحدرات استخدم فرامل المحرك دون دخول المنطقة الحمراء.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	المحرك تحت حمل كامل منذ مدة. في الصعود الطويل استخدم ترسًا أدنى وأرح المحرك وناقل الحركة.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	الهواء الداخل إلى المحرك ساخن جدًا فيفقد قوته. إذا كنت متوقفًا، انتقل إلى مكان يجري فيه الهواء.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	املأ الوقود في المحطة التالية. في الجبال قد لا توجد محطة أخرى.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	يحصل المحرك على وقود أقل من حاجته: قد يكون تسرب فراغ أو فلتر الوقود أو حساس MAF. قد يفقد قوته في الصعود.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	يحصل المحرك على وقود أكثر من حاجته: افحص فلتر الهواء أو حساس MAF أو بخاخًا يسرّب.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	خفف الحمل وافحص مستوى الزيت عندما تستطيع التوقف.
+código	رمز
+códigos	رموز
+Carrocería (airbag, cinturones, luces, cierre…)	الهيكل (الوسائد الهوائية، الأحزمة، الأضواء، الأقفال…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	الشاسيه (فرامل ABS، التوجيه، التعليق، 4x4)
+Comunicación entre computadores del auto	الاتصال بين حواسيب السيارة
+Motor: mezcla de aire y combustible	المحرك: خليط الهواء والوقود
+Motor: encendido y fallas de encendido	المحرك: الإشعال وتخطي الاشتعال
+Control de emisiones	التحكم في الانبعاثات
+Velocidad, ralentí y entradas auxiliares	السرعة والدوران الحر والمدخلات المساعدة
+Computador del motor y sus salidas	حاسوب المحرك ومخرجاته
+Caja de cambios	ناقل الحركة
+Motor o caja (sistema híbrido u otro)	المحرك أو ناقل الحركة (هجين أو غيره)
+código propio de la marca	رمز خاص بالشركة المصنعة
+La API key no es válida	مفتاح API غير صالح
+La IA está ocupada o sin saldo. Intenta más tarde.	الذكاء الاصطناعي مشغول أو بلا رصيد. حاول لاحقًا.
+La IA no quiso responder	رفض الذكاء الاصطناعي الإجابة
+La IA respondió vacío	أعاد الذكاء الاصطناعي إجابة فارغة
+Luz del motor	لمبة المحرك
+Conectar	اتصال
+Auto simulado	سيارة محاكاة
+Apagado	متوقف
+En vivo	مباشر
+Alertas	التنبيهات
+Códigos de falla	رموز الأعطال
+Pendiente	معلّق
+Grave	خطير
+Leve	بسيط
+Revisar	للفحص
+Borrar códigos	مسح الرموز
+Qué hacer	ما العمل
+Explicación de la IA	شرح الذكاء الاصطناعي
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	هذا الرمز غير موجود في الجدول دون اتصال: عادةً يكون رمزًا خاصًا بالشركة المصنعة. يمكن للذكاء الاصطناعي شرحه.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	ملاحظة: رموز الوسائد الهوائية وABS والهيكل لا تُقرأ عادةً عبر OBD-II العام؛ إذا ظهر هنا فالسيارة تبلّغ به حاسوب المحرك.
+Volver a preguntar a la IA	اسأل الذكاء الاصطناعي مجددًا
+Explicar con IA	اشرح بالذكاء الاصطناعي
+Preguntando a la IA…	جارٍ سؤال الذكاء الاصطناعي…
+No se pudo consultar la IA	تعذر الوصول إلى الذكاء الاصطناعي
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	أطفئ المحرك واترك الإشعال فقط مشغّلًا لمسح الرموز.
+¿Borrar los códigos de falla?	مسح رموز الأعطال؟
+Escáner	الماسح
+Inteligencia artificial	الذكاء الاصطناعي
+Sin configurar	غير مُعد
+Avisos por voz	التنبيهات الصوتية
+Sí	نعم
+Registro de la conexión	سجل الاتصال
+Ajustes del vehículo	إعدادات المركبة
+Tu vehículo: marca, modelo, año, motor y caja	مركبتك: العلامة والطراز والسنة والمحرك وناقل الحركة
+Escáner Wi-Fi (escribir IP y puerto)	ماسح Wi-Fi (اكتب IP والمنفذ)
+Auto simulado (para probar)	سيارة محاكاة (للتجربة)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	لا توجد ماسحات بلوتوث مقترنة: اقرنه من إعدادات جهاز السيارة
+Elige tu escáner	اختر الماسح
+IP y puerto del escáner Wi-Fi	IP ومنفذ ماسح Wi-Fi
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	اكتب IP:المنفذ، مثلًا 192.168.0.10:35000
+Proveedor	المزود
+Modelo	النموذج
+Dirección de la API	عنوان API
+Borrar la API key	حذف مفتاح API
+Aviso sobre	تحذير فوق
+Aviso bajo	تحذير تحت
+Aviso sobre ±	تحذير فوق ±
+Otra compatible con OpenAI	آخر متوافق مع OpenAI
+elegir…	اختر…
+Probar la IA	تجربة الذكاء الاصطناعي
+Primero escribe la API key	اكتب مفتاح API أولًا
+Buscando los modelos del proveedor…	جارٍ البحث عن نماذج المزود…
+recomendado	موصى به
+Escribir otro…	اكتب غيره…
+Preguntando por el código de ejemplo P0711…	جارٍ السؤال عن الرمز المثال P0711…
+La IA funciona · P0711 de ejemplo	الذكاء الاصطناعي يعمل · مثال P0711
+Volver	رجوع
+Elige el modelo de la IA en los ajustes	اختر نموذج الذكاء الاصطناعي في الإعدادات
+Escribe la dirección de la API en los ajustes	اكتب عنوان API في الإعدادات
+Escaneando	جارٍ الفحص
+Escaneo terminado.	انتهى الفحص.
+El escaneo se cortó	توقف الفحص
+Escanear todo lo que entrega el auto	افحص كل ما تقدمه السيارة
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	صِل الماسح والإشعال مشغّل (ويفضل والمحرك يعمل) وحاول مجددًا.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	يسأل السيارة عن كل قيمة قياسية وعن بيانات العلامة الخاصة بالمحرك وناقل الحركة. يستغرق حتى دقيقتين وتتوقف التنبيهات خلاله: افعله وأنت متوقف. يقرأ فقط ولا يغيّر شيئًا في السيارة.
+Escanear	فحص
+Guardado en	حُفظ في
+Lo que entrega tu auto	ما تقدمه سيارتك
+Consumo	استهلاك الوقود
+calculado	محسوب
+Panel	لوحة القيادة
+Todos los datos	كل البيانات
+Datos en vivo	بيانات مباشرة
+Monitores de emisiones	مراقبات الانبعاثات
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ جاهز · ✗ الاختبار لم ينته بعد (طبيعي بعد مسح الرموز أو فصل البطارية).
+Catalizador	المحوّل الحفاز
+Preguntar a la IA	اسأل الذكاء الاصطناعي
+Ajustar esta alerta	ضبط هذا التنبيه
+Alertas a vigilar	تنبيهات للمراقبة
+Subida rápida del refrigerante	ارتفاع سريع لسائل التبريد
+Códigos de falla nuevos (aviso por voz)	رموز أعطال جديدة (تنبيه صوتي)
+aviso	تحذير
+alerta	تنبيه
+bajo	منخفض
+Vigilar	مراقبة
+Valores de fábrica	قيم المصنع
+Escribe un número	اكتب رقمًا
+Datos del motor cuando se registró la falla	بيانات المحرك عند تسجيل العطل
+Buscar escáneres Bluetooth cercanos	البحث عن ماسحات بلوتوث قريبة
+Emparejado	تم الإقران
+emparejado	مقترن
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	تعذر الإقران. جرّب الرمز 1234 أو 0000.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	بدون إذن الموقع لا يسمح Android بالبحث عن أجهزة بلوتوث
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	لم يُعثر على أجهزة. هل الماسح موصول والإشعال مشغّل؟
+Buscando… (enchufa el escáner y pon el contacto)	جارٍ البحث… (صِل الماسح وشغّل الإشعال)
+Emparejando… si pide clave, escribe 1234 o 0000	جارٍ الإقران… إذا طُلب رمز فاكتب 1234 أو 0000
+Emparéjalo en los ajustes de Bluetooth del equipo	اقرنه من إعدادات بلوتوث جهاز السيارة
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	عادةً تُسمى الماسحات OBDII أو OBD2 أو V-LINK أو Vgate.
+Buscar de nuevo	ابحث مجددًا
+Gráficos en vivo	رسوم بيانية مباشرة
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	مرّر إصبعك على الرسم لرؤية القيمة في كل لحظة. المس القيم بالأعلى لمقارنة حتى 3.
+mín	أدنى
+máx	أقصى
+prom	متوسط
+ahora	الآن
+hace	منذ
+Esperando datos…	في انتظار البيانات…
+Monitor apagado · toca para conectar	المراقب متوقف · المس للاتصال
+monitor apagado	المراقب متوقف
+Monitor apagado	المراقب متوقف
+Listo	تم
+límite	الحد
+ancho	العرض
+APPS	التطبيقات
+normal	طبيعي
+Avance del encendido	توقيت الإشعال
+Sonda O2 banco 1	حساس O2 الصف 1
+Sonda O2 banco 1 sensor 2	حساس O2 الصف 1 الحساس 2
+Tiempo de marcha	مدة التشغيل
+Distancia con la luz del motor	المسافة مع لمبة المحرك
+EGR comandada	EGR المطلوب
+Arranques desde borrar códigos	مرات الإحماء منذ المسح
+Distancia desde borrar códigos	المسافة منذ المسح
+Presión barométrica	الضغط الجوي
+Catalizador banco 1	المحوّل الحفاز الصف 1
+Catalizador banco 1 sensor 2	المحوّل الحفاز الصف 1 الحساس 2
+Carga absoluta	الحمل المطلق
+Mezcla comandada	نسبة التكافؤ المطلوبة
+Acelerador relativo	دواسة الوقود النسبية
+Acelerador B	دواسة الوقود B
+Pedal D	الدواسة D
+Pedal E	الدواسة E
+Acelerador comandado	دواسة الوقود المطلوبة
+Tiempo con la luz del motor	الوقت مع لمبة المحرك
+Tiempo desde borrar códigos	الوقت منذ المسح
+Mezcla O2 banco 1	تصحيح O2 الصف 1
+Mezcla O2 banco 1 sensor 2	تصحيح O2 الصف 1 الحساس 2
+API key	مفتاح API
+Enviar el VIN a la IA	إرسال VIN إلى الذكاء الاصطناعي
+RPM	الدورات
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	خليط فقير ({}): {}
+Mezcla rica ({}): {}	خليط غني ({}): {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	عمود كامات السحب متقدّم أكثر من المتوقع (منظّم CVVT).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	افحص مستوى الزيت وحالته: المنظّم يعمل بضغط الزيت. إذا كان الزيت سليمًا، افحص صمام OCV الكهرومغناطيسي.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	عمود كامات السحب متأخر أكثر من المتوقع (منظّم CVVT).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	افحص مستوى الزيت وحالته. إذا استمر، افحص صمام OCV وجنزير التوقيت.
+Árbol de levas de escape adelantado más de lo esperado.	عمود كامات العادم متقدّم أكثر من المتوقع.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	افحص مستوى الزيت وحالته. إذا استمر، افحص صمام OCV الخاص بالعادم.
+La posición del cigüeñal y del árbol de levas no coinciden.	وضع عمود المرفق لا يتطابق مع وضع عمود الكامات.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	قد يكون جنزير التوقيت مرتخيًا أو قفز سنًّا. تجنّب إجهاد المحرك واذهب إلى الورشة قريبًا.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	حساس تدفق الهواء (MAF) يعطي قراءة غير متوقعة.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	افحص فلتر الهواء وتأكد من عدم وجود خراطيم مفكوكة بعد الحساس. نظّف حساس MAF بمنظّف خاص.
+Señal baja del sensor de flujo de aire (MAF).	إشارة حساس تدفق الهواء (MAF) منخفضة.
+Revisa el conector y el cableado del MAF.	افحص موصل حساس MAF وأسلاكه.
+Señal alta del sensor de flujo de aire (MAF).	إشارة حساس تدفق الهواء (MAF) مرتفعة.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	حساس ضغط مجمّع السحب (MAP) يعطي قراءة غير متوقعة.
+Revisa mangueras de vacío y el conector del sensor MAP.	افحص خراطيم التفريغ وموصل حساس MAP.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	حساس حرارة هواء السحب يعطي قراءة غير متوقعة.
+Revisa el conector del sensor. No suele dejarte botado.	افحص موصل الحساس. نادرًا ما يتسبب في توقف السيارة.
+Señal baja del sensor de temperatura del aire de admisión.	إشارة حساس حرارة هواء السحب منخفضة.
+Revisa el conector y el cableado del sensor.	افحص موصل الحساس وأسلاكه.
+Señal alta del sensor de temperatura del aire de admisión.	إشارة حساس حرارة هواء السحب مرتفعة.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	حساس حرارة سائل التبريد يعطي قراءة غير متوقعة.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	لا تثق بمؤشر الحرارة حتى يتم فحصه. تأكد من أن مروحة الرديتر تعمل.
+Señal baja del sensor de temperatura del refrigerante.	إشارة حساس حرارة سائل التبريد منخفضة.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	بدون هذه القراءة قد ترتفع حرارة المحرك دون تحذير. افحص مستوى سائل التبريد وموصل الحساس.
+Señal alta del sensor de temperatura del refrigerante.	إشارة حساس حرارة سائل التبريد مرتفعة.
+El sensor de posición del acelerador marca fuera de lo esperado.	حساس وضع دواسة البنزين يعطي قراءة غير متوقعة.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	قد يدخل المحرك وضع الطوارئ (قدرة منخفضة). افحص بوابة الخانق وموصلها.
+Señal baja del sensor de posición del acelerador.	إشارة حساس وضع دواسة البنزين منخفضة.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	قد يدخل وضع الطوارئ. افحص موصل بوابة الخانق.
+Señal alta del sensor de posición del acelerador.	إشارة حساس وضع دواسة البنزين مرتفعة.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	المحرك يتأخر كثيرًا في الوصول إلى حرارة التحكم في الخليط.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	غالبًا الثرموستات مفتوح أو حساس الحرارة. افحصه في الورشة.
+El refrigerante no llega a la temperatura del termostato.	سائل التبريد لا يصل إلى حرارة الثرموستات.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	غالبًا الثرموستات عالق مفتوحًا. يستهلك وقودًا أكثر ويدفئ المقصورة قليلًا؛ غيّره عندما تستطيع.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	عطل في دائرة حساس الأكسجين الأمامي (الصف 1).
+Revisa el conector del sensor. Gastarás algo más de combustible.	افحص موصل الحساس. سيزيد استهلاك الوقود قليلًا.
+El sensor de oxígeno delantero responde lento.	حساس الأكسجين الأمامي يستجيب ببطء.
+El sensor está viejo. Cámbialo cuando puedas.	الحساس قديم. غيّره عندما تستطيع.
+Falla en el calentador del sensor de oxígeno delantero.	عطل في سخّان حساس الأكسجين الأمامي.
+Revisa el fusible y el conector del sensor. Se puede seguir.	افحص الفيوز وموصل الحساس. يمكنك متابعة السير.
+Falla en el calentador del sensor de oxígeno trasero.	عطل في سخّان حساس الأكسجين الخلفي.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	خليط فقير: يدخل هواء أكثر أو يصل وقود أقل مما يجب.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	ابحث عن تسريب تفريغ (الخراطيم، جوان مجمّع السحب)، وافحص حساس MAF وضغط الوقود والفلتر. قد يفقد قوته في الصعود الطويل.
+Mezcla rica: llega más combustible del que debería.	خليط غني: يصل وقود أكثر مما يجب.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	افحص فلتر الهواء وحساس MAF والبخاخات التي تقطّر ومنظّم الضغط.
+Temperatura del motor excesiva.	حرارة المحرك مرتفعة جدًا.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	توقف في مكان آمن وأطفئ المحرك. لا تفتح غطاء الرديتر وهو ساخن. افحص سائل التبريد والمروحة والسير.
+Falla en el circuito del relé de la bomba de combustible.	عطل في دائرة مرحّل مضخة الوقود.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	قد ينطفئ المحرك دون تحذير. افحص مرحّل المضخة وفيوزها.
+Falla en el inyector del cilindro {}.	عطل في بخاخ الأسطوانة {}.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	قد تتعطل الأسطوانة {}. افحص موصل البخاخ.
+Fallas de encendido en varios cilindros.	أخطاء احتراق في عدة أسطوانات.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	إذا كانت لمبة المحرك تومض، خفّف السرعة ولا تجهد المحرك: قد يتلف المحوّل الحفاز. افحص البواجي والكويلات والوقود وتسريب التفريغ.
+Falla de encendido en el cilindro {}.	خطأ احتراق في الأسطوانة {}.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	إذا كانت اللمبة تومض، لا تجهد المحرك. بدّل كويل الأسطوانة {} مع كويل آخر لترى إن كان العطل ينتقل؛ وافحص البوجي.
+Falla en el circuito del sensor de detonación.	عطل في دائرة حساس الطرق.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	المحرك يحمي نفسه بتأخير الإشعال: ستقل قوته. استخدم الوقود الموصى به وافحص موصل الحساس.
+Falla en el sensor de posición del cigüeñal.	عطل في حساس وضع عمود المرفق.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	قد ينطفئ المحرك أو لا يعود للدوران. تجنّب الأماكن المعزولة وافحص الحساس وموصله.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	حساس وضع عمود المرفق يعطي قراءة غير متوقعة.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	قد ينطفئ المحرك أو لا يعود للدوران. افحص الحساس وموصله.
+Falla en el sensor de posición del árbol de levas.	عطل في حساس وضع عمود الكامات.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	قد يصعب تشغيله أو ينطفئ. افحص الحساس وموصله.
+El sensor del árbol de levas marca fuera de lo esperado.	حساس عمود الكامات يعطي قراءة غير متوقعة.
+Revisa el sensor, su conector y la distribución.	افحص الحساس وموصله والتوقيت.
+Falla en el circuito de la bobina del cilindro {}.	عطل في دائرة كويل الأسطوانة {}.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	قد تتعطل الأسطوانة {}. افحص الكويل وموصله.
+El catalizador (banco 1) ya no limpia los gases como debería.	المحوّل الحفاز (الصف 1) لم يعد ينظّف الغازات كما يجب.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	يمكنك متابعة القيادة. قبل تغييره، استبعد أخطاء الاحتراق وتسريبات العادم وحساسات الأكسجين.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	تدفق غير صحيح في نظام أبخرة الوقود (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	لا يؤثر على القيادة. افحص صمام التنفيس.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	تسريب صغير في نظام أبخرة الوقود (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	تأكد من أن غطاء خزان الوقود يُغلق جيدًا. لا يؤثر على القيادة.
+Fuga grande en el sistema de vapores de combustible (EVAP).	تسريب كبير في نظام أبخرة الوقود (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	تأكد من أن غطاء خزان الوقود موجود ومُغلق جيدًا.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	تسريب صغير جدًا في نظام أبخرة الوقود (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	افحص غطاء خزان الوقود. لا يؤثر على القيادة.
+Falla en el sensor de velocidad del vehículo.	عطل في حساس سرعة السيارة.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	قد يبدّل ناقل الحركة الأوتوماتيكي بشكل سيئ ويتعطل عدّاد السرعة. افحص الحساس وموصله.
+Falla en el control de ralentí.	عطل في التحكم بالسرعة الخاملة.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	قد يبقى المحرك مسرّعًا أو ينطفئ في السرعة الخاملة. نظّف بوابة الخانق.
+Ralentí más bajo de lo esperado.	السرعة الخاملة أقل من المتوقع.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	نظّف بوابة الخانق وابحث عن تسريب تفريغ.
+Ralentí más alto de lo esperado.	السرعة الخاملة أعلى من المتوقع.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	غالبًا تسريب تفريغ أو بوابة خانق متسخة.
+Voltaje del sistema bajo.	جهد النظام منخفض.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	قد لا يشحن الدينامو. افحص السير وأقطاب البطارية والدينامو قبل رحلة طويلة.
+Voltaje del sistema alto.	جهد النظام مرتفع.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	قد يكون منظّم الدينامو معطلًا ويتلف البطارية. افحصه قريبًا.
+Falla de comunicación interna del computador del motor.	عطل اتصال داخلي في كمبيوتر المحرك.
+Revisa masas (tierras) y conectores del computador.	افحص التأريض وموصلات الكمبيوتر.
+Falla de memoria del computador del motor.	عطل في ذاكرة كمبيوتر المحرك.
+Llévalo al taller.	خذه إلى الورشة.
+La caja automática registró una falla (pide leer el computador de la caja).	ناقل الحركة الأوتوماتيكي سجّل عطلًا (اقرأ كمبيوتر ناقل الحركة).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	يوجد رمز آخر محفوظ في كمبيوتر ناقل الحركة. إذا بقي على غيار واحد (وضع الطوارئ)، قد بهدوء إلى الورشة.
+Falla en el sensor de posición de la palanca de cambios.	عطل في حساس وضع ذراع الغيارات.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	قد لا يدور في P أو N أو يعرض غيارًا خاطئًا. افحص مفتاح نطاق الغيار.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	عطل في دائرة حساس حرارة زيت ناقل الحركة الأوتوماتيكي.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	قد يبدّل ناقل الحركة بخشونة. افحص مستوى زيت ناقل الحركة ولونه وموصل الحساس. تجنّب القَطر أو صعود المنحدرات الطويلة مع إجهاد ناقل الحركة.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	حساس حرارة زيت ناقل الحركة الأوتوماتيكي يعطي قراءة غير متوقعة.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	قد يبدّل ناقل الحركة بخشونة أو يدخل وضع الطوارئ. افحص مستوى زيت ناقل الحركة ولونه (اللون الداكن أو رائحة الاحتراق علامة سيئة) وموصل الحساس. في الصعود الطويل استخدم غيارًا منخفضًا وأرح ناقل الحركة.
+Señal baja del sensor de temperatura del aceite de la caja automática.	إشارة حساس حرارة زيت ناقل الحركة الأوتوماتيكي منخفضة.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	افحص موصل الحساس وأسلاكه. قد يبدّل ناقل الحركة بخشونة.
+Señal alta del sensor de temperatura del aceite de la caja automática.	إشارة حساس حرارة زيت ناقل الحركة الأوتوماتيكي مرتفعة.
+Falla en el sensor de velocidad de entrada de la caja.	عطل في حساس سرعة دخل ناقل الحركة.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	قد يبدّل ناقل الحركة بخشونة أو يدخل وضع الطوارئ. افحص الحساس وموصله.
+Falla en el sensor de velocidad de salida de la caja.	عطل في حساس سرعة خرج ناقل الحركة.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	قد يبدّل ناقل الحركة بخشونة ويتعطل عدّاد السرعة. افحص الحساس وموصله.
+La relación de cambios no es la correcta (la caja patina).	نسبة الغيار غير صحيحة (ناقل الحركة ينزلق).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	افحص مستوى زيت ناقل الحركة فورًا. قد بهدوء: الاستمرار في إجهاده قد يتلفه.
+Relación incorrecta en 1ª: la caja patina en primera.	نسبة خاطئة في الغيار الأول: ناقل الحركة ينزلق في الأول.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	افحص مستوى زيت ناقل الحركة. قد بهدوء إلى الورشة.
+Relación incorrecta en 2ª: la caja patina en segunda.	نسبة خاطئة في الغيار الثاني: ناقل الحركة ينزلق في الثاني.
+Relación incorrecta en 3ª: la caja patina en tercera.	نسبة خاطئة في الغيار الثالث: ناقل الحركة ينزلق في الثالث.
+Relación incorrecta en 4ª: la caja patina en cuarta.	نسبة خاطئة في الغيار الرابع: ناقل الحركة ينزلق في الرابع.
+Falla en el circuito del embrague del convertidor de torque.	عطل في دائرة قابض محوّل العزم.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	سيستهلك وقودًا أكثر وسترتفع حرارة ناقل الحركة. افحص زيت ناقل الحركة.
+El embrague del convertidor de torque no acopla o patina.	قابض محوّل العزم لا يعشّق أو ينزلق.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	ترتفع حرارة ناقل الحركة: تجنّب الصعود الطويل الشاق وافحص زيت ناقل الحركة.
+Falla eléctrica en el embrague del convertidor de torque.	عطل كهربائي في قابض محوّل العزم.
+Revisa el conector de la caja. Gastará más combustible.	افحص موصل ناقل الحركة. سيستهلك وقودًا أكثر.
+Falla en el solenoide de cambio {}.	عطل في ملف تبديل الغيار {}.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	قد يبقى ناقل الحركة على غيار واحد. قد بهدوء إلى الورشة.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	حساس الأكسجين الخلفي يرى خليطًا فقيرًا بعد المحوّل الحفاز.
+Revisa fugas de escape antes del sensor.	ابحث عن تسريب في العادم قبل الحساس.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	حساس الأكسجين الخلفي يرى خليطًا غنيًا بعد المحوّل الحفاز.
+Revisa sensores de oxígeno y el catalizador.	افحص حساسات الأكسجين والمحوّل الحفاز.
+Mezcla pobre en ralentí.	خليط فقير في السرعة الخاملة.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	غالبًا تسريب تفريغ. افحص الخراطيم وصمام PCV.
+Mezcla rica en ralentí.	خليط غني في السرعة الخاملة.
+Revisa inyectores y la válvula de purga del EVAP.	افحص البخاخات وصمام تنفيس EVAP.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	أخطاء الاحتراق
+Sistema de combustible	نظام الوقود
+Componentes	المكوّنات
+Catalizador calefaccionado	المحوّل الحفاز المسخّن
+Vapores de combustible (EVAP)	أبخرة الوقود (EVAP)
+Aire secundario	الهواء الثانوي
+Sensores de oxígeno	حساسات الأكسجين
+Calefactor de sensores de oxígeno	سخّان حساسات الأكسجين
+Recirculación de gases (EGR)	إعادة تدوير غازات العادم (EGR)
+Escaneando: {}	جارٍ الفحص: {}
+Datos estándar (modo 01)…	البيانات القياسية (الوضع 01)…
+Información del vehículo (modo 09)…	معلومات المركبة (الوضع 09)…
+Modo 01 · PID {}	الوضع 01 · PID {}
+Sin conexión	لا يوجد اتصال
+Interrumpido	تمت المقاطعة
+Dirección no válida: {}	عنوان غير صالح: {}
+Apps	التطبيقات
+Guía del escáner	دليل الماسح
+Guía	الدليل
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	ماذا تشتري وكيف توصله وماذا يعني كل شيء · دون إنترنت
+Desbloquear	فتح
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	يُفتح بتبرع. كل ميزات StradaOS تبقى مجانية.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	مفتوح على هذه الشاشة. شكرًا على تبرعك!
+Prueba: volver a aplicar sin código	تجربة: التطبيق دون رمز مرة أخرى
+Prueba: desbloquear como en la versión normal	تجربة: الفتح كما في النسخة العادية
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. تبرّع بـ 5 دولارات على Ko-fi: امسح الرمز بهاتفك أو ادخل إلى {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. في رسالة التبرع اكتب معرّف هذه الشاشة:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. نرسل لك رمزًا STRD-XXXX-XXXX، غالبًا في اليوم نفسه. اكتبه في «لدي رمز».
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	تبقى السمة على هذه الشاشة. إن غيّرت الراديو أو أعدت ضبطها، راسلنا بالمعرّف الجديد ونرسل لك رمزًا آخر دون تكلفة.
+Desbloquear {}	فتح {}
+Tengo un código	لدي رمز
+Archivo por USB	ملف عبر USB
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	معرّف هذه الشاشة: {}. تحتاج إلى الإنترنت هذه المرة فقط.
+Escribe tu código	اكتب رمزك
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	الرمز فيه 8 حروف أو أرقام بعد STRD، مثل STRD-7KQ2-M9XA.
+Comprobando el código…	جارٍ التحقق من الرمز…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	لا يوجد إنترنت. اتصل لحظة (مثلًا عبر نقطة اتصال هاتفك) وحاول مجددًا، أو اطلب ملف الترخيص وانسخه عبر USB.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	لم نجد هذا الرمز لهذه الشاشة. تأكد من كتابته بشكل صحيح وأن المعرّف الذي أرسلته هو {}.
+No se pudo desbloquear	تعذّر الفتح
+Intentar de nuevo	حاول مجددًا
+Buscando la licencia en la pantalla y en las USB…	جارٍ البحث عن الترخيص في الشاشة ووحدات USB…
+No encontramos la licencia	لم يُعثر على الترخيص
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	انسخ الملف الذي أرسلناه (stradaos-licencia.txt) إلى جذر وحدة USB، وصلها وحاول مجددًا. يجب أن يكون للمعرّف {}.
+¡Listo!	تم!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	تم فتح {} على هذه الشاشة. شكرًا لدعمك StradaOS.
+Aplicar ahora	تطبيق الآن
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. تبرّع على Ko-fi بـ 5 دولارات لسمة واحدة أو 8 دولارات لسمتين: امسح الرمز بهاتفك أو ادخل إلى {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. في رسالة التبرع اكتب معرّف هذه الشاشة والسمات التي تريدها:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	يُفتح بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. كل ميزات StradaOS تبقى مجانية.
+Usar la velocidad del escáner	استخدام سرعة الماسح
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	عند توصيل الماسح، تعرض الشاشة الرئيسية سرعة السيارة بدل سرعة GPS: أدق وبلا تأخير
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. صِل ماسح ELM327 بمنفذ OBD (تحت المقود) وشغّل الإشعال.\n2. بلوتوث: اقرنه بالرمز 1234 أو 0000. Wi-Fi: صِل جهاز السيارة بشبكة الماسح واكتب عنوان IP والمنفذ (غالبًا 192.168.0.10:35000). كابل USB: صِله بالشاشة ووافق على الإذن الذي يطلبه أندرويد.\n3. اختره أعلاه في «الماسح».
+Escáner por cable USB	ماسح بكابل USB
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	كابل ELM327 USB (شرائح CH340 أو FTDI أو PL2303 أو CP2102)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	بلوتوث مقترن أو Wi-Fi (IP والمنفذ) أو كابل USB أو سيارة محاكاة للتجربة
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	لا أرى أي ماسح USB متصل. صِل كابل ELM327 USB بالشاشة (بمحوّل OTG إذا لزم)، وركّبه في منفذ OBD مع تشغيل المفتاح، ثم حاول مرة أخرى. تعمل الكابلات ذات شرائح CH340 أو FTDI أو PL2303 أو CP2102.
+No veo el cable USB del escáner: revisa que esté conectado	لا أرى كابل USB الخاص بالماسح: تأكد من توصيله
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	إذن استخدام كابل USB غير موجود: وافق عليه على الشاشة
+El cable USB no responde como un escáner ELM327	كابل USB لا يستجيب كماسح ELM327
+Este cable USB no parece un escáner	لا يبدو كابل USB هذا ماسحًا
+Android no dejó abrir el cable USB	لم يسمح أندرويد بفتح كابل USB
+Este equipo no tiene USB para accesorios	هذا الجهاز لا يدعم USB للملحقات
+No se pudo preparar el cable USB	تعذّر تجهيز كابل USB
+El cable USB no tiene canal de datos	كابل USB ليس له قناة بيانات
+Otra app está usando el cable USB	تطبيق آخر يستخدم كابل USB
+El cable USB no aceptó la velocidad	لم يقبل كابل USB السرعة
+Se desconectó el cable USB	انفصل كابل USB
+Panel de datos	لوحة البيانات
+Datos del panel	بيانات اللوحة
+Máximo 6 datos	6 بيانات كحد أقصى
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	حتى 6 بيانات من الماسح، مثل الدورات والسرعة وسائل التبريد واستهلاك الوقود
+Conecta tu escáner OBD-II	وصّل ماسح OBD-II
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. أدخل ماسح ELM327 في منفذ OBD (أسفل المقود) وشغّل الإشعال.\n2. إذا كان بلوتوث، اقرنه أولاً من إعدادات البلوتوث في الجهاز (الرمز 1234 أو 0000).\n3. اضغط ⚙ لاختياره ثم اتصال.\n\nيراقب StradaOS الحرارة والجهد وخليط الوقود وأكواد الأعطال، وينبّهك بالصوت حتى لو كنت في تطبيق آخر.
+Elegir escáner	اختر الماسح
+Probar con un auto simulado	جرّب بسيارة محاكاة
+Todo normal por ahora.	كل شيء طبيعي حتى الآن.
+Sin monitor activo.	لا يوجد مراقب نشط.
+El auto no tiene códigos guardados.	لا توجد أكواد محفوظة في السيارة.
+Se revisan al conectar y cada 30 segundos.	تُفحص عند الاتصال وكل 30 ثانية.
+Toca para ver qué hacer	اضغط لمعرفة ما يجب فعله
+Hace {} min	منذ {} دقيقة
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	لكي يشرح الذكاء الاصطناعي الأكواد، أضف مفتاح API الخاص بك (Claude أو Groq أو Gemini أو غيرها) في ⚙ ← الذكاء الاصطناعي. تُحفظ الشروح في الجهاز وتعمل بعدها دون إنترنت.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	ينطفئ ضوء المحرك وتُمسح البيانات التي تستخدمها الورشة للتشخيص. إذا استمر العطل سيعود الكود. دوّن الأكواد قبل ذلك.
+Mi vehículo (para la IA)	مركبتي (للذكاء الاصطناعي)
+Encender el monitor al iniciar StradaOS	تشغيل المراقب عند بدء StradaOS
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	مثال: Kia Sorento 2010 2.4 بنزين 4x4 أوتوماتيك
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	يستلم الذكاء الاصطناعي الكود والمركبة التي كتبتها وبيانات المحرك فقط، ولا يستلم موقعك أبداً. كل استعلام يحاسبك عليه مزوّدك عبر مفتاح API الخاص بك.
+alerta sobre	تنبيه فوق
+alerta bajo	تنبيه تحت
+alerta sobre ±	تنبيه فوق ±
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	والمحرك يعمل يجب أن يكون بين 13,5 و14,8 فولت. والمحرك متوقف، من 12,4 إلى 12,8 فولت طبيعي.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	الطبيعي أثناء التشغيل: من 85 إلى 98 °C. وينبّه أيضاً إذا ارتفعت أكثر من 4 °C في الدقيقة فوق 95 °C.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	مقدار تصحيح الكمبيوتر للخليط. موجب = نقص في الوقود (تسرب هواء)؛ سالب = زيادة في الوقود.
+Solo informativo: este dato no genera alertas.	للمعلومة فقط: هذه القيمة لا تُصدر تنبيهات.
+VEHÍCULO	المركبة
+Qué muestra cada tarjeta	ماذا تعرض كل بطاقة
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	الموسيقى أو مراقب المركبة (الحرارة والجهد والدورات والتنبيهات) أو رسم بياني مباشر
+Gráfico en vivo	رسم بياني مباشر
+Gráfico del reproductor	رسم بطاقة المشغّل
+Dato del escáner que se grafica (últimos 5 minutos)	قيمة الماسح المعروضة في الرسم (آخر 5 دقائق)
+Tarjeta del centro	البطاقة الوسطى
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	الخريطة أو مراقب المركبة أو رسم بياني مباشر. دون الخريطة، يُفتح Android Auto وCarPlay من شريط الأزرار
+Gráfico del centro	رسم البطاقة الوسطى
+Velocidad (GPS)	السرعة (GPS)
+Recuadro de la velocidad	مربع السرعة
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	سرعة GPS أو، بخط كبير، قيمة أخرى من الماسح (مثل حرارة سائل التبريد)
+Esta tarjeta	هذه البطاقة
+Cambiar esta tarjeta…	تغيير هذه البطاقة…
+¿Qué dato graficar?	أي قيمة تُرسم؟
+Cambiar qué muestra…	تغيير ما تعرضه…
+◀  Mover a la izquierda	◀  نقل إلى اليسار
+Mover a la derecha  ▶	نقل إلى اليمين  ▶
+Ancho de la tarjeta…	عرض البطاقة…
+Ancho de la tarjeta	عرض البطاقة
+Volver al orden y tamaño de siempre	العودة إلى الترتيب والحجم المعتادين
+Ya está a la izquierda	هي بالفعل على اليسار
+Ya está a la derecha	هي بالفعل على اليمين
+Ancha	عريضة
+Muy ancha	عريضة جداً
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  ضبط بالإصبع (نقل وتغيير الحجم)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	اسحب المقبض بين بطاقتين لتغيير العرض · اسحب بطاقة لنقلها
+se ajusta solo	يتكيّف تلقائياً
+VIAJE	الرحلة
+ALTITUD	الارتفاع
+pendiente —	الميل —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	اضغط مطوّلاً لتصفير الرحلة أو تغيير الأدوات
+Quitar este acceso	إزالة هذا الاختصار
+Acceso directo {}	اختصار {}
+Altitud, pendiente y rumbo	الارتفاع والميل والاتجاه
+Viaje (km, tiempo, consumo)	الرحلة (كم، الوقت، الاستهلاك)
+Dato del vehículo…	قيمة من المركبة…
+Accesos directos (3 apps)	اختصارات (3 تطبيقات)
+Dato del vehículo	قيمة من المركبة
+Widget	أداة
+Reiniciar el viaje	تصفير الرحلة
+Quitar la franja	إزالة الشريط
+Franja de widgets	شريط الأدوات
+¿Qué dato mostrar?	أي قيمة تُعرض؟
+Viaje reiniciado	تم تصفير الرحلة
+Quitar la franja de widgets de abajo	إزالة شريط الأدوات السفلي
+Franja de widgets debajo (altitud, viaje, apps…)	شريط أدوات في الأسفل (الارتفاع، الرحلة، التطبيقات…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	اسحب المقابض لتغيير الأحجام · اسحب بطاقة لنقلها · اضغط على أداة لتغييرها
+Agregar franja de widgets	إضافة شريط أدوات
+Agregar un widget	إضافة أداة
+Ajustar tamaños con el dedo	ضبط الأحجام بالإصبع
+Quitar este widget	إزالة هذه الأداة
+Accesos directos (apps)	اختصارات (تطبيقات)
+MÚSICA	الموسيقى
+Música (canción y controles)	الموسيقى (الأغنية وأزرار التحكم)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	اسحب المقابض لتغيير الأحجام · اسحب بطاقة لنقلها · اضغط على أداة لتغييرها · ✕ يخفي البطاقة
+Ocultar la tarjeta del vehículo	إخفاء بطاقة المركبة
+Ocultar la tarjeta de música	إخفاء بطاقة الموسيقى
+Mostrar la tarjeta del vehículo	إظهار بطاقة المركبة
+Mostrar la tarjeta de música	إظهار بطاقة الموسيقى
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	يستلم الذكاء الاصطناعي الكود والمركبة التي كتبتها وبيانات المحرك فقط، ولا يستلم موقعك أبداً. لا يُرسل رقم VIN إلا إذا فعّلته هنا. كل استعلام يحاسبك عليه مزوّدك عبر مفتاح API الخاص بك.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	تطبيقات Android Auto / CarPlay مع إشعار: {} · وسائط: {}
+▶ sin nada sonando abre tu app de música: {}	▶ بدون تشغيل يفتح تطبيق الموسيقى: {}
+no (Android Auto / CarPlay conectado)	لا (Android Auto / CarPlay متصل)
+Música de cualquier app (Android 5+): {}	موسيقى من أي تطبيق (Android 5+): {}
+no aplica en este Android	غير متاح في هذا الإصدار من Android
+acceso a notificaciones {} · lector conectado {}	الوصول إلى الإشعارات {} · القارئ متصل {}
+SÍ	نعم
+NO	لا
+Sonido de música en el sistema: {}	صوت الموسيقى في النظام: {}
+Sesiones multimedia: {}	جلسات الوسائط: {}
+ninguna (ninguna app publica lo que suena)	لا شيء (لا يوجد تطبيق ينشر ما يُشغَّل)
+el lector no arrancó	القارئ لم يبدأ
+sin acceso ({})	لا يوجد وصول ({})
+Pantalla HCN (servicio sourceinfo): {}	شاشة HCN (خدمة sourceinfo): {}
+no aplica (esta pantalla no es HCN)	لا ينطبق (هذه الشاشة ليست HCN)
+no se probó	لم يُختبر
+conectado, se consulta cada 2 s (sin avisos)	متصل، يُستعلم كل 2 ث (بدون إشعارات)
+conectado, con avisos del servicio	متصل، مع إشعارات الخدمة
+Bluetooth del sistema (AVRCP): {}	بلوتوث النظام (AVRCP): {}
+ningún aviso	لا إشعارات
+{} avisos, el último hace {} s: {}	{} إشعارات، آخرها منذ {} ث: {}
+Tráfico en vivo: {}	حركة المرور المباشرة: {}
+activo	نشط
+inactivo	غير نشط
+fuente del equipo: {}	مصدر الجهاز: {}
+última lectura: {}	آخر قراءة: {}
+avisos recibidos: {}	الإشعارات المستلمة: {}
+etiquetas del archivo: {}	وسوم الملف: {}
+{} s, hace {} s	{} ث، منذ {} ث
+simulado (gancho de prueba)	محاكاة (خطاف اختبار)
+leída: «{}» — {} · {}/{} s · {}	مقروءة: «{}» — {} · {}/{} ث · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} ث
+sonando	قيد التشغيل
+en pausa	متوقف مؤقتاً
+estado ?	الحالة ؟
+Gris magnético	رمادي مغناطيسي
+Blanco perla	أبيض لؤلؤي
+Negro profundo	أسود داكن
+Gris platino	رمادي بلاتيني
+Grafito	غرافيت
+Rojo carrera	أحمر سباق
+Azul ártico	أزرق قطبي
+Beige moderno	بيج عصري
+Próximo mantenimiento	الصيانة التالية
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	سيارة سمة Carbono من الأعلى. يمكنك تغييرها أيضاً بضغطة طويلة على السيارة.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	بطاقات أنيقة على خلفية كربونية بملمس خفيف وضوء ناعم من الأسفل (أو رمادي لؤلؤي في الوضع الفاتح). مركبتك بحجم كبير مع عداد السرعة وأقرب صيانتين، والخريطة مع المشغّل والطقس فوقها، وشريط تطبيقات على شكل كبسولة.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	عدد الدورات بجانب عداد السرعة
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	عداد دورات صغير بجانبه، بقراءة الدورات من ماسح OBD (فقط أثناء اتصاله)
+# kilometraje con el escáner OBD (#52)
+Odómetro	عداد المسافات
+Kilometraje del auto (escáner OBD)	المسافة المقطوعة للسيارة (ماسح OBD)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	عدّاد المسافة في السيارة {} وقد حان وقت تغيير الزيت (كل {}).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	في البطاقة الوسطى
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	الخريطة والفيديو: اسحب البطاقة للانتقال من الخريطة إلى مقاطع الفيديو في الذاكرة ووحدات USB
+Mapa y video	الخريطة والفيديو
+Carpeta de videos	مجلد الفيديوهات
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	اضغط للاختيار. إن لم تختر مجلدًا فسيبحث في الذاكرة كلها ووحدات USB
+Todas	الكل
+Video en movimiento	الفيديو أثناء الحركة
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	فوق 5 كم/س. القانون يمنع مشاهدة الفيديو أثناء القيادة
+Tapar siempre	التغطية دائمًا
+Sin permiso de almacenamiento no se pueden buscar videos	لا يمكن البحث عن الفيديوهات بدون إذن التخزين
+Buscando videos…	جارٍ البحث عن الفيديوهات…
+videos	فيديوهات
+No se puede reproducir aquí	لا يمكن التشغيل هنا
+ábrelo en pantalla completa	افتحه في وضع ملء الشاشة
+Buscando videos en la memoria y las USB…	جارٍ البحث عن الفيديوهات في الذاكرة ووحدات USB…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	لا توجد فيديوهات. انسخ فيديوهات (MP4 أو MKV) إلى الذاكرة أو إلى وحدة USB، أو اختر المجلد من الإعدادات ← الخريطة والطقس.
+Ver en pantalla completa	المشاهدة بملء الشاشة
+No hay una app de video para la pantalla completa	لا يوجد تطبيق فيديو لملء الشاشة
+¿Quieres seguir viendo el video?	هل تريد متابعة مشاهدة الفيديو؟
+Imagen en pausa mientras manejas · el audio sigue	الصورة متوقفة أثناء القيادة · الصوت مستمر
+Solo se muestra con el carro detenido	يظهر فقط عندما تكون السيارة متوقفة
+Sin GPS ni escáner no se sabe si el carro va andando	بدون GPS أو ماسح لا يمكن معرفة ما إذا كانت السيارة تتحرك
+Elegir video	اختيار فيديو
+Cuidado al manejar	انتبه أثناء القيادة
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	أبقِ عينيك على الطريق. مشاهدة الفيديو أثناء القيادة خطيرة وممنوعة في كثير من الدول. إذا تابعت فأنت تتحمل المسؤولية.
+Seguir viendo	متابعة المشاهدة
+Almacenamientos	أماكن التخزين
+No hay videos en esta carpeta	لا توجد فيديوهات في هذا المجلد
+Sin videos	لا توجد فيديوهات
+Reproduciendo	قيد التشغيل
+Miniatura en curso: se abre igual	جارٍ إنشاء صورة مصغّرة: يُفتح على أي حال
+Abrir	فتح
+reintento	إعادة محاولة
+Preparado	جاهز
+Primer cuadro	أول إطار
+sin imagen	بلا صورة
+La pantalla no puede mostrar la imagen de este video	لا تستطيع الشاشة عرض صورة هذا الفيديو
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	اضغط مطولاً على زر ملء الشاشة لفتحه في VLC أو تطبيق آخر
+Ningún video de la lista se pudo abrir	تعذّر فتح أي فيديو في القائمة
+sin video	بلا فيديو
+Diagnóstico del video	تشخيص الفيديو
+Formato de cada video y lo que decodifica la pantalla	صيغة كل فيديو وما تستطيع الشاشة فك ترميزه
+Decodificadores de video	مفككات ترميز الفيديو
+Últimos videos	آخر الفيديوهات
+Todavía no se ha abierto ningún video	لم يُفتح أي فيديو بعد
+Se guarda en StradaDiag/video.txt	يُحفظ في StradaDiag/video.txt
+se leen con el video detenido	تُقرأ والفيديو متوقف
+la pantalla no tiene decodificador	لا تملك الشاشة مفكك ترميز
+pide más de lo que decodifica la pantalla	يتطلب أكثر مما تستطيع الشاشة فك ترميزه
+No compatible con esta pantalla	غير متوافق مع هذه الشاشة
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	حوّله إلى H.264 بدقة 720p أو 1080p أفقياً و30 إطاراً في الثانية
+Sin miniatura	بلا صورة مصغّرة
+Leer varios datos por consulta	قراءة عدة بيانات في كل طلب
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	الماسح لا يدعم ذلك: يقرأ StradaOS بيانًا واحدًا في كل مرة. فعّله للمحاولة مجددًا
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	أسرع. أوقفه إذا كان الماسح ينقطع باستمرار
+Miniatura tomada del video	صورة مصغرة مأخوذة من الفيديو
+Enorme	ضخم
+«Muy grande» y «Enorme» también agrandan los nombres	«كبير جدًا» و«ضخم» يكبّران الأسماء أيضًا
+Buscar carátulas en internet	البحث عن غلاف الألبوم على الإنترنت
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	إذا وصلت الأغنية بدون غلاف (مثلاً عبر البلوتوث)، يتم البحث عنه في MusicBrainz وCover Art Archive، وإن لم يوجد ففي iTunes أو Deezer. يُرسل العنوان والفنان فقط
+Borrar carátulas guardadas	حذف الأغلفة المحفوظة
+Las que se bajaron de internet y se guardaron en el equipo	التي نُزّلت من الإنترنت وحُفظت على الجهاز
+Carátulas borradas	تم حذف الأغلفة
+Probando…	جارٍ الاختبار…
+Probar la búsqueda de carátulas	اختبار البحث عن الأغلفة
+Prueba cada servidor con la canción que suena y muestra el error exacto	يختبر كل خادم بالأغنية المشغّلة ويعرض الخطأ بدقة
+Prueba de carátulas	اختبار الأغلفة
+Se guarda en StradaDiag/caratulas.txt	يُحفظ في StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	التنقّل إلى هنا
+Posición del carro	موضع السيارة
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	أسفل: أثناء التنقل ترى جزءًا أكبر من الطريق أمامك (مع الخريطة حسب اتجاهك)
+Centro	الوسط
+Abajo	أسفل
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	ترحيب عند التشغيل
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	يمر ضوء خلف الشعار والاسم، ثم يضيء كل شيء ويرحب بك (نحو 7 ثوانٍ). المسه للتخطي
+Saludo por voz	تحية صوتية
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	بصوت الشاشة، دون إنترنت. إن لم يوجد صوت للغتك يظهر النص فقط
+Ver la bienvenida	مشاهدة الترحيب
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	لكي يرحب بك باسمك، اكتبه في مركبتك ← اسمك
+No se encontró una voz en esta pantalla	لم يُعثر على صوت في هذه الشاشة
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	لا يوجد صوت لهذه اللغة في هذه الشاشة: يظهر النص فقط
+Exportar la app de Bluetooth de fábrica	تصدير تطبيق البلوتوث الأصلي
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	إذا لم تظهر موسيقى البلوتوث في الشاشة الرئيسية: احفظ ذلك التطبيق في ملف ‎.zip (في الشاشة أو في ذاكرة USB) لإرساله حتى يتعلم StradaOS قراءته. دون ADB
+Exportar app Bluetooth	تصدير تطبيق البلوتوث
+No se encontraron apps de Bluetooth de fábrica	لم يُعثر على تطبيقات بلوتوث أصلية
+Todas las de Bluetooth y música de fábrica (recomendado)	كل تطبيقات البلوتوث والموسيقى الأصلية (موصى به)
+detectada	مكتشف
+¿Qué app exportar?	أي تطبيق تريد تصديره؟
+¿Dónde guardar el archivo?	أين تريد حفظ الملف؟
+No se pudo exportar	تعذر التصدير
+No se pudo guardar el archivo	تعذر حفظ الملف
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	أرفق ملف ‎.zip هذا ببلاغك في GitHub (أو بالرسالة التي طُلب فيها). إن كان أكبر من 25 MB فارفعه إلى Google Drive وشارك الرابط.
+Exportación lista	التصدير جاهز
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	بطاقات أنيقة في ثلاثة أعمدة بلون التمييز الذي تختاره: مشغل طويل بغلاف كبير (يختفي إلى الجانب وتكبر الخريطة)، والخريطة مع اسم مدينتك، والساعة بخط كبير، وطقس الأيام القادمة، والصيانة التالية مع ثلاثة اختصارات لتطبيقاتك. شريط التطبيقات في الأسفل أو على أحد الجانبين.
+Acceso directo	اختصار
+Cambiar la app	تغيير التطبيق
+Quitar el acceso	إزالة الاختصار
+No se pudo abrir la app. Déjala presionada para elegir otra.	تعذّر فتح التطبيق. اضغط عليه مطولاً لاختيار تطبيق آخر.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	الشريط مخفي من تصميم الشريط ← شريط التطبيقات. على الجانبين تمتد البطاقات حتى الأسفل.
+A los costados, las tarjetas llegan hasta abajo.	على الجانبين تمتد البطاقات حتى الأسفل.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	لوحة قيادة على شكل كبسولة بلون التمييز الذي اخترته: عداد السرعة الرياضي والخريطة في دوائر والشعار في المنتصف، والوقت والطقس والتاريخ في لسانها. اسحب الكبسولة لتكبير الخريطة أو مشاهدة فيديو. في الأسفل، المشغّل بغلاف دائري وصياناتك القادمة (يمكنك تبديل جانبيهما). شريط التطبيقات على أحد الجانبين أو في الأسفل.
+Próximos mantenimientos	الصيانات القادمة
+Los mantenimientos van del otro lado.	تنتقل الصيانات إلى الجانب الآخر.
+A un costado o abajo de todo.	على أحد الجانبين أو في الأسفل تمامًا.
+Está oculta en Barra de apps → Diseño de la barra.	الشريط مخفي من تصميم الشريط ← شريط التطبيقات.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	تعديل الأيقونة
+El mismo en los dos temas	نفس الأيقونة في السمتين
+Uno para cada tema	أيقونة لكل سمة
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	اضغط على أيقونة لتغييرها. الأفضل صورة PNG مربعة بخلفية شفافة
+Ícono para los dos temas	أيقونة للسمتين
+Ícono para el tema claro	أيقونة للسمة الفاتحة
+Ícono para el tema oscuro	أيقونة للسمة الداكنة
+Ícono original	الأيقونة الأصلية
+Elige la imagen	اختر الصورة
+Buscando imágenes…	جارٍ البحث عن الصور…
+Abriendo la imagen…	جارٍ فتح الصورة…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	لم أجد صوراً (.png/.jpg). انسخها إلى ذاكرة USB أو إلى مجلد Download.
+No se pudo guardar el ícono	تعذّر حفظ الأيقونة
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	وضع الخريطة
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	منفصل عن سمة الواجهة. تلقائي: حسب الجدول. النظام: يتبع الوضع الداكن للشاشة
+Igual que la interfaz	مثل الواجهة
+Mapa oscuro desde	خريطة داكنة من
+Mapa claro desde	خريطة فاتحة من
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	وحدة لوحة العدادات، للزيت والصيانة (مثلاً سيارة مستوردة تعرض الأميال)
+Como la velocidad	مثل السرعة
+Reproducir al abrir	التشغيل عند الفتح
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	يطلب من التطبيق بدء التشغيل. تقبله معظم تطبيقات الموسيقى تقريبًا؛ بعض أجهزة الراديو الأصلية لا
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	لم تختر أي صورة: تبقى الأيقونة كما كانت. اضغط على فاتح أو داكن لاختيار صورة
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	احذر من الاحتيال
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS مجاني ولا يُباع. موقع stradaos.com والمواقع المشابهة ليست لنا: لا تدفع ولا تنزّل أي شيء منها. المصادر الرسمية الوحيدة هي:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	إذا أنشأنا موقعًا جديدًا يومًا ما، فسنعلن عنه هنا وفي الأماكن التي روّجنا فيها دائمًا لـ StradaOS.
+Descarga oficial	التنزيل الرسمي
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS مجاني. نزّله فقط من GitHub أو من موقعنا
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS مجاني ولا يُباع. المصادر الرسمية الوحيدة هي GitHub (github.com/lordnordic-debug/StradaOS) وموقعنا:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	في {} يكون المشغّل فوق الخريطة
+Con {} las tarjetas tienen un lugar fijo	في {} للبطاقات مكان ثابت
+{} siempre muestra tu vehículo	{} يعرض سيارتك دائمًا
+{} no tiene tarjeta del vehículo	{} لا يحتوي على بطاقة السيارة
+{} tiene su propio velocímetro	{} له عدّاد سرعة خاص به
+Con {} se navega con «Ir a…» del mapa	في {} تتم الملاحة عبر «اذهب إلى…» في الخريطة
+La barra de {} no tiene espacio para los nombres	شريط {} لا يتسع للأسماء
+{} tiene su propia tarjeta de mantenimientos	{} له بطاقة صيانة خاصة به
+Tema en uso: {}	السمة المستخدمة: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	الخيارات الباهتة لا تغيّر شيئًا مع هذه السمة. تعود للعمل إذا غيّرت السمة.
+Cambiar tema	تغيير السمة
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	مع سمة مميزة، يظهر الشريط أو يختفي. جانبه في الأسفل إن سمحت السمة
+Visible	ظاهر
+Lado de la barra	جانب الشريط
+Del lado del conductor (volante a la derecha: Derecha)	في جانب السائق (المقود على اليمين: اليمين)
+Con {}, Muy grande y Enorme se ven como Grande	في {}، يبدو «كبير جدًا» و«ضخم» مثل «كبير»
+Botones del mapa	أزرار الخريطة
+Ajustes de {}	إعدادات {}
+Pantalla	الشاشة
+Tu carro	سيارتك
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع قدره 5 دولارات، أو 8 دولارات لسمتين. تبقى كل ميزات StradaOS مجانية.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora وCobalto مجانيتان. تُفتح السمات الأخرى بتبرع. تبقى كل ميزات StradaOS مجانية.
+Quitar	إزالة
+Ver más	المزيد

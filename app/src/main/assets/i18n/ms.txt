@@ -1,0 +1,2026 @@
+# StradaOS · terjemahan ms. Format: español	terjemahan. Lihat I18n.java.
+Radio	Radio
+Cámara	Kamera
+Archivos	Fail
+Ajustes	Tetapan
+Música	Muzik
+Navegación	Navigasi
+Navegador	Pelayar
+Navegador web	Pelayar web
+Equipo	Unit utama
+Elige primero la app de música Bluetooth	Pilih dahulu aplikasi muzik Bluetooth
+Música Bluetooth	Muzik Bluetooth
+No se pudo abrir la app	Tidak dapat membuka aplikasi
+Mi app	Aplikasi saya
+Mi vehículo	Kenderaan saya
+Toca para poner la foto de tu vehículo	Ketik untuk letak gambar kenderaan anda
+Velocidad	Kelajuan
+Diagnóstico del mapa	Diagnostik peta
+Buscando GPS…	Mencari GPS…
+Buscando GPS	Mencari GPS
+En vivo · sin internet	Langsung · tanpa internet
+Última posición · sin internet	Lokasi terakhir · tanpa internet
+Mapa en vivo	Peta langsung
+Última posición conocida	Lokasi terakhir diketahui
+Nada sonando	Tiada sedang dimainkan
+Radio, Bluetooth o USB	Radio, Bluetooth atau USB
+Internet desde la pantalla	Internet dari skrin
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	Tidak dapat membuka «{}». Tekan lama untuk pilih aplikasi lain.
+Botón {} · {}	Butang {} · {}
+Cambiar app o función	Tukar aplikasi atau fungsi
+Cambiar el nombre	Tukar nama
+Restablecer ({})	Tetapkan semula ({})
+Botón restablecido	Butang ditetapkan semula
+Cerrar	Tutup
+Cerrar  ✕	Tutup  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  Fungsi StradaOS (Muzik, Navigasi, Android Auto…)
+¿Qué abre el botón {}?	Apakah yang dibuka butang {}?
+Función del botón {}	Fungsi butang {}
+Nombre del botón {} (vacío = el de la app)	Nama butang {} (kosong = nama aplikasi)
+Guardar	Simpan
+Cancelar	Batal
+Guardado: {}	Disimpan: {}
+Elige tu app de música	Pilih aplikasi muzik anda
+Elige tu app de navegación	Pilih aplikasi navigasi anda
+Automático · {}	Automatik · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	Selamat pagi
+Buenas tardes	Selamat petang
+Buenas noches	Selamat malam
+Diagnóstico del reproductor	Diagnostik pemain
+Accesibilidad	Kebolehcapaian
+Activa «Carátula de Android Auto» (StradaOS)	Hidupkan «Kulit album Android Auto» (StradaOS)
+No se pudo abrir Accesibilidad	Tidak dapat membuka Kebolehcapaian
+Activa «Pista actual de AA» en Open Headunit	Hidupkan «Trek semasa AA» dalam Open Headunit
+«Ninguna aplic. funciona con este accesorio USB»	«Tiada aplikasi berfungsi dengan aksesori USB ini»
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Notis itu berpunca daripada aplikasi cerminan kilang (EasyConnection/CarbitLink) yang mengambil USB sebelum aplikasi pilihan anda.\n\n1. Cabut telefon.\n2. Tetapan → Aplikasi → EasyConnection → «Padam data».\n3. Matikan dan hidupkan semula kereta.\n4. Dalam Open Headunit → USB, jika telefon anda tertera sebagai «Diabaikan», ketik untuk benarkan.
+Abrir EasyConnection	Buka EasyConnection
+No hay apps de espejo instaladas	Tiada aplikasi cerminan dipasang
+Exportando… puede tardar un minuto	Mengeksport… mungkin ambil masa seminit
+Diagnóstico listo	Diagnostik siap
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	Disimpan di:\n{}\n\nSalin folder StradaDiag ke pemacu USB dan lampirkannya dalam «issue» repositori StradaOS di GitHub.
+12 horas	12 jam
+24 horas	24 jam
+Automático	Automatik
+Automática	Automatik
+Auto	Auto
+12 horas (a.m./p.m.)	12 jam (a.m./p.m.)
+Formato de hora	Format masa
+Se aplicará al reiniciar StradaOS	Berkesan selepas StradaOS dimulakan semula
+Rojo	Merah
+Naranja	Oren
+Amarillo	Kuning
+Verde	Hijau
+Turquesa	Firuz
+Azul	Biru
+Morado	Ungu
+Rosa	Merah jambu
+Plata	Perak
+Bienvenido a StradaOS	Selamat datang ke StradaOS
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Mari sesuaikan pelancar ikut citarasa anda: nama, kenderaan, warna dan gambar anda. Kurang dari seminit dan boleh ditukar kemudian dengan gear ⚙.
+Empezar	Mula
+¿Cómo te llamas?	Siapa nama anda?
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	Nama kenderaan (cth.: Mazda 2, Spark GT)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Label pendek (varian atau plat). Biarkan kosong jika tidak mahu
+Después	Kemudian
+No encontrada	Tidak dijumpai
+¿Qué app abre cada botón?	Aplikasi apa yang dibuka setiap butang?
+Están bien	Dah elok
+Siguiente	Seterusnya
+Color de acento	Warna aksen
+Elegir otra foto	Pilih gambar lain
+Quitar la foto	Buang gambar
+Elegir foto	Pilih gambar
+Foto del vehículo	Gambar kenderaan
+¿De dónde sacamos la foto?	Dari mana ambil gambar?
+Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Petua: guna gambar kereta dari sisi atau depan dengan latar polos (putih, kelabu atau langit). Latar akan dibuang sendiri.
+Memoria / USB	Storan / USB
+Galería	Galeri
+Elige la foto	Pilih gambar
+Buscando fotos…	Mencari gambar…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Tiada gambar dijumpai (.jpg/.png). Salin ke pemacu USB atau ke Download.
+Quitando el fondo…	Membuang latar…
+No se pudo abrir la imagen	Tidak dapat membuka imej
+No se pudo abrir la imagen: {}	Tidak dapat membuka imej: {}
+La foto ya trae fondo transparente	Gambar sudah berlatar lutsinar
+No se detectó un fondo liso (se usará tal cual)	Tiada latar polos dikesan (akan digunakan seadanya)
+Vista previa · nivel {} de 4	Pratonton · tahap {} daripada 4
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Pratonton · tahap {} daripada 4 (turut buang pantulan lantai)
+Usar esta	Guna ini
+Foto guardada	Gambar disimpan
+No se pudo guardar la foto	Tidak dapat menyimpan gambar
+Quitar más fondo	Buang lagi latar
+Quitando más fondo…	Membuang lagi latar…
+No es una imagen válida	Bukan imej yang sah
+App elegida	Aplikasi dipilih
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	CarPlay memerlukan cip pengesahan Apple dalam unit utama, jadi ia tidak boleh dihidupkan dengan aplikasi sahaja.\n\n• Jika skrin anda ada CarPlay terbina dalam, tekan lama butang ini dan pilih aplikasinya (ZLink, CarLink, TLink…).\n• Jika tidak, anda boleh guna penyesuai CarPlay USB untuk skrin Android (jenis Carlinkit/AutoKit): pasang aplikasinya dan butang ini akan membukanya.
+Entendido	Faham
+Elegir app	Pilih aplikasi
+Volver al inicio	Kembali ke utama
+Tu vehículo	Kenderaan anda
+Apariencia	Penampilan
+Conexión	Sambungan
+Accesos y apps	Pintasan & aplikasi
+Mapa y clima	Peta & cuaca
+Sistema	Sistem
+Acerca de	Perihal
+Datos	Butiran
+Tu nombre	Nama anda
+Aparece en el saludo de la pantalla de inicio	Dipaparkan dalam ucapan skrin utama
+Nombre del vehículo	Nama kenderaan
+Etiqueta	Label
+Versión o placa. Déjala vacía para ocultarla	Varian atau plat. Biarkan kosong untuk sembunyikan
+Etiqueta (vacío para ocultarla)	Label (kosong untuk sembunyikan)
+Foto	Gambar
+Se recorta y se le quita el fondo automáticamente	Dipotong dan latarnya dibuang automatik
+Configurada	Ditetapkan
+Sin foto	Tiada gambar
+Idioma	Bahasa
+Automático: el del sistema	Automatik: ikut sistem
+Tema	Tema
+Modo	Mod
+Automático: claro de 6 a.m. a 6 p.m.	Automatik: cerah 6 pagi hingga 6 petang
+Oscuro	Gelap
+Claro	Cerah
+Color	Warna
+Botones, anillo del reproductor, ruta y etiquetas	Butang, gelang pemain, laluan dan label
+Reloj	Jam
+Celular	Telefon
+Cómo conectar el celular	Cara sambung telefon
+La app que se abre al conectar por USB	Aplikasi yang dibuka bila disambung melalui USB
+Preguntar	Tanya
+App de Android Auto	Aplikasi Android Auto
+Botón naranja de la tarjeta central	Butang oren pada kad tengah
+App de CarPlay	Aplikasi CarPlay
+Requiere pantalla con CarPlay o un adaptador	Perlu skrin dengan CarPlay atau penyesuai
+Ninguna	Tiada
+Ninguno	Tiada
+Ayuda	Bantuan
+El celular dice «Ninguna aplic. funciona…»	Telefon memaparkan «Tiada aplikasi berfungsi…»
+Cómo evitar que EasyConnection tome el USB	Cara elak EasyConnection mengambil USB
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	Bar bawah (tekan lama di utama untuk tukar)
+App: {}	Aplikasi: {}
+Función: {}	Fungsi: {}
+Apps preferidas	Aplikasi pilihan
+Se abre al tocar el reproductor	Dibuka bila ketik pemain
+Toca para elegir	Ketik untuk pilih
+Se abre con el botón del mapa	Dibuka dengan butang peta
+Apps de cada función	Aplikasi setiap fungsi
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	Aplikasi yang membunyikan Bluetooth (digunakan untuk alih bunyi)
+Revisar todos los botones	Semak semua butang
+Lista rápida de qué abre cada uno, como en el asistente	Senarai ringkas apa yang dibuka setiap satu, seperti dalam wizard
+Restablecer	Tetapkan semula
+Restablecer accesos	Tetapkan semula pintasan
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	Bar kembali seperti biasa dan aplikasi kilang dicari semula
+Accesos restablecidos	Pintasan ditetapkan semula
+Clima	Cuaca
+Mostrar el clima	Tunjuk cuaca
+Arriba, junto al saludo (necesita internet)	Di atas, sebelah ucapan (perlu internet)
+Unidad	Unit
+Ciudad	Bandar
+Vacío = automática por GPS	Kosong = automatik melalui GPS
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	Bandar (kosong = automatik melalui GPS)
+App de navegación preferida	Aplikasi navigasi pilihan
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	Dibuka dengan butang peta (Waze, Maps, OsmAnd…)
+Mapa	Peta
+Brillo del mapa	Kecerahan peta
+Solo en modo oscuro	Mod gelap sahaja
+Bajo	Rendah
+Medio	Sederhana
+Alto	Tinggi
+Fuentes probadas y errores	Sumber dicuba dan ralat
+Mapa no disponible	Peta tidak tersedia
+Fuente del mapa (avanzado)	Sumber peta (lanjutan)
+URL propia con {z}/{x}/{y}	URL sendiri dengan {z}/{x}/{y}
+Personalizada	Tersuai
+URL de teselas {z}/{x}/{y} (vacío = automático)	URL jubin {z}/{x}/{y} (kosong = automatik)
+© colaboradores de OpenStreetMap	© Penyumbang OpenStreetMap
+App de música	Aplikasi muzik
+App de música preferida	Aplikasi muzik pilihan
+Se abre al tocar el reproductor del inicio	Dibuka bila ketik pemain di utama
+Pista en reproducción	Sedang dimainkan
+Carátula de Android Auto	Kulit album Android Auto
+Lee la notificación de Open Headunit (accesibilidad)	Membaca notifikasi Open Headunit (kebolehcapaian)
+Activada	Hidup
+Desactivada	Mati
+Activado	Hidup
+Desactivado	Mati
+Música de cualquier app	Muzik dari mana-mana aplikasi
+Android 5+: acceso a notificaciones	Android 5+: akses notifikasi
+No se pudo abrir el ajuste	Tidak dapat membuka tetapan
+Fuente activa, lector de notificaciones y Bluetooth	Sumber aktif, pembaca notifikasi dan Bluetooth
+Audio Bluetooth	Audio Bluetooth
+Volver al Bluetooth al desconectar Android Auto	Kembali ke Bluetooth bila Android Auto diputuskan
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	Bila kabel dicabut, buka sekejap aplikasi muzik Bluetooth supaya bunyi terus melalui Bluetooth
+Escuchar el Bluetooth	Dengar Bluetooth
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Pada skrin ini, ketik ▶ di utama: StradaOS mengalih bunyi ke Bluetooth (contohnya, jika sebelum ini dari radio)
+Pasar a Bluetooth al dar play en el celular (en prueba)	Alih ke Bluetooth bila tekan main di telefon (percubaan)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	Buka sekejap «Audio Bluetooth» dan kembali. Sesetengah skrin tidak mengesan main dari telefon
+Probar ahora	Cuba sekarang
+Abre «Audio Bluetooth» un instante y vuelve al inicio	Buka «Audio Bluetooth» sekejap dan kembali ke utama
+Abrir la app de música Bluetooth al conectar el celular	Buka aplikasi muzik Bluetooth bila telefon disambung
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Untuk skrin yang hanya membunyikan Bluetooth dengan aplikasinya dibuka: bukanya sekejap dan kembali ke utama
+App de música Bluetooth	Aplikasi muzik Bluetooth
+La que hace sonar el Bluetooth en esta pantalla	Yang membunyikan Bluetooth pada skrin ini
+Tiempo antes de volver al inicio	Masa sebelum kembali ke utama
+Súbelo si el audio se corta al volver	Naikkannya jika audio terputus semasa kembali
+Abre la app de música Bluetooth y vuelve al inicio	Buka aplikasi muzik Bluetooth dan kembali ke utama
+Avanzado	Lanjutan
+Avisos extra de música	Siaran muzik tambahan
+Nombres de avisos (broadcast) de otros equipos	Nama siaran (broadcast) unit utama lain
+Configurados	Ditetapkan
+Acciones de aviso extra (separadas por coma)	Tindakan siaran tambahan (dipisahkan koma)
+Ajustes del equipo	Tetapan unit utama
+Los ajustes de la pantalla (los de la marca si los tiene)	Tetapan skrin (yang berjenama jika ada)
+Asistente de configuración inicial	Wizard persediaan awal
+Nombre, vehículo, color y foto	Nama, kenderaan, warna dan gambar
+Compatibilidad	Keserasian
+Qué funciona en esta pantalla	Apa yang berfungsi pada skrin ini
+Cada función, desde qué Android sirve y su estado aquí	Setiap fungsi, dari Android mana ia disokong dan statusnya di sini
+Soporte	Sokongan
+Exportar diagnóstico	Eksport diagnostik
+Guarda información de las apps de audio en la memoria interna	Simpan maklumat aplikasi audio ke storan dalaman
+Esta pantalla:	Skrin ini:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	Perhatian: skrin menyatakan Android {}, tetapi sebenarnya {}.
+Requiere:	Memerlukan:
+Aquí:	Di sini:
+Inicio, mapa, clima, velocímetro	Utama, peta, cuaca, meter kelajuan
+Pista y carátula por Bluetooth	Trek dan kulit album melalui Bluetooth
+app Bluetooth de fábrica detectada	aplikasi Bluetooth kilang dikesan
+depende de la marca	bergantung pada jenama
+Botón ▶ del inicio pasa el sonido a Bluetooth	Butang ▶ di utama mengalih bunyi ke Bluetooth
+Pantallas Clinkway / Autochips	Skrin Clinkway / Autochips
+funciona aunque vengas de la radio	berfungsi walaupun dari radio
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	pada jenama lain: «Buka aplikasi muzik Bluetooth semasa menyambung»
+activado	hidup
+activada	hidup
+desactivado; en algunas pantallas no detecta el play del celular	mati; sesetengah skrin tidak mengesan main dari telefon
+Carátula de Android Auto (Open Headunit)	Kulit album Android Auto (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · kebolehcapaian
+falta activar la accesibilidad	kebolehcapaian belum dihidupkan
+Música de cualquier app (Spotify, YouTube…)	Muzik dari mana-mana aplikasi (Spotify, YouTube…)
+falta dar acceso a notificaciones	akses notifikasi belum diberikan
+no disponible en {}	tidak tersedia pada {}
+Android Auto con Open Headunit	Android Auto dengan Open Headunit
+Android 4.1+ · cable USB	Android 4.1+ · kabel USB
+Open Headunit instalado	Open Headunit dipasang
+falta instalar Open Headunit	Open Headunit belum dipasang
+Android Auto / CarPlay de la pantalla	Android Auto / CarPlay skrin
+Si la pantalla lo trae	Jika skrin menyokongnya
+no detectado	tidak dikesan
+Pantalla con CarPlay o adaptador USB	Skrin dengan CarPlay atau penyesuai USB
+Mapa con internet seguro (TLS 1.2)	Peta dengan internet selamat (TLS 1.2)
+Android 4.1+ (StradaOS lo activa)	Android 4.1+ (StradaOS mengaktifkannya)
+en Android 4.x solo algunos servidores de mapas responden	pada Android 4.x hanya sesetengah pelayan peta bertindak balas
+Instalar actualizaciones desde la app	Pasang kemas kini dari aplikasi
+pide permiso «Instalar apps desconocidas»	minta kebenaran «Pasang aplikasi tidak dikenali»
+No hay fallos registrados	Tiada kegagalan direkodkan
+Registro de fallos	Log kegagalan
+Borrar	Padam
+Registro borrado	Log dipadam
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Percuma dan sumber terbuka. Hayat baharu untuk skrin Android kereta.
+Versión	Versi
+Android de la pantalla	Android skrin
+Real: {} · ver qué funciona aquí	Sebenar: {} · lihat apa yang berfungsi di sini
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	Gantung atau sekat StradaOS yang tidak dijangka pada skrin ini
+Sin fallos	Tiada kegagalan
+Ver	Lihat
+Actualizaciones	Kemas kini
+Instalado desde {}	Dipasang dari {}
+Las actualizaciones llegan por esa app	Kemas kini tiba melalui aplikasi itu
+Avisar también de versiones en GitHub	Maklumkan juga versi di GitHub
+Comprobar actualizaciones automáticamente	Semak kemas kini automatik
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	Pilihan: muat turun GitHub tidak melalui semakan kedai
+Al abrir StradaOS con internet, una vez al día	Bila StradaOS dibuka dengan internet, sekali sehari
+Actualizaciones desde GitHub	Kemas kini dari GitHub
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	Anda memasang StradaOS dari {}. Jika dihidupkan, StradaOS akan menyemak versi yang diterbitkan di github.com/{} sekali sehari dan menawarkan muat turun dari sana.\n\nMuat turun itu tidak melalui semakan kedai. GitHub mungkin ada versi sedikit lebih awal daripada kedai.
+Activar	Hidupkan
+Canal de actualizaciones	Saluran kemas kini
+Buscar actualizaciones	Cari kemas kini
+Aún no se ha comprobado	Belum disemak
+Última comprobación: {}	Semakan terakhir: {}
+Comunidad	Komuniti
+Dar una estrella en GitHub	Beri bintang di GitHub
+Ayuda a que más personas encuentren StradaOS	Bantu lebih ramai temui StradaOS
+Dar una estrella ⭐	Beri bintang ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	Buka repositori dan ketik «Star». Terima kasih!
+Donar	Derma
+Si StradaOS revivió tu pantalla, invítame un café	Jika StradaOS menghidupkan semula skrin anda, belanja saya kopi
+Apoya el proyecto ☕	Sokong projek ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOS adalah percuma. Derma membantu mengekalkannya dan mengujinya pada lebih banyak skrin.
+Reportar un problema o sugerir algo	Laporkan masalah atau beri cadangan
+Crea un «issue» en GitHub (adjunta el diagnóstico)	Cipta «issue» di GitHub (lampirkan diagnostik)
+Reportar un problema	Laporkan masalah
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	Nyatakan model skrin dan versi Android anda. Anda boleh lampirkan folder StradaDiag (Sistem → Eksport diagnostik).
+Código fuente	Kod sumber
+Licencia GPL-3.0	Lesen GPL-3.0
+Créditos y licencias	Kredit & lesen
+Licencia	Lesen
+Mapas	Peta
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© Penyumbang OpenStreetMap, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto ialah tanda dagangan Google
+Códigos QR	Kod QR
+Íconos	Ikon
+Certificados raíz	Sijil punca
+Buscando actualizaciones…	Mencari kemas kini…
+No se pudo comprobar	Tidak dapat menyemak
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Skrin ini tidak dapat menyambung ke GitHub ({}). Anda boleh semak versi dari telefon anda:
+Tienes la última versión ({})	Anda ada versi terkini ({})
+Fuentes consultadas:\n{}	Sumber disemak:\n{}
+cifrado no compatible	enkripsi tidak serasi
+sin internet	tanpa internet
+sin internet / DNS	tanpa internet / DNS
+tiempo agotado	masa tamat
+error de red	ralat rangkaian
+tu tienda de apps	kedai aplikasi anda
+Tienes la {} · nueva: {}	Anda ada {} · baharu: {}
+Mejoras y correcciones.	Penambahbaikan dan pembetulan.
+Nueva versión de StradaOS	Versi baharu StradaOS
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Anda ada {} · di GitHub: {}\nKemas kini dari {} bila tiba. Muat turun dari GitHub melangkau semakan kedai.
+Ver en GitHub	Lihat di GitHub
+Descarga desde GitHub:	Muat turun dari GitHub:
+Descargar e instalar	Muat turun dan pasang
+Descarga la nueva versión desde:	Muat turun versi baharu dari:
+Omitir esta versión	Langkau versi ini
+Más tarde	Kemudian
+Descargando StradaOS {}…	Memuat turun StradaOS {}…
+Descárgala desde tu celular	Muat turun dari telefon anda
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Skrin ini tidak dapat memuat turun fail. Imbas kod, muat turun APK dan pindahkan melalui USB.
+¿Disfrutando StradaOS?	Menikmati StradaOS?
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	Jika anda suka menggunakan StradaOS, beri bintang di GitHub. Dan jika ia menghidupkan semula skrin anda, pertimbangkan untuk belanja saya kopi ☕
+Dar una estrella	Beri bintang
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOS adalah percuma. Derma membantu mengekalkannya.
+Escanéalo con la cámara de tu celular o entra a:	Imbas dengan kamera telefon anda atau pergi ke:
+Abrir aquí	Buka di sini
+No hay navegador disponible	Tiada pelayar tersedia
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	Ketik untuk pasang
+Pantalla o adaptador	Skrin atau penyesuai
+Elige la app de ajustes de tu pantalla	Pilih aplikasi tetapan skrin anda
+No se pudieron abrir los ajustes	Tidak dapat membuka tetapan
+No encontré la app de {}. Elígela de la lista.	Aplikasi {} tidak dijumpai. Pilih dari senarai.
+↺  Automático (por defecto)	↺  Automatik (lalai)
+¿Qué app abre «{}»?	Apakah aplikasi yang membuka «{}»?
+Restablecido	Ditetapkan semula
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Skrin ini tiada Android Auto terbina dalam.\n\nPasang aplikasi percuma «Open Headunit» (github.com/andreknieriem/headunit-revived): salin APK-nya ke pemacu USB atau ke Download dan ketik butang semula. Kemudian sambung telefon dengan kabel USB.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto melalui kabel USB (perlu aplikasi Android Auto di telefon)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	Cerminan skrin (perlu aplikasi CarbitLink di telefon)
+Android Auto / CarPlay integrados en la pantalla	Android Auto / CarPlay terbina dalam skrin
+Otra app…	Aplikasi lain…
+¿Cómo quieres conectar tu celular?	Bagaimana anda mahu sambung telefon anda?
+Conexión: {}. Cámbiala dejando presionado el botón.	Sambungan: {}. Tukarnya dengan menekan lama butang.
+el navegador	pelayar
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	«{}» memerlukan Android lebih baharu daripada skrin ini. Membuka pelayar kilang.
+No encontré un navegador. Déjalo presionado para elegir uno.	Tiada pelayar dijumpai. Tekan lama untuk pilih satu.
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	Benarkan «Pasang aplikasi tidak dikenali» untuk StradaOS dan ketik semula.
+Activa «Orígenes desconocidos» y vuelve a tocar.	Hidupkan «Sumber tidak dikenali» dan ketik semula.
+No se pudo preparar {}	Tidak dapat menyediakan {}
+No se pudo abrir el instalador para {}	Tidak dapat membuka pemasang untuk {}
+Aplicaciones  ·  Android {} (API {})	Aplikasi · Android {} (API {})
+Despejado	Cerah
+Parcialmente nublado	Sebahagian mendung
+Nublado	Mendung
+Niebla	Kabus
+Llovizna	Renyai
+Lluvia	Hujan
+Nieve	Salji
+Tormenta	Ribut
+Mapa en vivo apagado	Peta langsung dimatikan
+Rendimiento	Prestasi
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Matikannya jika skrin perlahan: peta hiasan kekal dan meter kelajuan terus berfungsi
+StradaOS aún no es tu pantalla de inicio	StradaOS belum menjadi skrin utama anda
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Sebab itu menu kilang muncul bila kereta dihidupkan atau bila ketik Utama.\n\nKetik «Tetapkan sekarang», pilih StradaOS kemudian «Sentiasa».
+Fijar ahora	Tetapkan sekarang
+Ahora no	Bukan sekarang
+No volver a preguntar	Jangan tanya lagi
+Elige StradaOS y toca «Siempre»	Pilih StradaOS dan ketik «Sentiasa»
+Listo: StradaOS es tu pantalla de inicio	Siap: StradaOS ialah skrin utama anda
+Fijar StradaOS a mano	Tetapkan StradaOS manual
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Sesetengah skrin tidak menunjukkan senarai pilihan. Cuba begini:\n\n1. Ketik butang Utama (rumah) skrin. Jika ditanya aplikasi mana, pilih StradaOS → Sentiasa.\n2. Jika tidak ditanya: dalam tetapan skrin cari Aplikasi → Aplikasi lalai → Skrin utama (atau «Aplikasi utama») dan pilih StradaOS.\n3. Pada Android 10 atau lebih baharu, jangan pilihnya dari mod kilang skrin («Launcher», «Antara muka» atau «UI»): pada sesetengah jenama, aplikasi lain tidak dapat dibuka. Pada Android 4 hingga 9 anda boleh guna pilihan itu.\n\nJika skrin anda sentiasa kembali ke menu kilang semasa dihidupkan, hidupkan «Buka StradaOS semasa dihidupkan» dalam Tetapan → Sistem.
+Pantalla de inicio	Skrin utama
+La que aparece al encender y al tocar Inicio	Yang muncul semasa dihidupkan dan bila ketik Utama
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	Lain · ketik untuk tukar
+Abrir StradaOS al encender	Buka StradaOS semasa dihidupkan
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Untuk skrin yang sentiasa bermula pada menu kilang (Android 4 hingga 9)
+¿La música Bluetooth se corta o no aparece?	Muzik Bluetooth terputus atau tidak muncul?
+Qué hacer en cada caso	Apa nak buat setiap keadaan
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Terputus bila keluar dari aplikasi Bluetooth: keluar dengan butang Utama (rumah), bukan Kembali. Kembali menutup aplikasi kilang dan muzik bersamanya.\n\n• Tidak berbunyi sehingga aplikasi Bluetooth dibuka: hidupkan «Buka aplikasi muzik Bluetooth bila telefon disambung» (di sini). Buka aplikasi sekejap dan kembali ke utama.\n\n• Lagu tidak muncul di utama (Android 5 atau lebih baharu): hidupkan «Muzik dari mana-mana aplikasi» di atas dan beri StradaOS akses notifikasi.\n\n• Semak dalam Tetapan → Pintasan & aplikasi bahawa «Muzik Bluetooth» ialah aplikasi Bluetooth skrin anda.
+Sin permiso	Tiada kebenaran
+GPS apagado	GPS dimatikan
+Unidades	Unit
+Automático: mph en EE. UU. y Reino Unido	Automatik: mph di AS dan UK
+Permisos → Ubicación → Permitir	Kebenaran → Lokasi → Benarkan
+Activa la ubicación para StradaOS en los ajustes de la pantalla	Hidupkan lokasi untuk StradaOS dalam tetapan skrin
+Activa la ubicación (GPS)	Hidupkan lokasi (GPS)
+Activa la ubicación (GPS) en los ajustes de la pantalla	Hidupkan lokasi (GPS) dalam tetapan skrin
+Sin permiso de ubicación · toca aquí	Tiada kebenaran lokasi · ketik di sini
+Ubicación apagada · toca aquí	Lokasi dimatikan · ketik di sini
+Sin señal GPS · toca aquí	Tiada isyarat GPS · ketik di sini
+Versión de prueba	Versi ujian
+Simular pantalla	Simulasi skrin
+Para probar otros tamaños en una tablet o celular	Untuk cuba saiz lain pada tablet atau telefon
+Real	Sebenar
+Aceite	Minyak
+Configurar	Persediaan
+¡Cambiar!	Tukar!
+Kilometraje estimado	Odometer anggaran
+Próximo cambio	Pertukaran seterusnya
+Faltan {}	Tinggal {}
+¡Ya toca!	Dah sampai masa!
+Cambio de aceite	Tukar minyak
+Ya hice el cambio de aceite	Saya dah tukar minyak
+Corregir el kilometraje actual	Betulkan odometer semasa
+Cambiar cada cuánto se hace	Tukar kekerapan selang
+Desactivar el recordatorio	Matikan peringatan
+Recordatorio de cambio de aceite	Peringatan tukar minyak
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	StradaOS tidak dapat membaca odometer papan pemuka kereta. Tulis sekali dan StradaOS akan menambah jarak perjalanan anda dengan GPS, untuk mengingatkan bila tiba masa tukar.\n\nSekali-sekala anda boleh betulkannya dengan bacaan sebenar papan pemuka.
+¿A cuántos {} fue el último cambio de aceite?	Berapa {} odometer semasa tukar minyak terakhir?
+Kilometraje actual del tablero	Odometer semasa papan pemuka
+¿Cada cuántos {} cambias el aceite?	Setiap berapa {} anda tukar minyak?
+Escribe un número válido	Tulis nombor yang sah
+Kilometraje del tablero al hacer el cambio	Odometer papan pemuka semasa tukar
+Es hora del cambio de aceite	Masa untuk tukar minyak
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	Odometer anggaran ialah ≈ {} dan sudah tiba masa tukar minyak (setiap {}).
+¿Ya lo hiciste?	Dah buat?
+Ya lo hice	Dah buat
+Aún no	Belum lagi
+Se muestra al lado de la velocidad y avisa cuando toca	Dipaparkan sebelah kelajuan dan memberi amaran bila tiba masa
+Kilometraje actual	Odometer semasa
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	Dianggar dengan GPS. Betulkannya dengan papan pemuka bila-bila masa
+Cada cuánto	Setiap berapa
+Orientación del mapa	Orientasi peta
+El mapa apunta	Peta menghala
+Según tu dirección: gira con el carro mientras te mueves	Ikut arah anda: berpusing dengan kereta semasa bergerak
+Norte arriba	Utara di atas
+Según tu dirección	Ikut arah anda
+# 2.13: aceite y apps ocultas (traducidas por el mantenedor; revisión bienvenida)
+Último cambio	Pertukaran terakhir
+Corregir el último cambio	Betulkan pertukaran terakhir
+¿Tu tablero marca kilómetros o millas?	Adakah papan pemuka anda menunjukkan kilometer atau batu?
+Kilómetros (km)	Kilometer (km)
+Millas (mi)	Batu (mi)
+Revisa el último cambio	Semak pertukaran terakhir
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	Pertukaran terakhir ({}) melebihi odometer semasa ({}). Adakah anda menaipnya dalam unit lain?
+Corregir	Betulkan
+Guardar igual	Simpan juga
+Kilometraje del tablero cuando se hizo	Bacaan odometer semasa ia dibuat
+Ocultas: {}	Tersembunyi: {}
+Ocultar del cajón	Sembunyikan dari laci
+Información de la app	Maklumat aplikasi
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Disembunyikan. Untuk melihatnya semula: Tetapan → Pintasan & aplikasi → Aplikasi tersembunyi
+Cajón de apps	Laci aplikasi
+Apps ocultas	Aplikasi tersembunyi
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Tidak dipaparkan dalam laci, tetapi masih dipasang dan boleh diletakkan pada butang
+Buscar app	Cari aplikasi
+Apps ocultas en el cajón	Aplikasi yang disembunyikan dari laci
+Se muestran todas las apps	Semua aplikasi dipaparkan
+Apps ocultas: {}	Aplikasi tersembunyi: {}
+# 2.14: desinstalar desde el cajón
+Desinstalar	Nyahpasang
+# 2.14: salir de StradaOS (issue #9)
+Salir de StradaOS	Keluar dari StradaOS
+Abrir el launcher de fábrica	Buka pelancar kilang
+Sale de StradaOS sin desinstalarlo	Keluar dari StradaOS tanpa menyahpasangnya
+Desactivar StradaOS	Nyahaktifkan StradaOS
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Jika skrin tersekat pada StradaOS: ia mematikan dirinya sendiri, tanpa tetingkap Android
+Desinstalar StradaOS	Nyahpasang StradaOS
+Android pide confirmar	Android meminta pengesahan
+No encontré otra pantalla de inicio en este equipo	Tiada skrin utama lain ditemui pada peranti ini
+¿Cuál es el launcher de fábrica?	Yang mana pelancar kilang?
+No se pudo abrir	Tidak dapat dibuka
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Tiada skrin utama lain ditemui: StradaOS tidak boleh dinyahaktifkan pada peranti ini
+¿Desactivar StradaOS?	Nyahaktifkan StradaOS?
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS tidak lagi menjadi skrin utama, tidak dibuka semasa dihidupkan dan pelancar kilang kembali. Ia tidak memerlukan pengesahan Android, jadi ia berfungsi walaupun skrin tersekat.\n\nUntuk menggunakannya semula: nyahpasang dari tetapan skrin dan pasang semula.
+Desactivar	Nyahaktifkan
+# 2.15: diseño del inicio
+Diseño del inicio	Reka letak skrin utama
+Reproductor de música	Pemain muzik
+Ponlo del lado del conductor para tenerlo a la mano	Letakkannya di sebelah pemandu supaya mudah dicapai
+Derecha	Kanan
+Izquierda	Kiri
+Tarjeta del vehículo	Kad kenderaan
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Jika disembunyikan, kelajuan dipaparkan di atas dan peta serta pemain mendapat lebih ruang
+Barra de botones	Bar butang
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Sisi: butang dialihkan ke tepi dan semuanya kelihatan lebih besar pada skrin rendah seperti 1280×480
+Normal	Biasa
+Compacta	Padat
+Lateral	Sisi
+Aceite: configurar	Minyak: tetapkan
+¡Cambiar aceite!	Tukar minyak!
+Aceite: {}	Minyak: {}
+Mapa sin conexión	Peta luar talian
+Archivo del mapa	Fail peta
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Fail .map (cth. colombia.map) dalam storan skrin atau pada pemacu USB: peta berfungsi tanpa internet
+Error	Ralat
+No se pudo abrir: {}	Tidak dapat dibuka: {}
+Toca para dejar de usarlo	Ketik untuk berhenti menggunakannya
+Mapa sin conexión quitado	Peta luar talian dibuang
+¿Dónde consigo el mapa?	Di mana saya boleh dapatkan peta?
+Mapas gratis de OpenStreetMap por país	Peta OpenStreetMap percuma mengikut negara
+Buscando mapas…	Mencari peta…
+No se encontró ningún mapa	Tiada peta ditemui
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Tiada fail .map dalam storan skrin atau pada pemacu USB yang disambungkan. Ketik «Cara mendapatkannya» untuk melihat tempat memuat turun.
+Cómo conseguirlo	Cara mendapatkannya
+Elige el mapa	Pilih peta
+No se pudo usar este archivo	Fail ini tidak boleh digunakan
+Debe ser un mapa de mapsforge (.map) copiado completo.	Ia mesti peta mapsforge (.map) yang disalin sepenuhnya.
+Mapa sin conexión listo: {}	Peta luar talian sedia: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	Tanpa kebenaran storan, peta tidak boleh dicari
+Última posición · mapa sin conexión	Kedudukan terakhir · peta luar talian
+no se encuentra el archivo	fail tidak ditemui
+sin permiso para leer el archivo	tiada kebenaran untuk membaca fail
+no es un mapa de mapsforge (.map)	bukan peta mapsforge (.map)
+el archivo está incompleto (¿se copió entero?)	fail tidak lengkap (adakah ia disalin sepenuhnya?)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Di komputer atau telefon, muat turun peta negara anda (format mapsforge, percuma):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Salin ke pemacu USB atau ke folder Download skrin.\n\n3. Dalam Tetapan → Peta & cuaca → Peta luar talian, ketik «Fail peta» dan pilihnya.\n\nPeta digunakan pada skrin utama walaupun ada internet. Untuk mengemas kini, muat turun yang baharu dan gantikan fail.
+Toca para dejar de usarlo o borrarlo	Ketik untuk berhenti menggunakan atau memadamnya
+Descargar un mapa	Muat turun peta
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Pilih negara anda: dimuat turun percuma dari OpenStreetMap (mapsforge) dan berfungsi tanpa internet
+Cargando la lista de mapas…	Memuatkan senarai peta…
+No se pudo cargar la lista de mapas	Senarai peta tidak dapat dimuatkan
+Revisa la conexión a internet e inténtalo de nuevo.	Semak sambungan internet dan cuba lagi.
+por regiones	mengikut wilayah
+Elige el continente	Pilih benua
+Tamaño	Saiz
+Se guarda en	Disimpan di
+Espacio libre	Ruang kosong
+memoria	storan
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Menggunakan data: terbaik dengan WiFi atau pelan yang besar. Anda boleh terus menggunakan skrin; jika isyarat terputus atau anda mematikannya, muat turun disambung kemudian.
+No hay espacio suficiente en la memoria.	Ruang storan tidak mencukupi.
+Descargar	Muat turun
+Descargando el mapa… puedes seguir usando la pantalla	Memuat turun peta… anda boleh terus menggunakan skrin
+Descarga en curso	Muat turun sedang berjalan
+Descarga en pausa	Muat turun dijeda
+Pausar	Jeda
+Continuar	Sambung
+Cancelar descarga	Batalkan muat turun
+Descarga cancelada	Muat turun dibatalkan
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	Peta ini dimuat turun oleh StradaOS. Anda boleh berhenti menggunakannya atau memadamnya untuk mengosongkan ruang.
+Puedes dejar de usar este mapa (el archivo no se borra).	Anda boleh berhenti menggunakan peta ini (fail tidak dipadam).
+Dejar de usarlo	Berhenti menggunakannya
+Borrar el archivo	Padam fail
+Mapa borrado	Peta dipadam
+Mapa descargado y listo: {}	Peta dimuat turun dan sedia: {}
+Descargando	Memuat turun
+África	Afrika
+Australia y Oceanía	Australia & Oceania
+Centroamérica y el Caribe	Amerika Tengah & Caribbean
+Europa	Eropah
+Norteamérica	Amerika Utara
+Rusia	Rusia
+Sudamérica	Amerika Selatan
+sin conexión, reintentando…	tiada sambungan, mencuba semula…
+el archivo quedó incompleto	fail tidak lengkap
+no se pudo guardar el archivo	fail tidak dapat disimpan
+no hay espacio suficiente	ruang tidak mencukupi
+se cortó la descarga	muat turun terputus
+Sin señal GPS · mapa sin conexión	Tiada isyarat GPS · peta luar talian
+Sin señal GPS ni internet	Tiada isyarat GPS atau internet
+Sin señal GPS · última posición	Tiada isyarat GPS · kedudukan terakhir
+# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Auto: ikut jadual. Sistem: ikut mod gelap skrin (sesetengah skrin menukarnya apabila lampu dinyalakan)
+Oscuro desde	Gelap dari
+Claro desde	Cerah dari
+Íconos de Wi-Fi y Bluetooth	Ikon Wi-Fi dan Bluetooth
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	Di atas, di sebelah cuaca. Ketik untuk hidup atau matikan; tekan lama untuk buka tetapannya
+¿Apagar el Wi-Fi?	Matikan Wi-Fi?
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	Skrin akan hilang internet (peta langsung, cuaca dan kemas kini).
+Apagar	Matikan
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Skrin ini tidak benarkan aplikasi lain menukar Wi-Fi: membuka tetapannya
+Encendiendo el Wi-Fi…	Menghidupkan Wi-Fi…
+Wi-Fi apagado	Wi-Fi dimatikan
+¿Apagar el Bluetooth?	Matikan Bluetooth?
+Se desconecta el celular (música y llamadas).	Telefon akan terputus (muzik dan panggilan).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Skrin ini tidak benarkan aplikasi lain menukar Bluetooth: membuka tetapannya
+Encendiendo el Bluetooth…	Menghidupkan Bluetooth…
+Bluetooth apagado	Bluetooth dimatikan
+Lado de la barra lateral	Kedudukan bar sisi
+Automático: del lado del reproductor	Automatik: di sebelah pemain muzik
+Nombres de los botones	Nama butang
+Debajo de cada ícono de la barra	Di bawah setiap ikon bar
+Permiso de ubicación: {}	Kebenaran lokasi: {}
+NO (toca el letrero del mapa)	TIDAK (ketik label peta)
+sí	ya
+GPS del equipo: {} · ubicación por red: {}	GPS unit: {} · lokasi rangkaian: {}
+no encontrado	tidak dijumpai
+encendido	hidup
+apagado	mati
+encendida	hidup
+apagada	mati
+Última señal: {}	Isyarat terakhir: {}
+ninguna desde que abrió StradaOS	tiada sejak StradaOS dibuka
+hace {} s	{} s lalu
+hace {} min	{} min lalu
+Buscando desde hace {} min	Mencari sejak {} min
+Posición: {}	Kedudukan: {}
+sin GPS	tiada GPS
+Zoom: {}	Zum: {}
+Mapa sin conexión: {}	Peta luar talian: {}
+ninguno	tiada
+error: {}	ralat: {}
+{} · en uso	{} · sedang digunakan
+{} · fuera del área del archivo	{} · di luar kawasan fail
+Teselas dibujadas desde el archivo: {} · {} ms cada una	Jubin dilukis daripada fail: {} · {} ms setiap satu
+Proveedor: {}	Pembekal: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · tiada sumber menjawab ({} pusingan)
+Teselas descargadas: {} · en caché: {}	Jubin dimuat turun: {} · dalam cache: {}
+Errores seguidos: {}	Ralat berturut-turut: {}
+Último error: {}	Ralat terakhir: {}
+Fuentes probadas:	Sumber dicuba:
+• {}: {}	• {}: {}
+sin probar	belum dicuba
+certificado	sijil
+OSM Alemania	OSM Jerman
+OSM Francia	OSM Perancis
+OSM Humanitario	OSM Kemanusiaan
+Esri gris oscuro	Esri kelabu gelap
+sin iniciar	belum bermula
+TLS listo ({}), {} raíces	TLS sedia ({}), {} akar
+TLS listo ({}), {} raíces, {} omitidas	TLS sedia ({}), {} akar, {} dilangkau
+TLS no disponible: {}	TLS tidak tersedia: {}
+Íconos de Wi-Fi y Bluetooth arriba	Ikon Wi-Fi dan Bluetooth di atas
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: status telefon daripada aplikasi kilang; ketik untuk membukanya
+Tema según el modo oscuro del sistema	Tema ikut mod gelap sistem
+Pantallas que lo cambian (p. ej. con las luces)	Skrin yang menukarnya (cth. dengan lampu)
+el sistema está en modo oscuro	sistem dalam mod gelap
+el sistema está en modo claro	sistem dalam mod cerah
+# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
+Cargando…	Memuatkan…
+Esperando la ubicación…	Menunggu lokasi…
+Máx {} · Mín {}	Maks {} · Min {}
+Sensación {}	Terasa seperti {}
+Humedad {}	Kelembapan {}
+Viento {}	Angin {}
+PRÓXIMAS HORAS	JAM BERIKUTNYA
+PRÓXIMOS DÍAS	HARI BERIKUTNYA
+Ahora	Sekarang
+Hoy	Hari ini
+El clima está apagado en Ajustes → Mapa y clima	Cuaca dimatikan dalam Tetapan → Peta dan cuaca
+Esperando la ubicación para el clima…	Menunggu lokasi untuk cuaca…
+Cargando el clima…	Memuatkan cuaca…
+Velocidad y servicio	Kelajuan dan servis
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	Pada kad kenderaan (atau di atas jika anda sembunyikannya). Matikan jika kereta atau skrin tiada GPS: foto akan mengisi ruang itu
+Aceite en el inicio	Minyak di skrin utama
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	Di sebelah kelajuan. Walaupun disembunyikan, amaran tukar minyak tetap muncul
+Tarjeta del reproductor	Kad pemain muzik
+Si la ocultas, el mapa gana espacio	Jika disembunyikan, peta mendapat lebih ruang
+Botones de conexión	Butang sambungan
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	Dengan satu atau tiada, cuaca mengisi ruang kosong pada peta
+Android Auto y CarPlay	Android Auto dan CarPlay
+Solo Android Auto	Android Auto sahaja
+Solo CarPlay	CarPlay sahaja
+Botón del navegador	Butang navigasi
+El botón redondo del mapa que abre tu app de navegación	Butang bulat peta yang membuka aplikasi navigasi anda
+Grande	Besar
+Muy grande	Sangat besar
+Oculto	Disembunyikan
+Lado del botón del navegador	Kedudukan butang navigasi
+Automático: del lado del reproductor (el del conductor)	Automatik: di sebelah pemain muzik (sebelah pemandu)
+Usar la foto original, sin recortar ni quitar el fondo	Guna foto asal, tanpa memotong atau membuang latar belakang
+Se le quita el fondo automáticamente, o la puedes usar tal cual	Latar belakang dibuang secara automatik, atau anda boleh gunakannya seadanya
+Lluvia {}	Hujan {}
+Abriendo la foto…	Membuka foto…
+Vista previa	Pratonton
+Sin fondo · nivel {} de 4	Tanpa latar · tahap {} daripada 4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Tanpa latar · tahap {} daripada 4 (juga membuang pantulan lantai)
+Usar la foto original, con fondo	Guna foto asal, dengan latar
+Quitar el fondo	Buang latar
+No se detectó un fondo liso: se usa la foto tal cual	Tiada latar rata dikesan: foto digunakan seadanya
+Se usa tal cual; si quieres, le puedes quitar el fondo	Digunakan seadanya; jika mahu, anda boleh buang latarnya
+# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
+Cantidad de botones	Bilangan butang
+«Apps» siempre queda al final	«Aplikasi» sentiasa di hujung
+Tamaño de los íconos	Saiz ikon
+Pequeño	Kecil
+Pequeña	Kecil
+Íconos de la barra	Ikon bar
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	Aplikasi: ikon aplikasi yang dibuka setiap butang (radio, kamera…)
+Pack de íconos	Pek ikon
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	Pasang satu (pek Nova atau ADW boleh) dan pilih di sini
+Cambia los íconos de la barra y del cajón de apps	Menukar ikon bar dan laci aplikasi
+Ninguno (íconos de siempre)	Tiada (ikon biasa)
+No hay packs de íconos instalados	Tiada pek ikon dipasang
+Ese pack no trae la lista de íconos (appfilter)	Pek itu tiada senarai ikon (appfilter)
+Pack listo: {} íconos	Pek sedia: {} ikon
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Sisi: butang di tepi dan semuanya lebih besar pada skrin rendah seperti 1280×480. Tersembunyi: butang Aplikasi di atas
+Oculta	Tersembunyi
+Tamaño de la letra	Saiz teks
+Para leer mejor de lejos o que quepa más	Untuk baca lebih jelas dari jauh atau muat lebih banyak
+# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
+Velocímetro	Meter kelajuan
+En la tarjeta del vehículo. Toma el color de acento	Pada kad kenderaan. Guna warna aksen
+Digital	Digital
+Analógico	Analog
+Mixto	Campuran
+Velocímetro sobre el mapa	Meter kelajuan di atas peta
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Bulat, di sudut peta (menggantikan kelajuan di atas)
+Mantenimiento	Penyelenggaraan
+Otros mantenimientos	Penyelenggaraan lain
+Agregar mantenimiento	Tambah penyelenggaraan
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Penapis, palam pencucuh, brek, tali sawat, insurans… Peringatan ikut jarak, masa atau yang mana dahulu
+Filtro de aire	Penapis udara
+Bujías	Palam pencucuh
+Pastillas de freno	Pad brek
+Líquido de frenos	Minyak brek
+Refrigerante	Penyejuk
+Correa de distribución	Tali sawat masa
+Rotación de llantas	Putaran tayar
+Alineación y balanceo	Penjajaran dan imbangan
+Revisión de la batería	Pemeriksaan bateri
+Seguro obligatorio (SOAT)	Insurans wajib
+Revisión técnico-mecánica	Pemeriksaan kenderaan
+Otro (escribe el nombre)	Lain (taip nama)
+Nombre del mantenimiento	Nama penyelenggaraan
+Por kilómetros	Ikut jarak
+Por tiempo	Ikut masa
+Lo que llegue primero	Yang mana dahulu
+¿Cada cuántos meses?	Setiap berapa bulan?
+¿Cada cuántos {}?	Setiap berapa {}?
+¿A cuántos {} fue la última vez?	Pada berapa {} kali terakhir?
+¿Cuándo fue la última vez?	Bilakah kali terakhir?
+Kilometraje del tablero	Odometer papan pemuka
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	StradaOS tidak boleh membaca odometer kereta. Taip sekali dan StradaOS menambah jarak perjalanan dengan GPS.
+Escribirlo	Taip
+Última vez	Kali terakhir
+Cambiar cada cuánto	Tukar kekerapan
+Corregir la última vez	Betulkan kali terakhir
+¿Borrar «{}»?	Padam «{}»?
+Kilometraje del tablero al hacerlo	Odometer semasa dibuat
+Es hora de: {}	Masa untuk: {}
+¡Toca: {}!	Perlu: {}!
+Cada {}	Setiap {}
+cada {} mes	setiap {} bulan
+cada {} meses	setiap {} bulan
+¿Cada cuánto tiempo?	Berapa kerap?
+Días	Hari
+Semanas	Minggu
+Meses	Bulan
+cada día	setiap hari
+cada semana	setiap minggu
+cada mes	setiap bulan
+cada {} días	setiap {} hari
+cada {} semanas	setiap {} minggu
+(lo primero)	(yang mana dahulu)
+{} meses	{} bulan
+{} día	{} hari
+{} días	{} hari
+# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
+Mantenimientos	Penyelenggaraan
+Barra de apps	Bar aplikasi
+Tarjetas	Kad
+Barra de arriba	Bar atas
+Diseño de la barra	Reka letak bar
+Botones (déjalos presionados en el inicio para cambiarlos)	Butang (tekan lama di skrin utama untuk menukarnya)
+Texto	Teks
+Kilometraje	Odometer
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	Taip sekali dan StradaOS menambah jarak dengan GPS
+Avisa cuando toca el cambio	Mengingatkan bila tiba masa tukar
+En el inicio	Di skrin utama
+Mantenimiento en el inicio	Penyelenggaraan di skrin utama
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	Di sebelah kelajuan dipaparkan yang paling hampir (minyak atau lain). Amaran tetap muncul walaupun disembunyikan
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	Dipaparkan di sebelah kelajuan: hidupkan «Kelajuan dan servis» dalam Skrin utama
+Aceite, filtros, SOAT y más	Minyak, penapis, insurans dan lain-lain
+Ahora están en su propia sección	Kini ada bahagian tersendiri
+Al encender	Semasa dihidupkan
+Launcher predeterminado	Pelancar lalai
+Esquina del velocímetro	Sudut meter kelajuan
+Automático: arriba, en el lado contrario al botón del navegador	Automatik: di atas, bertentangan dengan butang navigasi
+Arriba a la izquierda	Atas kiri
+Arriba a la derecha	Atas kanan
+Abajo a la izquierda	Bawah kiri
+Abajo a la derecha	Bawah kanan
+Tamaño del velocímetro	Saiz meter kelajuan
+En pantallas bajas se limita para no tapar el mapa	Pada skrin rendah ia dihadkan supaya tidak menutup peta
+Elige un ícono	Pilih ikon
+Cambiar el ícono	Tukar ikon
+Filtro de combustible	Penapis bahan api
+Aire acondicionado	Penyaman udara
+Lavado	Cucian kereta
+# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
+Fuente: {}	Sumber: {}
+Pista: {}	Lagu: {}
+Carátula: {}	Kulit album: {}
+Lector de notificaciones (accesibilidad): {}	Pembaca pemberitahuan (kebolehcapaian): {}
+ACTIVO	AKTIF
+Última notificación de Open Headunit: {}	Pemberitahuan terakhir Open Headunit: {}
+ninguna	tiada
+{} s, carátula {}, textos {}	{} s, kulit album {}, teks {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit berjalan: {} · telefon melalui USB dalam mod Android Auto: {}
+no se sabe	tidak diketahui
+Android Auto conectado (para StradaOS): {}	Android Auto disambung (untuk StradaOS): {}
+App Bluetooth conectada: {}	Aplikasi Bluetooth disambung: {}
+Audio Bluetooth automático: {}	Audio Bluetooth automatik: {}
+desactivado	mati
+no aplica (otra marca)	tidak berkenaan (jenama lain)
+App de música Bluetooth: {} · abrir al conectar: {}	Aplikasi muzik Bluetooth: {} · buka semasa disambung: {}
+no encontrada	tidak dijumpai
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Bunyi pada Bluetooth (anggaran): {} · aplikasi di hadapan: {}
+Activaciones: {}	Pengaktifan: {}
+Eventos Bluetooth:	Peristiwa Bluetooth:
+(sin eventos)	(tiada peristiwa)
+no	tidak
+conectado a la app Bluetooth	disambung ke aplikasi Bluetooth
+la app Bluetooth se cerró	aplikasi Bluetooth ditutup
+se reinicia muy seguido: pausa de 15 min	terlalu kerap dimulakan semula: jeda 15 min
+activar audio: el celular no está conectado por Bluetooth	aktifkan audio: telefon tidak disambung melalui Bluetooth
+activar audio: el celular está en pausa	aktifkan audio: telefon sedang dijeda
+modo de audio Bluetooth solicitado	mod audio Bluetooth diminta
+activar audio falló: {}	gagal mengaktifkan audio: {}
+el celular empezó a sonar	telefon mula memainkan lagu
+revisión falló: {}	semakan gagal: {}
+otra fuente al frente: {}	sumber lain di hadapan: {}
+no se cambió: StradaOS acaba de arrancar	tidak ditukar: StradaOS baru sahaja dimulakan
+no se cambió: llamada en curso	tidak ditukar: panggilan sedang berlangsung
+no se cambió: Android Auto tiene el sonido	tidak ditukar: Android Auto memegang bunyi
+el sonido ya es Bluetooth	bunyi sudah pada Bluetooth
+celular conectado por Bluetooth	telefon disambung melalui Bluetooth
+no se abrió la app BT: cámara de reversa al frente	aplikasi BT tidak dibuka: kamera undur di hadapan
+no se abrió la app BT: no sé qué app está al frente	aplikasi BT tidak dibuka: tidak pasti aplikasi mana di hadapan
+no se abrió la app BT: ajustes abiertos	aplikasi BT tidak dibuka: tetapan sedang dibuka
+abierta {} para tomar el sonido (luego vuelve a {})	{} dibuka untuk mengambil bunyi (kemudian kembali ke {})
+abierta {} para tomar el sonido	{} dibuka untuk mengambil bunyi
+no se volvió: el usuario abrió {}	tidak kembali: pengguna membuka {}
+Android Auto se desconectó	Android Auto terputus
+Registro técnico para enviar al desarrollador (se guarda en español).	Log teknikal untuk dihantar kepada pembangun (disimpan dalam bahasa Sepanyol).
+Preparando {}…	Menyediakan {}…
+Copia de seguridad	Sandaran
+Guardar una copia	Simpan sandaran
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Tetapan, penyelenggaraan, odometer dan gambar kenderaan dalam satu fail, pada skrin atau pemacu USB. Tiada apa-apa dimuat naik ke internet
+Restaurar una copia	Pulihkan sandaran
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Dapatkan semula semuanya selepas menetapkan semula skrin, atau pindahkan ke skrin lain
+Copia automática	Sandaran automatik
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Setiap kali anda mengubah sesuatu, sandaran dikemas kini pada skrin dan pada pemacu USB yang disambung
+Memoria de la pantalla	Storan skrin
+Memoria USB	Pemacu USB
+Elegir otra carpeta…	Pilih folder lain…
+¿Dónde guardar la copia?	Di mana hendak simpan sandaran?
+No se pudo abrir el selector de archivos	Tidak dapat membuka pemilih fail
+No se pudo guardar la copia	Tidak dapat menyimpan sandaran
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Storan itu tidak membenarkan fail ditulis. Cuba storan lain atau «Pilih folder lain…».
+Copia guardada	Sandaran disimpan
+Se guardó en:	Disimpan di:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	Tetapan semula kilang skrin juga boleh memadam storannya: simpan satu lagi sandaran pada pemacu USB supaya selamat.
+No se pudo leer el archivo	Tidak dapat membaca fail
+Buscando copias…	Mencari sandaran…
+No se encontró ninguna copia	Tiada sandaran dijumpai
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	Tiada sandaran StradaOS dalam storan skrin atau pada pemacu USB yang disambung. Fail itu bernama «StradaOS-backup» dan berakhir dengan .json.
+automática	automatik
+Buscar el archivo…	Cari fail…
+Elige la copia	Pilih sandaran
+No se pudo restaurar	Tidak dapat memulihkan
+Este archivo no es una copia de seguridad de StradaOS	Fail ini bukan sandaran StradaOS
+Copia del	Sandaran dari
+Pantalla:	Skrin:
+Ajustes guardados:	Tetapan disimpan:
+con la foto del vehículo	dengan gambar kenderaan
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	Semua tetapan semasa StradaOS digantikan dengan tetapan daripada sandaran.
+¿Restaurar esta copia?	Pulihkan sandaran ini?
+Restaurar	Pulihkan
+Copia restaurada	Sandaran dipulihkan
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	Sandaran ini dibuat dengan versi StradaOS yang lebih baharu. Kemas kini StradaOS dan cuba lagi
+No se pudo guardar la configuración	Tidak dapat menyimpan tetapan
+La copia está dañada o incompleta	Sandaran rosak atau tidak lengkap
+Abrir una app al encender	Buka aplikasi semasa dihidupkan
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS membukanya seketika semasa bermula (contohnya radio, supaya ia mula berbunyi) dan kembali ke skrin utama
+Copia de seguridad en un archivo (pantalla o USB)	Sandaran ke dalam fail (skrin atau USB)
+en Android 10+ la carpeta se elige con el selector de archivos	pada Android 10+ folder dipilih dengan pemilih fail
+Diseño vertical	Susun atur menegak
+Pantallas en vertical (tipo Tesla)	Skrin menegak (gaya Tesla)
+en uso	sedang digunakan
+esta pantalla es horizontal	skrin ini mendatar
+# 2.21.1: PR #26 (wsx79)
+Pantalla completa	Skrin penuh
+Ocultar la barra del sistema	Sembunyikan bar sistem
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	Turut menyembunyikan bar navigasi skrin anda (bawah atau sisi). Leret dari tepi untuk melihatnya seketika
+Corrección del velocímetro	Pembetulan meter laju
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	Menambah atau menolak kelajuan GPS supaya sepadan dengan papan pemuka kereta anda
+# 2.22: diseño forzado, tema por amanecer, orden de apps y pantalla en reposo
+Diseño	Susun atur
+Diseño de la pantalla	Susun atur skrin
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	Automatik: ikut bentuk skrin. Pilih Menegak jika skrin anda menegak dan kelihatan kecil di tengah
+Horizontal	Mendatar
+Vertical	Menegak
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	boleh dipilih di Tetapan → Skrin utama → Susun atur
+Área útil de la pantalla:	Kawasan skrin yang boleh digunakan:
+Horario	Jadual
+Amanecer y atardecer: se calcula con el GPS, sin internet	Matahari terbit dan terbenam: dikira dengan GPS, tanpa internet
+Horas fijas	Waktu tetap
+Amanecer y atardecer	Matahari terbit dan terbenam
+Amanecer	Matahari terbit
+Atardecer	Matahari terbenam
+oscuro desde el atardecer hasta el amanecer	gelap dari matahari terbenam hingga terbit
+Esperando la ubicación del GPS	Menunggu lokasi GPS
+Mientras tanto usa las horas fijas	Sementara itu guna waktu tetap
+Orden	Susunan
+Usadas recientemente	Digunakan baru-baru ini
+Instaladas recientemente	Dipasang baru-baru ini
+A mano	Manual
+Orden de las apps	Susunan aplikasi
+Deja presionada una app y elige «Mover» para cambiarla de lugar	Tekan lama aplikasi dan pilih «Alih» untuk menukar tempatnya
+Mover	Alih
+Toca el lugar donde quieres poner «{}»	Ketik tempat untuk meletakkan «{}»
+Pantalla en reposo	Skrin rehat
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	Jika skrin tidak disentuh seketika, ia menjadi hitam dengan masa, tarikh dan kelajuan. Satu ketikan menutupnya
+1 minuto	1 minit
+{} minutos	{} minit
+Después de	Selepas
+Tiempo sin tocar la pantalla	Masa tanpa menyentuh skrin
+Con el diseño de velocímetro que prefieras	Dengan gaya meter kelajuan pilihan anda
+Sin velocidad	Tanpa kelajuan
+Color de la letra	Warna teks
+Blanco	Putih
+Gris suave	Kelabu lembut
+Ámbar	Ambar
+Ver ahora	Lihat sekarang
+Toca la pantalla para volver	Ketik skrin untuk kembali
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	Pergi ke…
+Recalculando…	Mengira semula…
+Llegaste a tu destino	Anda telah tiba di destinasi
+Activa el mapa en vivo en Ajustes → Mapa y clima	Hidupkan peta langsung di Tetapan → Peta & cuaca
+Escribe una dirección o lugar	Taip alamat atau tempat
+RECIENTES	TERKINI
+¿A dónde vamos?	Ke mana kita?
+Buscar	Cari
+Detener	Henti
+Buscando…	Mencari…
+No se pudo buscar	Gagal mencari
+No se encontraron resultados	Tiada hasil ditemui
+Resultados	Hasil
+Esperando señal GPS para calcular la ruta	Menunggu isyarat GPS untuk mengira laluan
+Calculando ruta…	Mengira laluan…
+No se pudo calcular la ruta	Laluan tidak dapat dikira
+Cambiar destino	Tukar destinasi
+Silenciar voz de guía	Senyapkan suara panduan
+Activar voz de guía	Hidupkan suara panduan
+Vista Norte arriba	Paparan utara di atas
+Vista en dirección de marcha	Paparan arah perjalanan
+Abrir en otra app	Buka dalam aplikasi lain
+Detener navegación	Henti navigasi
+Navegación en el mapa	Navigasi di peta
+Voz activada	Suara dihidupkan
+Voz silenciada	Suara disenyapkan
+En el mapa de StradaOS	Di peta StradaOS
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	Dibuka dengan butang peta (Waze, Maps, OsmAnd… atau terbina dalam peta)
+Voz de navegación	Suara navigasi
+Indicaciones paso a paso habladas durante el recorrido	Arahan langkah demi langkah yang dituturkan semasa perjalanan
+★  En el mapa de StradaOS (integrada)	★  Di peta StradaOS (terbina dalam)
+Guardado: Navegación en el mapa	Disimpan: Navigasi di peta
+Coordenadas	Koordinat
+No se encontró ruta	Tiada laluan ditemui
+Ruta recalculada	Laluan dikira semula
+Sal por {}	Mula di {}
+Inicia el recorrido	Mulakan perjalanan
+En la rotonda, salida {} hacia {}	Di bulatan, keluar {} ke {}
+En la rotonda, toma la salida {}	Di bulatan, ambil keluar {}
+En la rotonda, sigue hacia {}	Di bulatan, terus ke {}
+En la rotonda, toma la salida	Di bulatan, ambil jalan keluar
+Haz un giro en U en {}	Buat pusingan U di {}
+Haz un giro en U	Buat pusingan U
+Gira levemente a la derecha en {}	Belok sedikit ke kanan ke {}
+Gira levemente a la derecha	Belok sedikit ke kanan
+Gira a la derecha en {}	Belok kanan ke {}
+Gira a la derecha	Belok kanan
+Gira fuerte a la derecha en {}	Belok tajam ke kanan ke {}
+Gira fuerte a la derecha	Belok tajam ke kanan
+Gira levemente a la izquierda en {}	Belok sedikit ke kiri ke {}
+Gira levemente a la izquierda	Belok sedikit ke kiri
+Gira a la izquierda en {}	Belok kiri ke {}
+Gira a la izquierda	Belok kiri
+Gira fuerte a la izquierda en {}	Belok tajam ke kiri ke {}
+Gira fuerte a la izquierda	Belok tajam ke kiri
+Incorpórate a {}	Masuk ke {}
+Toma el desvío	Ambil susur keluar
+Continúa por {}	Terus di {}
+Sigue recto	Jalan terus
+En {}	Dalam {}
+Sin conexión · vuelve a la ruta	Luar talian · kembali ke laluan
+Casa	Rumah
+Trabajo	Kerja
+Toca para guardar GPS	Ketik untuk simpan GPS
+Ir ahora	Pergi sekarang
+Actualizar con GPS actual	Kemas kini dengan GPS semasa
+Eliminado	Dipadam
+Esperando señal GPS para guardar ubicación	Menunggu isyarat GPS untuk menyimpan lokasi
+Guardado en Casa	Disimpan sebagai Rumah
+Guardado en Trabajo	Disimpan sebagai Kerja
+Gasolina	Minyak
+Salud	Kesihatan
+Parqueo	Parkir
+Comida	Makanan
+FAVORITOS	KEGEMARAN
+Quitar de favoritos	Buang daripada kegemaran
+Añadir a favoritos	Tambah ke kegemaran
+Guardar como Casa	Simpan sebagai Rumah
+Guardar como Trabajo	Simpan sebagai Kerja
+Añadido a favoritos	Ditambah ke kegemaran
+Quitado de favoritos	Dibuang daripada kegemaran
+Ruta aproximada (mapa local sin conexión)	Laluan anggaran (peta tempatan luar talian)
+Ruta guardada (sin conexión)	Laluan disimpan (luar talian)
+Recalcular ruta	Kira semula laluan
+ruta guardada	laluan disimpan
+sin conexión · aproximada	luar talian · anggaran
+aproximada	anggaran
+Para rutas largas o sin mapa local hace falta internet	Laluan jauh atau tanpa peta tempatan memerlukan internet
+Mapa local	Peta tempatan
+Pueblo	Pekan
+Barrio	Kejiranan
+Calle	Jalan
+Estación de servicio	Stesen minyak
+Hospital	Hospital
+Clínica	Klinik
+Farmacia	Farmasi
+Parqueadero	Tempat letak kereta
+Restaurante	Restoran
+Cafetería	Kafe
+Supermercado	Pasar raya
+Hotel	Hotel
+Aeropuerto	Lapangan terbang
+Estación	Stesen
+Lugar	Tempat
+con tráfico	dengan trafik
+Tráfico en vivo activado	Trafik langsung dihidupkan
+Tráfico en vivo	Trafik langsung
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Tunjuk kesesakan di peta dan elakkan jem (guna kunci TomTom percuma)
+Clave gratis de TomTom	Kunci TomTom percuma
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Untuk lapisan dan laluan trafik (daftar percuma di developer.tomtom.com)
+Clave API gratis de TomTom	Kunci API TomTom percuma
+Capa de tráfico propia (avanzado)	Lapisan trafik sendiri (lanjutan)
+URL transparente de tráfico con {z}/{x}/{y}	URL trafik lutsinar dengan {z}/{x}/{y}
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	URL lapisan trafik {z}/{x}/{y} (kosong = automatik)
+Servidor de rutas OSRM (avanzado)	Pelayan laluan OSRM (lanjutan)
+URL propia compatible con OSRM (vacío = automático)	URL sendiri serasi OSRM (kosong = automatik)
+URL servidor OSRM (vacío = automático)	URL pelayan OSRM (kosong = automatik)
+Compatibilidad TLS en rutas	Keserasian TLS untuk laluan
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Untuk radio lama yang HTTPS laluan atau cariannya gagal
+Mostrando hora de llegada	Menunjukkan waktu tiba
+Mostrando tiempo restante	Menunjukkan baki masa
+Ir a Casa	Pergi ke Rumah
+Ir a Trabajo	Pergi ke Kerja
+Configura «{}» primero en Navegación	Tetapkan «{}» dahulu dalam Navigasi
+PARADAS	PERHENTIAN
+Limpiar	Kosongkan
+Modo parada activo: elige una parada	Mod perhentian aktif: pilih perhentian
+Buscar parada intermedia	Cari perhentian di laluan
+Añadir parada en ruta	Tambah perhentian di laluan
+Elegir destino final	Pilih destinasi akhir
+Añadir como parada	Tambah sebagai perhentian
+Parada añadida	Perhentian ditambah
+Elegir parada	Pilih perhentian
+Elegir ruta	Pilih laluan
+Ruta	Laluan
+Más rápida	Paling pantas
+Mostrar tiempo restante	Tunjuk baki masa
+Mostrar hora de llegada	Tunjuk waktu tiba
+Evitar peajes	Elak tol
+Intenta evitar vías de peaje al calcular la ruta	Cuba elak jalan bertol semasa mengira laluan
+Evitar autopistas	Elak lebuh raya
+Intenta evitar autopistas o vías rápidas	Cuba elak lebuh raya atau jalan ekspres
+Rutas alternativas	Laluan alternatif
+Muestra 2 o 3 opciones de ruta antes de iniciar	Tunjuk 2 atau 3 pilihan laluan sebelum bermula
+Muestra la hora estimada en lugar del tiempo restante	Tunjuk anggaran waktu tiba dan bukan baki masa
+En 500 metros	Dalam 500 meter
+En 150 metros	Dalam 150 meter
+En 500 pies	Dalam 500 kaki
+En un cuarto de milla	Dalam suku batu
+Parada intermedia	Perhentian di laluan
+# 2.24: Personalización (temas)
+Personalización	Pemperibadian
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Tukar rupa skrin utama dengan satu ketikan. Anda masih boleh laraskan setiap butiran di bahagian lain.
+Temas gratis	Tema percuma
+Temas premium	Tema premium
+Próximamente	Akan datang
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	Tema eksklusif untuk mereka yang menyokong StradaOS dengan derma. Semua fungsi kekal percuma.
+En uso	Digunakan
+Tema aplicado:	Tema digunakan:
+Clásico	Klasik
+Música a la izquierda	Muzik di kiri
+Mapa amplio	Peta luas
+Minimalista	Minimalis
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Kenderaan di kiri, peta di tengah dan muzik di kanan
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Peta di atas; di bawah, kenderaan di kiri dan muzik di kanan
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Muzik di kiri, peta di tengah dan kenderaan di kanan
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Peta di atas; di bawah, muzik di kiri dan kenderaan di kanan
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Tanpa kad kenderaan: peta lebih lebar, meter kelajuan di bawah kiri dan muzik di kanan
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Tanpa kad kenderaan: peta lebih tinggi dengan meter kelajuan di bawah kiri dan muzik selebar skrin
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Muzik di kiri, meter kelajuan di bawah kanan, panel sambungan dilipat dan bar padat
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Peta hampir penuh: meter kelajuan di bawah kanan, panel sambungan dilipat, muzik selebar skrin dan bar padat
+Cada tema se adapta solo a la orientación de la pantalla.	Setiap tema menyesuaikan diri dengan orientasi skrin.
+Tema premium	Tema premium
+Aurora en uso	Aurora digunakan
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Tema ini menyusun skrin utama. Kad, bar dan meter laju di sini digunakan semula apabila anda membuangnya dalam Pemperibadian.
+Tema premium quitado	Tema premium dibuang
+Premium	Premium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Latar dengan lengkung warna lembut dan berbutir, kad lut sinar, jam besar dengan muzik, kenderaan dan cuaca di atas, peta selebar skrin dan bar berbentuk pil. Butang «Peta sahaja» membesarkan peta.
+Sigue el modo claro u oscuro de Apariencia.	Mengikut mod cerah atau gelap dalam Penampilan.
+Quitar el tema premium	Buang tema premium
+Aplicar	Guna
+Versión de prueba: se puede aplicar sin código.	Versi ujian: boleh digunakan tanpa kod.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Akan datang dengan derma. Semua ciri kekal percuma.
+Cobalto	Kobalt
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Biru malam dalam tiga lajur: peta pudar ke pemain dengan kulit bulat, dan kenderaan anda menunjukkan meter laju di atas, fotonya di tengah dan penyelenggaraan di bawah. Suhu di atas peta.
+Gratis	Percuma
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Percuma untuk semua. Tema premium seterusnya akan dibuka dengan derma.
+Radar	Kamera laju
++ Añadir parada intermedia	+ Tambah hentian perantaraan
+incidente	insiden
+incidentes	insiden
+incidente en la ruta	insiden di laluan
+incidentes en la ruta	insiden di laluan
+Incidentes en la ruta	Insiden di laluan
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Semak penutupan atau kemalangan sekali semasa mengira laluan (TomTom)
+Límite y alerta de velocidad	Had laju dan amaran
+Muestra la señal de límite en el mapa y avisa al excederlo	Tunjukkan papan had laju pada peta dan beri amaran apabila melebihinya
+Tolerancia de exceso	Toleransi melebihi had
+Margen sobre el límite antes de activar alerta	Margin melebihi had sebelum amaran berbunyi
+Sonido al exceder límite	Bunyi apabila melebihi had
+Pitido de alerta cuando superas la tolerancia	Bunyi bip apabila melebihi toleransi
+Alertas de radares sin conexión	Amaran kamera laju luar talian
+Avisa al acercarse a radares del mapa local .map	Beri amaran apabila menghampiri kamera laju dalam peta .map tempatan
+Vía cerrada	Jalan ditutup
+Carril cerrado	Lorong ditutup
+Accidente	Kemalangan
+Obras en la vía	Kerja jalan raya
+Tráfico detenido	Trafik terhenti
+Incidente en la vía	Insiden jalan raya
+Radar de velocidad adelante	Kamera laju di hadapan
+Brillo de la pantalla	Kecerahan skrin
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Matahari terbit dan terbenam: dikira dengan GPS, tanpa internet. Kecerahan: untuk skrin yang malap apabila lampu dihidupkan
+Brillo actual	Kecerahan semasa
+Prende y apaga las luces del carro para ver cuánto cambia	Hidupkan dan matikan lampu kereta untuk melihat berapa banyak ia berubah
+Oscuro con brillo menor a	Gelap apabila kecerahan di bawah
+Elige un nivel entre el brillo de día y el de noche	Pilih tahap antara kecerahan siang dan malam
+Esta pantalla no informa su brillo	Skrin ini tidak melaporkan kecerahannya
+Países del Golfo	Negara Teluk
+Irlanda del Norte	Ireland Utara
+Islas Canarias	Kepulauan Canary
+Tiempo en StradaOS: {}	Masa dalam StradaOS: {}
+Último tiempo por Bluetooth: {}	Masa terakhir melalui Bluetooth: {}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Latar arang (atau mutiara dalam mod cerah) dengan alur cahaya pepenjuru. Di kiri, meter laju dan kereta dilihat dari atas yang menyalakan lampu hadapan pada waktu malam; di tengah, peta yang menyatu dengan latar; di kanan, cuaca setiap jam dan penyelenggaraan anda yang akan datang, dengan pemain dan bar aplikasi di bawah.
+Color del carro	Warna kereta
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta dalam tema Faro, dilihat dari atas. Boleh juga ditukar dengan tekan lama pada kereta.
+Intensidad del mapa	Keamatan peta
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Sejauh mana peta kelihatan di atas latar. Auto menjadikannya lebih jelas pada skrin ringkas radio kereta dan lebih lembut pada skrin mewah. Naikkan jika sukar dilihat di bawah cahaya matahari.
+Baja	Rendah
+Media	Sederhana
+Alta	Tinggi
+Negro	Hitam
+Sin mantenimientos programados	Tiada penyelenggaraan dijadualkan
+Toca para agregar uno	Ketik untuk menambah
+Navegar	Navigasi
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	Muzik dimainkan
+Toca para ver la canción	Ketik untuk melihat lagu
+Ver la canción de tus apps	Lihat lagu dari aplikasi anda
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Untuk menunjukkan lagu, artis dan kulit album daripada Spotify, YouTube Music dan aplikasi lain, StradaOS memerlukan «Akses pemberitahuan». Ia hanya digunakan untuk membaca apa yang dimainkan: tiada apa yang disimpan atau dihantar.
+No volver a mostrar	Jangan tunjukkan lagi
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Skrin ini tiada tetapan «Akses pemberitahuan». Anda boleh mengaktifkannya sekali sahaja dari komputer dengan ADB:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify, YouTube Music dan aplikasi lain pada skrin (akses pemberitahuan)
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	Hidup
+Apagadas	Mati
+Espera para pasar a oscuro	Tunda sebelum bertukar ke gelap
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Berapa lama perubahan (lampu hidup, kecerahan rendah…) mesti kekal sebelum menjadi gelap
+Espera para pasar a claro	Tunda sebelum bertukar ke cerah
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Berguna jika lampu terpadam ketika kereta dimatikan pada waktu malam dan skrin tiba-tiba menjadi cerah
+Sin espera	Tiada tunda
+Marca de la pantalla	Jenama skrin
+Genérica	Generik
+Detectada:	Dikesan:
+No se detectó una marca con funciones propias	Tiada jenama dengan fungsi tersendiri dikesan
+Datos del carro	Data kereta
+Lectura actual	Bacaan semasa
+Servicio com.syu.ms:	Perkhidmatan com.syu.ms:
+sin caja CAN	tiada kotak CAN
+Esperando datos	Menunggu data
+Luces del carro	Lampu kereta
+Sin datos	Tiada data
+sin conectar	tidak disambung
+conectando	menyambung
+conectado	disambung
+desconectado	terputus
+no se encontró com.syu.ms	com.syu.ms tidak ditemui
+com.syu.ms no respondió	com.syu.ms tidak bertindak balas
+com.syu.ms se reinició	com.syu.ms dimulakan semula
+Tema según las luces, batería y temperatura exterior	Tema ikut lampu, bateri dan suhu luar
+Pantallas FYT (com.syu.ms)	Skrin FYT (com.syu.ms)
+luces detectadas	lampu dikesan
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Auto: ikut jadual. Sistem: ikut lampu kereta (skrin FYT)
+Espera para cambiar de tema	Tunda pertukaran tema
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Elak perubahan mendadak, cth. ketika mematikan kereta pada waktu malam
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	Untuk mengikutinya, pilih Penampilan → Tema → Mod → Sistem
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Pilih data kereta yang dipaparkan di atas, di sebelah Wi-Fi
+Tensión de la batería	Voltan bateri
+Medida por la pantalla; no necesita la caja CAN	Diukur oleh skrin; tidak perlu kotak CAN
+Temperatura exterior	Suhu luar
+Del sensor del carro; necesita la caja CAN	Daripada sensor kereta; perlu kotak CAN
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	skrin FYT dikesan: pilihnya dalam Kenderaan anda → Unit utama
+esta pantalla no informa las luces	skrin ini tidak melaporkan lampu
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	Pengimbas OBD-II
+Enciende el monitor del motor en «Escáner OBD-II»	Hidupkan monitor enjin dalam «Pengimbas OBD-II»
+Conectando…	Menyambung…
+Monitor del motor	Monitor enjin
+Está apagado: enciéndelo para conectar el escáner	Ia dimatikan: hidupkan untuk menyambung pengimbas
+Estado	Status
+Abrir el panel del vehículo	Buka panel kenderaan
+Medidores, alertas y códigos encima del tema que tengas	Meter, amaran dan kod di atas tema anda
+Diagnóstico	Diagnostik
+Qué vigila StradaOS y cuándo avisa por voz	Apa yang StradaOS pantau dan bila ia beri amaran suara
+Todo normal	Semua normal
+Qué significan y qué hacer; borrarlos con el motor apagado	Maksudnya dan apa perlu dibuat; padam dengan enjin dimatikan
+Cada dato que entrega tu auto, con gráficos	Setiap data yang diberi kereta anda, dengan graf
+Más	Lagi
+Opcional: explica los códigos para tu auto en particular	Pilihan: terangkan kod untuk kereta anda
+Motor, protocolo, panel y escaneo completo	Enjin, protokol, panel dan imbasan penuh
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Bluetooth berpasangan, Wi-Fi (IP dan port) atau kereta simulasi untuk mencuba
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Pasangkan pengimbas tanpa keluar dari StradaOS (PIN 1234 atau 0000)
+Reconectar	Sambung semula
+Conectar al iniciar StradaOS	Sambung apabila StradaOS bermula
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	Amaran berfungsi walaupun dalam aplikasi lain (dengan pemberitahuan tetap)
+Cómo conectar el escáner	Cara menyambung pengimbas
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Pasang pengimbas ELM327 pada soket OBD (di bawah stereng) dan hidupkan suis.\n2. Bluetooth: pasangkan dengan PIN 1234 atau 0000. Wi-Fi: sambungkan unit utama ke rangkaian pengimbas dan tulis IP dan port (hampir selalu 192.168.0.10:35000).\n3. Pilih di atas dalam «Pengimbas».
+Lo que respondió el escáner (para reportar un problema)	Apa yang dijawab oleh pengimbas (untuk melaporkan masalah)
+Todo normal por ahora	Semua normal buat masa ini
+Alerta	Amaran
+Aviso	Notis
+Avisos	Notis
+Habla aunque estés en Waze o con música	Bercakap walaupun dalam Waze atau dengan muzik
+Abrir el panel con una alerta grave	Buka panel apabila ada amaran serius
+Por ejemplo, el motor muy caliente o la batería que no carga	Contohnya, enjin sangat panas atau bateri tidak mengecas
+Más de 4 °C por minuto con el motor caliente	Lebih 4 °C seminit dengan enjin panas
+Cuándo avisa cada dato	Bila setiap data memberi amaran
+Códigos guardados en el auto	Kod yang disimpan dalam kereta
+El auto no tiene códigos guardados	Kereta tiada kod yang disimpan
+Se revisan al conectar y cada 30 segundos	Diperiksa semasa menyambung dan setiap 30 saat
+Luz del motor encendida	Lampu enjin menyala
+El computador del motor confirmó una falla	Komputer enjin mengesahkan kerosakan
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Dengan enjin dimatikan dan suis dihidupkan. Catat kod dahulu: tidak boleh dibatalkan
+Conecta el escáner para ver los datos	Sambungkan pengimbas untuk melihat data
+Gráficos	Graf
+Hasta 3 datos a la vez, de 1 a 30 minutos	Sehingga 3 data serentak, dari 1 hingga 30 minit
+La tuya: cada consulta la cobra tu proveedor	Milik anda: setiap pertanyaan dicaj oleh pembekal anda
+Privacidad	Privasi
+Qué se envía	Apa yang dihantar
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Hanya kod, kenderaan yang anda tulis dan data enjin pada masa itu; tidak pernah lokasi anda. Jawapan disimpan dalam unit utama
+Tu vehículo (para la IA)	Kenderaan anda (untuk AI)
+Marca, modelo, año, motor y caja	Jenama, model, tahun, enjin dan transmisi
+Identifica tu auto de forma única. Apagado por defecto	Mengenal pasti kereta anda secara unik. Dimatikan secara lalai
+Probar	Cuba
+Pregunta por un código de ejemplo	Bertanya tentang kod contoh
+Motor	Enjin
+Para calcular el consumo en motores sin sensor MAF	Untuk mengira penggunaan bahan api bagi enjin tanpa sensor MAF
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Hampir selalu automatik; paksa satu jika pengimbas tidak mengesannya
+Panel del vehículo	Panel kenderaan
+Lado del panel	Sisi panel
+Pestaña en el borde	Tab di tepi
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Ketik atau leret tab untuk membuka panel. Tanpanya, buka dengan butang bar
+Informe de cada dato estándar y los propios de la marca. Solo lee	Laporan setiap data standard dan data jenama. Baca sahaja
+Ver el último informe	Lihat laporan terakhir
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Dengan pengimbas ELM327 melalui Wi-Fi atau Bluetooth: suhu, bateri, amaran suara dan kod kerosakan
+También con la pestaña del borde o con un botón de la barra	Juga dengan tab di tepi atau butang bar
+Vehículo (OBD-II)	Kenderaan (OBD-II)
+Sin elegir	Belum dipilih
+Apagada	Mati
+Alerta sobre	Amaran melebihi
+Alerta bajo	Amaran di bawah
+Alerta sobre ±	Amaran melebihi ±
+No	Tidak
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Supaya AI menerangkan kod, masukkan kunci API anda (Claude, Groq, Gemini atau lain) dalam Tetapan → Kenderaan anda → Pengimbas OBD-II → Kecerdasan buatan. Penerangan disimpan dalam peranti dan kemudian berfungsi tanpa internet.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Lampu enjin padam dan data yang digunakan bengkel untuk diagnosis dipadam; monitor emisi juga ditetapkan semula. Tidak boleh dibatalkan dan, jika kerosakan berterusan, kod akan muncul semula. Catat kod dahulu.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Cth.: Kia Picanto 2019 1.2 petrol manual
+Sin poner	Belum ditetapkan
+Escaneando… el avance se ve en el estado del escáner	Mengimbas… kemajuan dipaparkan dalam status pengimbas
+Todavía no hay un informe	Belum ada laporan
+Sin monitor activo	Tiada monitor aktif
+Sin códigos guardados	Tiada kod disimpan
+Se revisan al conectar	Diperiksa semasa menyambung
+Ver todo	Lihat semua
+1 activa	1 aktif
+{} activas	{} aktif
+Vehículo	Kenderaan
+Monitor del vehículo	Monitor kenderaan
+Batería	Bateri
+Carga del motor	Beban enjin
+Acelerador	Pendikit
+Aire de admisión	Udara masuk
+Combustible	Bahan api
+Mezcla corta	Pembetulan campuran pendek
+Mezcla larga	Pembetulan campuran panjang
+Flujo de aire	Aliran udara
+Presión del múltiple	Tekanan manifold
+Consumo del motor	Penggunaan enjin
+Consumo por hora	Penggunaan sejam
+Aceite del motor	Minyak enjin
+Datos del motor	Data enjin
+Cilindrada del motor	Isipadu enjin
+Cilindrada del motor (litros)	Isipadu enjin (liter)
+Protocolo	Protokol
+CAN 11 bits · 500 kbps	CAN 11 bit · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 bit · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 bit · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 bit · 250 kbps
+Escribe un número entre 0,5 y 8	Tulis nombor antara 0.5 dan 8
+Conectando con el escáner…	Menyambung ke pengimbas…
+Conectado	Disambung
+Esperando al auto (¿contacto apagado?)	Menunggu kereta (suis dimatikan?)
+Escáner conectado. Vigilando el motor.	Pengimbas disambung. Memantau enjin.
+Se perdió la conexión con el escáner.	Sambungan ke pengimbas terputus.
+Códigos borrados.	Kod dipadam.
+El auto no aceptó borrar los códigos.	Kereta tidak menerima pemadaman kod.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	Pengimbas tidak dapat berkomunikasi dengan kereta. Adakah suis dihidupkan?
+El escáner no responde	Pengimbas tidak bertindak balas
+El escáner cerró la conexión	Pengimbas menutup sambungan
+El Bluetooth está apagado	Bluetooth dimatikan
+Este equipo no tiene Bluetooth	Peranti ini tiada Bluetooth
+No se pudo conectar	Tidak dapat menyambung
+Motor sobrecalentado: {}	Enjin terlalu panas: {}
+Refrigerante alto: {}	Penyejuk tinggi: {}
+El refrigerante sube rápido: {} °C	Penyejuk naik dengan cepat: {} °C
+Voltaje alto: {}	Voltan tinggi: {}
+Voltaje bajo: {}	Voltan rendah: {}
+RPM muy altas: {}	RPM sangat tinggi: {}
+Motor muy exigido: {}	Enjin bekerja sangat kuat: {}
+Aire de admisión muy caliente: {}	Udara masuk sangat panas: {}
+Poco combustible: {}	Bahan api rendah: {}
+Aceite del motor muy caliente: {}	Minyak enjin sangat panas: {}
+Código de falla {}	Kod kerosakan {}
+Código pendiente {}	Kod tertangguh {}
+revisa el detalle en la pantalla	semak butiran pada skrin
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Berhenti di tempat selamat dan matikan enjin. Jangan buka penutup radiator semasa panas. Biarkan sejuk, kemudian periksa paras penyejuk, kipas radiator dan tali sawat.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Kurangkan beban: guna gear lebih rendah, matikan penghawa dingin dan, jika terus naik, pasang pemanas maksimum dan cari tempat berhenti.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Kurangkan beban: guna gear lebih rendah, matikan penghawa dingin dan pastikan kipas radiator hidup.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Alternator mengecas berlebihan dan boleh merosakkan bateri. Periksa segera.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Alternator tidak mengecas dengan baik: matikan yang tidak perlu (penghawa dingin, lampu tambahan) dan pergi ke bengkel sebelum bateri habis. Periksa tali sawat.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Perlahankan atau guna gear lebih tinggi. Semasa menurun, guna brek enjin tanpa masuk zon merah.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Enjin berada pada beban penuh untuk seketika. Di cerun panjang guna gear lebih rendah dan rehatkan enjin dan transmisi.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Udara yang masuk ke enjin sangat panas, jadi kuasa berkurang. Jika berhenti, alihkan supaya udara boleh mengalir.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Isi minyak di stesen seterusnya. Di kawasan bukit mungkin tiada lagi stesen.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Enjin menerima kurang bahan api daripada yang perlu: mungkin kebocoran vakum, penapis bahan api atau sensor MAF. Kuasa boleh berkurang semasa mendaki.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Enjin menerima lebih bahan api daripada yang perlu: periksa penapis udara, sensor MAF atau penyuntik yang bocor.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Kurangkan beban dan periksa paras minyak apabila dapat berhenti.
+código	kod
+códigos	kod
+Carrocería (airbag, cinturones, luces, cierre…)	Badan (beg udara, tali pinggang, lampu, kunci…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Casis (brek ABS, stereng, suspensi, 4x4)
+Comunicación entre computadores del auto	Komunikasi antara komputer kereta
+Motor: mezcla de aire y combustible	Enjin: campuran udara dan bahan api
+Motor: encendido y fallas de encendido	Enjin: pencucuhan dan salah cucuh
+Control de emisiones	Kawalan emisi
+Velocidad, ralentí y entradas auxiliares	Kelajuan, melahu dan input tambahan
+Computador del motor y sus salidas	Komputer enjin dan outputnya
+Caja de cambios	Transmisi
+Motor o caja (sistema híbrido u otro)	Enjin atau transmisi (hibrid atau lain)
+código propio de la marca	kod khusus pengeluar
+La API key no es válida	Kunci API tidak sah
+La IA está ocupada o sin saldo. Intenta más tarde.	AI sibuk atau tiada kredit. Cuba lagi nanti.
+La IA no quiso responder	AI enggan menjawab
+La IA respondió vacío	AI memberi jawapan kosong
+Luz del motor	Lampu enjin
+Conectar	Sambung
+Auto simulado	Kereta simulasi
+Apagado	Mati
+En vivo	Langsung
+Alertas	Amaran
+Códigos de falla	Kod kerosakan
+Pendiente	Tertangguh
+Grave	Serius
+Leve	Ringan
+Revisar	Semak
+Borrar códigos	Padam kod
+Qué hacer	Apa perlu dibuat
+Explicación de la IA	Penerangan AI
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Kod ini tiada dalam jadual luar talian: biasanya kod khusus pengeluar. AI boleh menerangkannya.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Nota: kod beg udara, ABS dan badan biasanya tidak boleh dibaca dengan OBD-II generik; jika muncul di sini, kereta melaporkannya kepada komputer enjin.
+Volver a preguntar a la IA	Tanya AI sekali lagi
+Explicar con IA	Terangkan dengan AI
+Preguntando a la IA…	Bertanya kepada AI…
+No se pudo consultar la IA	Tidak dapat menghubungi AI
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	Matikan enjin dan biarkan suis sahaja dihidupkan untuk memadam kod.
+¿Borrar los códigos de falla?	Padam kod kerosakan?
+Escáner	Pengimbas
+Inteligencia artificial	Kecerdasan buatan
+Sin configurar	Belum disediakan
+Avisos por voz	Amaran suara
+Sí	Ya
+Registro de la conexión	Log sambungan
+Ajustes del vehículo	Tetapan kenderaan
+Tu vehículo: marca, modelo, año, motor y caja	Kenderaan anda: jenama, model, tahun, enjin dan transmisi
+Escáner Wi-Fi (escribir IP y puerto)	Pengimbas Wi-Fi (tulis IP dan port)
+Auto simulado (para probar)	Kereta simulasi (untuk mencuba)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Tiada pengimbas Bluetooth berpasangan: pasangkan dalam tetapan unit utama
+Elige tu escáner	Pilih pengimbas anda
+IP y puerto del escáner Wi-Fi	IP dan port pengimbas Wi-Fi
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	Tulis IP:port, contohnya 192.168.0.10:35000
+Proveedor	Pembekal
+Modelo	Model
+Dirección de la API	Alamat API
+Borrar la API key	Padam kunci API
+Aviso sobre	Notis melebihi
+Aviso bajo	Notis di bawah
+Aviso sobre ±	Notis melebihi ±
+Otra compatible con OpenAI	Lain yang serasi dengan OpenAI
+elegir…	pilih…
+Probar la IA	Cuba AI
+Primero escribe la API key	Tulis kunci API dahulu
+Buscando los modelos del proveedor…	Mencari model pembekal…
+recomendado	disyorkan
+Escribir otro…	Tulis yang lain…
+Preguntando por el código de ejemplo P0711…	Bertanya tentang kod contoh P0711…
+La IA funciona · P0711 de ejemplo	AI berfungsi · contoh P0711
+Volver	Kembali
+Elige el modelo de la IA en los ajustes	Pilih model AI dalam tetapan
+Escribe la dirección de la API en los ajustes	Tulis alamat API dalam tetapan
+Escaneando	Mengimbas
+Escaneo terminado.	Imbasan selesai.
+El escaneo se cortó	Imbasan terganggu
+Escanear todo lo que entrega el auto	Imbas semua yang diberi kereta
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Sambungkan pengimbas dengan suis dihidupkan (lebih baik enjin hidup) dan cuba lagi.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Bertanya kereta setiap data standard dan data jenama untuk enjin dan transmisi. Mengambil masa sehingga 2 minit dan amaran dijeda: lakukan semasa berhenti. Hanya membaca, tidak mengubah apa-apa pada kereta.
+Escanear	Imbas
+Guardado en	Disimpan di
+Lo que entrega tu auto	Apa yang diberi kereta anda
+Consumo	Penggunaan bahan api
+calculado	dikira
+Panel	Papan pemuka
+Todos los datos	Semua data
+Datos en vivo	Data langsung
+Monitores de emisiones	Monitor emisi
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ sedia · ✗ ujian belum selesai (normal selepas memadam kod atau mencabut bateri).
+Catalizador	Pemangkin
+Preguntar a la IA	Tanya AI
+Ajustar esta alerta	Laraskan amaran ini
+Alertas a vigilar	Amaran untuk dipantau
+Subida rápida del refrigerante	Penyejuk naik dengan cepat
+Códigos de falla nuevos (aviso por voz)	Kod kerosakan baharu (amaran suara)
+aviso	notis
+alerta	amaran
+bajo	rendah
+Vigilar	Pantau
+Valores de fábrica	Nilai kilang
+Escribe un número	Tulis nombor
+Datos del motor cuando se registró la falla	Data enjin semasa kerosakan direkodkan
+Buscar escáneres Bluetooth cercanos	Cari pengimbas Bluetooth berdekatan
+Emparejado	Berpasangan
+emparejado	berpasangan
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Tidak dapat dipasangkan. Cuba PIN 1234 atau 0000.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Tanpa kebenaran lokasi Android tidak membenarkan carian peranti Bluetooth
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Tiada peranti ditemui. Adakah pengimbas dipasang dan suis dihidupkan?
+Buscando… (enchufa el escáner y pon el contacto)	Mencari… (pasang pengimbas dan hidupkan suis)
+Emparejando… si pide clave, escribe 1234 o 0000	Memasangkan… jika diminta PIN, tulis 1234 atau 0000
+Emparéjalo en los ajustes de Bluetooth del equipo	Pasangkan dalam tetapan Bluetooth unit utama
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	Pengimbas biasanya bernama OBDII, OBD2, V-LINK atau Vgate.
+Buscar de nuevo	Cari semula
+Gráficos en vivo	Graf langsung
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Leret jari pada graf untuk melihat nilai setiap saat. Ketik data di atas untuk membandingkan sehingga 3.
+mín	min
+máx	maks
+prom	purata
+ahora	sekarang
+hace	lalu
+Esperando datos…	Menunggu data…
+Monitor apagado · toca para conectar	Monitor mati · ketik untuk menyambung
+monitor apagado	monitor mati
+Monitor apagado	Monitor mati
+Listo	Selesai
+límite	had
+ancho	lebar
+APPS	APL
+normal	normal
+Avance del encendido	Pemasaan pencucuhan
+Sonda O2 banco 1	Sensor O2 bank 1
+Sonda O2 banco 1 sensor 2	Sensor O2 bank 1 sensor 2
+Tiempo de marcha	Masa berjalan
+Distancia con la luz del motor	Jarak dengan lampu enjin
+EGR comandada	EGR diperintah
+Arranques desde borrar códigos	Pemanasan sejak kod dipadam
+Distancia desde borrar códigos	Jarak sejak kod dipadam
+Presión barométrica	Tekanan barometrik
+Catalizador banco 1	Pemangkin bank 1
+Catalizador banco 1 sensor 2	Pemangkin bank 1 sensor 2
+Carga absoluta	Beban mutlak
+Mezcla comandada	Nisbah kesetaraan diperintah
+Acelerador relativo	Pendikit relatif
+Acelerador B	Pendikit B
+Pedal D	Pedal D
+Pedal E	Pedal E
+Acelerador comandado	Pendikit diperintah
+Tiempo con la luz del motor	Masa dengan lampu enjin
+Tiempo desde borrar códigos	Masa sejak kod dipadam
+Mezcla O2 banco 1	Pembetulan O2 bank 1
+Mezcla O2 banco 1 sensor 2	Pembetulan O2 bank 1 sensor 2
+API key	Kunci API
+Enviar el VIN a la IA	Hantar VIN kepada AI
+RPM	RPM
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	Campuran cair ({}): {}
+Mezcla rica ({}): {}	Campuran pekat ({}): {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	Aci sesondol masukan lebih awal daripada dijangka (pengubah CVVT).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Periksa paras dan keadaan minyak: pengubah bekerja dengan tekanan minyak. Jika minyak elok, periksa injap solenoid OCV.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	Aci sesondol masukan lebih lewat daripada dijangka (pengubah CVVT).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Periksa paras dan keadaan minyak. Jika berterusan, periksa injap OCV dan rantai pemasaan.
+Árbol de levas de escape adelantado más de lo esperado.	Aci sesondol ekzos lebih awal daripada dijangka.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Periksa paras dan keadaan minyak. Jika berterusan, periksa injap OCV ekzos.
+La posición del cigüeñal y del árbol de levas no coinciden.	Kedudukan aci engkol dan aci sesondol tidak sepadan.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	Rantai pemasaan mungkin regang atau terlompat gigi. Jangan paksa enjin dan bawa ke bengkel segera.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	Sensor aliran udara (MAF) menunjukkan bacaan luar jangkaan.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Periksa penapis udara dan pastikan tiada hos tertanggal selepas sensor. Bersihkan MAF dengan pencuci khas.
+Señal baja del sensor de flujo de aire (MAF).	Isyarat sensor aliran udara (MAF) rendah.
+Revisa el conector y el cableado del MAF.	Periksa penyambung dan pendawaian MAF.
+Señal alta del sensor de flujo de aire (MAF).	Isyarat sensor aliran udara (MAF) tinggi.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	Sensor tekanan manifold (MAP) menunjukkan bacaan luar jangkaan.
+Revisa mangueras de vacío y el conector del sensor MAP.	Periksa hos vakum dan penyambung sensor MAP.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	Sensor suhu udara masukan menunjukkan bacaan luar jangkaan.
+Revisa el conector del sensor. No suele dejarte botado.	Periksa penyambung sensor. Jarang menyebabkan kereta tersadai.
+Señal baja del sensor de temperatura del aire de admisión.	Isyarat sensor suhu udara masukan rendah.
+Revisa el conector y el cableado del sensor.	Periksa penyambung dan pendawaian sensor.
+Señal alta del sensor de temperatura del aire de admisión.	Isyarat sensor suhu udara masukan tinggi.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	Sensor suhu penyejuk menunjukkan bacaan luar jangkaan.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Jangan percaya penunjuk suhu sehingga diperiksa. Pastikan kipas radiator berpusing.
+Señal baja del sensor de temperatura del refrigerante.	Isyarat sensor suhu penyejuk rendah.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Tanpa bacaan ini enjin boleh terlampau panas tanpa amaran. Periksa paras penyejuk dan penyambung sensor.
+Señal alta del sensor de temperatura del refrigerante.	Isyarat sensor suhu penyejuk tinggi.
+El sensor de posición del acelerador marca fuera de lo esperado.	Sensor kedudukan pendikit menunjukkan bacaan luar jangkaan.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	Enjin mungkin masuk mod kecemasan (kuasa rendah). Periksa badan pendikit dan penyambungnya.
+Señal baja del sensor de posición del acelerador.	Isyarat sensor kedudukan pendikit rendah.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Mungkin masuk mod kecemasan. Periksa penyambung badan pendikit.
+Señal alta del sensor de posición del acelerador.	Isyarat sensor kedudukan pendikit tinggi.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	Enjin terlalu lama mencapai suhu untuk kawalan campuran.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	Biasanya termostat terbuka atau sensor suhu. Periksa di bengkel.
+El refrigerante no llega a la temperatura del termostato.	Penyejuk tidak mencapai suhu termostat.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Hampir selalu termostat tersekat terbuka. Lebih banyak minyak digunakan dan kabin kurang panas; tukar apabila boleh.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Kerosakan litar sensor oksigen hadapan (bank 1).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Periksa penyambung sensor. Penggunaan minyak akan bertambah sedikit.
+El sensor de oxígeno delantero responde lento.	Sensor oksigen hadapan bertindak balas perlahan.
+El sensor está viejo. Cámbialo cuando puedas.	Sensor sudah lama. Tukar apabila boleh.
+Falla en el calentador del sensor de oxígeno delantero.	Kerosakan pemanas sensor oksigen hadapan.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Periksa fius dan penyambung sensor. Boleh teruskan perjalanan.
+Falla en el calentador del sensor de oxígeno trasero.	Kerosakan pemanas sensor oksigen belakang.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Campuran cair: lebih banyak udara masuk atau kurang bahan api sampai daripada sepatutnya.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Cari kebocoran vakum (hos, gasket masukan), periksa MAF, tekanan bahan api dan penapis. Kuasa boleh berkurang semasa mendaki jauh.
+Mezcla rica: llega más combustible del que debería.	Campuran pekat: lebih banyak bahan api sampai daripada sepatutnya.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Periksa penapis udara, MAF, penyuntik yang menitis dan pengatur tekanan.
+Temperatura del motor excesiva.	Suhu enjin terlalu tinggi.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	Berhenti di tempat selamat dan matikan enjin. Jangan buka penutup radiator semasa panas. Periksa penyejuk, kipas dan tali sawat.
+Falla en el circuito del relé de la bomba de combustible.	Kerosakan litar geganti pam bahan api.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	Enjin boleh mati tanpa amaran. Periksa geganti dan fius pam.
+Falla en el inyector del cilindro {}.	Kerosakan penyuntik silinder {}.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	Silinder {} mungkin tidak menyala. Periksa penyambung penyuntik.
+Fallas de encendido en varios cilindros.	Salah nyala pada beberapa silinder.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Jika lampu enjin berkelip, perlahankan dan jangan paksa enjin: penukar bermangkin boleh rosak. Periksa palam pencucuh, gegelung, bahan api dan kebocoran vakum.
+Falla de encendido en el cilindro {}.	Salah nyala pada silinder {}.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Jika lampu berkelip, jangan paksa enjin. Tukar gegelung silinder {} dengan yang lain untuk melihat sama ada kerosakan berpindah; periksa palam pencucuh.
+Falla en el circuito del sensor de detonación.	Kerosakan litar sensor ketukan.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	Enjin melindungi diri dengan melewatkan pencucuhan: kuasanya berkurang. Gunakan bahan api yang disyorkan dan periksa penyambung sensor.
+Falla en el sensor de posición del cigüeñal.	Kerosakan sensor kedudukan aci engkol.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	Enjin boleh mati atau tidak hidup semula. Elakkan tempat terpencil dan periksa sensor serta penyambungnya.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	Sensor kedudukan aci engkol menunjukkan bacaan luar jangkaan.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	Enjin boleh mati atau tidak hidup semula. Periksa sensor dan penyambungnya.
+Falla en el sensor de posición del árbol de levas.	Kerosakan sensor kedudukan aci sesondol.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Mungkin sukar dihidupkan atau mati. Periksa sensor dan penyambungnya.
+El sensor del árbol de levas marca fuera de lo esperado.	Sensor aci sesondol menunjukkan bacaan luar jangkaan.
+Revisa el sensor, su conector y la distribución.	Periksa sensor, penyambungnya dan pemasaan.
+Falla en el circuito de la bobina del cilindro {}.	Kerosakan litar gegelung silinder {}.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	Silinder {} mungkin tidak menyala. Periksa gegelung dan penyambungnya.
+El catalizador (banco 1) ya no limpia los gases como debería.	Penukar bermangkin (bank 1) tidak lagi membersihkan gas seperti sepatutnya.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Boleh terus memandu. Sebelum menukarnya, pastikan bukan salah nyala, kebocoran ekzos atau sensor oksigen.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Aliran salah dalam sistem wap bahan api (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	Tidak menjejaskan pemanduan. Periksa injap pembersihan.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Kebocoran kecil dalam sistem wap bahan api (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Pastikan penutup tangki ditutup dengan betul. Tidak menjejaskan pemanduan.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Kebocoran besar dalam sistem wap bahan api (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Pastikan penutup tangki dipasang dan ditutup dengan betul.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Kebocoran sangat kecil dalam sistem wap bahan api (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	Periksa penutup tangki. Tidak menjejaskan pemanduan.
+Falla en el sensor de velocidad del vehículo.	Kerosakan sensor kelajuan kenderaan.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	Transmisi automatik mungkin bertukar gear dengan teruk dan meter kelajuan gagal. Periksa sensor dan penyambungnya.
+Falla en el control de ralentí.	Kerosakan kawalan melahu.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	Enjin mungkin melahu tinggi atau mati semasa melahu. Bersihkan badan pendikit.
+Ralentí más bajo de lo esperado.	Melahu lebih rendah daripada dijangka.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Bersihkan badan pendikit dan cari kebocoran vakum.
+Ralentí más alto de lo esperado.	Melahu lebih tinggi daripada dijangka.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	Biasanya kebocoran vakum atau badan pendikit yang kotor.
+Voltaje del sistema bajo.	Voltan sistem rendah.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	Alternator mungkin tidak mengecas. Periksa tali sawat, terminal bateri dan alternator sebelum perjalanan jauh.
+Voltaje del sistema alto.	Voltan sistem tinggi.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	Pengatur alternator mungkin rosak dan boleh merosakkan bateri. Periksa segera.
+Falla de comunicación interna del computador del motor.	Kerosakan komunikasi dalaman komputer enjin.
+Revisa masas (tierras) y conectores del computador.	Periksa sambungan bumi dan penyambung komputer.
+Falla de memoria del computador del motor.	Kerosakan memori komputer enjin.
+Llévalo al taller.	Bawa ke bengkel.
+La caja automática registró una falla (pide leer el computador de la caja).	Transmisi automatik merekod kerosakan (baca komputer transmisi).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	Ada kod lain disimpan dalam komputer transmisi. Jika transmisi kekal pada satu gear (mod kecemasan), pandu perlahan ke bengkel.
+Falla en el sensor de posición de la palanca de cambios.	Kerosakan sensor kedudukan tuil gear.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	Mungkin tidak hidup dalam P atau N atau menunjukkan gear yang salah. Periksa suis julat.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Kerosakan litar sensor suhu minyak transmisi automatik.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	Transmisi mungkin bertukar gear secara kasar. Periksa paras dan warna minyak transmisi serta penyambung sensor. Elakkan menunda atau mendaki cerun panjang dengan memaksa transmisi.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	Sensor suhu minyak transmisi automatik menunjukkan bacaan luar jangkaan.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	Transmisi mungkin bertukar gear secara kasar atau masuk mod kecemasan. Periksa paras dan warna minyak transmisi (gelap atau berbau hangus ialah tanda buruk) dan penyambung sensor. Semasa mendaki jauh gunakan gear rendah dan biarkan transmisi berehat.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Isyarat sensor suhu minyak transmisi automatik rendah.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Periksa penyambung dan pendawaian sensor. Transmisi mungkin bertukar gear secara kasar.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Isyarat sensor suhu minyak transmisi automatik tinggi.
+Falla en el sensor de velocidad de entrada de la caja.	Kerosakan sensor kelajuan masukan transmisi.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	Transmisi mungkin bertukar gear secara kasar atau masuk mod kecemasan. Periksa sensor dan penyambungnya.
+Falla en el sensor de velocidad de salida de la caja.	Kerosakan sensor kelajuan keluaran transmisi.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	Transmisi mungkin bertukar gear secara kasar dan meter kelajuan gagal. Periksa sensor dan penyambungnya.
+La relación de cambios no es la correcta (la caja patina).	Nisbah gear tidak betul (transmisi tergelincir).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Periksa paras minyak transmisi dengan segera. Pandu perlahan: terus memaksanya boleh merosakkannya.
+Relación incorrecta en 1ª: la caja patina en primera.	Nisbah salah pada gear 1: transmisi tergelincir pada gear pertama.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Periksa paras minyak transmisi. Pandu perlahan ke bengkel.
+Relación incorrecta en 2ª: la caja patina en segunda.	Nisbah salah pada gear 2: transmisi tergelincir pada gear kedua.
+Relación incorrecta en 3ª: la caja patina en tercera.	Nisbah salah pada gear 3: transmisi tergelincir pada gear ketiga.
+Relación incorrecta en 4ª: la caja patina en cuarta.	Nisbah salah pada gear 4: transmisi tergelincir pada gear keempat.
+Falla en el circuito del embrague del convertidor de torque.	Kerosakan litar klac penukar tork.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Penggunaan bahan api bertambah dan transmisi lebih panas. Periksa minyak transmisi.
+El embrague del convertidor de torque no acopla o patina.	Klac penukar tork tidak mengunci atau tergelincir.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	Transmisi lebih panas: elakkan pendakian panjang yang berat dan periksa minyak transmisi.
+Falla eléctrica en el embrague del convertidor de torque.	Kerosakan elektrik klac penukar tork.
+Revisa el conector de la caja. Gastará más combustible.	Periksa penyambung transmisi. Penggunaan bahan api bertambah.
+Falla en el solenoide de cambio {}.	Kerosakan solenoid tukar gear {}.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	Transmisi mungkin kekal pada satu gear. Pandu perlahan ke bengkel.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	Sensor oksigen belakang mengesan campuran cair selepas penukar bermangkin.
+Revisa fugas de escape antes del sensor.	Cari kebocoran ekzos sebelum sensor.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	Sensor oksigen belakang mengesan campuran pekat selepas penukar bermangkin.
+Revisa sensores de oxígeno y el catalizador.	Periksa sensor oksigen dan penukar bermangkin.
+Mezcla pobre en ralentí.	Campuran cair semasa melahu.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	Biasanya kebocoran vakum. Periksa hos dan injap PCV.
+Mezcla rica en ralentí.	Campuran pekat semasa melahu.
+Revisa inyectores y la válvula de purga del EVAP.	Periksa penyuntik dan injap pembersihan EVAP.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	Salah nyala
+Sistema de combustible	Sistem bahan api
+Componentes	Komponen
+Catalizador calefaccionado	Pemangkin berpemanas
+Vapores de combustible (EVAP)	Wap bahan api (EVAP)
+Aire secundario	Udara sekunder
+Sensores de oxígeno	Sensor oksigen
+Calefactor de sensores de oxígeno	Pemanas sensor oksigen
+Recirculación de gases (EGR)	Edaran semula gas ekzos (EGR)
+Escaneando: {}	Mengimbas: {}
+Datos estándar (modo 01)…	Data standard (mod 01)…
+Información del vehículo (modo 09)…	Maklumat kenderaan (mod 09)…
+Modo 01 · PID {}	Mod 01 · PID {}
+Sin conexión	Tiada sambungan
+Interrumpido	Terganggu
+Dirección no válida: {}	Alamat tidak sah: {}
+Apps	Apl
+Guía del escáner	Panduan pengimbas
+Guía	Panduan
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Apa yang perlu dibeli, cara menyambung dan maksud setiap perkara · tanpa internet
+Desbloquear	Buka kunci
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Dibuka dengan derma. Semua fungsi StradaOS kekal percuma.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Dibuka pada skrin ini. Terima kasih atas derma anda!
+Prueba: volver a aplicar sin código	Ujian: guna semula tanpa kod
+Prueba: desbloquear como en la versión normal	Ujian: buka kunci seperti versi biasa
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Derma 5 USD di Ko-fi: imbas kod dengan telefon anda atau pergi ke {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Dalam mesej derma, tulis ID skrin ini:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Kami hantar kod STRD-XXXX-XXXX, biasanya pada hari yang sama. Masukkannya dalam “Saya ada kod”.
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	Tema kekal pada skrin ini. Jika anda tukar radio atau set semula, hubungi kami dengan ID baharu dan kami hantar kod lain tanpa bayaran.
+Desbloquear {}	Buka kunci {}
+Tengo un código	Saya ada kod
+Archivo por USB	Fail melalui USB
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	ID skrin ini: {}. Anda perlukan internet kali ini sahaja.
+Escribe tu código	Masukkan kod anda
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	Kod mempunyai 8 huruf atau nombor selepas STRD, contohnya STRD-7KQ2-M9XA.
+Comprobando el código…	Menyemak kod…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	Tiada internet. Sambung sebentar (contohnya guna telefon sebagai hotspot) dan cuba lagi, atau minta fail lesen dan salin melalui USB.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	Kami tidak jumpa kod itu untuk skrin ini. Semak sama ada ditaip betul dan ID yang anda hantar ialah {}.
+No se pudo desbloquear	Tidak dapat membuka kunci
+Intentar de nuevo	Cuba lagi
+Buscando la licencia en la pantalla y en las USB…	Mencari lesen pada skrin dan pemacu USB…
+No encontramos la licencia	Lesen tidak dijumpai
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Salin fail yang kami hantar (stradaos-licencia.txt) ke akar pemacu USB, sambungkannya dan cuba lagi. Ia mesti untuk ID {}.
+¡Listo!	Siap!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	{} kini dibuka pada skrin ini. Terima kasih kerana menyokong StradaOS.
+Aplicar ahora	Guna sekarang
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Derma di Ko-fi 5 USD untuk satu tema atau 8 USD untuk dua: imbas kod dengan telefon anda atau pergi ke {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Dalam mesej derma, tulis ID skrin ini dan tema yang anda mahu:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua fungsi StradaOS kekal percuma.
+Usar la velocidad del escáner	Guna kelajuan pengimbas
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Dengan pengimbas disambung, skrin utama menunjukkan kelajuan kereta dan bukan kelajuan GPS: lebih tepat, tanpa lengah
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. Pasang pengimbas ELM327 pada soket OBD (di bawah stereng) dan hidupkan suis.\n2. Bluetooth: pasangkan dengan PIN 1234 atau 0000. Wi-Fi: sambungkan unit utama ke rangkaian pengimbas dan tulis IP dan port (hampir selalu 192.168.0.10:35000). Kabel USB: sambungkan ke skrin dan terima kebenaran yang diminta Android.\n3. Pilih di atas dalam «Pengimbas».
+Escáner por cable USB	Pengimbas kabel USB
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	Kabel ELM327 USB (cip CH340, FTDI, PL2303 atau CP2102)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Bluetooth berpasangan, Wi-Fi (IP dan port), kabel USB atau kereta simulasi untuk mencuba
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Saya tidak nampak sebarang pengimbas USB disambung. Sambungkan kabel ELM327 USB ke skrin (dengan penyesuai OTG jika perlu), pasangkan pada penyambung OBD dengan suis kunci dihidupkan dan cuba lagi. Kabel dengan cip CH340, FTDI, PL2303 atau CP2102 boleh digunakan.
+No veo el cable USB del escáner: revisa que esté conectado	Saya tidak nampak kabel USB pengimbas: pastikan ia disambung
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	Kebenaran untuk menggunakan kabel USB belum diberi: terima pada skrin
+El cable USB no responde como un escáner ELM327	Kabel USB tidak membalas seperti pengimbas ELM327
+Este cable USB no parece un escáner	Kabel USB ini tidak kelihatan seperti pengimbas
+Android no dejó abrir el cable USB	Android tidak membenarkan kabel USB dibuka
+Este equipo no tiene USB para accesorios	Peranti ini tiada USB untuk aksesori
+No se pudo preparar el cable USB	Tidak dapat menyediakan kabel USB
+El cable USB no tiene canal de datos	Kabel USB tiada saluran data
+Otra app está usando el cable USB	Aplikasi lain sedang menggunakan kabel USB
+El cable USB no aceptó la velocidad	Kabel USB tidak menerima kelajuan itu
+Se desconectó el cable USB	Kabel USB telah terputus
+Panel de datos	Panel data
+Datos del panel	Data panel
+Máximo 6 datos	Maksimum 6 data
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	Sehingga 6 data pengimbas, contohnya RPM, kelajuan, penyejuk dan penggunaan bahan api
+Conecta tu escáner OBD-II	Sambungkan pengimbas OBD-II anda
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. Pasang pengimbas ELM327 pada soket OBD (di bawah stereng) dan hidupkan suis kunci.\n2. Jika Bluetooth, pasangkannya dahulu dalam tetapan Bluetooth peranti (PIN 1234 atau 0000).\n3. Ketik ⚙ untuk memilihnya, kemudian Sambung.\n\nStradaOS memantau suhu, voltan, campuran bahan api dan kod kerosakan, dan memberi amaran suara walaupun anda dalam aplikasi lain.
+Elegir escáner	Pilih pengimbas
+Probar con un auto simulado	Cuba dengan kereta simulasi
+Todo normal por ahora.	Semua normal setakat ini.
+Sin monitor activo.	Tiada monitor aktif.
+El auto no tiene códigos guardados.	Kereta tiada kod yang disimpan.
+Se revisan al conectar y cada 30 segundos.	Disemak semasa menyambung dan setiap 30 saat.
+Toca para ver qué hacer	Ketik untuk lihat apa perlu dibuat
+Hace {} min	{} min lalu
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Untuk AI menerangkan kod, masukkan kunci API anda (Claude, Groq, Gemini atau lain) di ⚙ → Kecerdasan buatan. Penerangan disimpan dalam peranti dan selepas itu berfungsi tanpa internet.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Lampu enjin padam dan data yang digunakan bengkel untuk diagnosis dipadam. Jika kerosakan berterusan, kod akan muncul semula. Catat kod-kod itu dahulu.
+Mi vehículo (para la IA)	Kenderaan saya (untuk AI)
+Encender el monitor al iniciar StradaOS	Hidupkan monitor apabila StradaOS bermula
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Cth.: Kia Sorento 2010 2.4 petrol 4x4 automatik
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	AI hanya menerima kod, kenderaan yang anda tulis dan data enjin; tidak sekali-kali lokasi anda. Setiap pertanyaan dicaj oleh pembekal anda melalui kunci API anda.
+alerta sobre	amaran atas
+alerta bajo	amaran bawah
+alerta sobre ±	amaran atas ±
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Semasa enjin hidup ia patut antara 13,5 dan 14,8 V. Semasa enjin mati, 12,4 hingga 12,8 V adalah normal.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Normal semasa berjalan: 85 hingga 98 °C. Juga memberi amaran jika naik lebih 4 °C seminit melebihi 95 °C.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Berapa banyak komputer membetulkan campuran. Positif = kurang bahan api (kebocoran udara); negatif = terlebih.
+Solo informativo: este dato no genera alertas.	Maklumat sahaja: data ini tidak mencetuskan amaran.
+VEHÍCULO	KENDERAAN
+Qué muestra cada tarjeta	Apa yang ditunjukkan setiap kad
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	Muzik, monitor kenderaan (suhu, voltan, RPM dan amaran) atau graf langsung
+Gráfico en vivo	Graf langsung
+Gráfico del reproductor	Graf kad pemain
+Dato del escáner que se grafica (últimos 5 minutos)	Data pengimbas untuk graf (5 minit terakhir)
+Tarjeta del centro	Kad tengah
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	Peta, monitor kenderaan atau graf langsung. Tanpa peta, Android Auto dan CarPlay dibuka dari bar butang
+Gráfico del centro	Graf kad tengah
+Velocidad (GPS)	Kelajuan (GPS)
+Recuadro de la velocidad	Kotak kelajuan
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	Kelajuan GPS atau, dalam saiz besar, data pengimbas lain (contohnya suhu penyejuk)
+Esta tarjeta	Kad ini
+Cambiar esta tarjeta…	Tukar kad ini…
+¿Qué dato graficar?	Data apa untuk graf?
+Cambiar qué muestra…	Tukar apa yang ditunjukkan…
+◀  Mover a la izquierda	◀  Alih ke kiri
+Mover a la derecha  ▶	Alih ke kanan  ▶
+Ancho de la tarjeta…	Lebar kad…
+Ancho de la tarjeta	Lebar kad
+Volver al orden y tamaño de siempre	Kembali ke susunan dan saiz asal
+Ya está a la izquierda	Sudah di sebelah kiri
+Ya está a la derecha	Sudah di sebelah kanan
+Ancha	Lebar
+Muy ancha	Sangat lebar
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Laraskan dengan jari (alih dan ubah saiz)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	Seret pemegang di antara dua kad untuk mengubah lebar · seret kad untuk mengalihkannya
+se ajusta solo	laras sendiri
+VIAJE	PERJALANAN
+ALTITUD	ALTITUD
+pendiente —	kecerunan —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Tekan lama untuk set semula perjalanan atau menukar widget
+Quitar este acceso	Buang pintasan ini
+Acceso directo {}	Pintasan {}
+Altitud, pendiente y rumbo	Altitud, kecerunan dan arah
+Viaje (km, tiempo, consumo)	Perjalanan (km, masa, penggunaan)
+Dato del vehículo…	Data kenderaan…
+Accesos directos (3 apps)	Pintasan (3 aplikasi)
+Dato del vehículo	Data kenderaan
+Widget	Widget
+Reiniciar el viaje	Set semula perjalanan
+Quitar la franja	Buang jalur
+Franja de widgets	Jalur widget
+¿Qué dato mostrar?	Data apa untuk ditunjukkan?
+Viaje reiniciado	Perjalanan diset semula
+Quitar la franja de widgets de abajo	Buang jalur widget di bawah
+Franja de widgets debajo (altitud, viaje, apps…)	Jalur widget di bawah (altitud, perjalanan, aplikasi…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Seret pemegang untuk mengubah saiz · seret kad untuk mengalihkannya · ketik widget untuk menukarnya
+Agregar franja de widgets	Tambah jalur widget
+Agregar un widget	Tambah widget
+Ajustar tamaños con el dedo	Laraskan saiz dengan jari
+Quitar este widget	Buang widget ini
+Accesos directos (apps)	Pintasan (aplikasi)
+MÚSICA	MUZIK
+Música (canción y controles)	Muzik (lagu dan kawalan)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Seret pemegang untuk mengubah saiz · seret kad untuk mengalihkannya · ketik widget untuk menukarnya · ✕ menyembunyikan kad
+Ocultar la tarjeta del vehículo	Sembunyikan kad kenderaan
+Ocultar la tarjeta de música	Sembunyikan kad muzik
+Mostrar la tarjeta del vehículo	Tunjukkan kad kenderaan
+Mostrar la tarjeta de música	Tunjukkan kad muzik
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	AI hanya menerima kod, kenderaan yang anda tulis dan data enjin; tidak sekali-kali lokasi anda. VIN hanya dihantar jika anda mengaktifkannya di sini. Setiap pertanyaan dicaj oleh pembekal anda melalui kunci API anda.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Aplikasi Android Auto / CarPlay dengan pemberitahuan: {} · multimedia: {}
+▶ sin nada sonando abre tu app de música: {}	▶ tanpa apa-apa dimainkan membuka aplikasi muzik anda: {}
+no (Android Auto / CarPlay conectado)	tidak (Android Auto / CarPlay disambung)
+Música de cualquier app (Android 5+): {}	Muzik dari mana-mana aplikasi (Android 5+): {}
+no aplica en este Android	tidak tersedia pada Android ini
+acceso a notificaciones {} · lector conectado {}	akses pemberitahuan {} · pembaca disambung {}
+SÍ	YA
+NO	TIDAK
+Sonido de música en el sistema: {}	Bunyi muzik dalam sistem: {}
+Sesiones multimedia: {}	Sesi multimedia: {}
+ninguna (ninguna app publica lo que suena)	tiada (tiada aplikasi menyiarkan apa yang dimainkan)
+el lector no arrancó	pembaca tidak bermula
+sin acceso ({})	tiada akses ({})
+Pantalla HCN (servicio sourceinfo): {}	Skrin HCN (perkhidmatan sourceinfo): {}
+no aplica (esta pantalla no es HCN)	tidak berkenaan (skrin ini bukan HCN)
+no se probó	belum diuji
+conectado, se consulta cada 2 s (sin avisos)	disambung, disemak setiap 2 s (tanpa notis)
+conectado, con avisos del servicio	disambung, dengan notis perkhidmatan
+Bluetooth del sistema (AVRCP): {}	Bluetooth sistem (AVRCP): {}
+ningún aviso	tiada notis
+{} avisos, el último hace {} s: {}	{} notis, yang terakhir {} s lalu: {}
+Tráfico en vivo: {}	Trafik langsung: {}
+activo	aktif
+inactivo	tidak aktif
+fuente del equipo: {}	sumber peranti: {}
+última lectura: {}	bacaan terakhir: {}
+avisos recibidos: {}	notis diterima: {}
+etiquetas del archivo: {}	tag fail: {}
+{} s, hace {} s	{} s, {} s lalu
+simulado (gancho de prueba)	simulasi (cangkuk ujian)
+leída: «{}» — {} · {}/{} s · {}	dibaca: «{}» — {} · {}/{} s · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} s
+sonando	sedang dimainkan
+en pausa	dijeda
+estado ?	keadaan ?
+Gris magnético	Kelabu magnetik
+Blanco perla	Putih mutiara
+Negro profundo	Hitam pekat
+Gris platino	Kelabu platinum
+Grafito	Grafit
+Rojo carrera	Merah lumba
+Azul ártico	Biru artik
+Beige moderno	Kuning air moden
+Próximo mantenimiento	Penyelenggaraan seterusnya
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Kereta tema Carbono, dilihat dari atas. Juga boleh ditukar dengan tekan lama pada kereta.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Kad yang kemas di atas latar karbon bertekstur dengan cahaya lembut dari bawah (atau kelabu mutiara dalam mod cerah). Kenderaan anda dalam saiz besar dengan meter laju dan dua penyelenggaraan terdekat, peta dengan pemain muzik dan cuaca terapung di atasnya, dan bar aplikasi berbentuk pil.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	RPM di sebelah meter laju
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Meter RPM kecil di sebelahnya, dengan RPM daripada pengimbas OBD (hanya semasa disambungkan)
+# kilometraje con el escáner OBD (#52)
+Odómetro	Odometer
+Kilometraje del auto (escáner OBD)	Perbatuan kereta (pengimbas OBD)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	Odometer kereta ialah {} dan sudah tiba masa tukar minyak (setiap {}).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	Dalam kad tengah
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Peta dan video: leret kad untuk beralih dari peta ke video dalam memori dan pemacu USB
+Mapa y video	Peta dan video
+Carpeta de videos	Folder video
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Ketik untuk memilih. Jika tidak dipilih, ia mencari dalam seluruh memori dan pemacu USB
+Todas	Semua
+Video en movimiento	Video semasa bergerak
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	Melebihi 5 km/j. Undang-undang melarang menonton video semasa memandu
+Tapar siempre	Sentiasa tutup
+Sin permiso de almacenamiento no se pueden buscar videos	Tanpa kebenaran storan, video tidak boleh dicari
+Buscando videos…	Mencari video…
+videos	video
+No se puede reproducir aquí	Tidak boleh dimainkan di sini
+ábrelo en pantalla completa	buka dalam skrin penuh
+Buscando videos en la memoria y las USB…	Mencari video dalam memori dan pemacu USB…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Tiada video. Salin video (MP4 atau MKV) ke memori atau pemacu USB, atau pilih folder dalam Tetapan → Peta & cuaca.
+Ver en pantalla completa	Tonton dalam skrin penuh
+No hay una app de video para la pantalla completa	Tiada aplikasi video untuk skrin penuh
+¿Quieres seguir viendo el video?	Mahu terus menonton video?
+Imagen en pausa mientras manejas · el audio sigue	Gambar dijeda semasa memandu · audio diteruskan
+Solo se muestra con el carro detenido	Hanya dipaparkan ketika kereta berhenti
+Sin GPS ni escáner no se sabe si el carro va andando	Tanpa GPS atau pengimbas, tidak diketahui sama ada kereta sedang bergerak
+Elegir video	Pilih video
+Cuidado al manejar	Berhati-hati semasa memandu
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Pastikan mata anda di jalan. Menonton video semasa memandu adalah berbahaya dan dilarang di banyak negara. Jika anda teruskan, ia atas tanggungjawab anda sendiri.
+Seguir viendo	Terus menonton
+Almacenamientos	Storan
+No hay videos en esta carpeta	Tiada video dalam folder ini
+Sin videos	Tiada video
+Reproduciendo	Sedang dimainkan
+Miniatura en curso: se abre igual	Lakaran kecil sedang dibuat: dibuka juga
+Abrir	Buka
+reintento	cuba semula
+Preparado	Sedia
+Primer cuadro	Bingkai pertama
+sin imagen	tiada gambar
+La pantalla no puede mostrar la imagen de este video	Skrin tidak dapat memaparkan gambar video ini
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	Tekan lama butang skrin penuh untuk membukanya dalam VLC atau apl lain
+Ningún video de la lista se pudo abrir	Tiada video dalam senarai yang dapat dibuka
+sin video	tiada video
+Diagnóstico del video	Diagnostik video
+Formato de cada video y lo que decodifica la pantalla	Format setiap video dan apa yang skrin boleh nyahkod
+Decodificadores de video	Penyahkod video
+Últimos videos	Video terkini
+Todavía no se ha abierto ningún video	Belum ada video yang dibuka
+Se guarda en StradaDiag/video.txt	Disimpan dalam StradaDiag/video.txt
+se leen con el video detenido	dibaca semasa video dihentikan
+la pantalla no tiene decodificador	skrin tiada penyahkod
+pide más de lo que decodifica la pantalla	memerlukan lebih daripada yang skrin boleh nyahkod
+No compatible con esta pantalla	Tidak serasi dengan skrin ini
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Tukar kepada H.264 720p atau 1080p mendatar, 30 bingkai sesaat
+Sin miniatura	Tiada lakaran kecil
+Leer varios datos por consulta	Baca beberapa data setiap permintaan
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	Pengimbas anda tidak menyokongnya: StradaOS membaca satu data pada satu masa. Hidupkan untuk mencuba semula
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Lebih pantas. Matikan jika pengimbas anda kerap terputus
+Miniatura tomada del video	Lakaran kecil diambil daripada video
+Enorme	Sangat besar sekali
+«Muy grande» y «Enorme» también agrandan los nombres	«Sangat besar» dan «Sangat besar sekali» juga membesarkan nama
+Buscar carátulas en internet	Cari kulit album di internet
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Jika lagu tiba tanpa kulit album (cth. melalui Bluetooth), ia dicari di MusicBrainz dan Cover Art Archive, dan jika tiada, di iTunes atau Deezer. Hanya tajuk dan artis dihantar
+Borrar carátulas guardadas	Padam kulit album tersimpan
+Las que se bajaron de internet y se guardaron en el equipo	Yang dimuat turun dari internet dan disimpan dalam peranti
+Carátulas borradas	Kulit album dipadam
+Probando…	Menguji…
+Probar la búsqueda de carátulas	Uji carian kulit album
+Prueba cada servidor con la canción que suena y muestra el error exacto	Menguji setiap pelayan dengan lagu yang sedang dimainkan dan menunjukkan ralat yang tepat
+Prueba de carátulas	Ujian kulit album
+Se guarda en StradaDiag/caratulas.txt	Disimpan dalam StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	Navigasi ke sini
+Posición del carro	Kedudukan kereta
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Bawah: semasa navigasi, lihat lebih banyak jalan di hadapan (dengan peta ikut arah anda)
+Centro	Tengah
+Abajo	Bawah
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	Sambutan semasa dihidupkan
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Cahaya melintas di belakang logo dan nama, semuanya menyala dan anda disapa (kira-kira 7 saat). Ketik untuk langkau
+Saludo por voz	Sapaan suara
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	Menggunakan suara skrin, tanpa internet. Jika tiada suara untuk bahasa anda, hanya teks dipaparkan
+Ver la bienvenida	Lihat sambutan
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Untuk disapa dengan nama, tulis nama anda di Kenderaan anda → Nama anda
+No se encontró una voz en esta pantalla	Tiada suara ditemui pada skrin ini
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Tiada suara untuk bahasa ini pada skrin ini: hanya teks dipaparkan
+Exportar la app de Bluetooth de fábrica	Eksport aplikasi Bluetooth kilang
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Jika muzik Bluetooth tidak muncul di skrin utama: simpan aplikasi itu dalam fail .zip (pada skrin atau pemacu USB) untuk dihantar supaya StradaOS belajar membacanya. Tanpa ADB
+Exportar app Bluetooth	Eksport aplikasi Bluetooth
+No se encontraron apps de Bluetooth de fábrica	Tiada aplikasi Bluetooth kilang ditemui
+Todas las de Bluetooth y música de fábrica (recomendado)	Semua aplikasi Bluetooth dan muzik kilang (disyorkan)
+detectada	dikesan
+¿Qué app exportar?	Aplikasi mana hendak dieksport?
+¿Dónde guardar el archivo?	Di mana hendak simpan fail?
+No se pudo exportar	Tidak dapat mengeksport
+No se pudo guardar el archivo	Tidak dapat menyimpan fail
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Lampirkan fail .zip itu pada laporan GitHub anda (atau pada mesej yang memintanya). Jika melebihi 25 MB, muat naik ke Google Drive dan kongsi pautannya.
+Exportación lista	Eksport sedia
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Kad ringkas dalam tiga lajur dengan warna aksen anda: pemain muzik tinggi dengan kulit album besar (boleh disorok ke tepi dan peta membesar), peta dengan nama bandar, jam besar, cuaca beberapa hari akan datang dan penyelenggaraan seterusnya dengan tiga pintasan aplikasi. Bar aplikasi di bawah atau di tepi.
+Acceso directo	Pintasan
+Cambiar la app	Tukar aplikasi
+Quitar el acceso	Buang pintasan
+No se pudo abrir la app. Déjala presionada para elegir otra.	Aplikasi tidak dapat dibuka. Tekan lama untuk memilih yang lain.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	Ia disembunyikan dalam Bar aplikasi → Reka letak bar. Di tepi, kad memanjang hingga ke bawah.
+A los costados, las tarjetas llegan hasta abajo.	Di tepi, kad memanjang hingga ke bawah.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Papan pemuka berbentuk pil dengan warna aksen anda: meter laju sukan dan peta dalam bulatan dengan logo di tengah, serta masa, cuaca dan tarikh pada tabnya. Leret pil untuk membesarkan peta atau menonton video. Di bawah, pemain dengan kulit album bulat dan penyelenggaraan anda yang akan datang (tukar sisinya). Bar aplikasi boleh di sisi atau di bawah.
+Próximos mantenimientos	Penyelenggaraan akan datang
+Los mantenimientos van del otro lado.	Penyelenggaraan di sebelah yang satu lagi.
+A un costado o abajo de todo.	Di sisi atau di paling bawah.
+Está oculta en Barra de apps → Diseño de la barra.	Ia disembunyikan dalam Bar aplikasi → Reka letak bar.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Edit ikon
+El mismo en los dos temas	Sama untuk kedua-dua tema
+Uno para cada tema	Satu untuk setiap tema
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Ketik ikon untuk menukarnya. Paling baik imej PNG segi empat sama dengan latar belakang lutsinar
+Ícono para los dos temas	Ikon untuk kedua-dua tema
+Ícono para el tema claro	Ikon untuk tema cerah
+Ícono para el tema oscuro	Ikon untuk tema gelap
+Ícono original	Ikon asal
+Elige la imagen	Pilih imej
+Buscando imágenes…	Mencari imej…
+Abriendo la imagen…	Membuka imej…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Tiada imej dijumpai (.png/.jpg). Salin ke pemacu USB atau ke Download.
+No se pudo guardar el ícono	Tidak dapat menyimpan ikon
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Mod peta
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Berasingan daripada tema antara muka. Auto: ikut jadual. Sistem: ikut mod gelap skrin
+Igual que la interfaz	Sama seperti antara muka
+Mapa oscuro desde	Peta gelap dari
+Mapa claro desde	Peta cerah dari
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Unit papan pemuka anda, untuk minyak dan penyelenggaraan (cth. kereta import yang menunjukkan batu)
+Como la velocidad	Sama seperti kelajuan
+Reproducir al abrir	Main apabila dibuka
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Meminta aplikasi mula memainkan muzik. Hampir semua aplikasi muzik menerimanya; sesetengah radio kilang tidak
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Anda tidak memilih sebarang imej: ikon kekal seperti asal. Ketik Cerah atau Gelap untuk memilih satu
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Awas penipuan
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS adalah percuma dan tidak dijual. stradaos.com dan laman yang serupa bukan milik kami: jangan bayar atau muat turun apa-apa dari sana. Satu-satunya sumber rasmi ialah:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Jika ada laman web baharu suatu hari nanti, kami akan umumkan di sini dan di tempat kami selalu mempromosikan StradaOS.
+Descarga oficial	Muat turun rasmi
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS adalah percuma. Muat turun hanya dari GitHub atau dari laman web kami
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS adalah percuma dan tidak dijual. Satu-satunya sumber rasmi ialah GitHub (github.com/lordnordic-debug/StradaOS) dan laman web kami:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	Dalam {} pemain muzik terletak di atas peta
+Con {} las tarjetas tienen un lugar fijo	Dalam {} kad mempunyai tempat tetap
+{} siempre muestra tu vehículo	{} sentiasa menunjukkan kenderaan anda
+{} no tiene tarjeta del vehículo	{} tiada kad kenderaan
+{} tiene su propio velocímetro	{} mempunyai meter kelajuan sendiri
+Con {} se navega con «Ir a…» del mapa	Dalam {} navigasi dibuat dengan «Pergi ke…» pada peta
+La barra de {} no tiene espacio para los nombres	Bar {} tiada ruang untuk nama
+{} tiene su propia tarjeta de mantenimientos	{} mempunyai kad penyelenggaraan sendiri
+Tema en uso: {}	Tema digunakan: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Pilihan yang dimalapkan tidak mengubah apa-apa dengan tema ini. Ia berfungsi semula jika anda menukar tema.
+Cambiar tema	Tukar tema
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Dengan tema premium, bar sama ada dipaparkan atau disembunyikan. Sisinya di bawah jika tema membenarkan
+Visible	Dipaparkan
+Lado de la barra	Sisi bar
+Del lado del conductor (volante a la derecha: Derecha)	Di sisi pemandu (pemanduan kanan: Kanan)
+Con {}, Muy grande y Enorme se ven como Grande	Dalam {}, Sangat besar dan Gergasi kelihatan seperti Besar
+Botones del mapa	Butang peta
+Ajustes de {}	Tetapan {}
+Pantalla	Paparan
+Tu carro	Kereta anda
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma 5 USD, atau 8 USD untuk dua tema. Semua ciri StradaOS kekal percuma.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora dan Cobalto percuma. Yang lain dibuka dengan derma. Semua ciri StradaOS kekal percuma.
+Quitar	Buang
+Ver más	Lagi

@@ -1,0 +1,2011 @@
+# StradaOS · traducción hu (magyar). Formato: español<TAB>traducción. Ver I18n.java.
+Radio	Rádió
+Cámara	Kamera
+Archivos	Fájlok
+Ajustes	Beállítások
+Música	Zene
+Navegación	Navigáció
+Navegador	Böngésző
+Navegador web	Webböngésző
+Equipo	Fejegység
+Elige primero la app de música Bluetooth	Először válaszd ki a Bluetooth-zene alkalmazást
+Música Bluetooth	Bluetooth-zene
+No se pudo abrir la app	Nem sikerült megnyitni az alkalmazást
+Mi app	Saját alkalmazás
+Mi vehículo	Járművem
+Toca para poner la foto de tu vehículo	Koppints, és adj hozzá egy fotót a járművedről
+Velocidad	Sebesség
+Diagnóstico del mapa	Térkép-diagnosztika
+Buscando GPS…	GPS keresése…
+Buscando GPS	GPS keresése
+En vivo · sin internet	Élő · offline
+Última posición · sin internet	Utolsó pozíció · offline
+Mapa en vivo	Élő térkép
+Última posición conocida	Utolsó ismert pozíció
+Nada sonando	Nincs lejátszás
+Radio, Bluetooth o USB	Rádió, Bluetooth vagy USB
+Internet desde la pantalla	Internet a kijelzőn
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	Nem sikerült megnyitni: „{}”. Tartsd lenyomva, és válassz másik alkalmazást.
+Botón {} · {}	{}. gomb · {}
+Cambiar app o función	Alkalmazás vagy funkció módosítása
+Cambiar el nombre	Átnevezés
+Restablecer ({})	Visszaállítás ({})
+Botón restablecido	Gomb visszaállítva
+Cerrar	Bezárás
+Cerrar  ✕	Bezárás  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS-funkciók (Zene, Navigáció, Android Auto…)
+¿Qué abre el botón {}?	Mit nyisson meg a(z) {}. gomb?
+Función del botón {}	{}. gomb funkciója
+Nombre del botón {} (vacío = el de la app)	{}. gomb neve (üres = az alkalmazás neve)
+Guardar	Mentés
+Cancelar	Mégse
+Guardado: {}	Mentve: {}
+Elige tu app de música	Válaszd ki a zenelejátszó alkalmazást
+Elige tu app de navegación	Válaszd ki a navigációs alkalmazást
+Automático · {}	Automatikus · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	Jó reggelt
+Buenas tardes	Szép napot
+Buenas noches	Szép estét
+Diagnóstico del reproductor	Lejátszó-diagnosztika
+Accesibilidad	Kisegítő lehetőségek
+Activa «Carátula de Android Auto» (StradaOS)	Kapcsold be az „Android Auto albumborító” (StradaOS) lehetőséget
+No se pudo abrir Accesibilidad	Nem sikerült megnyitni a Kisegítő lehetőségeket
+Activa «Pista actual de AA» en Open Headunit	Kapcsold be az „AA current track” opciót az Open Headunitban
+«Ninguna aplic. funciona con este accesorio USB»	„Egyik telepített alkalmazás sem működik ezzel az USB-tartozékkal”
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Ezt az üzenetet egy gyári tükrözőalkalmazás (EasyConnection/CarbitLink) okozza, amely a választott alkalmazás előtt lefoglalja az USB-t.\n\n1. Húzd ki a telefont.\n2. Beállítások → Alkalmazások → EasyConnection → „Adatok törlése”.\n3. Kapcsold ki, majd be az autót.\n4. Az Open Headunit → USB menüben, ha a telefonod „Ignored” (figyelmen kívül hagyva) állapotú, koppints rá az engedélyezéshez.
+Abrir EasyConnection	EasyConnection megnyitása
+No hay apps de espejo instaladas	Nincs telepített tükrözőalkalmazás
+Exportando… puede tardar un minuto	Exportálás… ez egy percig is eltarthat
+Diagnóstico listo	A diagnosztika elkészült
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	Mentve ide:\n{}\n\nMásold a StradaDiag mappát egy pendrive-ra, és csatold egy hibajegyhez (issue) a StradaOS GitHub-tárolójában.
+12 horas	12 órás
+24 horas	24 órás
+Automático	Automatikus
+Automática	Automatikus
+Auto	Auto
+12 horas (a.m./p.m.)	12 órás (de./du.)
+Formato de hora	Időformátum
+Se aplicará al reiniciar StradaOS	A StradaOS újraindításakor lép életbe
+Rojo	Piros
+Naranja	Narancs
+Amarillo	Sárga
+Verde	Zöld
+Turquesa	Türkiz
+Azul	Kék
+Morado	Lila
+Rosa	Rózsaszín
+Plata	Ezüst
+Bienvenido a StradaOS	Üdvözöl a StradaOS
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Állítsuk be a launchert ízlésed szerint: a neved, a járműved, a szín és a fotó. Kevesebb mint egy perc, és később a fogaskerékkel ⚙ bármikor módosíthatod.
+Empezar	Kezdés
+¿Cómo te llamas?	Mi a neved?
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	Jármű neve (pl. Mazda 2, Spark GT)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Rövid címke (felszereltség vagy rendszám). Hagyd üresen, ha nem kell
+Después	Később
+No encontrada	Nem található
+¿Qué app abre cada botón?	Melyik gomb melyik alkalmazást nyissa meg?
+Están bien	Rendben
+Siguiente	Tovább
+Color de acento	Kiemelőszín
+Elegir otra foto	Másik fotó választása
+Quitar la foto	Fotó eltávolítása
+Elegir foto	Fotó választása
+Foto del vehículo	Jármű fotója
+¿De dónde sacamos la foto?	Honnan vegyük a fotót?
+Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Tipp: használj oldalról vagy elölről készült fotót az autóról, egyszínű háttérrel (fehér, szürke vagy ég). A háttér automatikusan eltávolításra kerül.
+Memoria / USB	Tárhely / USB
+Galería	Galéria
+Elige la foto	Válaszd ki a fotót
+Buscando fotos…	Fotók keresése…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Nem található fotó (.jpg/.png). Másold őket a pendrive-ra vagy a Download mappába.
+Quitando el fondo…	Háttér eltávolítása…
+No se pudo abrir la imagen	Nem sikerült megnyitni a képet
+No se pudo abrir la imagen: {}	Nem sikerült megnyitni a képet: {}
+La foto ya trae fondo transparente	A fotó háttere már átlátszó
+No se detectó un fondo liso (se usará tal cual)	Nem található egyszínű háttér (változatlanul lesz használva)
+Vista previa · nivel {} de 4	Előnézet · {}/4. szint
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Előnézet · {}/4. szint (a padló tükröződését is eltávolítja)
+Usar esta	Ezt használom
+Foto guardada	Fotó elmentve
+No se pudo guardar la foto	Nem sikerült elmenteni a fotót
+Quitar más fondo	Több háttér eltávolítása
+Quitando más fondo…	Több háttér eltávolítása…
+No es una imagen válida	Nem érvényes kép
+App elegida	Választott alkalmazás
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	A CarPlay-hez egy Apple hitelesítő chip kell a fejegységben, ezért pusztán egy alkalmazással nem kapcsolható be.\n\n• Ha a kijelződ beépített CarPlay-jel rendelkezik, tartsd lenyomva ezt a gombot, és válaszd ki az alkalmazását (ZLink, CarLink, TLink…).\n• Ha nem, használhatsz Android-kijelzőkhöz készült USB-s CarPlay-adaptert (Carlinkit/AutoKit típusút): telepítsd az alkalmazását, és ez a gomb azt fogja megnyitni.
+Entendido	Értem
+Elegir app	Alkalmazás választása
+Volver al inicio	Vissza a kezdőképernyőre
+Tu vehículo	Járműved
+Apariencia	Megjelenés
+Conexión	Kapcsolat
+Accesos y apps	Parancsikonok és alkalmazások
+Mapa y clima	Térkép és időjárás
+Sistema	Rendszer
+Acerca de	Névjegy
+Datos	Adatok
+Tu nombre	A neved
+Aparece en el saludo de la pantalla de inicio	A kezdőképernyő üdvözlésében jelenik meg
+Nombre del vehículo	Jármű neve
+Etiqueta	Címke
+Versión o placa. Déjala vacía para ocultarla	Felszereltség vagy rendszám. Hagyd üresen az elrejtéshez
+Etiqueta (vacío para ocultarla)	Címke (üresen elrejtve)
+Foto	Fotó
+Se recorta y se le quita el fondo automáticamente	Automatikusan levágva és háttér nélkül
+Configurada	Beállítva
+Sin foto	Nincs fotó
+Idioma	Nyelv
+Automático: el del sistema	Automatikus: a rendszer nyelve
+Tema	Téma
+Modo	Mód
+Automático: claro de 6 a.m. a 6 p.m.	Automatikus: világos reggel 6-tól este 6-ig
+Oscuro	Sötét
+Claro	Világos
+Color	Szín
+Botones, anillo del reproductor, ruta y etiquetas	Gombok, lejátszógyűrű, útvonal és címkék
+Reloj	Óra
+Celular	Telefon
+Cómo conectar el celular	A telefon csatlakoztatása
+La app que se abre al conectar por USB	Az USB-s csatlakozáskor megnyíló alkalmazás
+Preguntar	Kérdezzen
+App de Android Auto	Android Auto alkalmazás
+Botón naranja de la tarjeta central	Narancssárga gomb a középső kártyán
+App de CarPlay	CarPlay alkalmazás
+Requiere pantalla con CarPlay o un adaptador	CarPlay-es kijelző vagy adapter kell hozzá
+Ninguna	Nincs
+Ninguno	Nincs
+Ayuda	Súgó
+El celular dice «Ninguna aplic. funciona…»	A telefon azt írja: „Egyik telepített alkalmazás sem működik…”
+Cómo evitar que EasyConnection tome el USB	Hogyan akadályozd meg, hogy az EasyConnection lefoglalja az USB-t
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	Alsó sáv (a kezdőképernyőn lenyomva tartva módosíthatod őket)
+App: {}	Alkalmazás: {}
+Función: {}	Funkció: {}
+Apps preferidas	Kedvenc alkalmazások
+Se abre al tocar el reproductor	A lejátszóra koppintva nyílik meg
+Toca para elegir	Koppints a választáshoz
+Se abre con el botón del mapa	A térkép gombjával nyílik meg
+Apps de cada función	Alkalmazás funkciónként
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	A Bluetooth-hangot lejátszó alkalmazás (a hang átváltásához)
+Revisar todos los botones	Összes gomb áttekintése
+Lista rápida de qué abre cada uno, como en el asistente	Gyors lista arról, mit nyit meg mindegyik, mint a beállítóvarázslóban
+Restablecer	Visszaállítás
+Restablecer accesos	Parancsikonok visszaállítása
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	A sáv visszaáll alapállapotba, és újra megkeresi a gyári alkalmazásokat
+Accesos restablecidos	Parancsikonok visszaállítva
+Clima	Időjárás
+Mostrar el clima	Időjárás megjelenítése
+Arriba, junto al saludo (necesita internet)	Fent, az üdvözlés mellett (internet kell hozzá)
+Unidad	Mértékegység
+Ciudad	Város
+Vacío = automática por GPS	Üres = automatikus GPS alapján
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	Város (üres = automatikus GPS alapján)
+App de navegación preferida	Kedvenc navigációs alkalmazás
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	A térkép gombjával nyílik meg (Waze, Maps, OsmAnd…)
+Mapa	Térkép
+Brillo del mapa	Térkép fényereje
+Solo en modo oscuro	Csak sötét módban
+Bajo	Alacsony
+Medio	Közepes
+Alto	Magas
+Fuentes probadas y errores	Kipróbált források és hibák
+Mapa no disponible	A térkép nem érhető el
+Fuente del mapa (avanzado)	Térképforrás (haladó)
+URL propia con {z}/{x}/{y}	Egyéni URL {z}/{x}/{y} formában
+Personalizada	Egyéni
+URL de teselas {z}/{x}/{y} (vacío = automático)	Csempe-URL {z}/{x}/{y} (üres = automatikus)
+© colaboradores de OpenStreetMap	© OpenStreetMap közreműködők
+App de música	Zenei alkalmazás
+App de música preferida	Kedvenc zenei alkalmazás
+Se abre al tocar el reproductor del inicio	A kezdőképernyő lejátszójára koppintva nyílik meg
+Pista en reproducción	Most szól
+Carátula de Android Auto	Android Auto albumborító
+Lee la notificación de Open Headunit (accesibilidad)	Az Open Headunit értesítését olvassa (kisegítő lehetőségek)
+Activada	Be
+Desactivada	Ki
+Activado	Be
+Desactivado	Ki
+Música de cualquier app	Zene bármely alkalmazásból
+Android 5+: acceso a notificaciones	Android 5+: hozzáférés az értesítésekhez
+No se pudo abrir el ajuste	Nem sikerült megnyitni a beállítást
+Fuente activa, lector de notificaciones y Bluetooth	Aktív forrás, értesítésolvasó és Bluetooth
+Audio Bluetooth	Bluetooth-hang
+Volver al Bluetooth al desconectar Android Auto	Vissza a Bluetooth-ra, amikor az Android Auto leválik
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	A kábel kihúzásakor rövid időre megnyitja a Bluetooth-zene alkalmazást, hogy a hang tovább szóljon Bluetooth-on
+Escuchar el Bluetooth	Bluetooth hallgatása
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Ezen a kijelzőn koppints a ▶ gombra a kezdőképernyőn: a StradaOS Bluetooth-ra váltja a hangot (például a rádióról)
+Pasar a Bluetooth al dar play en el celular (en prueba)	Váltás Bluetooth-ra, ha a telefonon elindítod a lejátszást (béta)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	Rövid időre megnyitja a „Bluetooth audio” alkalmazást, majd visszatér. Egyes kijelzők nem érzékelik a telefonon indított lejátszást
+Probar ahora	Kipróbálás most
+Abre «Audio Bluetooth» un instante y vuelve al inicio	Rövid időre megnyitja a „Bluetooth audio” alkalmazást, majd visszatér a kezdőképernyőre
+Abrir la app de música Bluetooth al conectar el celular	A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Olyan kijelzőkhöz, amelyek csak nyitott alkalmazással játszanak le Bluetooth-t: egy pillanatra megnyitja, majd visszatér a kezdőképernyőre
+App de música Bluetooth	Bluetooth-zene alkalmazás
+La que hace sonar el Bluetooth en esta pantalla	Amelyik ezen a kijelzőn a Bluetooth-t lejátssza
+Tiempo antes de volver al inicio	Idő a kezdőképernyőre való visszatérés előtt
+Súbelo si el audio se corta al volver	Növeld, ha a hang visszatéréskor megszakad
+Abre la app de música Bluetooth y vuelve al inicio	Megnyitja a Bluetooth-zene alkalmazást, és visszatér a kezdőképernyőre
+Avanzado	Haladó
+Avisos extra de música	További zenei broadcastok
+Nombres de avisos (broadcast) de otros equipos	Más fejegységek broadcast-nevei
+Configurados	Beállítás
+Acciones de aviso extra (separadas por coma)	További broadcast-műveletek (vesszővel elválasztva)
+Ajustes del equipo	Fejegység beállításai
+Los ajustes de la pantalla (los de la marca si los tiene)	A kijelző beállításai (a márka sajátja, ha van)
+Asistente de configuración inicial	Beállítóvarázsló
+Nombre, vehículo, color y foto	Név, jármű, szín és fotó
+Compatibilidad	Kompatibilitás
+Qué funciona en esta pantalla	Mi működik ezen a kijelzőn
+Cada función, desde qué Android sirve y su estado aquí	Minden funkció, a szükséges Android-verzió és az itteni állapota
+Soporte	Támogatás
+Exportar diagnóstico	Diagnosztika exportálása
+Guarda información de las apps de audio en la memoria interna	Az audioalkalmazások adatait a belső tárhelyre menti
+Esta pantalla:	Ez a kijelző:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	Megjegyzés: a kijelző Android {} verziót ír, de valójában {} fut rajta.
+Requiere:	Követelmény:
+Aquí:	Itt:
+Inicio, mapa, clima, velocímetro	Kezdőképernyő, térkép, időjárás, sebességmérő
+Pista y carátula por Bluetooth	Szám és albumborító Bluetooth-on
+app Bluetooth de fábrica detectada	gyári Bluetooth-alkalmazás észlelve
+depende de la marca	márkától függ
+Botón ▶ del inicio pasa el sonido a Bluetooth	A kezdőképernyő ▶ gombja Bluetooth-ra váltja a hangot
+Pantallas Clinkway / Autochips	Clinkway / Autochips kijelzők
+funciona aunque vengas de la radio	a rádióról is működik
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	más márkáknál: „A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor”
+activado	be
+activada	be
+desactivado; en algunas pantallas no detecta el play del celular	ki; egyes kijelzők nem érzékelik a telefonon indított lejátszást
+Carátula de Android Auto (Open Headunit)	Android Auto albumborító (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · kisegítő lehetőségek
+falta activar la accesibilidad	a kisegítő lehetőség még nincs bekapcsolva
+Música de cualquier app (Spotify, YouTube…)	Zene bármely alkalmazásból (Spotify, YouTube…)
+falta dar acceso a notificaciones	az értesítési hozzáférés még nincs megadva
+no disponible en {}	nem érhető el ezen: {}
+Android Auto con Open Headunit	Android Auto Open Headunittal
+Android 4.1+ · cable USB	Android 4.1+ · USB-kábel
+Open Headunit instalado	Open Headunit telepítve
+falta instalar Open Headunit	Open Headunit még nincs telepítve
+Android Auto / CarPlay de la pantalla	A kijelző saját Android Auto / CarPlay rendszere
+Si la pantalla lo trae	Ha a kijelzőn van
+no detectado	nem észlelhető
+Pantalla con CarPlay o adaptador USB	CarPlay-es kijelző vagy USB-adapter
+Mapa con internet seguro (TLS 1.2)	Térkép biztonságos internettel (TLS 1.2)
+Android 4.1+ (StradaOS lo activa)	Android 4.1+ (a StradaOS bekapcsolja)
+en Android 4.x solo algunos servidores de mapas responden	Android 4.x-en csak néhány térképszerver válaszol
+Instalar actualizaciones desde la app	Frissítések telepítése az alkalmazásból
+pide permiso «Instalar apps desconocidas»	„Ismeretlen alkalmazások telepítése” engedélyt kér
+No hay fallos registrados	Nincs naplózott összeomlás
+Registro de fallos	Összeomlásnapló
+Borrar	Törlés
+Registro borrado	Napló törölve
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Ingyenes és nyílt forráskódú. Új élet az autók Android-kijelzőinek.
+Versión	Verzió
+Android de la pantalla	A kijelző Android-verziója
+Real: {} · ver qué funciona aquí	Valójában: {} · nézd meg, mi működik itt
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	A StradaOS váratlan összeomlásai vagy lefagyásai ezen a kijelzőn
+Sin fallos	Nincs összeomlás
+Ver	Megtekintés
+Actualizaciones	Frissítések
+Instalado desde {}	Telepítve innen: {}
+Las actualizaciones llegan por esa app	A frissítések azon az alkalmazáson keresztül érkeznek
+Avisar también de versiones en GitHub	A GitHubon megjelent verziókról is értesítsen
+Comprobar actualizaciones automáticamente	Frissítések automatikus keresése
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	Opcionális: a GitHubról letöltött fájlok nem mennek át az áruház ellenőrzésén
+Al abrir StradaOS con internet, una vez al día	Amikor a StradaOS internettel nyílik meg, naponta egyszer
+Actualizaciones desde GitHub	Frissítések a GitHubról
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	A StradaOS-t innen telepítetted: {}. Ha ezt bekapcsolod, a StradaOS naponta egyszer megnézi a github.com/{} oldalon közzétett verziókat, és felajánlja a letöltésüket onnan.\n\nEzek a letöltések nem mennek át az áruház ellenőrzésén. A GitHubon egy verzió valamivel az áruház előtt is megjelenhet.
+Activar	Bekapcsolás
+Canal de actualizaciones	Frissítési csatorna
+Buscar actualizaciones	Frissítések keresése
+Aún no se ha comprobado	Még nem volt ellenőrizve
+Última comprobación: {}	Utolsó ellenőrzés: {}
+Comunidad	Közösség
+Dar una estrella en GitHub	Adj csillagot a GitHubon
+Ayuda a que más personas encuentren StradaOS	Segít, hogy többen megtalálják a StradaOS-t
+Dar una estrella ⭐	Adj egy csillagot ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	Nyisd meg a tárolót, és koppints a „Star” gombra. Köszönjük!
+Donar	Adományozás
+Si StradaOS revivió tu pantalla, invítame un café	Ha a StradaOS új életet adott a kijelződnek, hívj meg egy kávéra
+Apoya el proyecto ☕	A projekt támogatása ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	A StradaOS ingyenes. Az adományok segítenek a karbantartásában és a további kijelzőkön való tesztelésében.
+Reportar un problema o sugerir algo	Hiba bejelentése vagy javaslat
+Crea un «issue» en GitHub (adjunta el diagnóstico)	Hozz létre egy hibajegyet (issue) a GitHubon (csatold a diagnosztikát)
+Reportar un problema	Hiba bejelentése
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	Add meg a kijelződ típusát és az Android-verzióját. Csatolhatod a StradaDiag mappát is (Rendszer → Diagnosztika exportálása).
+Código fuente	Forráskód
+Licencia GPL-3.0	GPL-3.0 licenc
+Créditos y licencias	Köszönet és licencek
+Licencia	Licenc
+Mapas	Térképek
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© OpenStreetMap közreműködők, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Az Android Auto a Google védjegye
+Códigos QR	QR-kódok
+Íconos	Ikonok
+Certificados raíz	Gyökértanúsítványok
+Buscando actualizaciones…	Frissítések keresése…
+No se pudo comprobar	Nem sikerült ellenőrizni
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Ez a kijelző nem tudott csatlakozni a GitHubhoz ({}). A verziókat a telefonodról is megnézheted:
+Tienes la última versión ({})	A legújabb verzió van telepítve ({})
+Fuentes consultadas:\n{}	Ellenőrzött források:\n{}
+cifrado no compatible	nem kompatibilis titkosítás
+sin internet	nincs internet
+sin internet / DNS	nincs internet / DNS
+tiempo agotado	időtúllépés
+error de red	hálózati hiba
+tu tienda de apps	az alkalmazásáruházad
+Tienes la {} · nueva: {}	Telepítve: {} · új: {}
+Mejoras y correcciones.	Fejlesztések és javítások.
+Nueva versión de StradaOS	Új StradaOS-verzió
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Telepítve: {} · a GitHubon: {}\nFrissíts innen: {}, amikor megérkezik. A GitHubról letöltve kimarad az áruház ellenőrzése.
+Ver en GitHub	Megtekintés a GitHubon
+Descarga desde GitHub:	Letöltés a GitHubról:
+Descargar e instalar	Letöltés és telepítés
+Descarga la nueva versión desde:	Töltsd le az új verziót innen:
+Omitir esta versión	Ezt a verziót kihagyom
+Más tarde	Később
+Descargando StradaOS {}…	StradaOS {} letöltése…
+Descárgala desde tu celular	Töltsd le a telefonodról
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Ez a kijelző nem tudta letölteni a fájlt. Olvasd be a kódot, töltsd le az APK-t, és másold át USB-n.
+¿Disfrutando StradaOS?	Tetszik a StradaOS?
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	Ha szívesen használod a StradaOS-t, adj neki egy csillagot a GitHubon. És ha új életet adott a kijelződnek, hívj meg egy kávéra ☕
+Dar una estrella	Csillag adása
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	A StradaOS ingyenes. Az adományok segítenek a karbantartásában.
+Escanéalo con la cámara de tu celular o entra a:	Olvasd be a telefonod kamerájával, vagy nyisd meg:
+Abrir aquí	Megnyitás itt
+No hay navegador disponible	Nincs elérhető böngésző
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	Koppints a telepítéshez
+Pantalla o adaptador	Kijelző vagy adapter
+Elige la app de ajustes de tu pantalla	Válaszd ki a kijelződ beállítási alkalmazását
+No se pudieron abrir los ajustes	Nem sikerült megnyitni a beállításokat
+No encontré la app de {}. Elígela de la lista.	Nem található a(z) {} alkalmazás. Válaszd ki a listából.
+↺  Automático (por defecto)	↺  Automatikus (alapértelmezett)
+¿Qué app abre «{}»?	Melyik alkalmazás nyissa meg ezt: „{}”?
+Restablecido	Visszaállítás
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Ennek a kijelzőnek nincs beépített Android Autója.\n\nTelepítsd az ingyenes „Open Headunit” alkalmazást (github.com/andreknieriem/headunit-revived): másold az APK-ját a pendrive-ra vagy a Download mappába, és koppints újra a gombra. Ezután csatlakoztasd a telefont USB-kábellel.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto USB-kábellel (a telefonon kell az Android Auto alkalmazás)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	Képernyőtükrözés (a telefonon kell a CarbitLink alkalmazás)
+Android Auto / CarPlay integrados en la pantalla	A kijelzőbe épített Android Auto / CarPlay
+Otra app…	Másik alkalmazás…
+¿Cómo quieres conectar tu celular?	Hogyan szeretnéd csatlakoztatni a telefonodat?
+Conexión: {}. Cámbiala dejando presionado el botón.	Kapcsolat: {}. A gomb lenyomva tartásával módosíthatod.
+el navegador	a böngésző
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	A(z) „{}” újabb Androidot igényel, mint ami ezen a kijelzőn van. A gyári böngésző nyílik meg.
+No encontré un navegador. Déjalo presionado para elegir uno.	Nem található böngésző. Tartsd lenyomva, és válassz egyet.
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	Engedélyezd az „Ismeretlen alkalmazások telepítése” lehetőséget a StradaOS-nek, és koppints újra.
+Activa «Orígenes desconocidos» y vuelve a tocar.	Kapcsold be az „Ismeretlen források” lehetőséget, és koppints újra.
+No se pudo preparar {}	Nem sikerült előkészíteni: {}
+No se pudo abrir el instalador para {}	Nem sikerült megnyitni a telepítőt ehhez: {}
+Aplicaciones  ·  Android {} (API {})	Alkalmazások  ·  Android {} (API {})
+Despejado	Derült
+Parcialmente nublado	Részben felhős
+Nublado	Felhős
+Niebla	Köd
+Llovizna	Szitálás
+Lluvia	Eső
+Nieve	Hó
+Tormenta	Vihar
+Mapa en vivo apagado	Élő térkép kikapcsolva
+Rendimiento	Teljesítmény
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Kapcsold ki, ha a kijelző lassú: egy díszítő térkép marad, és a sebességmérő tovább működik
+StradaOS aún no es tu pantalla de inicio	A StradaOS még nem a kezdőképernyőd
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Ezért jelenik meg a gyári menü, amikor beindítod az autót vagy megnyomod a Kezdőlap gombot.\n\nKoppints a „Beállítás most” gombra, válaszd a StradaOS-t, majd a „Mindig” lehetőséget.
+Fijar ahora	Beállítás most
+Ahora no	Most nem
+No volver a preguntar	Ne kérdezze újra
+Elige StradaOS y toca «Siempre»	Válaszd a StradaOS-t, és koppints a „Mindig” gombra
+Listo: StradaOS es tu pantalla de inicio	Kész: a StradaOS a kezdőképernyőd
+Fijar StradaOS a mano	A StradaOS kézi beállítása
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Egyes kijelzők nem mutatják a választólistát. Próbáld így:\n\n1. Nyomd meg a kijelző Kezdőlap gombját (a házikót). Ha megkérdezi, melyik alkalmazást használja, válaszd: StradaOS → Mindig.\n2. Ha nem kérdezi: a kijelző beállításaiban keresd meg az Alkalmazások → Alapértelmezett alkalmazások → Kezdőalkalmazás menüt, és válaszd a StradaOS-t.\n3. Android 10-en vagy újabban ne a kijelző gyári módjából válaszd („Launcher”, „Interface” vagy „UI”): egyes márkáknál emiatt más alkalmazások nem nyílnak meg. Android 4–9-en használhatod ezt a lehetőséget.\n\nHa a kijelződ indításkor mindig a gyári menüjére tér vissza, kapcsold be a „StradaOS megnyitása indításkor” lehetőséget a Beállítások → Rendszer menüben.
+Pantalla de inicio	Kezdőképernyő
+La que aparece al encender y al tocar Inicio	Ami indításkor és a Kezdőlap gomb megnyomásakor megjelenik
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	Másik · koppints a módosításhoz
+Abrir StradaOS al encender	StradaOS megnyitása indításkor
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Olyan kijelzőkhöz, amelyek mindig a gyári menüvel indulnak (Android 4–9)
+¿La música Bluetooth se corta o no aparece?	Akadozik vagy nem látszik a Bluetooth-zene?
+Qué hacer en cada caso	Mit tegyél az egyes esetekben
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Megszakad, amikor kilépsz a Bluetooth-alkalmazásból: a Kezdőlap gombbal (a házikó) lépj ki, ne a Vissza gombbal. A Vissza bezárja a gyári alkalmazást, és vele a zenét is.\n\n• Nem szól, amíg meg nem nyitod a Bluetooth-alkalmazást: kapcsold be „A Bluetooth-zene alkalmazás megnyitása a telefon csatlakozásakor” lehetőséget (itt). Egy pillanatra megnyitja az alkalmazást, majd visszatér a kezdőképernyőre.\n\n• A dal nem látszik a kezdőképernyőn (Android 5 vagy újabb): kapcsold be fent a „Zene bármely alkalmazásból” lehetőséget, és adj a StradaOS-nek értesítési hozzáférést.\n\n• Ellenőrizd a Beállítások → Parancsikonok és alkalmazások menüben, hogy a „Bluetooth-zene” a kijelződ Bluetooth-alkalmazása legyen.
+Sin permiso	Nincs engedély
+GPS apagado	GPS kikapcsolva
+Unidades	Mértékegységek
+Automático: mph en EE. UU. y Reino Unido	Automatikus: mph az USA-ban és az Egyesült Királyságban
+Permisos → Ubicación → Permitir	Engedélyek → Helymeghatározás → Engedélyezés
+Activa la ubicación para StradaOS en los ajustes de la pantalla	Kapcsold be a helymeghatározást a StradaOS-nek a kijelző beállításaiban
+Activa la ubicación (GPS)	Kapcsold be a helymeghatározást (GPS)
+Activa la ubicación (GPS) en los ajustes de la pantalla	Kapcsold be a helymeghatározást (GPS) a kijelző beállításaiban
+Sin permiso de ubicación · toca aquí	Nincs helymeghatározási engedély · koppints ide
+Ubicación apagada · toca aquí	Helymeghatározás kikapcsolva · koppints ide
+Sin señal GPS · toca aquí	Nincs GPS-jel · koppints ide
+Versión de prueba	Tesztverzió
+Simular pantalla	Kijelző szimulálása
+Para probar otros tamaños en una tablet o celular	Ha más méreteket is kipróbálnál tableten vagy telefonon
+Real	Valós
+Aceite	Olaj
+Configurar	Beállítás
+¡Cambiar!	Cseréld!
+Kilometraje estimado	Becsült kilométeróra-állás
+Próximo cambio	Következő csere
+Faltan {}	Még {}
+¡Ya toca!	Esedékes!
+Cambio de aceite	Olajcsere
+Ya hice el cambio de aceite	Elvégeztem az olajcserét
+Corregir el kilometraje actual	Az aktuális kilométeróra-állás javítása
+Cambiar cada cuánto se hace	A csere gyakoriságának módosítása
+Desactivar el recordatorio	Emlékeztető kikapcsolása
+Recordatorio de cambio de aceite	Olajcsere-emlékeztető
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	A StradaOS nem tudja kiolvasni az autó műszerfalán lévő kilométeróra-állást. Add meg egyszer, és a StradaOS a GPS alapján hozzáadja a megtett távolságot, hogy szóljon, amikor esedékes a csere.\n\nIdőnként javíthatod a műszerfal valós értékével.
+¿A cuántos {} fue el último cambio de aceite?	Kilométeróra-állás az utolsó olajcserekor ({})
+Kilometraje actual del tablero	Aktuális kilométeróra-állás a műszerfalon
+¿Cada cuántos {} cambias el aceite?	Hány {} legyen két olajcsere között?
+Escribe un número válido	Adj meg egy érvényes számot
+Kilometraje del tablero al hacer el cambio	Kilométeróra-állás a cserekor
+Es hora del cambio de aceite	Ideje olajat cserélni
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	A becsült kilométeróra-állás ≈ {}, és esedékes az olajcsere ({} gyakorisággal).
+¿Ya lo hiciste?	Elvégezted?
+Ya lo hice	Kész
+Aún no	Még nem
+Se muestra al lado de la velocidad y avisa cuando toca	A sebesség mellett jelenik meg; szól, ha esedékes
+Kilometraje actual	Aktuális kilométeróra-állás
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	GPS alapján becsülve. Bármikor javíthatod a műszerfal értékével
+Cada cuánto	Gyakoriság
+Orientación del mapa	Térkép tájolása
+El mapa apunta	A térkép iránya
+Según tu dirección: gira con el carro mientras te mueves	Haladási irány: vezetés közben az autóval együtt fordul
+Norte arriba	Észak felfelé
+Según tu dirección	Haladási irány
+Último cambio	Utolsó csere
+Corregir el último cambio	Az utolsó csere javítása
+¿Tu tablero marca kilómetros o millas?	A műszerfalad kilométert vagy mérföldet mutat?
+Kilómetros (km)	Kilométer (km)
+Millas (mi)	Mérföld (mi)
+Revisa el último cambio	Ellenőrizd az utolsó cserét
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	Az utolsó csere ({}) nagyobb, mint az aktuális kilométeróra-állás ({}). Esetleg más mértékegységben adtad meg?
+Corregir	Javítás
+Guardar igual	Mentés így is
+Kilometraje del tablero cuando se hizo	Kilométeróra-állás a műszerfalon a csere időpontjában
+Ocultas: {}	Elrejtve: {}
+Ocultar del cajón	Elrejtés a fiókból
+Información de la app	Alkalmazásinfó
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Elrejtve. Újbóli megjelenítéshez: Beállítások → Parancsikonok és alkalmazások → Rejtett alkalmazások
+Cajón de apps	Alkalmazásfiók
+Apps ocultas	Rejtett alkalmazások
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Nem jelennek meg a fiókban, de telepítve maradnak, és a gombokhoz is választhatók
+Buscar app	Alkalmazások keresése
+Apps ocultas en el cajón	A fiókból elrejtett alkalmazások
+Se muestran todas las apps	Minden alkalmazás látható
+Apps ocultas: {}	Rejtett alkalmazások: {}
+Desinstalar	Eltávolítás
+Salir de StradaOS	Kilépés a StradaOS-ből
+Abrir el launcher de fábrica	A gyári launcher megnyitása
+Sale de StradaOS sin desinstalarlo	Kilép a StradaOS-ből anélkül, hogy eltávolítaná
+Desactivar StradaOS	A StradaOS letiltása
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Ha a kijelző beragadt a StradaOS-be: kikapcsolja magát, Android-felugró ablakok nélkül
+Desinstalar StradaOS	A StradaOS eltávolítása
+Android pide confirmar	Az Android megerősítést kér
+No encontré otra pantalla de inicio en este equipo	Nem találtam másik kezdőképernyőt ezen az eszközön
+¿Cuál es el launcher de fábrica?	Melyik a gyári launcher?
+No se pudo abrir	Nem sikerült megnyitni
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Nem találtam másik kezdőképernyőt: a StradaOS nem tiltható le ezen az eszközön
+¿Desactivar StradaOS?	Letiltod a StradaOS-t?
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	A StradaOS többé nem a kezdőképernyő, nem nyílik meg indításkor, és visszatér a gyári launcher. Nincs szüksége Android-megerősítésre, ezért akkor is működik, ha a kijelző beragadt.\n\nHa később újra használnád: távolítsd el a kijelző beállításaiból, és telepítsd újra.
+Desactivar	Letiltás
+Diseño del inicio	Kezdőképernyő elrendezése
+Reproductor de música	Zenelejátszó
+Ponlo del lado del conductor para tenerlo a la mano	Tedd a vezető oldalára, hogy kézre essen
+Derecha	Jobbra
+Izquierda	Balra
+Tarjeta del vehículo	Járműkártya
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Ha elrejted, a sebesség felülre kerül, és a térkép meg a lejátszó több helyet kap
+Barra de botones	Gombsáv
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Oldalt: a gombok oldalra kerülnek, és alacsony kijelzőkön (pl. 1280×480) minden nagyobbnak látszik
+Normal	Normál
+Compacta	Kompakt
+Lateral	Oldalt
+Aceite: configurar	Olaj: beállítás
+¡Cambiar aceite!	Cseréld az olajat!
+Aceite: {}	Olaj: {}
+Mapa sin conexión	Offline térkép
+Archivo del mapa	Térképfájl
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Egy .map fájl (pl. hungary.map) a kijelző tárhelyén vagy pendrive-on: a térkép internet nélkül is működik
+Error	Hiba
+No se pudo abrir: {}	Nem sikerült megnyitni: {}
+Toca para dejar de usarlo	Koppints, ha már nem akarod használni
+Mapa sin conexión quitado	Offline térkép eltávolítva
+¿Dónde consigo el mapa?	Honnan szerezzem be a térképet?
+Mapas gratis de OpenStreetMap por país	Ingyenes OpenStreetMap-térképek országonként
+Buscando mapas…	Térképek keresése…
+No se encontró ningún mapa	Nem található térkép
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Nincsenek .map fájlok a kijelző tárhelyén vagy a csatlakoztatott pendrive-okon. Koppints a „Hogyan szerezhetem be” gombra, és megnézheted, honnan tölthetsz le egyet.
+Cómo conseguirlo	Hogyan szerezhetem be
+Elige el mapa	Válaszd ki a térképet
+No se pudo usar este archivo	Ez a fájl nem használható
+Debe ser un mapa de mapsforge (.map) copiado completo.	Mapsforge-térképnek (.map) kell lennie, teljesen átmásolva.
+Mapa sin conexión listo: {}	Az offline térkép kész: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	Tárhely-engedély nélkül nem lehet térképeket keresni
+Última posición · mapa sin conexión	Utolsó pozíció · offline térkép
+no se encuentra el archivo	a fájl nem található
+sin permiso para leer el archivo	nincs engedély a fájl olvasásához
+no es un mapa de mapsforge (.map)	nem mapsforge-térkép (.map)
+el archivo está incompleto (¿se copió entero?)	a fájl hiányos (teljesen átmásoltad?)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Számítógépen vagy telefonon töltsd le az országod térképét (mapsforge formátum, ingyenes):\ndownload.mapsforge.org/maps/v5\n\nMagyarország:\ndownload.mapsforge.org/maps/v5/europe/hungary.map\n\n2. Másold pendrive-ra vagy a kijelző Download mappájába.\n\n3. A Beállítások → Térkép és időjárás → Offline térkép menüben koppints a „Térképfájl” elemre, és válaszd ki.\n\nA térkép internet mellett is ezt használja a kezdőképernyőn. A frissítéshez tölts le egy újat, és cseréld le a fájlt.
+Toca para dejar de usarlo o borrarlo	Koppints, ha már nem akarod használni, vagy törölni szeretnéd
+Descargar un mapa	Térkép letöltése
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Válaszd ki az országodat: ingyenesen letöltődik az OpenStreetMapről (mapsforge), és internet nélkül is működik
+Cargando la lista de mapas…	Térképlista betöltése…
+No se pudo cargar la lista de mapas	Nem sikerült betölteni a térképlistát
+Revisa la conexión a internet e inténtalo de nuevo.	Ellenőrizd az internetkapcsolatot, és próbáld újra.
+por regiones	régiónként
+Elige el continente	Válaszd ki a kontinenst
+Tamaño	Méret
+Se guarda en	Mentés helye
+Espacio libre	Szabad hely
+memoria	tárhely
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Adatforgalommal jár: legjobb Wi-Fin vagy bőséges adatcsomaggal. Közben használhatod a kijelzőt; ha megszakad a jel vagy kikapcsolod, a letöltés később folytatódik.
+No hay espacio suficiente en la memoria.	Nincs elég szabad tárhely.
+Descargar	Letöltés
+Descargando el mapa… puedes seguir usando la pantalla	Térkép letöltése… közben használhatod a kijelzőt
+Descarga en curso	Letöltés folyamatban
+Descarga en pausa	Letöltés szüneteltetve
+Pausar	Szünet
+Continuar	Folytatás
+Cancelar descarga	Letöltés megszakítása
+Descarga cancelada	Letöltés megszakítva
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	Ezt a térképet a StradaOS töltötte le. Abbahagyhatod a használatát, vagy törölheted, hogy helyet szabadíts fel.
+Puedes dejar de usar este mapa (el archivo no se borra).	Abbahagyhatod a térkép használatát (a fájl nem törlődik).
+Dejar de usarlo	Használat befejezése
+Borrar el archivo	Fájl törlése
+Mapa borrado	Térkép törölve
+Mapa descargado y listo: {}	A térkép letöltve és kész: {}
+Descargando	Letöltés
+África	Afrika
+Australia y Oceanía	Ausztrália és Óceánia
+Centroamérica y el Caribe	Közép-Amerika és a Karib-térség
+Europa	Európa
+Norteamérica	Észak-Amerika
+Rusia	Oroszország
+Sudamérica	Dél-Amerika
+sin conexión, reintentando…	nincs kapcsolat, újrapróbálás…
+el archivo quedó incompleto	a fájl hiányos
+no se pudo guardar el archivo	nem sikerült menteni a fájlt
+no hay espacio suficiente	nincs elég hely
+se cortó la descarga	a letöltés megszakadt
+Sin señal GPS · mapa sin conexión	Nincs GPS-jel · offline térkép
+Sin señal GPS ni internet	Nincs GPS-jel és internet
+Sin señal GPS · última posición	Nincs GPS-jel · utolsó pozíció
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Auto: időbeosztás szerint. Rendszer: a kijelző sötét módját követi (egyesek a fényszóró bekapcsolásakor váltanak)
+Oscuro desde	Sötét ettől:
+Claro desde	Világos ettől:
+Íconos de Wi-Fi y Bluetooth	Wi-Fi és Bluetooth ikonok
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	Fent, az időjárás mellett. Koppintással be- vagy kikapcsolod; lenyomva tartva megnyílnak a beállításai
+¿Apagar el Wi-Fi?	Kikapcsolod a Wi-Fit?
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	A kijelző elveszíti az internetet (élő térkép, időjárás és frissítések).
+Apagar	Kikapcsolás
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Ez a kijelző nem engedi, hogy más alkalmazások módosítsák a Wi-Fit: megnyílnak a beállításai
+Encendiendo el Wi-Fi…	Wi-Fi bekapcsolása…
+Wi-Fi apagado	Wi-Fi kikapcsolva
+¿Apagar el Bluetooth?	Kikapcsolod a Bluetooth-t?
+Se desconecta el celular (música y llamadas).	A telefonod leválik (zene és hívások).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Ez a kijelző nem engedi, hogy más alkalmazások módosítsák a Bluetooth-t: megnyílnak a beállításai
+Encendiendo el Bluetooth…	Bluetooth bekapcsolása…
+Bluetooth apagado	Bluetooth kikapcsolva
+Lado de la barra lateral	Az oldalsáv helyzete
+Automático: del lado del reproductor	Automatikus: a lejátszó oldalán
+Nombres de los botones	Gombnevek
+Debajo de cada ícono de la barra	Az egyes ikonok alatt a sávban
+Permiso de ubicación: {}	Helymeghatározási engedély: {}
+NO (toca el letrero del mapa)	NINCS (koppints a térkép feliratára)
+sí	igen
+GPS del equipo: {} · ubicación por red: {}	Fejegység GPS: {} · hálózati hely: {}
+no encontrado	nem található
+encendido	be
+apagado	ki
+encendida	be
+apagada	ki
+Última señal: {}	Utolsó jel: {}
+ninguna desde que abrió StradaOS	nincs a StradaOS megnyitása óta
+hace {} s	{} mp-e
+hace {} min	{} perce
+Hace {} min	{} perce
+Buscando desde hace {} min	{} perce keres
+Posición: {}	Pozíció: {}
+sin GPS	nincs GPS
+Zoom: {}	Nagyítás: {}
+Mapa sin conexión: {}	Offline térkép: {}
+ninguno	nincs
+error: {}	hiba: {}
+{} · en uso	{} · használatban
+{} · fuera del área del archivo	{} · a fájl területén kívül
+Teselas dibujadas desde el archivo: {} · {} ms cada una	A fájlból rajzolt csempék: {} · {} ms/db
+Proveedor: {}	Szolgáltató: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · egyik forrás sem válaszolt ({} kör)
+Teselas descargadas: {} · en caché: {}	Letöltött csempék: {} · gyorsítótárban: {}
+Errores seguidos: {}	Egymás utáni hibák: {}
+Último error: {}	Utolsó hiba: {}
+Fuentes probadas:	Kipróbált források:
+• {}: {}	• {}: {}
+sin probar	nem kipróbált
+certificado	tanúsítvány
+OSM Alemania	OSM Németország
+OSM Francia	OSM Franciaország
+OSM Humanitario	OSM Humanitárius
+Esri gris oscuro	Esri sötétszürke
+sin iniciar	nem indult el
+TLS listo ({}), {} raíces	TLS kész ({}), {} gyökér
+TLS listo ({}), {} raíces, {} omitidas	TLS kész ({}), {} gyökér, {} kihagyva
+TLS no disponible: {}	TLS nem érhető el: {}
+Íconos de Wi-Fi y Bluetooth arriba	Wi-Fi és Bluetooth ikonok fent
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: a telefon állapota a gyári alkalmazásból; koppints a megnyitásához
+Tema según el modo oscuro del sistema	A rendszer sötét módját követő téma
+Pantallas que lo cambian (p. ej. con las luces)	Az ezt váltó kijelzők (pl. a fényszóróval)
+el sistema está en modo oscuro	a rendszer sötét módban van
+el sistema está en modo claro	a rendszer világos módban van
+Cargando…	Betöltés…
+Esperando la ubicación…	Várakozás a helyre…
+Máx {} · Mín {}	Max. {} · Min. {}
+Sensación {}	Hőérzet {}
+Humedad {}	Páratartalom {}
+Viento {}	Szél {}
+PRÓXIMAS HORAS	KÖVETKEZŐ ÓRÁK
+PRÓXIMOS DÍAS	KÖVETKEZŐ NAPOK
+Ahora	Most
+Hoy	Ma
+El clima está apagado en Ajustes → Mapa y clima	Az időjárás ki van kapcsolva a Beállítások → Térkép és időjárás menüben
+Esperando la ubicación para el clima…	Várakozás a helyre az időjáráshoz…
+Cargando el clima…	Időjárás betöltése…
+Velocidad y servicio	Sebesség és szerviz
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	A járműkártyán (vagy fent, ha elrejted). Kapcsold ki, ha az autódban vagy a kijelződön nincs GPS: a fotó veszi át a helyét
+Aceite en el inicio	Olaj a kezdőképernyőn
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	A sebesség mellett. Ha elrejted, az olajcsere-figyelmeztetés akkor is megjelenik
+Tarjeta del reproductor	Lejátszókártya
+Si la ocultas, el mapa gana espacio	Ha elrejted, a térkép több helyet kap
+Botones de conexión	Csatlakozási gombok
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	Eggyel vagy egy nélkül az időjárás kitölti a szabad helyet a térképen
+Android Auto y CarPlay	Android Auto és CarPlay
+Solo Android Auto	Csak Android Auto
+Solo CarPlay	Csak CarPlay
+Botón del navegador	Navigációs gomb
+El botón redondo del mapa que abre tu app de navegación	A kerek térképgomb, amely a navigációs alkalmazásodat nyitja meg
+Grande	Nagy
+Muy grande	Extra nagy
+Oculto	Rejtett
+Lado del botón del navegador	A navigációs gomb oldala
+Automático: del lado del reproductor (el del conductor)	Automatikus: a lejátszó oldalán (a vezető oldalán)
+Usar la foto original, sin recortar ni quitar el fondo	Az eredeti fotó használata vágás és háttéreltávolítás nélkül
+Se le quita el fondo automáticamente, o la puedes usar tal cual	A háttér automatikusan eltűnik, vagy változatlanul is használhatod
+Lluvia {}	Eső {}
+Abriendo la foto…	Fotó megnyitása…
+Vista previa	Előnézet
+Sin fondo · nivel {} de 4	Háttér eltávolítva · {}/4. szint
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Háttér eltávolítva · {}/4. szint (a padló tükröződését is eltávolítja)
+Usar la foto original, con fondo	Az eredeti fotó használata háttérrel együtt
+Quitar el fondo	Háttér eltávolítása
+No se detectó un fondo liso: se usa la foto tal cual	Nem található egyszínű háttér: a fotó változatlanul lesz használva
+Se usa tal cual; si quieres, le puedes quitar el fondo	Változatlanul használva; ha szeretnéd, eltávolíthatod a hátteret
+Cantidad de botones	Gombok száma
+«Apps» siempre queda al final	Az „Alkalmazások” mindig az utolsók maradnak
+Tamaño de los íconos	Ikonméret
+Pequeño	Kicsi
+Pequeña	Kicsi
+Íconos de la barra	Sávikonok
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	Alkalmazások: annak az alkalmazásnak az ikonja, amelyet a gomb megnyit (rádió, kamera…)
+Pack de íconos	Ikoncsomag
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	Telepíts egyet (a Nova vagy ADW csomagok működnek), és válaszd ki itt
+Cambia los íconos de la barra y del cajón de apps	A sáv és az alkalmazásfiók ikonjait cseréli le
+Ninguno (íconos de siempre)	Nincs (alapértelmezett ikonok)
+No hay packs de íconos instalados	Nincs telepített ikoncsomag
+Ese pack no trae la lista de íconos (appfilter)	Ennek a csomagnak nincs ikonlistája (appfilter)
+Pack listo: {} íconos	A csomag kész: {} ikon
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Oldalt: a gombok oldalra kerülnek, és alacsony kijelzőkön (pl. 1280×480) minden nagyobbnak látszik. Rejtett: az Alkalmazások gomb felülre kerül
+Oculta	Rejtett
+Tamaño de la letra	Szövegméret
+Para leer mejor de lejos o que quepa más	Hogy messziről is jól olvasható legyen, vagy több férjen el
+Velocímetro	Sebességmérő
+En la tarjeta del vehículo. Toma el color de acento	A járműkártyán. A kiemelőszínt használja
+Digital	Digitális
+Analógico	Analóg
+Mixto	Vegyes
+Velocímetro sobre el mapa	Sebességmérő a térképen
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Kerek, a térkép egyik sarkában (a fenti sebesség helyett)
+Mantenimiento	Karbantartás
+Otros mantenimientos	Egyéb karbantartás
+Agregar mantenimiento	Karbantartás hozzáadása
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Szűrők, gyújtógyertyák, fékek, szíj, biztosítás… Távolság, idő vagy amelyik előbb jön alapján emlékeztet
+Filtro de aire	Levegőszűrő
+Bujías	Gyújtógyertyák
+Pastillas de freno	Fékbetétek
+Líquido de frenos	Fékfolyadék
+Refrigerante	Hűtőfolyadék
+Correa de distribución	Vezérműszíj
+Rotación de llantas	Gumiforgatás
+Alineación y balanceo	Futómű-beállítás és kiegyensúlyozás
+Revisión de la batería	Akkumulátor-ellenőrzés
+Seguro obligatorio (SOAT)	Kötelező biztosítás
+Revisión técnico-mecánica	Műszaki vizsga
+Otro (escribe el nombre)	Egyéb (írd be a nevét)
+Nombre del mantenimiento	Karbantartás neve
+Por kilómetros	Távolság szerint
+Por tiempo	Idő szerint
+Lo que llegue primero	Amelyik előbb jön
+¿Cada cuántos meses?	Hány havonta?
+¿Cada cuántos {}?	Hány {} után?
+¿A cuántos {} fue la última vez?	Hány {}-nél volt utoljára?
+¿Cuándo fue la última vez?	Mikor volt utoljára?
+Kilometraje del tablero	Kilométeróra-állás a műszerfalon
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	A StradaOS nem tudja kiolvasni az autó kilométeróra-állását. Írd be egyszer, és a StradaOS a GPS alapján hozzáadja, amennyit vezetsz.
+Escribirlo	Beírás
+Última vez	Utoljára
+Cambiar cada cuánto	Gyakoriság módosítása
+Corregir la última vez	Az utolsó alkalom javítása
+¿Borrar «{}»?	Törlöd: „{}”?
+Kilometraje del tablero al hacerlo	Kilométeróra-állás a műszerfalon, amikor kész
+Es hora de: {}	Ideje elvégezni: {}
+¡Toca: {}!	Esedékes: {}!
+Cada {}	{} gyakorisággal
+cada {} mes	{} havonta
+cada {} meses	{} havonta
+¿Cada cuánto tiempo?	Milyen gyakran?
+Días	Nap
+Semanas	Hét
+Meses	Hónap
+cada día	naponta
+cada semana	hetente
+cada mes	havonta
+cada {} días	{} naponta
+cada {} semanas	{} hetente
+(lo primero)	(amelyik előbb)
+{} meses	{} hónap
+{} día	{} nap
+{} días	{} nap
+Mantenimientos	Karbantartás
+Barra de apps	Alkalmazássáv
+Tarjetas	Kártyák
+Barra de arriba	Felső sáv
+Diseño de la barra	Sáv elrendezése
+Botones (déjalos presionados en el inicio para cambiarlos)	Gombok (a kezdőképernyőn lenyomva tartva módosíthatod őket)
+Texto	Szöveg
+Kilometraje	Kilométeróra
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	Írd be egyszer, és a StradaOS a GPS alapján hozzáadja, amennyit vezetsz
+Avisa cuando toca el cambio	Szól, amikor esedékes a csere
+En el inicio	A kezdőképernyőn
+Mantenimiento en el inicio	Karbantartás a kezdőképernyőn
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	A sebesség mellett a legközelebbi látszik (olaj vagy más). A figyelmeztetések akkor is megjelennek, ha elrejted
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	A sebesség mellett jelenik meg: kapcsold be a „Sebesség és szerviz” lehetőséget a Kezdőképernyő menüben
+Aceite, filtros, SOAT y más	Olaj, szűrők, biztosítás és egyebek
+Ahora están en su propia sección	Mostantól saját menüpontjuk van
+Al encender	Indításkor
+Launcher predeterminado	Alapértelmezett launcher
+Esquina del velocímetro	A sebességmérő sarka
+Automático: arriba, en el lado contrario al botón del navegador	Automatikus: fent, a navigációs gombbal szemközt
+Arriba a la izquierda	Bal felső
+Arriba a la derecha	Jobb felső
+Abajo a la izquierda	Bal alsó
+Abajo a la derecha	Jobb alsó
+Tamaño del velocímetro	Sebességmérő mérete
+En pantallas bajas se limita para no tapar el mapa	Alacsony kijelzőkön korlátozott, hogy ne takarja el a térképet
+Elige un ícono	Válassz ikont
+Cambiar el ícono	Ikon cseréje
+Filtro de combustible	Üzemanyagszűrő
+Aire acondicionado	Klíma
+Lavado	Autómosás
+Fuente: {}	Forrás: {}
+Pista: {}	Szám: {}
+Carátula: {}	Albumborító: {}
+Lector de notificaciones (accesibilidad): {}	Értesítésolvasó (kisegítő lehetőségek): {}
+ACTIVO	AKTÍV
+Última notificación de Open Headunit: {}	Utolsó Open Headunit-értesítés: {}
+ninguna	nincs
+{} s, carátula {}, textos {}	{} mp, albumborító {}, szövegek {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit fut: {} · telefon USB-n Android Auto módban: {}
+no se sabe	ismeretlen
+Android Auto conectado (para StradaOS): {}	Android Auto csatlakoztatva (a StradaOS szerint): {}
+App Bluetooth conectada: {}	Bluetooth-alkalmazás csatlakoztatva: {}
+Audio Bluetooth automático: {}	Automatikus Bluetooth-hang: {}
+desactivado	ki
+no aplica (otra marca)	nem alkalmazható (más márka)
+App de música Bluetooth: {} · abrir al conectar: {}	Bluetooth-zene alkalmazás: {} · megnyitás csatlakozáskor: {}
+no encontrada	nem található
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Hang Bluetooth-on (becsült): {} · előtérben lévő alkalmazás: {}
+Activaciones: {}	Aktiválások: {}
+Eventos Bluetooth:	Bluetooth-események:
+(sin eventos)	(nincs esemény)
+no	nem
+conectado a la app Bluetooth	csatlakozva a Bluetooth-alkalmazáshoz
+la app Bluetooth se cerró	a Bluetooth-alkalmazás bezárult
+se reinicia muy seguido: pausa de 15 min	túl gyakran indul újra: 15 perc szünet
+activar audio: el celular no está conectado por Bluetooth	hang engedélyezése: a telefon nem csatlakozik Bluetooth-on
+activar audio: el celular está en pausa	hang engedélyezése: a telefon szünetel
+modo de audio Bluetooth solicitado	Bluetooth-hang mód kérve
+activar audio falló: {}	a hang engedélyezése sikertelen: {}
+el celular empezó a sonar	a telefon elindította a lejátszást
+revisión falló: {}	az ellenőrzés sikertelen: {}
+otra fuente al frente: {}	másik forrás van előtérben: {}
+no se cambió: StradaOS acaba de arrancar	nincs váltás: a StradaOS épp most indult el
+no se cambió: llamada en curso	nincs váltás: hívás folyamatban
+no se cambió: Android Auto tiene el sonido	nincs váltás: az Android Autónál van a hang
+el sonido ya es Bluetooth	a hang már Bluetooth-on szól
+celular conectado por Bluetooth	telefon csatlakoztatva Bluetooth-on
+no se abrió la app BT: cámara de reversa al frente	a BT-alkalmazás nem nyílt meg: a tolatókamera van előtérben
+no se abrió la app BT: no sé qué app está al frente	a BT-alkalmazás nem nyílt meg: nem állapítható meg, melyik alkalmazás van előtérben
+no se abrió la app BT: ajustes abiertos	a BT-alkalmazás nem nyílt meg: a beállítások vannak megnyitva
+abierta {} para tomar el sonido (luego vuelve a {})	megnyitva: {} a hang átvételéhez (utána vissza ide: {})
+abierta {} para tomar el sonido	megnyitva: {} a hang átvételéhez
+no se volvió: el usuario abrió {}	nem tért vissza: a felhasználó megnyitotta ezt: {}
+Android Auto se desconectó	Android Auto leválasztva
+Registro técnico para enviar al desarrollador (se guarda en español).	Műszaki napló a fejlesztőnek (spanyolul marad).
+Preparando {}…	{} előkészítése…
+Copia de seguridad	Biztonsági mentés
+Guardar una copia	Biztonsági mentés készítése
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Beállítások, karbantartások, kilométeróra-állás és a jármű fotója egy fájlban, a kijelzőn vagy pendrive-on. Semmi nem kerül fel az internetre
+Restaurar una copia	Biztonsági mentés visszaállítása
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Mindent visszakapsz a kijelző alaphelyzetbe állítása után, vagy átviheted egy másik kijelzőre
+Copia automática	Automatikus biztonsági mentés
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Minden módosításkor frissül egy mentés a kijelzőn és a csatlakoztatott pendrive-on
+Memoria de la pantalla	A kijelző tárhelye
+Memoria USB	Pendrive
+Elegir otra carpeta…	Másik mappa választása…
+¿Dónde guardar la copia?	Hová kerüljön a biztonsági mentés?
+No se pudo abrir el selector de archivos	Nem sikerült megnyitni a fájlválasztót
+No se pudo guardar la copia	Nem sikerült elmenteni a biztonsági mentést
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Ez a tárhely nem engedte a fájl írását. Próbálj egy másikat, vagy válaszd a „Másik mappa választása…” lehetőséget.
+Copia guardada	Biztonsági mentés elmentve
+Se guardó en:	Mentve ide:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	A kijelző gyári visszaállítása a tárhelyét is törölheti: a biztonság kedvéért tarts egy másik mentést pendrive-on.
+No se pudo leer el archivo	Nem sikerült olvasni a fájlt
+Buscando copias…	Biztonsági mentések keresése…
+No se encontró ninguna copia	Nem található biztonsági mentés
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	Nincs StradaOS biztonsági mentés a kijelző tárhelyén vagy a csatlakoztatott pendrive-okon. A fájl neve „StradaOS-backup”, és .json-ra végződik.
+automática	automatikus
+Buscar el archivo…	Fájl tallózása…
+Elige la copia	Válaszd ki a biztonsági mentést
+No se pudo restaurar	Nem sikerült visszaállítani
+Este archivo no es una copia de seguridad de StradaOS	Ez a fájl nem StradaOS biztonsági mentés
+Copia del	Mentés dátuma
+Pantalla:	Kijelző:
+Ajustes guardados:	Mentett beállítások:
+con la foto del vehículo	a jármű fotójával
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	A StradaOS összes jelenlegi beállítását felülírják a mentésben lévők.
+¿Restaurar esta copia?	Visszaállítod ezt a biztonsági mentést?
+Restaurar	Visszaállítás
+Copia restaurada	Biztonsági mentés visszaállítva
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	Ez a mentés a StradaOS egy újabb verziójával készült. Frissítsd a StradaOS-t, és próbáld újra
+No se pudo guardar la configuración	Nem sikerült menteni a beállításokat
+La copia está dañada o incompleta	A biztonsági mentés sérült vagy hiányos
+Abrir una app al encender	Alkalmazás megnyitása indításkor
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	A StradaOS indításkor egy pillanatra megnyitja (például a rádiót, hogy elinduljon a lejátszás), majd visszatér a kezdőképernyőre
+Copia de seguridad en un archivo (pantalla o USB)	Biztonsági mentés fájlba (kijelző vagy USB)
+en Android 10+ la carpeta se elige con el selector de archivos	Android 10+ esetén a mappát a fájlválasztóval választod ki
+Diseño vertical	Álló elrendezés
+Pantallas en vertical (tipo Tesla)	Álló kijelzők (Tesla-stílus)
+en uso	használatban
+esta pantalla es horizontal	ez a kijelző fekvő
+Pantalla completa	Teljes képernyő
+Ocultar la barra del sistema	A rendszersáv elrejtése
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	A kijelződ navigációs sávját is elrejti (alul vagy oldalt). Húzz a szélétől, hogy egy pillanatra lásd
+Corrección del velocímetro	Sebességmérő-korrekció
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	Hozzáad vagy levon a GPS-sebességből, hogy egyezzen az autód műszerfalával
+Diseño	Elrendezés
+Diseño de la pantalla	Képernyő-elrendezés
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	Automatikus: a kijelző alakja alapján. Válaszd a Függőlegest, ha a kijelződ álló, és középen kicsinek látszik
+Horizontal	Vízszintes
+Vertical	Függőleges
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	a Beállítások → Kezdőképernyő → Elrendezés menüben választhatod ki
+Área útil de la pantalla:	Használható képernyőterület:
+Horario	Időbeosztás
+Amanecer y atardecer: se calcula con el GPS, sin internet	Napkelte és napnyugta: GPS alapján számolva, internet nélkül
+Horas fijas	Rögzített időpontok
+Amanecer y atardecer	Napkelte és napnyugta
+Amanecer	Napkelte
+Atardecer	Napnyugta
+oscuro desde el atardecer hasta el amanecer	sötét napnyugtától napkeltéig
+Esperando la ubicación del GPS	Várakozás a GPS-helyre
+Mientras tanto usa las horas fijas	Addig a rögzített időpontokat használja
+Orden	Sorrend
+Usadas recientemente	Legutóbb használt
+Instaladas recientemente	Legutóbb telepített
+A mano	Kézi
+Orden de las apps	Alkalmazások sorrendje
+Deja presionada una app y elige «Mover» para cambiarla de lugar	Tarts lenyomva egy alkalmazást, és válaszd az „Áthelyezés” lehetőséget a helye módosításához
+Mover	Áthelyezés
+Toca el lugar donde quieres poner «{}»	Koppints arra a helyre, ahová a(z) „{}” kerüljön
+Pantalla en reposo	Készenléti képernyő
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	Ha egy ideig nem érinted meg a kijelzőt, elsötétül, és csak az idő, a dátum és a sebesség látszik. Egy érintés visszahozza
+1 minuto	1 perc
+{} minutos	{} perc
+Después de	Ennyi idő után
+Tiempo sin tocar la pantalla	Idő a kijelző érintése nélkül
+Con el diseño de velocímetro que prefieras	A kedvenc sebességmérő-stílusoddal
+Sin velocidad	Sebesség nélkül
+Color de la letra	Szövegszín
+Blanco	Fehér
+Gris suave	Halványszürke
+Ámbar	Borostyán
+Ver ahora	Előnézet most
+Toca la pantalla para volver	Koppints a kijelzőre a visszatéréshez
+Ir a…	Úti cél…
+Recalculando…	Útvonal újratervezése…
+Llegaste a tu destino	Megérkeztél az úti célhoz
+Activa el mapa en vivo en Ajustes → Mapa y clima	Kapcsold be az Élő térképet a Beállítások → Térkép és időjárás menüben
+Escribe una dirección o lugar	Írj be egy címet vagy helyet
+RECIENTES	LEGUTÓBBIAK
+¿A dónde vamos?	Hová mész?
+Buscar	Keresés
+Detener	Leállítás
+Buscando…	Keresés…
+No se pudo buscar	Nem sikerült keresni
+No se encontraron resultados	Nincs találat
+Resultados	Találatok
+Esperando señal GPS para calcular la ruta	Várakozás a GPS-jelre az útvonal kiszámításához
+Calculando ruta…	Útvonal kiszámítása…
+No se pudo calcular la ruta	Nem sikerült kiszámítani az útvonalat
+Cambiar destino	Úti cél módosítása
+Silenciar voz de guía	Hangnavigáció némítása
+Activar voz de guía	Hangnavigáció bekapcsolása
+Vista Norte arriba	Észak felfelé nézet
+Vista en dirección de marcha	Haladási irány nézet
+Abrir en otra app	Megnyitás másik alkalmazásban
+Detener navegación	Navigáció leállítása
+Navegación en el mapa	Navigáció a térképen
+Voz activada	Hang bekapcsolva
+Voz silenciada	Hang némítva
+En el mapa de StradaOS	A StradaOS térképén
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	A térkép gombjával nyílik meg (Waze, Maps, OsmAnd… vagy a beépített térkép)
+Voz de navegación	Navigációs hang
+Indicaciones paso a paso habladas durante el recorrido	Hangos, lépésenkénti útbaigazítás az út során
+★  En el mapa de StradaOS (integrada)	★  A StradaOS térképén (beépített)
+Guardado: Navegación en el mapa	Mentve: Navigáció a térképen
+Coordenadas	Koordináták
+No se encontró ruta	Nem található útvonal
+Ruta recalculada	Útvonal újratervezve
+Sal por {}	Indulj el ezen: {}
+Inicia el recorrido	Indulj el
+En la rotonda, salida {} hacia {}	A körforgalomban hajts ki itt: {}. kijárat, {} felé
+En la rotonda, toma la salida {}	A körforgalomban hajts ki itt: {}. kijárat
+En la rotonda, sigue hacia {}	A körforgalomban haladj tovább, {} felé
+En la rotonda, toma la salida	A körforgalomban hajts ki
+Haz un giro en U en {}	Fordulj vissza, {} felé
+Haz un giro en U	Fordulj vissza
+Gira levemente a la derecha en {}	Fordulj enyhén jobbra, {} felé
+Gira levemente a la derecha	Fordulj enyhén jobbra
+Gira a la derecha en {}	Fordulj jobbra, {} felé
+Gira a la derecha	Fordulj jobbra
+Gira fuerte a la derecha en {}	Fordulj élesen jobbra, {} felé
+Gira fuerte a la derecha	Fordulj élesen jobbra
+Gira levemente a la izquierda en {}	Fordulj enyhén balra, {} felé
+Gira levemente a la izquierda	Fordulj enyhén balra
+Gira a la izquierda en {}	Fordulj balra, {} felé
+Gira a la izquierda	Fordulj balra
+Gira fuerte a la izquierda en {}	Fordulj élesen balra, {} felé
+Gira fuerte a la izquierda	Fordulj élesen balra
+Incorpórate a {}	Sorolj be, {} felé
+Toma el desvío	Hajts fel a rámpára
+Continúa por {}	Haladj tovább ezen: {}
+Sigue recto	Haladj egyenesen
+En 500 metros	500 méter múlva
+En 150 metros	150 méter múlva
+En 500 pies	500 láb múlva
+En un cuarto de milla	Negyed mérföld múlva
+En {}	{} múlva
+Sin conexión · vuelve a la ruta	Offline · térj vissza az útvonalra
+Casa	Otthon
+Trabajo	Munkahely
+Toca para guardar GPS	Koppints az aktuális GPS-hely mentéséhez
+Ir ahora	Indulás most
+Actualizar con GPS actual	Frissítés az aktuális GPS-hellyel
+Eliminado	Eltávolítva
+Esperando señal GPS para guardar ubicación	Várakozás a GPS-jelre a hely mentéséhez
+Guardado en Casa	Mentve Otthonként
+Guardado en Trabajo	Mentve Munkahelyként
+Gasolina	Üzemanyag
+Salud	Egészség
+Parqueo	Parkolás
+Comida	Étel
+FAVORITOS	KEDVENCEK
+Quitar de favoritos	Eltávolítás a kedvencek közül
+Añadir a favoritos	Hozzáadás a kedvencekhez
+Guardar como Casa	Mentés Otthonként
+Guardar como Trabajo	Mentés Munkahelyként
+Añadido a favoritos	Hozzáadva a kedvencekhez
+Quitado de favoritos	Eltávolítva a kedvencek közül
+Ruta aproximada (mapa local sin conexión)	Hozzávetőleges útvonal (helyi offline térkép)
+Ruta guardada (sin conexión)	Mentett útvonal (offline)
+Recalcular ruta	Útvonal újratervezése
+ruta guardada	mentett útvonal
+sin conexión · aproximada	offline · hozzávetőleges
+aproximada	hozzávetőleges
+Para rutas largas o sin mapa local hace falta internet	Hosszú útvonalakhoz, illetve helyi térkép hiányában internetkapcsolat szükséges
+Mapa local	Helyi térkép
+Pueblo	Település
+Barrio	Városrész
+Calle	Utca
+Estación de servicio	Benzinkút
+Hospital	Kórház
+Clínica	Rendelő
+Farmacia	Gyógyszertár
+Parqueadero	Parkoló
+Restaurante	Étterem
+Cafetería	Kávézó
+Supermercado	Szupermarket
+Hotel	Szálloda
+Aeropuerto	Repülőtér
+Estación	Állomás
+Lugar	Hely
+con tráfico	forgalommal
+Tráfico en vivo activado	Élő forgalom bekapcsolva
+Tráfico en vivo	Élő forgalom
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Megjeleníti a torlódásokat a térképen, és elkerüli a dugókat (ingyenes TomTom-kulcsot használ)
+Clave gratis de TomTom	Ingyenes TomTom-kulcs
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Élő forgalmi rétegekhez és a forgalmat figyelembe vevő útvonalakhoz (ingyenes regisztráció: developer.tomtom.com)
+Clave API gratis de TomTom	Ingyenes TomTom API-kulcs
+Capa de tráfico propia (avanzado)	Egyéni forgalmi réteg (haladó)
+URL transparente de tráfico con {z}/{x}/{y}	Átlátszó forgalmi csempe-URL {z}/{x}/{y} formában
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	Forgalmi réteg URL-je {z}/{x}/{y} (üres = automatikus)
+Servidor de rutas OSRM (avanzado)	OSRM útvonaltervező szerver (haladó)
+URL propia compatible con OSRM (vacío = automático)	Egyéni OSRM-kompatibilis URL (üres = automatikus)
+URL servidor OSRM (vacío = automático)	OSRM-szerver URL-je (üres = automatikus)
+Compatibilidad TLS en rutas	TLS-kompatibilitás az útvonaltervezéshez
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Régebbi fejegységekhez, ahol a HTTPS-es útvonaltervezés vagy keresés nem működik
+Mostrando hora de llegada	Érkezési idő megjelenítve
+Mostrando tiempo restante	Hátralévő idő megjelenítve
+Radar	Traffipax
+Ir a Casa	Navigálás haza
+Ir a Trabajo	Navigálás a munkahelyre
+Configura «{}» primero en Navegación	Előbb állítsd be a(z) „{}” helyet a Navigációban
+PARADAS	MEGÁLLÓK
+Limpiar	Törlés
++ Añadir parada intermedia	+ Megálló hozzáadása az útvonal mentén
+Modo parada activo: elige una parada	Megállómód aktív: válassz megállót
+Buscar parada intermedia	Megálló keresése az útvonal mentén
+Añadir parada en ruta	Megálló hozzáadása az útvonal mentén
+Elegir destino final	Végső úti cél kiválasztása
+Añadir como parada	Hozzáadás megállóként
+Parada añadida	Megálló hozzáadva
+Elegir parada	Válassz megállót
+Elegir ruta	Válassz útvonalat
+Ruta	Útvonal
+Más rápida	Leggyorsabb
+incidente	esemény
+incidentes	események
+incidente en la ruta	esemény az útvonalon
+incidentes en la ruta	esemény az útvonalon
+Incidentes en la ruta	Események az útvonalon
+Mostrar tiempo restante	Hátralévő idő megjelenítése
+Mostrar hora de llegada	Érkezési idő megjelenítése
+Evitar peajes	Fizetős utak elkerülése
+Intenta evitar vías de peaje al calcular la ruta	Útvonaltervezéskor próbálja elkerülni a fizetős utakat
+Evitar autopistas	Autópályák elkerülése
+Intenta evitar autopistas o vías rápidas	Próbálja elkerülni az autópályákat és gyorsforgalmi utakat
+Rutas alternativas	Alternatív útvonalak
+Muestra 2 o 3 opciones de ruta antes de iniciar	Indulás előtt 2-3 útvonal-lehetőség megjelenítése
+Muestra la hora estimada en lugar del tiempo restante	A hátralévő idő helyett a becsült érkezési időpont megjelenítése
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Lezárások és balesetek ellenőrzése egyszer, útvonaltervezéskor (TomTom)
+Límite y alerta de velocidad	Sebességkorlátozás és figyelmeztetés
+Muestra la señal de límite en el mapa y avisa al excederlo	Megjeleníti a sebességkorlátozó táblát a térképen, és figyelmeztet, ha túlléped
+Tolerancia de exceso	Gyorshajtási küszöb
+Margen sobre el límite antes de activar alerta	Ennyivel lépheted túl a korlátozást, mielőtt figyelmeztet
+Sonido al exceder límite	Gyorshajtás-figyelmeztető hang
+Pitido de alerta cuando superas la tolerancia	Sípolás a küszöb túllépésekor
+Alertas de radares sin conexión	Offline traffipax-figyelmeztetések
+Avisa al acercarse a radares del mapa local .map	Figyelmeztet, ha a helyi .map fájlban szereplő traffipaxhoz közeledsz
+Vía cerrada	Út lezárva
+Carril cerrado	Sáv lezárva
+Accidente	Baleset
+Obras en la vía	Útépítés
+Tráfico detenido	Álló forgalom
+Incidente en la vía	Közúti esemény
+Radar de velocidad adelante	Traffipax előttünk
+Personalización	Személyre szabás
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Egy koppintással megváltoztathatod a kezdőképernyő kinézetét. A többi menüben továbbra is minden részletet finomhangolhatsz.
+Temas gratis	Ingyenes témák
+Temas premium	Prémium témák
+Próximamente	Hamarosan
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	Exkluzív témák azoknak, akik adománnyal támogatják a StradaOS-t. Minden funkció ingyenes marad.
+En uso	Használatban
+Tema aplicado:	Alkalmazott téma:
+Clásico	Klasszikus
+Música a la izquierda	Zene balra
+Mapa amplio	Széles térkép
+Minimalista	Minimál
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Jármű balra, térkép középen és zene jobbra
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Térkép felül; alatta jármű balra és zene jobbra
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Zene balra, térkép középen és jármű jobbra
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Térkép felül; alatta zene balra és jármű jobbra
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Járműkártya nélkül: szélesebb térkép, sebességmérő bal alul és zene jobbra
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Járműkártya nélkül: magasabb térkép a sebességmérővel bal alul és teljes szélességű zene
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Zene balra, sebességmérő jobb alul, összecsukott csatlakozási panel és kompakt sáv
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Majdnem teljes térkép: sebességmérő jobb alul, összecsukott csatlakozási panel, teljes szélességű zene és kompakt sáv
+Cada tema se adapta solo a la orientación de la pantalla.	Minden téma magától alkalmazkodik a kijelző tájolásához.
+Tema premium	Prémium téma
+Aurora en uso	Aurora használatban
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	A téma rendezi el a kezdőképernyőt. Az itteni kártyák, sáv és sebességmérő akkor lépnek újra életbe, amikor a Személyre szabás menüben eltávolítod.
+Tema premium quitado	Prémium téma eltávolítva
+Premium	Prémium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Lágy, szemcsés, íves színhatású háttér áttetsző kártyákkal, nagy órával a tetején – amelyen zene-, jármű- és időjárás-adatok is megjelennek –, teljes szélességű térképpel és kapszula alakú sávval. A „Csak térkép” gomb felnagyítja a térképet.
+Sigue el modo claro u oscuro de Apariencia.	A Megjelenés menüben beállított világos vagy sötét módot követi.
+Quitar el tema premium	A prémium téma eltávolítása
+Aplicar	Alkalmazás
+Versión de prueba: se puede aplicar sin código.	Tesztverzió: kód nélkül is alkalmazható.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Hamarosan, adomány ellenében. Minden funkció ingyenes marad.
+Cobalto	Kobalt
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Éjkék, három oszlopban: a térkép beleolvad a kerek borítós lejátszóba, a járműved felül a sebességmérőt, középen a fotóját, alul a karbantartásokat mutatja. A hőmérséklet a térkép fölött látható.
+Gratis	Ingyenes
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Mindenkinek ingyenes. A következő prémium témák adomány ellenében lesznek elérhetők.
+Brillo de la pantalla	Kijelző fényereje
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Napkelte és napnyugta: GPS alapján számolva, internet nélkül. Fényerő: olyan kijelzőkhöz, amelyek a lámpák bekapcsolásakor elsötétülnek
+Brillo actual	Aktuális fényerő
+Prende y apaga las luces del carro para ver cuánto cambia	Kapcsold be és ki az autó lámpáit, és nézd meg, mennyit változik
+Oscuro con brillo menor a	Sötét, ha a fényerő ez alatt van
+Elige un nivel entre el brillo de día y el de noche	Válassz egy szintet a nappali és az éjszakai fényerő között
+Esta pantalla no informa su brillo	Ez a kijelző nem jelzi a fényerejét
+Países del Golfo	Öböl-menti országok
+Irlanda del Norte	Észak-Írország
+Islas Canarias	Kanári-szigetek
+Tiempo en StradaOS: {}	Idő a StradaOS-ben: {}
+Último tiempo por Bluetooth: {}	Utolsó idő a Bluetooth-ról: {}
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Szénszürke háttér (világos módban gyöngyház) átlós fénysugárral. Balra a sebességmérő és egy felülnézeti autó, amely éjszaka felkapcsolja a fényszóróit; középen a háttérbe olvadó térkép; jobbra az óránkénti időjárás és a közelgő karbantartások, alul a lejátszó és az alkalmazássáv.
+Color del carro	Autó színe
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Az autó a Faro témában, felülnézetből. Az autót lenyomva tartva is módosíthatod.
+Intensidad del mapa	Térkép intenzitása
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Mennyire látszik a térkép a háttér előtt. Az Auto az autórádiók egyszerű kijelzőin erősebbé, a csúcskategóriás kijelzőkön lágyabbá teszi. Növeld, ha napfényben nehezen látható.
+Baja	Alacsony
+Media	Közepes
+Alta	Magas
+Negro	Fekete
+Sin mantenimientos programados	Nincs ütemezett karbantartás
+Toca para agregar uno	Koppints egy hozzáadásához
+Navegar	Navigálás
+Música sonando	Zene szól
+Toca para ver la canción	Koppints a dal megtekintéséhez
+Ver la canción de tus apps	A dal megjelenítése az alkalmazásaidból
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Ahhoz, hogy a Spotify, a YouTube Music és más alkalmazások dalát, előadóját és borítóját megjelenítse, a StradaOS-nek „Hozzáférés az értesítésekhez” engedély kell. Csak arra használja, hogy kiolvassa, mi szól: semmit nem tárol és nem küld el.
+No volver a mostrar	Ne jelenjen meg újra
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Ezen a kijelzőn nincs „Hozzáférés az értesítésekhez” beállítás. Egyszer bekapcsolhatod számítógépről, ADB-vel:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify, YouTube Music és más alkalmazások a kijelzőn (értesítési hozzáférés)
+Encendidas	Bekapcsolva
+Apagadas	Kikapcsolva
+Espera para pasar a oscuro	Várakozás a sötétre váltás előtt
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Mennyi ideig kell tartania a változásnak (lámpák bekapcsolva, alacsony fényerő…), mielőtt sötétre vált
+Espera para pasar a claro	Várakozás a világosra váltás előtt
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Hasznos, ha éjszaka az autó leállításakor kialszanak a lámpák, és a kijelző hirtelen világosra vált
+Sin espera	Nincs várakozás
+Marca de la pantalla	A fejegység márkája
+Genérica	Általános
+Detectada:	Észlelve:
+No se detectó una marca con funciones propias	Nem észlelhető saját funkciókkal rendelkező márka
+Datos del carro	Autóadatok
+Lectura actual	Aktuális érték
+Servicio com.syu.ms:	com.syu.ms szolgáltatás:
+sin caja CAN	nincs CAN-doboz
+Esperando datos	Várakozás az adatokra
+Luces del carro	Autó lámpái
+Sin datos	Nincs adat
+sin conectar	nincs csatlakoztatva
+conectando	csatlakozás
+conectado	csatlakoztatva
+desconectado	leválasztva
+no se encontró com.syu.ms	com.syu.ms nem található
+com.syu.ms no respondió	com.syu.ms nem válaszolt
+com.syu.ms se reinició	com.syu.ms újraindult
+Tema según las luces, batería y temperatura exterior	Téma a lámpák szerint, akkufeszültség és külső hőmérséklet
+Pantallas FYT (com.syu.ms)	FYT fejegységek (com.syu.ms)
+luces detectadas	lámpák észlelve
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Auto: időbeosztás szerint. Rendszer: az autó lámpáit követi (FYT fejegység)
+Espera para cambiar de tema	Várakozás témaváltáskor
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Megelőzi a hirtelen váltásokat, pl. amikor éjszaka leállítod az autót
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	A követésükhöz válaszd: Megjelenés → Téma → Mód → Rendszer
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Válaszd ki, mely autóadatok jelenjenek meg fent, a Wi-Fi mellett
+Tensión de la batería	Akkumulátorfeszültség
+Medida por la pantalla; no necesita la caja CAN	A fejegység méri; nem kell hozzá CAN-doboz
+Temperatura exterior	Külső hőmérséklet
+Del sensor del carro; necesita la caja CAN	Az autó érzékelőjéből; CAN-doboz kell hozzá
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	FYT kijelző észlelve: válaszd ki a Járműved → Fejegység menüben
+esta pantalla no informa las luces	ez a kijelző nem jelzi a lámpák állapotát
+Apps	Appok
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	OBD-II szkenner
+Enciende el monitor del motor en «Escáner OBD-II»	Kapcsold be a motorfigyelőt az „OBD-II szkenner” menüben
+Conectando…	Csatlakozás…
+Monitor del motor	Motorfigyelő
+Está apagado: enciéndelo para conectar el escáner	Ki van kapcsolva: kapcsold be a szkenner csatlakoztatásához
+Estado	Állapot
+Abrir el panel del vehículo	A járműpanel megnyitása
+Medidores, alertas y códigos encima del tema que tengas	Műszerek, riasztások és kódok a témád felett
+Diagnóstico	Diagnosztika
+Qué vigila StradaOS y cuándo avisa por voz	Mit figyel a StradaOS, és mikor szól hangosan
+Todo normal	Minden rendben
+Qué significan y qué hacer; borrarlos con el motor apagado	Mit jelentenek és mit tegyél; leállított motornál töröld őket
+Cada dato que entrega tu auto, con gráficos	Minden adat, amit az autód ad, grafikonokkal
+Más	Továbbiak
+Opcional: explica los códigos para tu auto en particular	Opcionális: a kódokat a te autódra szabva magyarázza
+Motor, protocolo, panel y escaneo completo	Motor, protokoll, panel és teljes vizsgálat
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Párosított Bluetooth, Wi-Fi (IP és port) vagy egy szimulált autó kipróbáláshoz
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Párosítsd a szkennert a StradaOS elhagyása nélkül (PIN: 1234 vagy 0000)
+Reconectar	Újracsatlakozás
+Conectar al iniciar StradaOS	Csatlakozás a StradaOS indulásakor
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	A riasztások más alkalmazásban is működnek (állandó értesítéssel)
+Cómo conectar el escáner	A szkenner csatlakoztatása
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Dugd a ELM327 szkennert az OBD-aljzatba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Bluetooth: párosítsd 1234 vagy 0000 PIN-nel. Wi-Fi: csatlakoztasd a fejegységet a szkenner hálózatához, és add meg az IP-t és a portot (szinte mindig 192.168.0.10:35000).\n3. Válaszd ki fent a „Szkenner” menüben.
+Lo que respondió el escáner (para reportar un problema)	Mit válaszolt a szkenner (hiba bejelentéséhez)
+Todo normal por ahora	Egyelőre minden rendben
+Alerta	Riasztás
+Aviso	Figyelmeztetés
+Avisos	Figyelmeztetések
+Habla aunque estés en Waze o con música	Akkor is beszél, ha Waze-t használsz vagy zenét hallgatsz
+Abrir el panel con una alerta grave	A panel megnyitása súlyos riasztáskor
+Por ejemplo, el motor muy caliente o la batería que no carga	Például nagyon forró motor vagy nem töltő akkumulátor
+Más de 4 °C por minuto con el motor caliente	Meleg motornál percenként több mint 4 °C
+Cuándo avisa cada dato	Mikor riaszt az egyes adat
+Códigos guardados en el auto	Az autóban tárolt kódok
+El auto no tiene códigos guardados	Az autóban nincs tárolt kód
+Se revisan al conectar y cada 30 segundos	Csatlakozáskor és 30 másodpercenként ellenőrizve
+Luz del motor encendida	Motorhiba-jelzőlámpa ég
+El computador del motor confirmó una falla	A motorvezérlő hibát erősített meg
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Leállított motornál, ráadott gyújtással. Előbb írd fel a kódokat: nem vonható vissza
+Conecta el escáner para ver los datos	Csatlakoztasd a szkennert az adatok megtekintéséhez
+Gráficos	Grafikonok
+Hasta 3 datos a la vez, de 1 a 30 minutos	Egyszerre legfeljebb 3 adat, 1–30 perc
+La tuya: cada consulta la cobra tu proveedor	A sajátod: minden lekérdezést a szolgáltatód számláz
+Privacidad	Adatvédelem
+Qué se envía	Mit küld el
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Csak a kódot, az általad megadott járművet és a motor akkori adatait; a helyzetedet soha. A válaszok a fejegységen tárolódnak
+Tu vehículo (para la IA)	Járműved (az MI-nek)
+Marca, modelo, año, motor y caja	Márka, típus, évjárat, motor és váltó
+Identifica tu auto de forma única. Apagado por defecto	Egyedileg azonosítja az autódat. Alapból kikapcsolva
+Probar	Kipróbálás
+Pregunta por un código de ejemplo	Egy példakódról kérdez
+Motor	Motor
+Para calcular el consumo en motores sin sensor MAF	MAF-szenzor nélküli motoroknál a fogyasztás kiszámításához
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Szinte mindig automatikus; kényszeríts egyet, ha a szkenner nem ismeri fel
+Panel del vehículo	Járműpanel
+Lado del panel	A panel oldala
+Pestaña en el borde	Fül a szélén
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Koppints vagy húzd a fület a panel megnyitásához. Nélküle egy sávgombbal nyithatod meg
+Informe de cada dato estándar y los propios de la marca. Solo lee	Jelentés minden szabványos és márkaspecifikus adatról. Csak olvas
+Ver el último informe	Az utolsó jelentés megtekintése
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Wi-Fi-s vagy Bluetooth-os ELM327 szkennerrel: hőmérséklet, akkumulátor, hangos riasztások és hibakódok
+También con la pestaña del borde o con un botón de la barra	A szélén lévő füllel vagy egy sávgombbal is
+Vehículo (OBD-II)	Jármű (OBD-II)
+Sin elegir	Nincs kiválasztva
+Apagada	Kikapcsolva
+Alerta sobre	Riasztás e felett
+Alerta bajo	Riasztás e alatt
+Alerta sobre ±	Riasztás e felett ±
+No	Nem
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Ahhoz, hogy egy MI elmagyarázza a kódokat, add meg az API-kulcsodat (Claude, Groq, Gemini vagy más) a Beállítások → Járműved → OBD-II szkenner → Mesterséges intelligencia menüben. A magyarázatok az eszközön tárolódnak, és utána internet nélkül is működnek.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Kialszik a motorhiba-jelzőlámpa, és törlődnek a szerviz által a diagnózishoz használt adatok; a kibocsátásfigyelők is nullázódnak. Nem vonható vissza, és ha a hiba megmarad, a kód visszajön. Előbb írd fel a kódokat.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Pl.: Kia Picanto 2019 1.2 benzines kézi váltós
+Sin poner	Nincs megadva
+Escaneando… el avance se ve en el estado del escáner	Vizsgálat… az előrehaladás a szkenner állapotában látszik
+Todavía no hay un informe	Még nincs jelentés
+Sin monitor activo	Nincs aktív figyelő
+Sin códigos guardados	Nincs tárolt kód
+Se revisan al conectar	Csatlakozáskor ellenőrizve
+Ver todo	Összes
+1 activa	1 aktív
+{} activas	{} aktív
+Vehículo	Jármű
+Monitor del vehículo	Járműfigyelő
+Batería	Akkumulátor
+Carga del motor	Motorterhelés
+Acelerador	Fojtószelep
+Aire de admisión	Beszívott levegő
+Combustible	Üzemanyag
+Mezcla corta	Rövid távú keverékkorrekció
+Mezcla larga	Hosszú távú keverékkorrekció
+Flujo de aire	Légtömegáram
+Presión del múltiple	Szívócsőnyomás
+Consumo del motor	Motor fogyasztása
+Consumo por hora	Óránkénti fogyasztás
+Aceite del motor	Motorolaj
+Datos del motor	Motoradatok
+Cilindrada del motor	Hengerűrtartalom
+Cilindrada del motor (litros)	Hengerűrtartalom (liter)
+Protocolo	Protokoll
+CAN 11 bits · 500 kbps	CAN 11 bit · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 bit · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 bit · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 bit · 250 kbps
+Escribe un número entre 0,5 y 8	Adj meg egy számot 0,5 és 8 között
+Conectando con el escáner…	Csatlakozás a szkennerhez…
+Conectado	Csatlakoztatva
+Esperando al auto (¿contacto apagado?)	Várakozás az autóra (le van véve a gyújtás?)
+Escáner conectado. Vigilando el motor.	A szkenner csatlakoztatva. A motor figyelése folyamatban.
+Se perdió la conexión con el escáner.	Megszakadt a kapcsolat a szkennerrel.
+Códigos borrados.	Kódok törölve.
+El auto no aceptó borrar los códigos.	Az autó nem fogadta el a kódok törlését.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	A szkenner nem tud kommunikálni az autóval. Rá van adva a gyújtás?
+El escáner no responde	A szkenner nem válaszol
+El escáner cerró la conexión	A szkenner bontotta a kapcsolatot
+El Bluetooth está apagado	A Bluetooth ki van kapcsolva
+Este equipo no tiene Bluetooth	Ennek az eszköznek nincs Bluetooth-a
+No se pudo conectar	Nem sikerült csatlakozni
+Motor sobrecalentado: {}	A motor túlmelegedett: {}
+Refrigerante alto: {}	Magas hűtőfolyadék-hőmérséklet: {}
+El refrigerante sube rápido: {} °C	A hűtőfolyadék gyorsan melegszik: {} °C
+Voltaje alto: {}	Magas feszültség: {}
+Voltaje bajo: {}	Alacsony feszültség: {}
+RPM muy altas: {}	Nagyon magas fordulatszám: {}
+Motor muy exigido: {}	A motor nagyon meg van terhelve: {}
+Aire de admisión muy caliente: {}	Nagyon forró beszívott levegő: {}
+Poco combustible: {}	Kevés üzemanyag: {}
+Aceite del motor muy caliente: {}	Nagyon forró motorolaj: {}
+Código de falla {}	Hibakód: {}
+Código pendiente {}	Függő kód: {}
+revisa el detalle en la pantalla	nézd meg a részleteket a képernyőn
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Állj meg biztonságos helyen, és állítsd le a motort. Forrón ne nyisd ki a hűtősapkát. Hagyd lehűlni, majd ellenőrizd a hűtőfolyadék szintjét, a ventilátort és a szíjat.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ha tovább emelkedik, tedd maximumra a fűtést, és keress helyet a megálláshoz.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Csökkentsd a terhelést: kapcsolj vissza, kapcsold ki a klímát, és ellenőrizd, hogy bekapcsol-e a hűtőventilátor.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	A generátor túltölt, és károsíthatja az akkumulátort. Hamarosan ellenőriztesd.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	A generátor nem tölt rendesen: kapcsold ki, ami nem kell (klíma, extra lámpák), és menj szervizbe, mielőtt lemerül az akkumulátor. Ellenőrizd a szíjat.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Lassíts vagy kapcsolj feljebb. Lejtőn motorféket használj a piros tartomány elérése nélkül.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	A motor egy ideje teljes terhelésen jár. Hosszú emelkedőn kapcsolj vissza, és pihentesd a motort és a váltót.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	A motorba jutó levegő nagyon forró, ezért veszít a teljesítményéből. Ha állsz, állj olyan helyre, ahol jár a levegő.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tankolj a következő kútnál. Hegyekben lehet, hogy nem lesz több.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	A motor kevesebb üzemanyagot kap a szükségesnél: vákuumszivárgás, üzemanyagszűrő vagy MAF-szenzor lehet. Emelkedőn veszíthet a teljesítményéből.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	A motor több üzemanyagot kap a szükségesnél: ellenőrizd a légszűrőt, a MAF-szenzort vagy egy szivárgó befecskendezőt.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Csökkentsd a terhelést, és amint megállhatsz, ellenőrizd az olajszintet.
+código	kód
+códigos	kód
+Carrocería (airbag, cinturones, luces, cierre…)	Karosszéria (légzsák, biztonsági öv, lámpák, zárak…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Futómű (ABS-fék, kormány, felfüggesztés, 4x4)
+Comunicación entre computadores del auto	Kommunikáció az autó vezérlőegységei között
+Motor: mezcla de aire y combustible	Motor: levegő–üzemanyag keverék
+Motor: encendido y fallas de encendido	Motor: gyújtás és gyújtáskimaradás
+Control de emisiones	Kibocsátás-szabályozás
+Velocidad, ralentí y entradas auxiliares	Sebesség, alapjárat és segédbemenetek
+Computador del motor y sus salidas	A motorvezérlő és kimenetei
+Caja de cambios	Sebességváltó
+Motor o caja (sistema híbrido u otro)	Motor vagy váltó (hibrid vagy egyéb)
+código propio de la marca	gyártóspecifikus kód
+La API key no es válida	Az API-kulcs érvénytelen
+La IA está ocupada o sin saldo. Intenta más tarde.	Az MI foglalt vagy elfogyott a kreditje. Próbáld újra később.
+La IA no quiso responder	Az MI megtagadta a választ
+La IA respondió vacío	Az MI üres választ adott
+Luz del motor	Motorhiba-jelzés
+Conectar	Csatlakozás
+Auto simulado	Szimulált autó
+Apagado	Ki
+En vivo	Élő
+Alertas	Riasztások
+Códigos de falla	Hibakódok
+Pendiente	Függő
+Grave	Súlyos
+Leve	Enyhe
+Revisar	Ellenőrizendő
+Borrar códigos	Kódok törlése
+Qué hacer	Mit tegyél
+Explicación de la IA	Az MI magyarázata
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Ez a kód nincs az offline táblázatban: általában gyártóspecifikus kód. Az MI el tudja magyarázni.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Figyelem: a légzsák-, ABS- és karosszériakódok általános OBD-II-vel többnyire nem olvashatók; ha itt megjelenik, az autó a motorvezérlőnek jelenti.
+Volver a preguntar a la IA	Kérdezd újra az MI-t
+Explicar con IA	Magyarázat MI-vel
+Preguntando a la IA…	Kérdés az MI-nek…
+No se pudo consultar la IA	Nem sikerült elérni az MI-t
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	A kódok törléséhez állítsd le a motort, és csak a gyújtást hagyd ráadva.
+¿Borrar los códigos de falla?	Törlöd a hibakódokat?
+Escáner	Szkenner
+Inteligencia artificial	Mesterséges intelligencia
+Sin configurar	Nincs beállítva
+Avisos por voz	Hangos riasztások
+Sí	Igen
+Registro de la conexión	Kapcsolatnapló
+Ajustes del vehículo	Jármű beállításai
+Tu vehículo: marca, modelo, año, motor y caja	Járműved: márka, típus, évjárat, motor és váltó
+Escáner Wi-Fi (escribir IP y puerto)	Wi-Fi-s szkenner (IP és port megadása)
+Auto simulado (para probar)	Szimulált autó (kipróbáláshoz)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Nincs párosított Bluetooth-szkenner: párosítsd a fejegység beállításaiban
+Elige tu escáner	Válaszd ki a szkennered
+IP y puerto del escáner Wi-Fi	A Wi-Fi-s szkenner IP-címe és portja
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	Add meg IP:port formában, például 192.168.0.10:35000
+Proveedor	Szolgáltató
+Modelo	Modell
+Dirección de la API	API-cím
+Borrar la API key	Az API-kulcs törlése
+Aviso sobre	Figyelmeztetés e felett
+Aviso bajo	Figyelmeztetés e alatt
+Aviso sobre ±	Figyelmeztetés e felett ±
+Otra compatible con OpenAI	Más OpenAI-kompatibilis
+elegir…	válassz…
+Probar la IA	Az MI kipróbálása
+Primero escribe la API key	Előbb add meg az API-kulcsot
+Buscando los modelos del proveedor…	A szolgáltató modelljeinek lekérése…
+recomendado	ajánlott
+Escribir otro…	Másik megadása…
+Preguntando por el código de ejemplo P0711…	Kérdés a P0711 példakódról…
+La IA funciona · P0711 de ejemplo	Az MI működik · P0711 példa
+Volver	Vissza
+Elige el modelo de la IA en los ajustes	Válaszd ki az MI-modellt a beállításokban
+Escribe la dirección de la API en los ajustes	Add meg az API-címet a beállításokban
+Escaneando	Vizsgálat
+Escaneo terminado.	A vizsgálat kész.
+El escaneo se cortó	A vizsgálat megszakadt
+Escanear todo lo que entrega el auto	Minden adat vizsgálata, amit az autó ad
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Csatlakoztasd a szkennert ráadott gyújtással (inkább járó motornál), és próbáld újra.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Megkérdezi az autótól az összes szabványos adatot, valamint a motor és a váltó márkaspecifikus adatait. Legfeljebb 2 percig tart, közben a riasztások szünetelnek: állva csináld. Csak olvas, semmit nem változtat az autón.
+Escanear	Vizsgálat
+Guardado en	Mentve ide
+Lo que entrega tu auto	Amit az autód ad
+Consumo	Fogyasztás
+calculado	számított
+Panel	Műszerfal
+Todos los datos	Összes adat
+Datos en vivo	Élő adatok
+Monitores de emisiones	Kibocsátásfigyelők
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ kész · ✗ a teszt még nem fejeződött be (normális a kódok törlése vagy az akkumulátor lekötése után).
+Catalizador	Katalizátor
+Preguntar a la IA	Kérdezd az MI-t
+Ajustar esta alerta	A riasztás beállítása
+Alertas a vigilar	Figyelendő riasztások
+Subida rápida del refrigerante	A hűtőfolyadék gyors melegedése
+Códigos de falla nuevos (aviso por voz)	Új hibakódok (hangos figyelmeztetés)
+aviso	figyelmeztetés
+alerta	riasztás
+bajo	alacsony
+Vigilar	Figyelés
+Valores de fábrica	Gyári értékek
+Escribe un número	Adj meg egy számot
+Datos del motor cuando se registró la falla	Motoradatok a hiba rögzítésekor
+Buscar escáneres Bluetooth cercanos	Közeli Bluetooth-szkennerek keresése
+Emparejado	Párosítva
+emparejado	párosítva
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Nem sikerült párosítani. Próbáld az 1234 vagy 0000 PIN-t.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Helyhozzáférési engedély nélkül az Android nem engedi a Bluetooth-eszközök keresését
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Nem található eszköz. Be van dugva a szkenner, és rá van adva a gyújtás?
+Buscando… (enchufa el escáner y pon el contacto)	Keresés… (dugd be a szkennert, és add rá a gyújtást)
+Emparejando… si pide clave, escribe 1234 o 0000	Párosítás… ha PIN-t kér, írd be: 1234 vagy 0000
+Emparéjalo en los ajustes de Bluetooth del equipo	Párosítsd a fejegység Bluetooth-beállításaiban
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	A szkennerek neve általában OBDII, OBD2, V-LINK vagy Vgate.
+Buscar de nuevo	Keresés újra
+Gráficos en vivo	Élő grafikonok
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Húzd az ujjad a grafikonon, hogy lásd az egyes pillanatok értékét. Fent koppints az adatokra, és legfeljebb 3-at összehasonlíthatsz.
+mín	min.
+máx	max.
+prom	átl.
+ahora	most
+hace	ezelőtt
+Esperando datos…	Várakozás az adatokra…
+Monitor apagado · toca para conectar	Figyelő kikapcsolva · koppints a csatlakozáshoz
+monitor apagado	figyelő kikapcsolva
+Monitor apagado	Figyelő kikapcsolva
+Listo	Kész
+límite	határ
+ancho	szélesség
+APPS	APPOK
+normal	normál
+Avance del encendido	Gyújtási előgyújtás
+Sonda O2 banco 1	O2-szenzor 1. hengersor
+Sonda O2 banco 1 sensor 2	O2-szenzor 1. hengersor 2. szenzor
+Tiempo de marcha	Üzemidő
+Distancia con la luz del motor	Megtett út égő hibalámpával
+EGR comandada	EGR-parancs
+Arranques desde borrar códigos	Bemelegedések a törlés óta
+Distancia desde borrar códigos	Megtett út a törlés óta
+Presión barométrica	Légköri nyomás
+Catalizador banco 1	Katalizátor 1. hengersor
+Catalizador banco 1 sensor 2	Katalizátor 1. hengersor 2. szenzor
+Carga absoluta	Abszolút terhelés
+Mezcla comandada	Parancsolt légviszony
+Acelerador relativo	Relatív fojtószelep
+Acelerador B	Fojtószelep B
+Pedal D	Pedál D
+Pedal E	Pedál E
+Acelerador comandado	Parancsolt fojtószelep
+Tiempo con la luz del motor	Idő égő hibalámpával
+Tiempo desde borrar códigos	Idő a törlés óta
+Mezcla O2 banco 1	O2-korrekció 1. hengersor
+Mezcla O2 banco 1 sensor 2	O2-korrekció 1. hengersor 2. szenzor
+API key	API-kulcs
+Enviar el VIN a la IA	A VIN elküldése az MI-nek
+RPM	Fordulatszám
+
+# 2.26: textos del escáner que faltaban
+Parada intermedia	Köztes megálló
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	Szegény keverék ({}): {}
+Mezcla rica ({}): {}	Dús keverék ({}): {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	A szívóoldali vezérműtengely a vártnál jobban előre állított (CVVT-állító).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Ellenőrizd az olajszintet és az olaj állapotát: az állító olajnyomással működik. Ha az olaj rendben van, ellenőrizd az OCV mágnesszelepet.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	A szívóoldali vezérműtengely a vártnál jobban késleltetett (CVVT-állító).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Ellenőrizd az olajszintet és az olaj állapotát. Ha megmarad, ellenőrizd az OCV szelepet és a vezérműláncot.
+Árbol de levas de escape adelantado más de lo esperado.	A kipufogóoldali vezérműtengely a vártnál jobban előre állított.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Ellenőrizd az olajszintet és az olaj állapotát. Ha megmarad, ellenőrizd a kipufogóoldali OCV szelepet.
+La posición del cigüeñal y del árbol de levas no coinciden.	A főtengely és a vezérműtengely helyzete nem egyezik.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	Megnyúlhatott vagy átugorhatott a vezérműlánc. Ne terheld a motort, és vidd hamar szervizbe.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	A légtömegmérő (MAF) a vártól eltérő értéket mutat.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Ellenőrizd a légszűrőt, és hogy nincs-e laza cső a szenzor után. Tisztítsd meg a MAF-ot speciális tisztítóval.
+Señal baja del sensor de flujo de aire (MAF).	A légtömegmérő (MAF) jele alacsony.
+Revisa el conector y el cableado del MAF.	Ellenőrizd a MAF csatlakozóját és vezetékeit.
+Señal alta del sensor de flujo de aire (MAF).	A légtömegmérő (MAF) jele magas.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	A szívócső-nyomás érzékelő (MAP) a vártól eltérő értéket mutat.
+Revisa mangueras de vacío y el conector del sensor MAP.	Ellenőrizd a vákuumcsöveket és a MAP érzékelő csatlakozóját.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	A beszívott levegő hőmérséklet-érzékelője a vártól eltérő értéket mutat.
+Revisa el conector del sensor. No suele dejarte botado.	Ellenőrizd az érzékelő csatlakozóját. Ritkán miatta áll meg az autó.
+Señal baja del sensor de temperatura del aire de admisión.	A beszívott levegő hőmérséklet-érzékelőjének jele alacsony.
+Revisa el conector y el cableado del sensor.	Ellenőrizd az érzékelő csatlakozóját és vezetékeit.
+Señal alta del sensor de temperatura del aire de admisión.	A beszívott levegő hőmérséklet-érzékelőjének jele magas.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	A hűtőfolyadék-hőmérséklet érzékelő a vártól eltérő értéket mutat.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Amíg nincs ellenőrizve, ne bízz a hőmérséklet-kijelzőben. Figyeld, hogy bekapcsol-e a hűtőventilátor.
+Señal baja del sensor de temperatura del refrigerante.	A hűtőfolyadék-hőmérséklet érzékelő jele alacsony.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Enélkül az adat nélkül a motor figyelmeztetés nélkül túlmelegedhet. Ellenőrizd a hűtőfolyadék szintjét és az érzékelő csatlakozóját.
+Señal alta del sensor de temperatura del refrigerante.	A hűtőfolyadék-hőmérséklet érzékelő jele magas.
+El sensor de posición del acelerador marca fuera de lo esperado.	A fojtószelep-helyzet érzékelő a vártól eltérő értéket mutat.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	A motor vészüzemmódba kapcsolhat (kevés teljesítmény). Ellenőrizd a fojtószeleptestet és a csatlakozóját.
+Señal baja del sensor de posición del acelerador.	A fojtószelep-helyzet érzékelő jele alacsony.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Vészüzemmódba kapcsolhat. Ellenőrizd a fojtószeleptest csatlakozóját.
+Señal alta del sensor de posición del acelerador.	A fojtószelep-helyzet érzékelő jele magas.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	A motor túl lassan éri el a keverékszabályozáshoz szükséges hőmérsékletet.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	Általában nyitva ragadt termosztát vagy a hőmérséklet-érzékelő. Nézesd meg szervizben.
+El refrigerante no llega a la temperatura del termostato.	A hűtőfolyadék nem éri el a termosztát hőmérsékletét.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Szinte mindig nyitva ragadt termosztát. Többet fogyaszt és alig fűt az utastérben; cseréld, amikor tudod.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Az első oxigénérzékelő áramkörének hibája (1. hengersor).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Ellenőrizd az érzékelő csatlakozóját. Kicsit nőni fog a fogyasztás.
+El sensor de oxígeno delantero responde lento.	Az első oxigénérzékelő lassan reagál.
+El sensor está viejo. Cámbialo cuando puedas.	Az érzékelő elöregedett. Cseréld, amikor tudod.
+Falla en el calentador del sensor de oxígeno delantero.	Az első oxigénérzékelő fűtésének hibája.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Ellenőrizd a biztosítékot és az érzékelő csatlakozóját. Lehet tovább menni.
+Falla en el calentador del sensor de oxígeno trasero.	A hátsó oxigénérzékelő fűtésének hibája.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Szegény keverék: több levegő jut be vagy kevesebb üzemanyag érkezik a kelleténél.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Keress vákuumszivárgást (csövek, szívócső-tömítés), ellenőrizd a MAF-ot, az üzemanyagnyomást és a szűrőt. Hosszú emelkedőn veszíthet a teljesítményéből.
+Mezcla rica: llega más combustible del que debería.	Dús keverék: több üzemanyag érkezik a kelleténél.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Ellenőrizd a légszűrőt, a MAF-ot, a csepegő befecskendezőket és a nyomásszabályozót.
+Temperatura del motor excesiva.	Túl magas motorhőmérséklet.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	Állj meg biztonságos helyen, és állítsd le a motort. Melegen ne nyisd ki a hűtősapkát. Ellenőrizd a hűtőfolyadékot, a ventilátort és a szíjat.
+Falla en el circuito del relé de la bomba de combustible.	Az üzemanyag-szivattyú relé áramkörének hibája.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	A motor figyelmeztetés nélkül leállhat. Ellenőrizd a szivattyú reléjét és biztosítékát.
+Falla en el inyector del cilindro {}.	A(z) {}. henger befecskendezőjének hibája.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	A(z) {}. henger kihagyhat. Ellenőrizd a befecskendező csatlakozóját.
+Fallas de encendido en varios cilindros.	Gyújtáskimaradás több hengerben.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Ha villog a motorhiba-jelző, lassíts, és ne terheld a motort: megsérülhet a katalizátor. Ellenőrizd a gyújtógyertyákat, a gyújtótekercseket, az üzemanyagot és a vákuumszivárgást.
+Falla de encendido en el cilindro {}.	Gyújtáskimaradás a(z) {}. hengerben.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Ha villog a jelző, ne terheld a motort. Cseréld fel a(z) {}. henger gyújtótekercsét egy másikkal, és nézd meg, vándorol-e a hiba; ellenőrizd a gyertyát.
+Falla en el circuito del sensor de detonación.	A kopogásérzékelő áramkörének hibája.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	A motor késleltetett gyújtással védi magát: kisebb lesz a teljesítménye. Az ajánlott üzemanyagot tankold, és ellenőrizd az érzékelő csatlakozóját.
+Falla en el sensor de posición del cigüeñal.	A főtengely-helyzet érzékelő hibája.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	A motor leállhat vagy nem indul újra. Kerüld az elhagyatott helyeket, és ellenőrizd az érzékelőt és a csatlakozóját.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	A főtengely-helyzet érzékelő a vártól eltérő értéket mutat.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	A motor leállhat vagy nem indul újra. Ellenőrizd az érzékelőt és a csatlakozóját.
+Falla en el sensor de posición del árbol de levas.	A vezérműtengely-helyzet érzékelő hibája.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Nehezen indulhat vagy leállhat. Ellenőrizd az érzékelőt és a csatlakozóját.
+El sensor del árbol de levas marca fuera de lo esperado.	A vezérműtengely-érzékelő a vártól eltérő értéket mutat.
+Revisa el sensor, su conector y la distribución.	Ellenőrizd az érzékelőt, a csatlakozóját és a vezérlést.
+Falla en el circuito de la bobina del cilindro {}.	A(z) {}. henger gyújtótekercs-áramkörének hibája.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	A(z) {}. henger kihagyhat. Ellenőrizd a gyújtótekercset és a csatlakozóját.
+El catalizador (banco 1) ya no limpia los gases como debería.	A katalizátor (1. hengersor) már nem tisztítja úgy a kipufogógázt, ahogy kellene.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Lehet tovább vezetni. Cseréje előtt zárd ki a gyújtáskimaradást, a kipufogószivárgást és az oxigénérzékelőket.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Hibás áramlás az üzemanyaggőz-rendszerben (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	Nem befolyásolja a vezetést. Ellenőrizd az öblítőszelepet.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Kis szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Ellenőrizd, hogy jól zár-e a tanksapka. Nem befolyásolja a vezetést.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Nagy szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Ellenőrizd, hogy a tanksapka a helyén van-e és jól be van-e zárva.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Nagyon kis szivárgás az üzemanyaggőz-rendszerben (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	Ellenőrizd a tanksapkát. Nem befolyásolja a vezetést.
+Falla en el sensor de velocidad del vehículo.	A járműsebesség-érzékelő hibája.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	Az automata váltó rosszul válthat, és a sebességmérő is kieshet. Ellenőrizd az érzékelőt és a csatlakozóját.
+Falla en el control de ralentí.	Az alapjárat-szabályozás hibája.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	A motor magas fordulaton maradhat vagy alapjáraton leállhat. Tisztítsd meg a fojtószeleptestet.
+Ralentí más bajo de lo esperado.	A vártnál alacsonyabb alapjárat.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Tisztítsd meg a fojtószeleptestet, és keress vákuumszivárgást.
+Ralentí más alto de lo esperado.	A vártnál magasabb alapjárat.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	Általában vákuumszivárgás vagy szennyezett fojtószeleptest.
+Voltaje del sistema bajo.	Alacsony rendszerfeszültség.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	Lehet, hogy nem tölt a generátor. Hosszabb út előtt ellenőrizd a szíjat, az akkumulátor saruit és a generátort.
+Voltaje del sistema alto.	Magas rendszerfeszültség.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	A generátor feszültségszabályozója hibás lehet, és károsíthatja az akkumulátort. Nézesd meg hamar.
+Falla de comunicación interna del computador del motor.	A motorvezérlő belső kommunikációs hibája.
+Revisa masas (tierras) y conectores del computador.	Ellenőrizd a vezérlő testkötéseit és csatlakozóit.
+Falla de memoria del computador del motor.	A motorvezérlő memóriahibája.
+Llévalo al taller.	Vidd szervizbe.
+La caja automática registró una falla (pide leer el computador de la caja).	Az automata váltó hibát rögzített (olvasd ki a váltóvezérlőt).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	A váltóvezérlőben egy másik kód is el van tárolva. Ha a váltó egy fokozatban marad (vészüzem), finoman vezess a szervizig.
+Falla en el sensor de posición de la palanca de cambios.	A váltókar-helyzet érzékelő hibája.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	Lehet, hogy P vagy N állásban nem indul, vagy rossz fokozatot mutat. Ellenőrizd a fokozatkapcsolót.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Az automata váltó olajhőmérséklet-érzékelő áramkörének hibája.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	A váltó rántva válthat. Ellenőrizd a váltóolaj szintjét és színét, valamint az érzékelő csatlakozóját. Kerüld az utánfutózást és a váltót terhelő hosszú emelkedőket.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	Az automata váltó olajhőmérséklet-érzékelője a vártól eltérő értéket mutat.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	A váltó rántva válthat vagy vészüzembe kapcsolhat. Ellenőrizd a váltóolaj szintjét és színét (a sötét szín vagy az égett szag rossz jel), valamint az érzékelő csatlakozóját. Hosszú emelkedőn használj alacsony fokozatot, és pihentesd a váltót.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Az automata váltó olajhőmérséklet-érzékelőjének jele alacsony.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Ellenőrizd az érzékelő csatlakozóját és vezetékeit. A váltó rántva válthat.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Az automata váltó olajhőmérséklet-érzékelőjének jele magas.
+Falla en el sensor de velocidad de entrada de la caja.	A váltó bemenő fordulatszám-érzékelőjének hibája.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	A váltó rántva válthat vagy vészüzembe kapcsolhat. Ellenőrizd az érzékelőt és a csatlakozóját.
+Falla en el sensor de velocidad de salida de la caja.	A váltó kimenő fordulatszám-érzékelőjének hibája.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	A váltó rántva válthat, és a sebességmérő is kieshet. Ellenőrizd az érzékelőt és a csatlakozóját.
+La relación de cambios no es la correcta (la caja patina).	Nem megfelelő az áttétel (a váltó csúszik).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Azonnal ellenőrizd a váltóolaj szintjét. Vezess finoman: a további terhelés tönkreteheti.
+Relación incorrecta en 1ª: la caja patina en primera.	Hibás áttétel 1. fokozatban: a váltó egyesben csúszik.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Ellenőrizd a váltóolaj szintjét. Finoman vezess a szervizig.
+Relación incorrecta en 2ª: la caja patina en segunda.	Hibás áttétel 2. fokozatban: a váltó kettesben csúszik.
+Relación incorrecta en 3ª: la caja patina en tercera.	Hibás áttétel 3. fokozatban: a váltó hármasban csúszik.
+Relación incorrecta en 4ª: la caja patina en cuarta.	Hibás áttétel 4. fokozatban: a váltó négyesben csúszik.
+Falla en el circuito del embrague del convertidor de torque.	A nyomatékváltó áthidaló tengelykapcsoló-áramkörének hibája.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Többet fog fogyasztani, és a váltó jobban melegszik. Ellenőrizd a váltóolajat.
+El embrague del convertidor de torque no acopla o patina.	A nyomatékváltó áthidaló tengelykapcsolója nem zár vagy csúszik.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	A váltó jobban melegszik: kerüld a hosszú, megterhelő emelkedőket, és ellenőrizd a váltóolajat.
+Falla eléctrica en el embrague del convertidor de torque.	A nyomatékváltó áthidaló tengelykapcsolójának elektromos hibája.
+Revisa el conector de la caja. Gastará más combustible.	Ellenőrizd a váltó csatlakozóját. Többet fog fogyasztani.
+Falla en el solenoide de cambio {}.	A(z) {} váltószelep hibája.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	A váltó egy fokozatban maradhat. Finoman vezess a szervizig.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	A hátsó oxigénérzékelő szegény keveréket lát a katalizátor után.
+Revisa fugas de escape antes del sensor.	Keress kipufogószivárgást az érzékelő előtt.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	A hátsó oxigénérzékelő dús keveréket lát a katalizátor után.
+Revisa sensores de oxígeno y el catalizador.	Ellenőrizd az oxigénérzékelőket és a katalizátort.
+Mezcla pobre en ralentí.	Szegény keverék alapjáraton.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	Általában vákuumszivárgás. Ellenőrizd a csöveket és a PCV szelepet.
+Mezcla rica en ralentí.	Dús keverék alapjáraton.
+Revisa inyectores y la válvula de purga del EVAP.	Ellenőrizd a befecskendezőket és az EVAP öblítőszelepet.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	Gyújtáskimaradás
+Sistema de combustible	Üzemanyagrendszer
+Componentes	Alkatrészek
+Catalizador calefaccionado	Fűtött katalizátor
+Vapores de combustible (EVAP)	Üzemanyaggőz (EVAP)
+Aire secundario	Szekunder levegő
+Sensores de oxígeno	Oxigénérzékelők
+Calefactor de sensores de oxígeno	Oxigénérzékelő-fűtés
+Recirculación de gases (EGR)	Kipufogógáz-visszavezetés (EGR)
+Escaneando: {}	Szkennelés: {}
+Datos estándar (modo 01)…	Szabványos adatok (01-es mód)…
+Información del vehículo (modo 09)…	Járműadatok (09-es mód)…
+Modo 01 · PID {}	01-es mód · PID {}
+Sin conexión	Nincs kapcsolat
+Interrumpido	Megszakítva
+Dirección no válida: {}	Érvénytelen cím: {}
+Guía del escáner	Szkenner útmutató
+Guía	Útmutató
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Mit vegyél, hogyan csatlakoztasd, és mit jelent minden · internet nélkül
+Desbloquear	Feloldás
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Adománnyal oldható fel. A StradaOS minden funkciója ingyenes marad.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Ezen a kijelzőn feloldva. Köszönjük az adományodat!
+Prueba: volver a aplicar sin código	Teszt: újra kód nélkül alkalmaz
+Prueba: desbloquear como en la versión normal	Teszt: feloldás úgy, mint a normál verzióban
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Adományozz 5 USD-t a Ko-fin: olvasd be a kódot a telefonoddal, vagy nyisd meg: {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Az adomány üzenetébe írd be ennek a kijelzőnek az azonosítóját:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Küldünk egy STRD-XXXX-XXXX kódot, többnyire még aznap. Írd be a „Van kódom” résznél.
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	A téma ezen a kijelzőn marad. Ha fejegységet cserélsz vagy visszaállítod, írj nekünk az új azonosítóval, és ingyen küldünk egy másik kódot.
+Desbloquear {}	{} feloldása
+Tengo un código	Van kódom
+Archivo por USB	Fájl USB-ről
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	A kijelző azonosítója: {}. Csak most az egyszer kell internet.
+Escribe tu código	Írd be a kódodat
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	A kódban az STRD után 8 betű vagy szám van, például STRD-7KQ2-M9XA.
+Comprobando el código…	A kód ellenőrzése…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	Nincs internet. Csatlakozz egy pillanatra (például a telefonod hotspotjával), és próbáld újra, vagy kérd el a licencfájlt, és másold át USB-ről.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	Ehhez a kijelzőhöz nem találjuk ezt a kódot. Ellenőrizd, hogy jól írtad-e be, és hogy a küldött azonosító {}.
+No se pudo desbloquear	Nem sikerült a feloldás
+Intentar de nuevo	Újrapróbálás
+Buscando la licencia en la pantalla y en las USB…	A licenc keresése a kijelzőn és az USB-meghajtókon…
+No encontramos la licencia	A licenc nem található
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Másold a küldött fájlt (stradaos-licencia.txt) egy USB-meghajtó gyökerébe, csatlakoztasd, és próbáld újra. A(z) {} azonosítóhoz kell tartoznia.
+¡Listo!	Kész!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	A(z) {} feloldva ezen a kijelzőn. Köszönjük, hogy támogatod a StradaOS-t.
+Aplicar ahora	Alkalmazás most
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Adományozz a Ko-fin 5 USD-t egy témáért vagy 8 USD-t kettőért: olvasd be a kódot a telefonoddal, vagy nyisd meg: {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Az adomány üzenetébe írd be ennek a kijelzőnek az azonosítóját és azt, hogy mely témákat szeretnéd:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	5 USD-s adománnyal oldható fel, két téma 8 USD. A StradaOS minden funkciója ingyenes marad.
+Usar la velocidad del escáner	A szkenner sebességének használata
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Csatlakoztatott szkennerrel a kezdőképernyő az autó sebességét mutatja a GPS-sebesség helyett: pontosabb, késés nélkül
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. Dugd a ELM327 szkennert az OBD-aljzatba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Bluetooth: párosítsd 1234 vagy 0000 PIN-nel. Wi-Fi: csatlakoztasd a fejegységet a szkenner hálózatához, és add meg az IP-t és a portot (szinte mindig 192.168.0.10:35000). USB-kábel: csatlakoztasd a kijelzőhöz, és engedélyezd, amit az Android kér.\n3. Válaszd ki fent a „Szkenner” menüben.
+Escáner por cable USB	Szkenner USB-kábellel
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327 USB-kábel (CH340, FTDI, PL2303 vagy CP2102 chip)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Párosított Bluetooth, Wi-Fi (IP és port), USB-kábel vagy egy szimulált autó kipróbáláshoz
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Nem látok csatlakoztatott USB-szkennert. Csatlakoztasd az ELM327 USB-kábelt a kijelzőhöz (ha kell, OTG-adapterrel), dugd be az OBD-csatlakozóba bekapcsolt gyújtásnál, és próbáld újra. A CH340, FTDI, PL2303 vagy CP2102 chipes kábelek működnek.
+No veo el cable USB del escáner: revisa que esté conectado	Nem látom a szkenner USB-kábelét: ellenőrizd, hogy csatlakoztatva van-e
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	Hiányzik az USB-kábel használatának engedélye: fogadd el a képernyőn
+El cable USB no responde como un escáner ELM327	Az USB-kábel nem úgy válaszol, mint egy ELM327-szkenner
+Este cable USB no parece un escáner	Ez az USB-kábel nem tűnik szkennernek
+Android no dejó abrir el cable USB	Az Android nem engedte megnyitni az USB-kábelt
+Este equipo no tiene USB para accesorios	Ennek az eszköznek nincs USB-je kiegészítőkhöz
+No se pudo preparar el cable USB	Nem sikerült előkészíteni az USB-kábelt
+El cable USB no tiene canal de datos	Az USB-kábelnek nincs adatcsatornája
+Otra app está usando el cable USB	Egy másik alkalmazás használja az USB-kábelt
+El cable USB no aceptó la velocidad	Az USB-kábel nem fogadta el a sebességet
+Se desconectó el cable USB	Az USB-kábel lecsatlakozott
+Panel de datos	Adatpanel
+Datos del panel	A panel adatai
+Máximo 6 datos	Legfeljebb 6 adat
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	Legfeljebb 6 szkenneradat, például fordulatszám, sebesség, hűtőfolyadék és fogyasztás
+Conecta tu escáner OBD-II	Csatlakoztasd az OBD-II szkennert
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. Dugd be az ELM327 szkennert az OBD-csatlakozóba (a kormány alatt), és kapcsold rá a gyújtást.\n2. Ha Bluetoothos, előbb párosítsd a készülék Bluetooth-beállításaiban (PIN: 1234 vagy 0000).\n3. Koppints a ⚙ ikonra a kiválasztásához, majd a Csatlakozásra.\n\nA StradaOS figyeli a hőmérsékletet, a feszültséget, a keveréket és a hibakódokat, és hanggal figyelmeztet akkor is, ha másik alkalmazásban vagy.
+Elegir escáner	Szkenner választása
+Probar con un auto simulado	Kipróbálás szimulált autóval
+Todo normal por ahora.	Egyelőre minden rendben.
+Sin monitor activo.	Nincs aktív figyelő.
+El auto no tiene códigos guardados.	Az autóban nincs tárolt hibakód.
+Se revisan al conectar y cada 30 segundos.	Csatlakozáskor és 30 másodpercenként ellenőrzi.
+Toca para ver qué hacer	Koppints, hogy lásd, mi a teendő
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Ha azt szeretnéd, hogy egy MI elmagyarázza a kódokat, add meg az API-kulcsodat (Claude, Groq, Gemini vagy más) itt: ⚙ → Mesterséges intelligencia. A magyarázatok a készüléken tárolódnak, és utána internet nélkül is működnek.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Kialszik a motorhiba-jelző, és törlődnek az adatok, amelyeket a szerviz a diagnózishoz használ. Ha a hiba megmarad, a kód újra megjelenik. Előtte jegyezd fel a kódokat.
+Mi vehículo (para la IA)	Járművem (az MI-nek)
+Encender el monitor al iniciar StradaOS	Figyelő bekapcsolása a StradaOS indulásakor
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Pl.: Kia Sorento 2010 2.4 benzines 4x4 automata
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	Az MI csak a kódot, a megadott járművet és a motoradatokat kapja meg, a helyzetedet soha. Minden lekérdezést a szolgáltatód számláz az API-kulcsodra.
+alerta sobre	riasztás felett
+alerta bajo	riasztás alatt
+alerta sobre ±	riasztás ± felett
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Járó motornál 13,5 és 14,8 V között kell lennie. Álló motornál 12,4–12,8 V a normális.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Normális menet közben: 85–98 °C. Akkor is figyelmeztet, ha 95 °C felett percenként több mint 4 °C-ot emelkedik.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Mennyit korrigál a motorvezérlő a keveréken. Pozitív = kevés az üzemanyag (fals levegő); negatív = túl sok.
+Solo informativo: este dato no genera alertas.	Csak tájékoztató: ez az adat nem ad riasztást.
+VEHÍCULO	JÁRMŰ
+Qué muestra cada tarjeta	Mit mutatnak a kártyák
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	Zene, a járműfigyelő (hőmérséklet, feszültség, fordulatszám és riasztások) vagy élő grafikon
+Gráfico en vivo	Élő grafikon
+Gráfico del reproductor	A lejátszókártya grafikonja
+Dato del escáner que se grafica (últimos 5 minutos)	A grafikonon mutatott szkenneradat (utolsó 5 perc)
+Tarjeta del centro	Középső kártya
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	A térkép, a járműfigyelő vagy élő grafikon. Térkép nélkül az Android Auto és a CarPlay a gombsorról nyílik
+Gráfico del centro	A középső kártya grafikonja
+Velocidad (GPS)	Sebesség (GPS)
+Recuadro de la velocidad	Sebességmező
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	A GPS-sebesség vagy nagyban egy másik szkenneradat (például a hűtőfolyadék hőmérséklete)
+Esta tarjeta	Ez a kártya
+Cambiar esta tarjeta…	Kártya cseréje…
+¿Qué dato graficar?	Melyik adat legyen a grafikonon?
+Cambiar qué muestra…	Mit mutasson…
+◀  Mover a la izquierda	◀  Mozgatás balra
+Mover a la derecha  ▶	Mozgatás jobbra  ▶
+Ancho de la tarjeta…	Kártya szélessége…
+Ancho de la tarjeta	Kártya szélessége
+Volver al orden y tamaño de siempre	Vissza a szokásos sorrendhez és mérethez
+Ya está a la izquierda	Már a bal szélen van
+Ya está a la derecha	Már a jobb szélen van
+Ancha	Széles
+Muy ancha	Nagyon széles
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Igazítás ujjal (mozgatás és átméretezés)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	Húzd a két kártya közötti fogantyút a szélesség módosításához · húzz egy kártyát az áthelyezéséhez
+se ajusta solo	magától igazodik
+VIAJE	ÚT
+ALTITUD	MAGASSÁG
+pendiente —	emelkedő —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Tartsd lenyomva az út nullázásához vagy a widgetek cseréjéhez
+Quitar este acceso	Parancsikon eltávolítása
+Acceso directo {}	{}. parancsikon
+Altitud, pendiente y rumbo	Magasság, emelkedő és irány
+Viaje (km, tiempo, consumo)	Út (km, idő, fogyasztás)
+Dato del vehículo…	Járműadat…
+Accesos directos (3 apps)	Parancsikonok (3 alkalmazás)
+Dato del vehículo	Járműadat
+Widget	Widget
+Reiniciar el viaje	Út nullázása
+Quitar la franja	Sáv eltávolítása
+Franja de widgets	Widgetsáv
+¿Qué dato mostrar?	Melyik adat jelenjen meg?
+Viaje reiniciado	Út nullázva
+Quitar la franja de widgets de abajo	Az alsó widgetsáv eltávolítása
+Franja de widgets debajo (altitud, viaje, apps…)	Widgetsáv alul (magasság, út, alkalmazások…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Húzd a fogantyúkat a méretek módosításához · húzz egy kártyát az áthelyezéséhez · koppints egy widgetre a cseréjéhez
+Agregar franja de widgets	Widgetsáv hozzáadása
+Agregar un widget	Widget hozzáadása
+Ajustar tamaños con el dedo	Méretek igazítása ujjal
+Quitar este widget	Widget eltávolítása
+Accesos directos (apps)	Parancsikonok (alkalmazások)
+MÚSICA	ZENE
+Música (canción y controles)	Zene (dal és vezérlők)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Húzd a fogantyúkat a méretek módosításához · húzz egy kártyát az áthelyezéséhez · koppints egy widgetre a cseréjéhez · a ✕ elrejt egy kártyát
+Ocultar la tarjeta del vehículo	Járműkártya elrejtése
+Ocultar la tarjeta de música	Zenekártya elrejtése
+Mostrar la tarjeta del vehículo	Járműkártya megjelenítése
+Mostrar la tarjeta de música	Zenekártya megjelenítése
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	Az MI csak a kódot, a megadott járművet és a motoradatokat kapja meg, a helyzetedet soha. Az alvázszám csak akkor kerül elküldésre, ha itt bekapcsolod. Minden lekérdezést a szolgáltatód számláz az API-kulcsodra.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Értesítéssel rendelkező Android Auto / CarPlay alkalmazások: {} · média: {}
+▶ sin nada sonando abre tu app de música: {}	▶ ha semmi sem szól, megnyitja a zenealkalmazásodat: {}
+no (Android Auto / CarPlay conectado)	nem (Android Auto / CarPlay csatlakoztatva)
+Música de cualquier app (Android 5+): {}	Zene bármely alkalmazásból (Android 5+): {}
+no aplica en este Android	ezen az Androidon nem érhető el
+acceso a notificaciones {} · lector conectado {}	értesítési hozzáférés {} · olvasó csatlakozva {}
+SÍ	IGEN
+NO	NEM
+Sonido de música en el sistema: {}	Zenei hang a rendszerben: {}
+Sesiones multimedia: {}	Médiamunkamenetek: {}
+ninguna (ninguna app publica lo que suena)	nincs (egy alkalmazás sem teszi közzé, mi szól)
+el lector no arrancó	az olvasó nem indult el
+sin acceso ({})	nincs hozzáférés ({})
+Pantalla HCN (servicio sourceinfo): {}	HCN képernyő (sourceinfo szolgáltatás): {}
+no aplica (esta pantalla no es HCN)	nem alkalmazható (ez a képernyő nem HCN)
+no se probó	nincs kipróbálva
+conectado, se consulta cada 2 s (sin avisos)	csatlakozva, 2 másodpercenként lekérdezve (értesítések nélkül)
+conectado, con avisos del servicio	csatlakozva, a szolgáltatás értesítéseivel
+Bluetooth del sistema (AVRCP): {}	Rendszer-Bluetooth (AVRCP): {}
+ningún aviso	nincs értesítés
+{} avisos, el último hace {} s: {}	{} értesítés, az utolsó {} mp-e: {}
+Tráfico en vivo: {}	Élő forgalom: {}
+activo	aktív
+inactivo	inaktív
+fuente del equipo: {}	a készülék forrása: {}
+última lectura: {}	utolsó olvasás: {}
+avisos recibidos: {}	fogadott értesítések: {}
+etiquetas del archivo: {}	a fájl címkéi: {}
+{} s, hace {} s	{} mp, {} mp-e
+simulado (gancho de prueba)	szimulált (teszthorog)
+leída: «{}» — {} · {}/{} s · {}	beolvasva: «{}» — {} · {}/{} mp · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} mp
+sonando	szól
+en pausa	szünetel
+estado ?	állapot ?
+Gris magnético	Mágneses szürke
+Blanco perla	Gyöngyház fehér
+Negro profundo	Mélyfekete
+Gris platino	Platinaszürke
+Grafito	Grafit
+Rojo carrera	Versenypiros
+Azul ártico	Sarkvidéki kék
+Beige moderno	Modern bézs
+Próximo mantenimiento	Következő karbantartás
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	A Carbono téma autója felülnézetből. Az autón hosszan nyomva is megváltoztathatod.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Letisztult kártyák texturált karbon háttéren, alulról jövő lágy fénnyel (világos módban gyöngyszürke). A járműved nagyban a sebességmérővel és a két legközelebbi karbantartással, a térkép a lejátszóval és az időjárással felette, és egy kapszula alakú alkalmazássáv.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	Fordulatszám a sebességmérő mellett
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Kis fordulatszámmérő mellette, az OBD-szkenner fordulatszámával (csak amíg csatlakoztatva van)
+# kilometraje con el escáner OBD (#52)
+Odómetro	Kilométeróra
+Kilometraje del auto (escáner OBD)	Az autó futásteljesítménye (OBD-szkenner)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	Az autó kilométeróra-állása {}, és esedékes az olajcsere ({} gyakorisággal).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	A középső kártyán
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Térkép és videó: húzd el a kártyát, hogy a térképről a memória és az USB-meghajtók videóira válts
+Mapa y video	Térkép és videó
+Carpeta de videos	Videómappa
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Koppints a választáshoz. Ha nem választasz, a teljes memóriában és a pendrive-okon keres
+Todas	Összes
+Video en movimiento	Videó menet közben
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	5 km/h felett. A törvény tiltja a videónézést vezetés közben
+Tapar siempre	Mindig takarja
+Sin permiso de almacenamiento no se pueden buscar videos	Tárhely-engedély nélkül nem lehet videókat keresni
+Buscando videos…	Videók keresése…
+videos	videó
+No se puede reproducir aquí	Itt nem játszható le
+ábrelo en pantalla completa	nyisd meg teljes képernyőn
+Buscando videos en la memoria y las USB…	Videók keresése a memóriában és a pendrive-okon…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Nincsenek videók. Másolj videókat (MP4 vagy MKV) a memóriába vagy egy pendrive-ra, vagy válaszd ki a mappát itt: Beállítások → Térkép és időjárás.
+Ver en pantalla completa	Megtekintés teljes képernyőn
+No hay una app de video para la pantalla completa	Nincs videóalkalmazás a teljes képernyőhöz
+¿Quieres seguir viendo el video?	Szeretnéd tovább nézni a videót?
+Imagen en pausa mientras manejas · el audio sigue	Kép szüneteltetve vezetés közben · a hang szól tovább
+Solo se muestra con el carro detenido	Csak álló autónál látható
+Sin GPS ni escáner no se sabe si el carro va andando	GPS és szkenner nélkül nem tudni, hogy az autó halad-e
+Elegir video	Videó kiválasztása
+Cuidado al manejar	Vigyázz vezetés közben
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Figyeld az utat. Vezetés közben videót nézni veszélyes, és sok országban tilos. Ha folytatod, a saját felelősségedre teszed.
+Seguir viendo	Tovább nézem
+Almacenamientos	Tárolók
+No hay videos en esta carpeta	Ebben a mappában nincs videó
+Sin videos	Nincs videó
+Reproduciendo	Lejátszás
+Miniatura en curso: se abre igual	Bélyegkép készül: megnyitás mégis
+Abrir	Megnyitás
+reintento	újrapróbálás
+Preparado	Kész
+Primer cuadro	Első képkocka
+sin imagen	nincs kép
+La pantalla no puede mostrar la imagen de este video	A kijelző nem tudja megjeleníteni ennek a videónak a képét
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	Tartsd lenyomva a teljes képernyő gombot, hogy VLC-ben vagy más alkalmazásban nyisd meg
+Ningún video de la lista se pudo abrir	A lista egyik videóját sem sikerült megnyitni
+sin video	nincs videó
+Diagnóstico del video	Videó diagnosztika
+Formato de cada video y lo que decodifica la pantalla	Az egyes videók formátuma és amit a kijelző dekódolni tud
+Decodificadores de video	Videó dekóderek
+Últimos videos	Legutóbbi videók
+Todavía no se ha abierto ningún video	Még nem nyílt meg videó
+Se guarda en StradaDiag/video.txt	Mentve: StradaDiag/video.txt
+se leen con el video detenido	leállított videónál olvasva
+la pantalla no tiene decodificador	a kijelzőnek nincs dekódere ehhez:
+pide más de lo que decodifica la pantalla	többet kér, mint amit a kijelző dekódolni tud
+No compatible con esta pantalla	Nem kompatibilis ezzel a kijelzővel
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Alakítsd át H.264 formátumba, 720p vagy 1080p fekvő, 30 képkocka/másodperc
+Sin miniatura	Nincs bélyegkép
+Leer varios datos por consulta	Több adat lekérése egyszerre
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	A szkenner nem támogatja: a StradaOS egyesével olvassa az adatokat. Kapcsold be az újrapróbáláshoz
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Gyorsabb. Kapcsold ki, ha a szkenner folyton lecsatlakozik
+Miniatura tomada del video	Bélyegkép a videóból
+Enorme	Óriási
+«Muy grande» y «Enorme» también agrandan los nombres	Az «Extra nagy» és az «Óriási» a neveket is felnagyítja
+Buscar carátulas en internet	Albumborító keresése az interneten
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Ha a dal borító nélkül érkezik (pl. Bluetooth-on), a MusicBrainz és a Cover Art Archive oldalon, ha ott nincs, az iTunes-ban vagy a Deezeren keresi meg. Csak a cím és az előadó kerül elküldésre
+Borrar carátulas guardadas	Mentett borítók törlése
+Las que se bajaron de internet y se guardaron en el equipo	Az internetről letöltött és az eszközön mentett borítók
+Carátulas borradas	Borítók törölve
+Probando…	Tesztelés…
+Probar la búsqueda de carátulas	Borítókeresés tesztelése
+Prueba cada servidor con la canción que suena y muestra el error exacto	Minden szervert tesztel az éppen szóló dallal, és megmutatja a pontos hibát
+Prueba de carátulas	Borítóteszt
+Se guarda en StradaDiag/caratulas.txt	Mentve ide: StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	Navigálás ide
+Posición del carro	Az autó helyzete
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Lent: navigáció közben többet látsz az előtted lévő útból (haladási irányú térképpel)
+Centro	Középen
+Abajo	Lent
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	Üdvözlés indításkor
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Egy fény suhan el a logó és a név mögött, minden kivilágosodik, és köszönt (kb. 7 másodperc). Koppints a kihagyáshoz
+Saludo por voz	Hangos köszöntés
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	A kijelző hangjával, internet nélkül. Ha nincs hang a nyelvedhez, csak a szöveg jelenik meg
+Ver la bienvenida	Üdvözlés megtekintése
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Hogy a neveden köszöntsön, írd be: Járműved → A neved
+No se encontró una voz en esta pantalla	Ezen a kijelzőn nem található hang
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Ehhez a nyelvhez nincs hang ezen a kijelzőn: csak a szöveg látszik
+Exportar la app de Bluetooth de fábrica	Gyári Bluetooth-alkalmazás exportálása
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Ha a Bluetooth-zene nem jelenik meg a kezdőképernyőn: mentsd az alkalmazást egy .zip fájlba (a kijelzőre vagy pendrive-ra), küldd el, és a StradaOS megtanulja olvasni. ADB nélkül
+Exportar app Bluetooth	Bluetooth-alkalmazás exportálása
+No se encontraron apps de Bluetooth de fábrica	Nem található gyári Bluetooth-alkalmazás
+Todas las de Bluetooth y música de fábrica (recomendado)	Minden gyári Bluetooth- és zenealkalmazás (ajánlott)
+detectada	észlelve
+¿Qué app exportar?	Melyik alkalmazást exportáljam?
+¿Dónde guardar el archivo?	Hová mentsem a fájlt?
+No se pudo exportar	Nem sikerült exportálni
+No se pudo guardar el archivo	Nem sikerült menteni a fájlt
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Csatold ezt a .zip fájlt a GitHub-bejelentésedhez (vagy ahhoz az üzenethez, amelyben kérték). Ha nagyobb 25 MB-nál, töltsd fel a Google Drive-ra, és oszd meg a linket.
+Exportación lista	Az exportálás kész
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Letisztult kártyák három oszlopban a kiemelőszíneddel: magas lejátszó nagy borítóval (oldalra elrejthető, és a térkép megnő), a térkép a városoddal, nagy óra, a következő napok időjárása és a következő karbantartás három alkalmazás-parancsikonnal. Az alkalmazássáv alul vagy oldalt kap helyet.
+Acceso directo	Parancsikon
+Cambiar la app	Alkalmazás cseréje
+Quitar el acceso	Parancsikon eltávolítása
+No se pudo abrir la app. Déjala presionada para elegir otra.	Nem sikerült megnyitni az alkalmazást. Tartsd lenyomva, és válassz másikat.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	El van rejtve: Alkalmazássáv → Sáv elrendezése. Oldalt a kártyák egészen lenyúlnak.
+A los costados, las tarjetas llegan hasta abajo.	Oldalt a kártyák egészen lenyúlnak.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Tabletta alakú műszerfal a kiemelőszíneddel: a sportos sebességmérő és a térkép körökben, középen a logóval, a lapján pedig az idő, az időjárás és a dátum. Húzd el a tablettát a térkép nagyításához vagy egy videóhoz. Alul a lejátszó kerek borítóval és a következő karbantartásaid (oldaluk felcserélhető). Az alkalmazássáv oldalt vagy alul lehet.
+Próximos mantenimientos	Következő karbantartások
+Los mantenimientos van del otro lado.	A karbantartások a másik oldalra kerülnek.
+A un costado o abajo de todo.	Oldalt vagy legalul.
+Está oculta en Barra de apps → Diseño de la barra.	El van rejtve: Alkalmazássáv → Sáv elrendezése.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Ikon szerkesztése
+El mismo en los dos temas	Ugyanaz mindkét témában
+Uno para cada tema	Mindegyik témához külön
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Koppints egy ikonra a cseréjéhez. Legjobb egy négyzet alakú, átlátszó hátterű PNG-kép
+Ícono para los dos temas	Ikon mindkét témához
+Ícono para el tema claro	Ikon a világos témához
+Ícono para el tema oscuro	Ikon a sötét témához
+Ícono original	Eredeti ikon
+Elige la imagen	Válaszd ki a képet
+Buscando imágenes…	Képek keresése…
+Abriendo la imagen…	Kép megnyitása…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Nem található kép (.png/.jpg). Másold őket a pendrive-ra vagy a Download mappába.
+No se pudo guardar el ícono	Nem sikerült menteni az ikont
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Térkép módja
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	A felület témájától külön. Auto: időbeosztás szerint. Rendszer: a kijelző sötét módját követi
+Igual que la interfaz	Mint a felület
+Mapa oscuro desde	Sötét térkép ettől
+Mapa claro desde	Világos térkép ettől
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	A műszerfalad egysége, az olajhoz és a karbantartásokhoz (pl. mérföldet mutató importautó)
+Como la velocidad	Mint a sebesség
+Reproducir al abrir	Lejátszás megnyitáskor
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Megkéri az alkalmazást, hogy kezdjen lejátszani. Szinte minden zenealkalmazás elfogadja; néhány gyári rádió nem
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Nem választottál képet: az ikon marad a régi. Koppints a Világos vagy Sötét gombra, hogy válassz egyet
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Vigyázz a csalásokkal
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	A StradaOS ingyenes, és nem eladó. A stradaos.com és a hasonló oldalak nem a mieink: ne fizess és ne tölts le onnan semmit. Az egyetlen hivatalos források:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Ha egyszer lesz új weboldal, itt jelentjük be, és ott, ahol mindig is népszerűsítettük a StradaOS-t.
+Descarga oficial	Hivatalos letöltés
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	A StradaOS ingyenes. Csak a GitHubról vagy a weboldalunkról töltsd le
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	A StradaOS ingyenes, és nem eladó. Az egyetlen hivatalos források a GitHub (github.com/lordnordic-debug/StradaOS) és a weboldalunk:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	A(z) {} témában a lejátszó a térképen van
+Con {} las tarjetas tienen un lugar fijo	A(z) {} témában a kártyák helye rögzített
+{} siempre muestra tu vehículo	A(z) {} mindig mutatja a járművedet
+{} no tiene tarjeta del vehículo	A(z) {} témában nincs járműkártya
+{} tiene su propio velocímetro	A(z) {} témának saját sebességmérője van
+Con {} se navega con «Ir a…» del mapa	A(z) {} témában a térkép „Ugrás ide…” mezőjével navigálsz
+La barra de {} no tiene espacio para los nombres	A(z) {} sávjában nincs hely a neveknek
+{} tiene su propia tarjeta de mantenimientos	A(z) {} témának saját karbantartási kártyája van
+Tema en uso: {}	Használt téma: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	A halványított beállítások ennél a témánál nem változtatnak semmit. Témaváltás után újra működnek.
+Cambiar tema	Téma cseréje
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Prémium témánál a sáv vagy látszik, vagy rejtve van. Az oldala lent van, ha a téma engedi
+Visible	Látható
+Lado de la barra	A sáv oldala
+Del lado del conductor (volante a la derecha: Derecha)	A vezető oldalán (jobbkormányos autó: Jobb)
+Con {}, Muy grande y Enorme se ven como Grande	A(z) {} témában a Nagyon nagy és az Óriási úgy néz ki, mint a Nagy
+Botones del mapa	Térkép gombjai
+Ajustes de {}	{} beállításai
+Pantalla	Kijelző
+Tu carro	Az autód
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi 5 USD adománnyal, vagy két téma esetén 8 USD-vel oldható fel. A StradaOS minden funkciója ingyenes marad.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Az Aurora és a Cobalto ingyenes. A többi adománnyal oldható fel. A StradaOS minden funkciója ingyenes marad.
+Quitar	Eltávolítás
+Ver más	Bővebben

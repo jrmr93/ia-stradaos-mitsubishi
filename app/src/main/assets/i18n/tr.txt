@@ -1,0 +1,2028 @@
+# StradaOS · traducción tr. Formato: español<TAB>traducción. Ver I18n.java.
+Radio	Radyo
+Cámara	Kamera
+Archivos	Dosyalar
+Ajustes	Ayarlar
+Música	Müzik
+Navegación	Navigasyon
+Navegador	Tarayıcı
+Navegador web	Web tarayıcı
+Equipo	Ünite
+Elige primero la app de música Bluetooth	Önce Bluetooth müzik uygulamasını seçin
+Música Bluetooth	Bluetooth müziği
+No se pudo abrir la app	Uygulama açılamadı
+Mi app	Uygulamam
+Mi vehículo	Aracım
+Toca para poner la foto de tu vehículo	Araç fotoğrafınızı eklemek için dokunun
+Velocidad	Hız
+Diagnóstico del mapa	Harita teşhisi
+Buscando GPS…	GPS aranıyor…
+Buscando GPS	GPS aranıyor
+En vivo · sin internet	Canlı · internetsiz
+Última posición · sin internet	Son konum · internetsiz
+Mapa en vivo	Canlı harita
+Última posición conocida	Bilinen son konum
+Nada sonando	Çalan bir şey yok
+Radio, Bluetooth o USB	Radyo, Bluetooth veya USB
+Internet desde la pantalla	Ekrandan internet
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	«{}» açılamadı. Başka bir uygulama seçmek için basılı tutun.
+Botón {} · {}	Düğme {} · {}
+Cambiar app o función	Uygulamayı veya işlevi değiştir
+Cambiar el nombre	Yeniden adlandır
+Restablecer ({})	Sıfırla ({})
+Botón restablecido	Düğme sıfırlandı
+Cerrar	Kapat
+Cerrar  ✕	Kapat  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS işlevleri (Müzik, Navigasyon, Android Auto…)
+¿Qué abre el botón {}?	{} düğmesi ne açıyor?
+Función del botón {}	{} düğmesinin işlevi
+Nombre del botón {} (vacío = el de la app)	{} düğmesinin adı (boş = uygulamanın adı)
+Guardar	Kaydet
+Cancelar	İptal
+Guardado: {}	Kaydedildi: {}
+Elige tu app de música	Müzik uygulamanızı seçin
+Elige tu app de navegación	Navigasyon uygulamanızı seçin
+Automático · {}	Otomatik · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	Günaydın
+Buenas tardes	İyi günler
+Buenas noches	İyi akşamlar
+Diagnóstico del reproductor	Oynatıcı teşhisi
+Accesibilidad	Erişilebilirlik
+Activa «Carátula de Android Auto» (StradaOS)	«Android Auto albüm kapağı»nı açın (StradaOS)
+No se pudo abrir Accesibilidad	Erişilebilirlik açılamadı
+Activa «Pista actual de AA» en Open Headunit	Open Headunit'te «AA geçerli parça»yı açın
+«Ninguna aplic. funciona con este accesorio USB»	«Bu USB aksesuarıyla hiçbir uygulama çalışmıyor»
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Bu uyarıya, USB'yi seçtiğiniz uygulamadan önce tutan fabrika yansıtma uygulaması (EasyConnection/CarbitLink) neden olur.\n\n1. Telefonun bağlantısını kesin.\n2. Ayarlar → Uygulamalar → EasyConnection → «Verileri sil».\n3. Aracı kapatıp açın.\n4. Open Headunit → USB bölümünde telefonunuz «Yoksayıldı» görünüyorsa izin vermek için dokunun.
+Abrir EasyConnection	EasyConnection'ı aç
+No hay apps de espejo instaladas	Yansıtma uygulaması yüklü değil
+Exportando… puede tardar un minuto	Dışa aktarılıyor… bir dakika sürebilir
+Diagnóstico listo	Teşhis hazır
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	Şuraya kaydedildi:\n{}\n\nStradaDiag klasörünü bir USB belleğe kopyalayın ve GitHub'daki StradaOS deposunda bir «issue»ya ekleyin.
+12 horas	12 saat
+24 horas	24 saat
+Automático	Otomatik
+Automática	Otomatik
+Auto	Oto
+12 horas (a.m./p.m.)	12 saat (öö/ös)
+Formato de hora	Saat biçimi
+Se aplicará al reiniciar StradaOS	StradaOS yeniden başlatılınca uygulanır
+Rojo	Kırmızı
+Naranja	Turuncu
+Amarillo	Sarı
+Verde	Yeşil
+Turquesa	Turkuaz
+Azul	Mavi
+Morado	Mor
+Rosa	Pembe
+Plata	Gümüş
+Bienvenido a StradaOS	StradaOS'a hoş geldiniz
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Başlatıcıyı size göre ayarlayalım: adınız, aracınız, renk ve fotoğraf. Bir dakikadan kısa sürer ve sonra dişli ⚙ simgesinden değiştirebilirsiniz.
+Empezar	Başla
+¿Cómo te llamas?	Adınız nedir?
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	Araç adı (örn.: Mazda 2, Spark GT)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Kısa etiket (donanım veya plaka). İstemiyorsanız boş bırakın
+Después	Sonra
+No encontrada	Bulunamadı
+¿Qué app abre cada botón?	Her düğme hangi uygulamayı açar?
+Están bien	Uygun
+Siguiente	İleri
+Color de acento	Vurgu rengi
+Elegir otra foto	Başka fotoğraf seç
+Quitar la foto	Fotoğrafı kaldır
+Elegir foto	Fotoğraf seç
+Foto del vehículo	Araç fotoğrafı
+¿De dónde sacamos la foto?	Fotoğrafı nereden alalım?
+Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	İpucu: aracın yandan veya önden, düz fonlu (beyaz, gri veya gökyüzü) bir fotoğrafını kullanın. Fon kendiliğinden kaldırılır.
+Memoria / USB	Depolama / USB
+Galería	Galeri
+Elige la foto	Fotoğrafı seçin
+Buscando fotos…	Fotoğraflar aranıyor…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Fotoğraf bulunamadı (.jpg/.png). Bunları USB belleğe veya Download klasörüne kopyalayın.
+Quitando el fondo…	Fon kaldırılıyor…
+No se pudo abrir la imagen	Görsel açılamadı
+No se pudo abrir la imagen: {}	Görsel açılamadı: {}
+La foto ya trae fondo transparente	Fotoğrafın fonu zaten saydam
+No se detectó un fondo liso (se usará tal cual)	Düz fon algılanmadı (olduğu gibi kullanılacak)
+Vista previa · nivel {} de 4	Önizleme · 4 üzerinden {} düzeyi
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Önizleme · 4 üzerinden {} düzeyi (zemin yansımasını da kaldırır)
+Usar esta	Bunu kullan
+Foto guardada	Fotoğraf kaydedildi
+No se pudo guardar la foto	Fotoğraf kaydedilemedi
+Quitar más fondo	Daha fazla fon kaldır
+Quitando más fondo…	Daha fazla fon kaldırılıyor…
+No es una imagen válida	Geçerli bir görsel değil
+App elegida	Seçilen uygulama
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	CarPlay, ünitenin içinde Apple kimlik doğrulama çipi gerektirir; bu yüzden yalnızca bir uygulamayla etkinleştirilemez.\n\n• Ekranınızda yerleşik CarPlay varsa bu düğmeyi basılı tutun ve uygulamasını seçin (ZLink, CarLink, TLink…).\n• Yoksa Android ekranlar için bir USB CarPlay adaptörü kullanabilirsiniz (Carlinkit/AutoKit türü): uygulamasını kurun, bu düğme onu açacaktır.
+Entendido	Anladım
+Elegir app	Uygulama seç
+Volver al inicio	Ana ekrana dön
+Tu vehículo	Aracınız
+Apariencia	Görünüm
+Conexión	Bağlantı
+Accesos y apps	Kısayollar ve uygulamalar
+Mapa y clima	Harita ve hava durumu
+Sistema	Sistem
+Acerca de	Hakkında
+Datos	Bilgiler
+Tu nombre	Adınız
+Aparece en el saludo de la pantalla de inicio	Ana ekrandaki karşılamada görünür
+Nombre del vehículo	Araç adı
+Etiqueta	Etiket
+Versión o placa. Déjala vacía para ocultarla	Donanım veya plaka. Gizlemek için boş bırakın
+Etiqueta (vacío para ocultarla)	Etiket (gizlemek için boş)
+Foto	Fotoğraf
+Se recorta y se le quita el fondo automáticamente	Otomatik olarak kırpılır ve fonu kaldırılır
+Configurada	Ayarlı
+Sin foto	Fotoğraf yok
+Idioma	Dil
+Automático: el del sistema	Otomatik: sistemin dili
+Tema	Tema
+Modo	Mod
+Automático: claro de 6 a.m. a 6 p.m.	Otomatik: 06.00-18.00 arası açık
+Oscuro	Koyu
+Claro	Açık
+Color	Renk
+Botones, anillo del reproductor, ruta y etiquetas	Düğmeler, oynatıcı halkası, rota ve etiketler
+Reloj	Saat
+Celular	Telefon
+Cómo conectar el celular	Telefon nasıl bağlanır
+La app que se abre al conectar por USB	USB ile bağlanınca açılan uygulama
+Preguntar	Sor
+App de Android Auto	Android Auto uygulaması
+Botón naranja de la tarjeta central	Orta karttaki turuncu düğme
+App de CarPlay	CarPlay uygulaması
+Requiere pantalla con CarPlay o un adaptador	CarPlay'li bir ekran veya adaptör gerekir
+Ninguna	Hiçbiri
+Ninguno	Hiçbiri
+Ayuda	Yardım
+El celular dice «Ninguna aplic. funciona…»	Telefon «Hiçbir uygulama çalışmıyor…» diyor
+Cómo evitar que EasyConnection tome el USB	EasyConnection'ın USB'yi alması nasıl önlenir
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	Alt çubuk (değiştirmek için ana ekranda basılı tutun)
+App: {}	Uygulama: {}
+Función: {}	İşlev: {}
+Apps preferidas	Tercih edilen uygulamalar
+Se abre al tocar el reproductor	Oynatıcıya dokununca açılır
+Toca para elegir	Seçmek için dokunun
+Se abre con el botón del mapa	Harita düğmesiyle açılır
+Apps de cada función	Her işlevin uygulaması
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	Bluetooth sesini çalan uygulama (sesi geçirmek için kullanılır)
+Revisar todos los botones	Tüm düğmeleri gözden geçir
+Lista rápida de qué abre cada uno, como en el asistente	Kurulum sihirbazındaki gibi, her birinin ne açtığının hızlı listesi
+Restablecer	Sıfırla
+Restablecer accesos	Kısayolları sıfırla
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	Çubuk varsayılana döner ve fabrika uygulamaları yeniden aranır
+Accesos restablecidos	Kısayollar sıfırlandı
+Clima	Hava durumu
+Mostrar el clima	Hava durumunu göster
+Arriba, junto al saludo (necesita internet)	Üstte, karşılamanın yanında (internet gerekir)
+Unidad	Birim
+Ciudad	Şehir
+Vacío = automática por GPS	Boş = GPS ile otomatik
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	Şehir (boş = GPS ile otomatik)
+App de navegación preferida	Tercih edilen navigasyon uygulaması
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	Harita düğmesiyle açılır (Waze, Maps, OsmAnd…)
+Mapa	Harita
+Brillo del mapa	Harita parlaklığı
+Solo en modo oscuro	Yalnızca koyu modda
+Bajo	Düşük
+Medio	Orta
+Alto	Yüksek
+Fuentes probadas y errores	Denenen kaynaklar ve hatalar
+Mapa no disponible	Harita kullanılamıyor
+Fuente del mapa (avanzado)	Harita kaynağı (gelişmiş)
+URL propia con {z}/{x}/{y}	{z}/{x}/{y} ile özel URL
+Personalizada	Özel
+URL de teselas {z}/{x}/{y} (vacío = automático)	Döşeme URL'si {z}/{x}/{y} (boş = otomatik)
+© colaboradores de OpenStreetMap	© OpenStreetMap katkıcıları
+App de música	Müzik uygulaması
+App de música preferida	Tercih edilen müzik uygulaması
+Se abre al tocar el reproductor del inicio	Ana ekrandaki oynatıcıya dokununca açılır
+Pista en reproducción	Çalan parça
+Carátula de Android Auto	Android Auto albüm kapağı
+Lee la notificación de Open Headunit (accesibilidad)	Open Headunit bildirimini okur (erişilebilirlik)
+Activada	Açık
+Desactivada	Kapalı
+Activado	Açık
+Desactivado	Kapalı
+Música de cualquier app	Herhangi bir uygulamadan müzik
+Android 5+: acceso a notificaciones	Android 5+: bildirim erişimi
+No se pudo abrir el ajuste	Ayar açılamadı
+Fuente activa, lector de notificaciones y Bluetooth	Etkin kaynak, bildirim okuyucu ve Bluetooth
+Audio Bluetooth	Bluetooth sesi
+Volver al Bluetooth al desconectar Android Auto	Android Auto bağlantısı kesilince Bluetooth'a dön
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	Kablo çıkarıldığında sesin Bluetooth üzerinden devam etmesi için Bluetooth müzik uygulamasını bir an açar
+Escuchar el Bluetooth	Bluetooth'u dinle
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Bu ekranda ana ekrandaki ▶ simgesine dokunun: StradaOS sesi Bluetooth'a geçirir (örneğin radyodan geliyorsanız)
+Pasar a Bluetooth al dar play en el celular (en prueba)	Telefonda oynat'a basınca Bluetooth'a geç (deneme)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	«Bluetooth sesi»ni bir an açar ve geri döner. Bazı ekranlarda telefondan gelen oynat'ı algılamaz
+Probar ahora	Şimdi dene
+Abre «Audio Bluetooth» un instante y vuelve al inicio	«Bluetooth sesi»ni bir an açar ve ana ekrana döner
+Abrir la app de música Bluetooth al conectar el celular	Telefon bağlanınca Bluetooth müzik uygulamasını aç
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Bluetooth'u yalnızca kendi uygulaması açıkken çalan ekranlar için: uygulamayı bir an açar ve ana ekrana döner
+App de música Bluetooth	Bluetooth müzik uygulaması
+La que hace sonar el Bluetooth en esta pantalla	Bu ekranda Bluetooth sesini çalan uygulama
+Tiempo antes de volver al inicio	Ana ekrana dönmeden önceki süre
+Súbelo si el audio se corta al volver	Dönerken ses kesiliyorsa artırın
+Abre la app de música Bluetooth y vuelve al inicio	Bluetooth müzik uygulamasını açar ve ana ekrana döner
+Avanzado	Gelişmiş
+Avisos extra de música	Ek müzik bildirimleri
+Nombres de avisos (broadcast) de otros equipos	Diğer ünitelerin yayın (broadcast) adları
+Configurados	Ayarlı
+Acciones de aviso extra (separadas por coma)	Ek yayın eylemleri (virgülle ayrılmış)
+Ajustes del equipo	Ünite ayarları
+Los ajustes de la pantalla (los de la marca si los tiene)	Ekranın ayarları (varsa markanın kendi ayarları)
+Asistente de configuración inicial	İlk kurulum sihirbazı
+Nombre, vehículo, color y foto	Ad, araç, renk ve fotoğraf
+Compatibilidad	Uyumluluk
+Qué funciona en esta pantalla	Bu ekranda neler çalışıyor
+Cada función, desde qué Android sirve y su estado aquí	Her işlev, hangi Android sürümünden itibaren çalıştığı ve buradaki durumu
+Soporte	Destek
+Exportar diagnóstico	Teşhisi dışa aktar
+Guarda información de las apps de audio en la memoria interna	Ses uygulamalarının bilgilerini dahili belleğe kaydeder
+Esta pantalla:	Bu ekran:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	Dikkat: ekran Android {} diyor, ama içinde aslında {} var.
+Requiere:	Gerekli:
+Aquí:	Burada:
+Inicio, mapa, clima, velocímetro	Ana ekran, harita, hava durumu, hız göstergesi
+Pista y carátula por Bluetooth	Bluetooth ile parça ve albüm kapağı
+app Bluetooth de fábrica detectada	fabrika Bluetooth uygulaması bulundu
+depende de la marca	markaya bağlı
+Botón ▶ del inicio pasa el sonido a Bluetooth	Ana ekrandaki ▶ düğmesi sesi Bluetooth'a geçirir
+Pantallas Clinkway / Autochips	Clinkway / Autochips ekranlar
+funciona aunque vengas de la radio	radyodan geliyor olsanız da çalışır
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	diğer markalarda: «Telefon bağlanınca Bluetooth müzik uygulamasını aç»
+activado	açık
+activada	açık
+desactivado; en algunas pantallas no detecta el play del celular	kapalı; bazı ekranlarda telefondan gelen oynat'ı algılamaz
+Carátula de Android Auto (Open Headunit)	Android Auto albüm kapağı (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · erişilebilirlik
+falta activar la accesibilidad	erişilebilirlik henüz açılmadı
+Música de cualquier app (Spotify, YouTube…)	Herhangi bir uygulamadan müzik (Spotify, YouTube…)
+falta dar acceso a notificaciones	bildirim erişimi henüz verilmedi
+no disponible en {}	{} üzerinde kullanılamıyor
+Android Auto con Open Headunit	Open Headunit ile Android Auto
+Android 4.1+ · cable USB	Android 4.1+ · USB kablosu
+Open Headunit instalado	Open Headunit kurulu
+falta instalar Open Headunit	Open Headunit henüz kurulmadı
+Android Auto / CarPlay de la pantalla	Ekranın kendi Android Auto / CarPlay'i
+Si la pantalla lo trae	Ekranda varsa
+no detectado	algılanmadı
+Pantalla con CarPlay o adaptador USB	CarPlay'li ekran veya USB adaptör
+Mapa con internet seguro (TLS 1.2)	Güvenli internete sahip harita (TLS 1.2)
+Android 4.1+ (StradaOS lo activa)	Android 4.1+ (StradaOS etkinleştirir)
+en Android 4.x solo algunos servidores de mapas responden	Android 4.x'te yalnızca bazı harita sunucuları yanıt verir
+Instalar actualizaciones desde la app	Güncellemeleri uygulamadan kur
+pide permiso «Instalar apps desconocidas»	«Bilinmeyen uygulamaları yükle» izni ister
+No hay fallos registrados	Kayıtlı çökme yok
+Registro de fallos	Çökme kaydı
+Borrar	Temizle
+Registro borrado	Kayıt temizlendi
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Ücretsiz ve açık kaynak. Arabanın Android ekranlarına yeni bir hayat.
+Versión	Sürüm
+Android de la pantalla	Ekranın Android sürümü
+Real: {} · ver qué funciona aquí	Gerçek: {} · burada nelerin çalıştığını gör
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	Bu ekranda StradaOS'un beklenmedik kapanmaları veya kilitlenmeleri
+Sin fallos	Çökme yok
+Ver	Gör
+Actualizaciones	Güncellemeler
+Instalado desde {}	{} üzerinden kuruldu
+Las actualizaciones llegan por esa app	Güncellemeler o uygulama üzerinden gelir
+Avisar también de versiones en GitHub	GitHub'daki sürümleri de bildir
+Comprobar actualizaciones automáticamente	Güncellemeleri otomatik denetle
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	İsteğe bağlı: GitHub indirmeleri mağaza denetiminden geçmez
+Al abrir StradaOS con internet, una vez al día	StradaOS internetle açıldığında, günde bir kez
+Actualizaciones desde GitHub	GitHub'dan güncellemeler
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	StradaOS'u {} üzerinden kurdunuz. Bunu açarsanız StradaOS günde bir kez github.com/{} adresinde yayımlanan sürümleri denetler ve oradan indirmeyi önerir.\n\nBu indirmeler mağaza denetiminden geçmez. GitHub'da bir sürüm mağazadan biraz önce olabilir.
+Activar	Aç
+Canal de actualizaciones	Güncelleme kanalı
+Buscar actualizaciones	Güncellemeleri denetle
+Aún no se ha comprobado	Henüz denetlenmedi
+Última comprobación: {}	Son denetim: {}
+Comunidad	Topluluk
+Dar una estrella en GitHub	GitHub'da yıldız ver
+Ayuda a que más personas encuentren StradaOS	Daha fazla kişinin StradaOS'u bulmasına yardımcı olur
+Dar una estrella ⭐	Yıldız ver ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	Depoyu açın ve «Star»a dokunun. Teşekkürler!
+Donar	Bağış yap
+Si StradaOS revivió tu pantalla, invítame un café	StradaOS ekranınızı hayata döndürdüyse bana bir kahve ısmarlayın
+Apoya el proyecto ☕	Projeyi destekle ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOS ücretsizdir. Bağışlar onu sürdürmeye ve daha fazla ekranda test etmeye yardımcı olur.
+Reportar un problema o sugerir algo	Sorun bildir veya öneri sun
+Crea un «issue» en GitHub (adjunta el diagnóstico)	GitHub'da bir «issue» oluşturun (teşhisi ekleyin)
+Reportar un problema	Sorun bildir
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	Ekran modelinizi ve Android sürümünü yazın. StradaDiag klasörünü ekleyebilirsiniz (Sistem → Teşhisi dışa aktar).
+Código fuente	Kaynak kodu
+Licencia GPL-3.0	GPL-3.0 lisansı
+Créditos y licencias	Katkılar ve lisanslar
+Licencia	Lisans
+Mapas	Haritalar
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© OpenStreetMap katkıcıları, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto, Google'ın ticari markasıdır
+Códigos QR	QR kodları
+Íconos	Simgeler
+Certificados raíz	Kök sertifikalar
+Buscando actualizaciones…	Güncellemeler denetleniyor…
+No se pudo comprobar	Denetlenemedi
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Bu ekran GitHub'a bağlanamadı ({}). Sürümleri telefonunuzdan denetleyebilirsiniz:
+Tienes la última versión ({})	En son sürüme sahipsiniz ({})
+Fuentes consultadas:\n{}	Denetlenen kaynaklar:\n{}
+cifrado no compatible	şifreleme desteklenmiyor
+sin internet	internet yok
+sin internet / DNS	internet yok / DNS
+tiempo agotado	zaman aşımı
+error de red	ağ hatası
+tu tienda de apps	uygulama mağazanız
+Tienes la {} · nueva: {}	Sizde {} var · yeni: {}
+Mejoras y correcciones.	İyileştirmeler ve düzeltmeler.
+Nueva versión de StradaOS	Yeni StradaOS sürümü
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Sizde {} var · GitHub'da: {}\nGeldiğinde {} üzerinden güncelleyin. GitHub'dan indirmek mağaza denetimini atlar.
+Ver en GitHub	GitHub'da gör
+Descarga desde GitHub:	GitHub'dan indir:
+Descargar e instalar	İndir ve kur
+Descarga la nueva versión desde:	Yeni sürümü şuradan indirin:
+Omitir esta versión	Bu sürümü atla
+Más tarde	Daha sonra
+Descargando StradaOS {}…	StradaOS {} indiriliyor…
+Descárgala desde tu celular	Telefonunuzdan indirin
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Bu ekran dosyayı indiremedi. Kodu tarayın, APK'yı indirin ve USB ile aktarın.
+¿Disfrutando StradaOS?	StradaOS'u beğendiniz mi?
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	StradaOS'u kullanmayı seviyorsanız GitHub'da bir yıldız verin. Ekranınızı hayata döndürdüyse bir kahve ısmarlamayı düşünün ☕
+Dar una estrella	Yıldız ver
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOS ücretsizdir. Bağışlar onu sürdürmeye yardımcı olur.
+Escanéalo con la cámara de tu celular o entra a:	Telefonunuzun kamerasıyla tarayın veya şuraya gidin:
+Abrir aquí	Burada aç
+No hay navegador disponible	Kullanılabilir tarayıcı yok
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	Kurmak için dokunun
+Pantalla o adaptador	Ekran veya adaptör
+Elige la app de ajustes de tu pantalla	Ekranınızın ayarlar uygulamasını seçin
+No se pudieron abrir los ajustes	Ayarlar açılamadı
+No encontré la app de {}. Elígela de la lista.	{} uygulamasını bulamadım. Listeden seçin.
+↺  Automático (por defecto)	↺  Otomatik (varsayılan)
+¿Qué app abre «{}»?	«{}» hangi uygulamayı açar?
+Restablecido	Sıfırlandı
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Bu ekranda yerleşik Android Auto yok.\n\nÜcretsiz «Open Headunit» uygulamasını kurun (github.com/andreknieriem/headunit-revived): APK'sını USB belleğe veya Download klasörüne kopyalayın ve düğmeye yeniden dokunun. Sonra telefonu USB kablosuyla bağlayın.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	USB kablosuyla Android Auto (telefonda Android Auto uygulaması gerekir)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	Ekran yansıtma (telefonda CarbitLink uygulaması gerekir)
+Android Auto / CarPlay integrados en la pantalla	Ekranda yerleşik Android Auto / CarPlay
+Otra app…	Başka uygulama…
+¿Cómo quieres conectar tu celular?	Telefonunuzu nasıl bağlamak istersiniz?
+Conexión: {}. Cámbiala dejando presionado el botón.	Bağlantı: {}. Düğmeyi basılı tutarak değiştirin.
+el navegador	tarayıcı
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	«{}» bu ekrandakinden daha yeni bir Android gerektiriyor. Fabrika tarayıcısını açıyorum.
+No encontré un navegador. Déjalo presionado para elegir uno.	Tarayıcı bulunamadı. Birini seçmek için basılı tutun.
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	StradaOS için «Bilinmeyen uygulamaları yükle»ye izin verin ve yeniden dokunun.
+Activa «Orígenes desconocidos» y vuelve a tocar.	«Bilinmeyen kaynaklar»ı açın ve yeniden dokunun.
+No se pudo preparar {}	{} hazırlanamadı
+No se pudo abrir el instalador para {}	{} için yükleyici açılamadı
+Aplicaciones  ·  Android {} (API {})	Uygulamalar  ·  Android {} (API {})
+Despejado	Açık
+Parcialmente nublado	Parçalı bulutlu
+Nublado	Bulutlu
+Niebla	Sisli
+Llovizna	Çisenti
+Lluvia	Yağmurlu
+Nieve	Kar
+Tormenta	Fırtına
+Mapa en vivo apagado	Canlı harita kapalı
+Rendimiento	Performans
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Ekran yavaşsa kapatın: süs amaçlı bir harita kalır ve hız göstergesi çalışmaya devam eder
+StradaOS aún no es tu pantalla de inicio	StradaOS henüz ana ekranınız değil
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Bu yüzden arabayı çalıştırınca veya Ana ekran'a dokununca fabrika menüsü görünür.\n\n«Şimdi ayarla»ya dokunun, StradaOS'u seçin ve ardından «Her zaman»ı seçin.
+Fijar ahora	Şimdi ayarla
+Ahora no	Şimdi değil
+No volver a preguntar	Bir daha sorma
+Elige StradaOS y toca «Siempre»	StradaOS'u seçin ve «Her zaman»a dokunun
+Listo: StradaOS es tu pantalla de inicio	Tamam: StradaOS artık ana ekranınız
+Fijar StradaOS a mano	StradaOS'u elle ayarla
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Bazı ekranlar seçim listesini göstermez. Şöyle deneyin:\n\n1. Ekranın Ana ekran düğmesine (ev simgesi) dokunun. Hangi uygulamanın kullanılacağını sorarsa StradaOS → Her zaman seçin.\n2. Sormuyorsa: ekranın ayarlarında Uygulamalar → Varsayılan uygulamalar → Ana ekran (veya «Ana uygulama») bölümünü bulun ve StradaOS'u seçin.\n3. Android 10 veya daha yenide, ekranın fabrika modundan («Launcher», «Arayüz» veya «UI») seçmeyin: bazı markalarda bu, diğer uygulamaların açılamamasına yol açar. Android 4 ile 9 arasında bu seçeneği kullanabilirsiniz.\n\nEkranınız açılışta her zaman fabrika menüsüne dönüyorsa Ayarlar → Sistem bölümünde «StradaOS'u açılışta aç»ı etkinleştirin.
+Pantalla de inicio	Ana ekran
+La que aparece al encender y al tocar Inicio	Açılışta ve Ana ekran'a dokununca görünen ekran
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	Başka · değiştirmek için dokunun
+Abrir StradaOS al encender	StradaOS'u açılışta aç
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Her zaman fabrika menüsünde başlayan ekranlar için (Android 4-9)
+¿La música Bluetooth se corta o no aparece?	Bluetooth müziği kesiliyor veya görünmüyor mu?
+Qué hacer en cada caso	Her durumda ne yapmalı
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Bluetooth uygulamasından çıkınca kesiliyor: Geri yerine Ana ekran düğmesiyle (ev simgesi) çıkın. Geri, fabrika uygulamasını ve onunla birlikte müziği kapatır.\n\n• Bluetooth uygulamasını açana kadar ses çıkmıyor: «Telefon bağlanınca Bluetooth müzik uygulamasını aç»ı (tam burada) etkinleştirin. Uygulamayı bir an açar ve ana ekrana döner.\n\n• Şarkı ana ekranda görünmüyor (Android 5 veya daha yeni): yukarıdaki «Herhangi bir uygulamadan müzik»i etkinleştirin ve StradaOS'a bildirim erişimi verin.\n\n• Ayarlar → Kısayollar ve uygulamalar bölümünde «Bluetooth müziği»nin ekranınızın Bluetooth uygulaması olduğunu kontrol edin.
+Sin permiso	İzin yok
+GPS apagado	GPS kapalı
+Unidades	Birimler
+Automático: mph en EE. UU. y Reino Unido	Otomatik: ABD ve Birleşik Krallık'ta mph
+Permisos → Ubicación → Permitir	İzinler → Konum → İzin ver
+Activa la ubicación para StradaOS en los ajustes de la pantalla	Ekranın ayarlarında StradaOS için konumu açın
+Activa la ubicación (GPS)	Konumu (GPS) aç
+Activa la ubicación (GPS) en los ajustes de la pantalla	Ekranın ayarlarında konumu (GPS) açın
+Sin permiso de ubicación · toca aquí	Konum izni yok · buraya dokunun
+Ubicación apagada · toca aquí	Konum kapalı · buraya dokunun
+Sin señal GPS · toca aquí	GPS sinyali yok · buraya dokunun
+Versión de prueba	Deneme sürümü
+Simular pantalla	Ekranı benzet
+Para probar otros tamaños en una tablet o celular	Tablet veya telefonda başka boyutları denemek için
+Real	Gerçek
+Aceite	Yağ
+Configurar	Ayarla
+¡Cambiar!	Değiştir!
+Kilometraje estimado	Tahmini kilometre
+Próximo cambio	Sonraki değişim
+Faltan {}	{} kaldı
+¡Ya toca!	Zamanı geldi!
+Cambio de aceite	Yağ değişimi
+Ya hice el cambio de aceite	Yağ değişimini yaptım
+Corregir el kilometraje actual	Geçerli kilometreyi düzelt
+Cambiar cada cuánto se hace	Ne sıklıkla yapıldığını değiştir
+Desactivar el recordatorio	Hatırlatıcıyı kapat
+Recordatorio de cambio de aceite	Yağ değişimi hatırlatıcısı
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	StradaOS arabanın gösterge panelindeki kilometreyi okuyamaz. Bir kez girin; StradaOS GPS ile kat ettiğiniz mesafeyi ekleyerek değişim zamanı geldiğinde sizi uyarır.\n\nAra sıra gösterge panelindeki gerçek değerle düzeltebilirsiniz.
+¿A cuántos {} fue el último cambio de aceite?	Son yağ değişimi kaç {}de yapıldı?
+Kilometraje actual del tablero	Gösterge panelindeki geçerli kilometre
+¿Cada cuántos {} cambias el aceite?	Yağı kaç {}de bir değiştiriyorsunuz?
+Escribe un número válido	Geçerli bir sayı girin
+Kilometraje del tablero al hacer el cambio	Değişim sırasında gösterge panelindeki kilometre
+Es hora del cambio de aceite	Yağ değişimi zamanı
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	Tahmini kilometre ≈ {} ve yağ değişiminin zamanı geldi (her {}).
+¿Ya lo hiciste?	Yaptınız mı?
+Ya lo hice	Yaptım
+Aún no	Henüz değil
+Se muestra al lado de la velocidad y avisa cuando toca	Hızın yanında gösterilir ve zamanı gelince uyarır
+Kilometraje actual	Geçerli kilometre
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	GPS ile tahmin edilir. İstediğiniz zaman gösterge panelindeki değerle düzeltin
+Cada cuánto	Ne sıklıkla
+Orientación del mapa	Harita yönü
+El mapa apunta	Harita yönü
+Según tu dirección: gira con el carro mientras te mueves	Gidiş yönünüze göre: sürerken arabayla birlikte döner
+Norte arriba	Kuzey yukarı
+Según tu dirección	Gidiş yönü
+# 2.13: aceite (último cambio, unidad) y apps ocultas del cajón
+Último cambio	Son değişim
+Corregir el último cambio	Son değişimi düzelt
+¿Tu tablero marca kilómetros o millas?	Gösterge paneliniz kilometre mi mil mi gösteriyor?
+Kilómetros (km)	Kilometre (km)
+Millas (mi)	Mil (mi)
+Revisa el último cambio	Son değişimi kontrol et
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	Son değişim ({}) geçerli kilometrenin ({}) üzerinde kalıyor. Farklı bir birimde mi yazdınız?
+Corregir	Düzelt
+Guardar igual	Yine de kaydet
+Kilometraje del tablero cuando se hizo	Yapıldığında gösterge panelindeki kilometre
+Ocultas: {}	Gizli: {}
+Ocultar del cajón	Uygulama çekmecesinden gizle
+Información de la app	Uygulama bilgisi
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Gizli. Yeniden görmek için: Ayarlar → Kısayollar ve uygulamalar → Gizli uygulamalar
+Cajón de apps	Uygulama çekmecesi
+Apps ocultas	Gizli uygulamalar
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Çekmecede görünmezler ama kurulu kalırlar ve düğmelere atanabilirler
+Buscar app	Uygulama ara
+Apps ocultas en el cajón	Çekmecede gizlenen uygulamalar
+Se muestran todas las apps	Tüm uygulamalar gösteriliyor
+Apps ocultas: {}	Gizli uygulamalar: {}
+# 2.14: desinstalar desde el cajón
+Desinstalar	Kaldır
+# 2.14: salir de StradaOS (issue #9)
+Salir de StradaOS	StradaOS'tan çık
+Abrir el launcher de fábrica	Fabrika başlatıcısını aç
+Sale de StradaOS sin desinstalarlo	StradaOS'u kaldırmadan ondan çıkar
+Desactivar StradaOS	StradaOS'u devre dışı bırak
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Ekran StradaOS'ta kilitli kaldıysa: Android pencereleri olmadan kendini kapatır
+Desinstalar StradaOS	StradaOS'u kaldır
+Android pide confirmar	Android onay ister
+No encontré otra pantalla de inicio en este equipo	Bu cihazda başka bir ana ekran bulamadım
+¿Cuál es el launcher de fábrica?	Hangisi fabrika başlatıcısı?
+No se pudo abrir	Açılamadı
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Başka bir ana ekran bulamadım: StradaOS bu cihazda devre dışı bırakılamaz
+¿Desactivar StradaOS?	StradaOS devre dışı bırakılsın mı?
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS artık ana ekran olmaz, açılışta açılmaz ve fabrika başlatıcısı geri gelir. Android onayı istemez, bu yüzden ekran kilitli kalsa bile işe yarar.\n\nDaha sonra yeniden kullanmak için: ekranın ayarlarından kaldırın ve tekrar kurun.
+Desactivar	Devre dışı bırak
+# 2.15: diseño del inicio
+Diseño del inicio	Ana ekran düzeni
+Reproductor de música	Müzik oynatıcı
+Ponlo del lado del conductor para tenerlo a la mano	Elinizin altında olsun diye sürücü tarafına koyun
+Derecha	Sağ
+Izquierda	Sol
+Tarjeta del vehículo	Araç kartı
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Gizlerseniz hız yukarı taşınır, harita ve oynatıcı daha fazla yer kazanır
+Barra de botones	Düğme çubuğu
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Yan: düğmeler yana geçer ve 1280×480 gibi kısa ekranlarda her şey daha büyük görünür
+Normal	Normal
+Compacta	Kompakt
+Lateral	Yan
+Aceite: configurar	Yağ: ayarla
+¡Cambiar aceite!	Yağı değiştir!
+Aceite: {}	Yağ: {}
+Mapa sin conexión	Çevrimdışı harita
+Archivo del mapa	Harita dosyası
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Ekranın belleğinde veya bir USB'de .map dosyası (örn. colombia.map): harita internetsiz çalışır
+Error	Hata
+No se pudo abrir: {}	Açılamadı: {}
+Toca para dejar de usarlo	Kullanmayı bırakmak için dokun
+Mapa sin conexión quitado	Çevrimdışı harita kaldırıldı
+¿Dónde consigo el mapa?	Haritayı nereden alabilirim?
+Mapas gratis de OpenStreetMap por país	Ülkeye göre ücretsiz OpenStreetMap haritaları
+Buscando mapas…	Haritalar aranıyor
+No se encontró ningún mapa	Harita bulunamadı
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Ekranın belleğinde veya bağlı USB sürücülerde .map dosyası yok. Nereden indireceğini görmek için "Nasıl alınır" seçeneğine dokun.
+Cómo conseguirlo	Nasıl alınır
+Elige el mapa	Haritayı seç
+No se pudo usar este archivo	Bu dosya kullanılamıyor
+Debe ser un mapa de mapsforge (.map) copiado completo.	Eksiksiz kopyalanmış bir mapsforge haritası (.map) olmalı.
+Mapa sin conexión listo: {}	Çevrimdışı harita hazır: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	Depolama izni olmadan harita aranamaz
+Última posición · mapa sin conexión	Son konum • çevrimdışı harita
+no se encuentra el archivo	dosya bulunamadı
+sin permiso para leer el archivo	dosyayı okuma izni yok
+no es un mapa de mapsforge (.map)	mapsforge haritası (.map) değil
+el archivo está incompleto (¿se copió entero?)	dosya eksik (tamamen kopyalandı mı?)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Bir bilgisayarda veya telefonda ülkenin haritasını indir (mapsforge biçimi, ücretsiz):\ndownload.mapsforge.org/maps/v5\n\nKolombiya:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Bir USB belleğe veya ekranın Download klasörüne kopyala.\n\n3. Ayarlar → Harita ve hava durumu → Çevrimdışı harita bölümünde "Harita dosyası"na dokunup seç.\n\nHarita internete bağlıyken bile ana ekranda kullanılır. Güncellemek için yenisini indir ve dosyayı değiştir.
+Toca para dejar de usarlo o borrarlo	Kullanmayı bırakmak veya silmek için dokun
+Descargar un mapa	Harita indir
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Ülkeni seç: OpenStreetMap'ten (mapsforge) ücretsiz indirilir ve internetsiz çalışır
+Cargando la lista de mapas…	Harita listesi yükleniyor
+No se pudo cargar la lista de mapas	Harita listesi yüklenemedi
+Revisa la conexión a internet e inténtalo de nuevo.	İnternet bağlantını kontrol edip tekrar dene.
+por regiones	bölgeye göre
+Elige el continente	Kıtayı seç
+Tamaño	Boyut
+Se guarda en	Kaydedileceği yer
+Espacio libre	Boş alan
+memoria	bellek
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Veri kullanır: en iyisi WiFi veya geniş bir tarife. Ekranı kullanmaya devam edebilirsin; sinyal kesilirse veya kapatırsan indirme sonra devam eder.
+No hay espacio suficiente en la memoria.	Bellekte yeterli boş alan yok.
+Descargar	İndir
+Descargando el mapa… puedes seguir usando la pantalla	Harita indiriliyor, ekranı kullanmaya devam edebilirsin
+Descarga en curso	İndirme sürüyor
+Descarga en pausa	İndirme duraklatıldı
+Pausar	Duraklat
+Continuar	Devam et
+Cancelar descarga	İndirmeyi iptal et
+Descarga cancelada	İndirme iptal edildi
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	Bu haritayı StradaOS indirdi. Alan açmak için kullanmayı bırakabilir veya silebilirsin.
+Puedes dejar de usar este mapa (el archivo no se borra).	Bu haritayı kullanmayı bırakabilirsin (dosya silinmez).
+Dejar de usarlo	Kullanmayı bırak
+Borrar el archivo	Dosyayı sil
+Mapa borrado	Harita silindi
+Mapa descargado y listo: {}	Harita indirildi ve hazır: {}
+Descargando	İndiriliyor
+África	Afrika
+Australia y Oceanía	Avustralya ve Okyanusya
+Centroamérica y el Caribe	Orta Amerika ve Karayipler
+Europa	Avrupa
+Norteamérica	Kuzey Amerika
+Rusia	Rusya
+Sudamérica	Güney Amerika
+sin conexión, reintentando…	bağlantı yok, tekrar deneniyor
+el archivo quedó incompleto	dosya eksik
+no se pudo guardar el archivo	dosya kaydedilemedi
+no hay espacio suficiente	yeterli alan yok
+se cortó la descarga	indirme kesildi
+Sin señal GPS · mapa sin conexión	GPS sinyali yok • çevrimdışı harita
+Sin señal GPS ni internet	GPS sinyali yok veya internet yok
+Sin señal GPS · última posición	GPS sinyali yok • son konum
+# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Otomatik: zamanlamaya göre. Sistem: ekranın koyu modunu izler (bazıları farları açınca değiştirir)
+Oscuro desde	Koyu mod başlangıcı
+Claro desde	Açık mod başlangıcı
+Íconos de Wi-Fi y Bluetooth	Wi-Fi ve Bluetooth simgeleri
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	Üstte, hava durumunun yanında. Açmak veya kapatmak için dokunun; ayarlarını açmak için basılı tutun
+¿Apagar el Wi-Fi?	Wi-Fi kapatılsın mı?
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	Ekran internetsiz kalır (canlı harita, hava durumu ve güncellemeler).
+Apagar	Kapat
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Bu ekran, Wi-Fi'nin başka uygulamadan değiştirilmesine izin vermiyor: ayarlarını açar
+Encendiendo el Wi-Fi…	Wi-Fi açılıyor…
+Wi-Fi apagado	Wi-Fi kapalı
+¿Apagar el Bluetooth?	Bluetooth kapatılsın mı?
+Se desconecta el celular (música y llamadas).	Telefonun bağlantısı kesilir (müzik ve aramalar).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Bu ekran, Bluetooth'un başka uygulamadan değiştirilmesine izin vermiyor: ayarlarını açar
+Encendiendo el Bluetooth…	Bluetooth açılıyor…
+Bluetooth apagado	Bluetooth kapalı
+Lado de la barra lateral	Kenar çubuğu konumu
+Automático: del lado del reproductor	Otomatik: oynatıcının bulunduğu taraf
+Nombres de los botones	Düğme adları
+Debajo de cada ícono de la barra	Çubuktaki her simgenin altında
+Permiso de ubicación: {}	Konum izni: {}
+NO (toca el letrero del mapa)	HAYIR (harita etiketine dokunun)
+sí	evet
+GPS del equipo: {} · ubicación por red: {}	Cihaz GPS'i: {} · ağ konumu: {}
+no encontrado	bulunamadı
+encendido	açık
+apagado	kapalı
+encendida	açık
+apagada	kapalı
+Última señal: {}	Son sinyal: {}
+ninguna desde que abrió StradaOS	StradaOS açıldığından beri yok
+hace {} s	{} sn önce
+hace {} min	{} dk önce
+Buscando desde hace {} min	{} dk'dır arıyor
+Posición: {}	Konum: {}
+sin GPS	GPS yok
+Zoom: {}	Yakınlaştırma: {}
+Mapa sin conexión: {}	Çevrimdışı harita: {}
+ninguno	hiçbiri
+error: {}	hata: {}
+{} · en uso	{} · kullanımda
+{} · fuera del área del archivo	{} · dosya alanının dışında
+Teselas dibujadas desde el archivo: {} · {} ms cada una	Dosyadan çizilen döşemeler: {} · her biri {} ms
+Proveedor: {}	Sağlayıcı: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · hiçbir kaynak yanıt vermedi ({} tur)
+Teselas descargadas: {} · en caché: {}	İndirilen döşemeler: {} · önbellekte: {}
+Errores seguidos: {}	Üst üste hatalar: {}
+Último error: {}	Son hata: {}
+Fuentes probadas:	Denenen kaynaklar:
+• {}: {}	• {}: {}
+sin probar	denenmedi
+certificado	sertifika
+OSM Alemania	OSM Almanya
+OSM Francia	OSM Fransa
+OSM Humanitario	OSM İnsani
+Esri gris oscuro	Esri koyu gri
+sin iniciar	başlatılmadı
+TLS listo ({}), {} raíces	TLS hazır ({}), {} kök
+TLS listo ({}), {} raíces, {} omitidas	TLS hazır ({}), {} kök, {} atlandı
+TLS no disponible: {}	TLS kullanılamıyor: {}
+Íconos de Wi-Fi y Bluetooth arriba	Wi-Fi ve Bluetooth simgeleri üstte
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: telefon durumu fabrika uygulamasından; açmak için dokunun
+Tema según el modo oscuro del sistema	Sistemin koyu modunu izleyen tema
+Pantallas que lo cambian (p. ej. con las luces)	Onu değiştiren ekranlar (ör. farlarla)
+el sistema está en modo oscuro	sistem koyu modda
+el sistema está en modo claro	sistem açık modda
+# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
+Cargando…	Yükleniyor…
+Esperando la ubicación…	Konum bekleniyor…
+Máx {} · Mín {}	En yüksek {} · En düşük {}
+Sensación {}	Hissedilen {}
+Humedad {}	Nem {}
+Viento {}	Rüzgâr {}
+PRÓXIMAS HORAS	SONRAKİ SAATLER
+PRÓXIMOS DÍAS	SONRAKİ GÜNLER
+Ahora	Şimdi
+Hoy	Bugün
+El clima está apagado en Ajustes → Mapa y clima	Hava durumu Ayarlar → Harita ve hava durumu bölümünde kapalı
+Esperando la ubicación para el clima…	Hava durumu için konum bekleniyor…
+Cargando el clima…	Hava durumu yükleniyor…
+Velocidad y servicio	Hız ve servis
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	Araç kartında (gizlerseniz üstte). Arabanızda veya ekranda GPS yoksa kapatın: fotoğraf o alanı kaplar
+Aceite en el inicio	Ana ekranda yağ durumu
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	Hızın yanında. Gizleseniz bile yağ değişimi uyarısı çıkmaya devam eder
+Tarjeta del reproductor	Oynatıcı kartı
+Si la ocultas, el mapa gana espacio	Gizlerseniz harita daha fazla yer kaplar
+Botones de conexión	Bağlantı düğmeleri
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	Bir veya hiç yoksa hava durumu haritanın boş alanını kaplar
+Android Auto y CarPlay	Android Auto ve CarPlay
+Solo Android Auto	Yalnızca Android Auto
+Solo CarPlay	Yalnızca CarPlay
+Botón del navegador	Navigasyon düğmesi
+El botón redondo del mapa que abre tu app de navegación	Navigasyon uygulamanızı açan yuvarlak harita düğmesi
+Grande	Büyük
+Muy grande	Çok büyük
+Oculto	Gizli
+Lado del botón del navegador	Navigasyon düğmesi tarafı
+Automático: del lado del reproductor (el del conductor)	Otomatik: oynatıcının tarafında (sürücü tarafı)
+Usar la foto original, sin recortar ni quitar el fondo	Orijinal fotoğrafı kullanın, kırpmadan ve arka planı kaldırmadan
+Se le quita el fondo automáticamente, o la puedes usar tal cual	Arka planı otomatik kaldırılır veya olduğu gibi kullanabilirsiniz
+Lluvia {}	Yağmur {}
+Abriendo la foto…	Fotoğraf açılıyor…
+Vista previa	Önizleme
+Sin fondo · nivel {} de 4	Arka plansız · seviye {}/4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Arka plansız · seviye {}/4 (zemin yansımasını da kaldırır)
+Usar la foto original, con fondo	Orijinal fotoğrafı arka planıyla kullan
+Quitar el fondo	Arka planı kaldır
+No se detectó un fondo liso: se usa la foto tal cual	Düz bir arka plan bulunamadı: fotoğraf olduğu gibi kullanılır
+Se usa tal cual; si quieres, le puedes quitar el fondo	Olduğu gibi kullanılır; isterseniz arka planını kaldırabilirsiniz
+# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
+Cantidad de botones	Düğme sayısı
+«Apps» siempre queda al final	«Apps» her zaman sonda kalır
+Tamaño de los íconos	Simge boyutu
+Pequeño	Küçük
+Pequeña	Küçük
+Íconos de la barra	Çubuk simgeleri
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	Apps: her düğmenin açtığı uygulamanın simgesi (radyo, kamera…)
+Pack de íconos	Simge paketi
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	Bir tane kurun (Nova veya ADW paketleri olur) ve burada seçin
+Cambia los íconos de la barra y del cajón de apps	Çubuğun ve uygulama çekmecesinin simgelerini değiştirir
+Ninguno (íconos de siempre)	Hiçbiri (varsayılan simgeler)
+No hay packs de íconos instalados	Kurulu simge paketi yok
+Ese pack no trae la lista de íconos (appfilter)	Bu pakette simge listesi (appfilter) yok
+Pack listo: {} íconos	Paket hazır: {} simge
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Yan: düğmeler yana gider ve 1280×480 gibi alçak ekranlarda her şey daha büyük görünür. Gizli: Apps düğmesi üste gider
+Oculta	Gizli
+Tamaño de la letra	Yazı boyutu
+Para leer mejor de lejos o que quepa más	Uzaktan daha iyi okumak veya daha fazlasını sığdırmak için
+# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
+Velocímetro	Hız göstergesi
+En la tarjeta del vehículo. Toma el color de acento	Araç kartında. Vurgu rengini alır
+Digital	Dijital
+Analógico	Analog
+Mixto	Karma
+Velocímetro sobre el mapa	Harita üzerinde hız göstergesi
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Yuvarlak, haritanın bir köşesinde (üstteki hız yerine)
+Mantenimiento	Bakım
+Otros mantenimientos	Diğer bakımlar
+Agregar mantenimiento	Bakım ekle
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Filtreler, bujiler, frenler, kayış, zorunlu sigorta… Kilometreye, zamana veya önce hangisi gelirse ona göre uyarır
+Filtro de aire	Hava filtresi
+Bujías	Bujiler
+Pastillas de freno	Fren balataları
+Líquido de frenos	Fren hidroliği
+Refrigerante	Antifriz
+Correa de distribución	Triger kayışı
+Rotación de llantas	Lastik rotasyonu
+Alineación y balanceo	Rot ayarı ve balans
+Revisión de la batería	Akü kontrolü
+Seguro obligatorio (SOAT)	Zorunlu trafik sigortası
+Revisión técnico-mecánica	Araç muayenesi
+Otro (escribe el nombre)	Diğer (adı yazın)
+Nombre del mantenimiento	Bakım adı
+Por kilómetros	Kilometreye göre
+Por tiempo	Zamana göre
+Lo que llegue primero	Önce hangisi gelirse
+¿Cada cuántos meses?	Kaç ayda bir?
+¿Cada cuántos {}?	Kaç {}de bir?
+¿A cuántos {} fue la última vez?	Son sefer kaç {}de yapıldı?
+¿Cuándo fue la última vez?	Son sefer ne zaman yapıldı?
+Kilometraje del tablero	Gösterge paneli kilometresi
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	StradaOS arabanın kilometresini okuyamaz. Bir kez yazın, StradaOS GPS ile gittiğiniz mesafeyi ekler.
+Escribirlo	Yaz
+Última vez	Son sefer
+Cambiar cada cuánto	Sıklığı değiştir
+Corregir la última vez	Son seferi düzelt
+¿Borrar «{}»?	«{}» silinsin mi?
+Kilometraje del tablero al hacerlo	Yapıldığındaki gösterge kilometresi
+Es hora de: {}	Zamanı geldi: {}
+¡Toca: {}!	Sıra: {}!
+Cada {}	Her {}
+cada {} mes	her {} ay
+cada {} meses	her {} ay
+¿Cada cuánto tiempo?	Ne sıklıkla?
+Días	Gün
+Semanas	Hafta
+Meses	Ay
+cada día	her gün
+cada semana	her hafta
+cada mes	her ay
+cada {} días	her {} günde bir
+cada {} semanas	her {} haftada bir
+(lo primero)	(önce hangisi gelirse)
+{} meses	{} ay
+{} día	{} gün
+{} días	{} gün
+# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
+Mantenimientos	Bakımlar
+Barra de apps	Uygulama çubuğu
+Tarjetas	Kartlar
+Barra de arriba	Üst çubuk
+Diseño de la barra	Çubuk düzeni
+Botones (déjalos presionados en el inicio para cambiarlos)	Düğmeler (değiştirmek için ana ekranda basılı tutun)
+Texto	Metin
+Kilometraje	Kilometre
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	Bir kez yazın, StradaOS GPS ile gittiğiniz mesafeyi ekler
+Avisa cuando toca el cambio	Değişim zamanı gelince uyarır
+En el inicio	Ana ekranda
+Mantenimiento en el inicio	Ana ekranda bakım
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	Hızın yanında en yakın olan görünür (yağ veya başka). Gizleseniz bile uyarılar çıkmaya devam eder
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	Hızın yanında gösterilir: Ana ekran bölümünde «Hız ve servis»i açın
+Aceite, filtros, SOAT y más	Yağ, filtreler, zorunlu sigorta ve daha fazlası
+Ahora están en su propia sección	Artık kendi bölümlerinde
+Al encender	Açılışta
+Launcher predeterminado	Varsayılan başlatıcı
+Esquina del velocímetro	Hız göstergesi köşesi
+Automático: arriba, en el lado contrario al botón del navegador	Otomatik: üstte, navigasyon düğmesinin karşı tarafında
+Arriba a la izquierda	Sol üst
+Arriba a la derecha	Sağ üst
+Abajo a la izquierda	Sol alt
+Abajo a la derecha	Sağ alt
+Tamaño del velocímetro	Hız göstergesi boyutu
+En pantallas bajas se limita para no tapar el mapa	Alçak ekranlarda haritayı kapatmamak için sınırlanır
+Elige un ícono	Bir simge seçin
+Cambiar el ícono	Simgeyi değiştir
+Filtro de combustible	Yakıt filtresi
+Aire acondicionado	Klima
+Lavado	Yıkama
+# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
+Fuente: {}	Kaynak: {}
+Pista: {}	Parça: {}
+Carátula: {}	Albüm kapağı: {}
+Lector de notificaciones (accesibilidad): {}	Bildirim okuyucu (erişilebilirlik): {}
+ACTIVO	ETKİN
+Última notificación de Open Headunit: {}	Son Open Headunit bildirimi: {}
+ninguna	yok
+{} s, carátula {}, textos {}	{} sn, albüm kapağı {}, metinler {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit çalışıyor: {} · telefon USB ile Android Auto modunda: {}
+no se sabe	bilinmiyor
+Android Auto conectado (para StradaOS): {}	Android Auto bağlı (StradaOS için): {}
+App Bluetooth conectada: {}	Bluetooth uygulaması bağlı: {}
+Audio Bluetooth automático: {}	Otomatik Bluetooth sesi: {}
+desactivado	kapalı
+no aplica (otra marca)	geçerli değil (başka marka)
+App de música Bluetooth: {} · abrir al conectar: {}	Bluetooth müzik uygulaması: {} · bağlanınca aç: {}
+no encontrada	bulunamadı
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Ses Bluetooth'ta (tahmini): {} · öndeki uygulama: {}
+Activaciones: {}	Etkinleştirmeler: {}
+Eventos Bluetooth:	Bluetooth olayları:
+(sin eventos)	(olay yok)
+no	hayır
+conectado a la app Bluetooth	Bluetooth uygulamasına bağlandı
+la app Bluetooth se cerró	Bluetooth uygulaması kapandı
+se reinicia muy seguido: pausa de 15 min	çok sık yeniden başlıyor: 15 dk ara
+activar audio: el celular no está conectado por Bluetooth	sesi etkinleştir: telefon Bluetooth ile bağlı değil
+activar audio: el celular está en pausa	sesi etkinleştir: telefon duraklatılmış
+modo de audio Bluetooth solicitado	Bluetooth ses modu istendi
+activar audio falló: {}	ses etkinleştirilemedi: {}
+el celular empezó a sonar	telefon çalmaya başladı
+revisión falló: {}	kontrol başarısız: {}
+otra fuente al frente: {}	önde başka bir kaynak var: {}
+no se cambió: StradaOS acaba de arrancar	değiştirilmedi: StradaOS yeni başladı
+no se cambió: llamada en curso	değiştirilmedi: arama sürüyor
+no se cambió: Android Auto tiene el sonido	değiştirilmedi: ses Android Auto'da
+el sonido ya es Bluetooth	ses zaten Bluetooth'ta
+celular conectado por Bluetooth	telefon Bluetooth ile bağlandı
+no se abrió la app BT: cámara de reversa al frente	BT uygulaması açılmadı: geri görüş kamerası önde
+no se abrió la app BT: no sé qué app está al frente	BT uygulaması açılmadı: önde hangi uygulamanın olduğu bilinmiyor
+no se abrió la app BT: ajustes abiertos	BT uygulaması açılmadı: ayarlar açık
+abierta {} para tomar el sonido (luego vuelve a {})	sesi almak için {} açıldı (sonra {} uygulamasına döner)
+abierta {} para tomar el sonido	sesi almak için {} açıldı
+no se volvió: el usuario abrió {}	geri dönülmedi: kullanıcı {} uygulamasını açtı
+Android Auto se desconectó	Android Auto bağlantısı kesildi
+Registro técnico para enviar al desarrollador (se guarda en español).	Geliştiriciye gönderilecek teknik kayıt (İspanyolca tutulur).
+Preparando {}…	{} hazırlanıyor…
+Copia de seguridad	Yedekleme
+Guardar una copia	Yedek kaydet
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Ayarlar, bakımlar, kilometre ve araç fotoğrafı tek bir dosyada, ekranda veya USB bellekte. İnternete hiçbir şey yüklenmez
+Restaurar una copia	Yedeği geri yükle
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Ekranı sıfırladıktan sonra her şeyi geri al veya başka bir ekrana taşı
+Copia automática	Otomatik yedekleme
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Bir şeyi her değiştirdiğinde, ekranda ve bağlı USB bellekte bir yedek güncellenir
+Memoria de la pantalla	Ekranın belleği
+Memoria USB	USB bellek
+Elegir otra carpeta…	Başka klasör seç…
+¿Dónde guardar la copia?	Yedek nereye kaydedilsin?
+No se pudo abrir el selector de archivos	Dosya seçici açılamadı
+No se pudo guardar la copia	Yedek kaydedilemedi
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Bu bellek dosyanın yazılmasına izin vermedi. Başka bir bellek veya «Başka klasör seç…» seçeneğini dene.
+Copia guardada	Yedek kaydedildi
+Se guardó en:	Şuraya kaydedildi:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	Ekranı fabrika ayarlarına sıfırlamak belleğini de silebilir: güvende olmak için bir yedeği de USB bellekte sakla.
+No se pudo leer el archivo	Dosya okunamadı
+Buscando copias…	Yedekler aranıyor…
+No se encontró ninguna copia	Yedek bulunamadı
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	Ekranın belleğinde veya bağlı USB belleklerde StradaOS yedeği yok. Dosyanın adı «StradaOS-backup» ile başlar ve .json ile biter.
+automática	otomatik
+Buscar el archivo…	Dosyayı bul…
+Elige la copia	Yedeği seç
+No se pudo restaurar	Geri yüklenemedi
+Este archivo no es una copia de seguridad de StradaOS	Bu dosya bir StradaOS yedeği değil
+Copia del	Yedek tarihi:
+Pantalla:	Ekran:
+Ajustes guardados:	Kaydedilen ayarlar:
+con la foto del vehículo	araç fotoğrafıyla birlikte
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	StradaOS'un mevcut tüm ayarları yedektekilerle değiştirilir.
+¿Restaurar esta copia?	Bu yedek geri yüklensin mi?
+Restaurar	Geri yükle
+Copia restaurada	Yedek geri yüklendi
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	Bu yedek StradaOS'un daha yeni bir sürümüyle alınmış. StradaOS'u güncelleyip tekrar dene
+No se pudo guardar la configuración	Ayarlar kaydedilemedi
+La copia está dañada o incompleta	Yedek bozuk veya eksik
+Abrir una app al encender	Açılışta bir uygulama aç
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS açılışta onu kısa süreliğine açar (örneğin radyoyu, çalmaya başlasın diye) ve ana ekrana döner
+Copia de seguridad en un archivo (pantalla o USB)	Dosyaya yedekleme (ekran veya USB)
+en Android 10+ la carpeta se elige con el selector de archivos	Android 10+ sürümlerinde klasör dosya seçiciyle seçilir
+Diseño vertical	Dikey düzen
+Pantallas en vertical (tipo Tesla)	Dikey ekranlar (Tesla tarzı)
+en uso	kullanımda
+esta pantalla es horizontal	bu ekran yatay
+# 2.21.1: PR #26 (wsx79)
+Pantalla completa	Tam ekran
+Ocultar la barra del sistema	Sistem çubuğunu gizle
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	Ekranınızın gezinme çubuğunu da gizler (altta veya yanda). Kısa süre görmek için kenardan kaydırın
+Corrección del velocímetro	Hız göstergesi düzeltmesi
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	GPS hızına ekleme veya çıkarma yaparak aracınızın göstergesiyle eşleşmesini sağlar
+# 2.22: diseño forzado, tema por amanecer, orden de apps y pantalla en reposo
+Diseño	Düzen
+Diseño de la pantalla	Ekran düzeni
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	Otomatik: ekranın şekline göre. Ekranınız dikeyse ve ortada küçük görünüyorsa Dikey'i seçin
+Horizontal	Yatay
+Vertical	Dikey
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	Ayarlar → Ana ekran → Düzen'den seçilebilir
+Área útil de la pantalla:	Kullanılabilir ekran alanı:
+Horario	Zamanlama
+Amanecer y atardecer: se calcula con el GPS, sin internet	Gün doğumu ve batımı: GPS ile, internetsiz hesaplanır
+Horas fijas	Sabit saatler
+Amanecer y atardecer	Gün doğumu ve batımı
+Amanecer	Gün doğumu
+Atardecer	Gün batımı
+oscuro desde el atardecer hasta el amanecer	gün batımından gün doğumuna kadar koyu
+Esperando la ubicación del GPS	GPS konumu bekleniyor
+Mientras tanto usa las horas fijas	Bu arada sabit saatler kullanılır
+Orden	Sıralama
+Usadas recientemente	Son kullanılanlar
+Instaladas recientemente	Son yüklenenler
+A mano	Elle
+Orden de las apps	Uygulama sırası
+Deja presionada una app y elige «Mover» para cambiarla de lugar	Yerini değiştirmek için bir uygulamaya basılı tutun ve «Taşı»yı seçin
+Mover	Taşı
+Toca el lugar donde quieres poner «{}»	«{}» uygulamasını koymak istediğiniz yere dokunun
+Pantalla en reposo	Bekleme ekranı
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	Ekrana bir süre dokunmazsanız saat, tarih ve hızla siyah olur. Bir dokunuş kapatır
+1 minuto	1 dakika
+{} minutos	{} dakika
+Después de	Şu süreden sonra
+Tiempo sin tocar la pantalla	Ekrana dokunulmayan süre
+Con el diseño de velocímetro que prefieras	Tercih ettiğiniz hız göstergesi stiliyle
+Sin velocidad	Hız yok
+Color de la letra	Yazı rengi
+Blanco	Beyaz
+Gris suave	Yumuşak gri
+Ámbar	Kehribar
+Ver ahora	Şimdi göster
+Toca la pantalla para volver	Geri dönmek için ekrana dokunun
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	Git…
+Recalculando…	Yeniden hesaplanıyor…
+Llegaste a tu destino	Hedefinize ulaştınız
+Activa el mapa en vivo en Ajustes → Mapa y clima	Canlı haritayı Ayarlar → Harita ve hava durumu bölümünden açın
+Escribe una dirección o lugar	Bir adres veya yer yazın
+RECIENTES	SON KULLANILANLAR
+¿A dónde vamos?	Nereye gidiyoruz?
+Buscar	Ara
+Detener	Durdur
+Buscando…	Aranıyor…
+No se pudo buscar	Arama yapılamadı
+No se encontraron resultados	Sonuç bulunamadı
+Resultados	Sonuçlar
+Esperando señal GPS para calcular la ruta	Rotayı hesaplamak için GPS sinyali bekleniyor
+Calculando ruta…	Rota hesaplanıyor…
+No se pudo calcular la ruta	Rota hesaplanamadı
+Cambiar destino	Hedefi değiştir
+Silenciar voz de guía	Sesli yönlendirmeyi kapat
+Activar voz de guía	Sesli yönlendirmeyi aç
+Vista Norte arriba	Kuzey yukarıda
+Vista en dirección de marcha	Gidiş yönünde
+Abrir en otra app	Başka uygulamada aç
+Detener navegación	Navigasyonu durdur
+Navegación en el mapa	Haritada navigasyon
+Voz activada	Ses açık
+Voz silenciada	Ses kapalı
+En el mapa de StradaOS	StradaOS haritasında
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	Harita düğmesiyle açılır (Waze, Maps, OsmAnd… veya haritada yerleşik)
+Voz de navegación	Navigasyon sesi
+Indicaciones paso a paso habladas durante el recorrido	Yolculuk sırasında adım adım sesli yönlendirme
+★  En el mapa de StradaOS (integrada)	★  StradaOS haritasında (yerleşik)
+Guardado: Navegación en el mapa	Kaydedildi: Haritada navigasyon
+Coordenadas	Koordinatlar
+No se encontró ruta	Rota bulunamadı
+Ruta recalculada	Rota yeniden hesaplandı
+Sal por {}	{} üzerinden başlayın
+Inicia el recorrido	Yolculuğa başlayın
+En la rotonda, salida {} hacia {}	Döner kavşakta {}. çıkıştan {} yönüne
+En la rotonda, toma la salida {}	Döner kavşakta {}. çıkışı kullanın
+En la rotonda, sigue hacia {}	Döner kavşakta {} yönünde devam edin
+En la rotonda, toma la salida	Döner kavşakta çıkışı kullanın
+Haz un giro en U en {}	{} üzerinde U dönüşü yapın
+Haz un giro en U	U dönüşü yapın
+Gira levemente a la derecha en {}	{} yönüne hafif sağa dönün
+Gira levemente a la derecha	Hafif sağa dönün
+Gira a la derecha en {}	{} yönüne sağa dönün
+Gira a la derecha	Sağa dönün
+Gira fuerte a la derecha en {}	{} yönüne keskin sağa dönün
+Gira fuerte a la derecha	Keskin sağa dönün
+Gira levemente a la izquierda en {}	{} yönüne hafif sola dönün
+Gira levemente a la izquierda	Hafif sola dönün
+Gira a la izquierda en {}	{} yönüne sola dönün
+Gira a la izquierda	Sola dönün
+Gira fuerte a la izquierda en {}	{} yönüne keskin sola dönün
+Gira fuerte a la izquierda	Keskin sola dönün
+Incorpórate a {}	{} yoluna katılın
+Toma el desvío	Bağlantı yoluna girin
+Continúa por {}	{} üzerinde devam edin
+Sigue recto	Düz devam edin
+En {}	{} sonra
+Sin conexión · vuelve a la ruta	Çevrimdışı · rotaya geri dönün
+Casa	Ev
+Trabajo	İş
+Toca para guardar GPS	GPS'i kaydetmek için dokunun
+Ir ahora	Şimdi git
+Actualizar con GPS actual	Mevcut GPS ile güncelle
+Eliminado	Silindi
+Esperando señal GPS para guardar ubicación	Konumu kaydetmek için GPS sinyali bekleniyor
+Guardado en Casa	Ev olarak kaydedildi
+Guardado en Trabajo	İş olarak kaydedildi
+Gasolina	Yakıt
+Salud	Sağlık
+Parqueo	Otopark
+Comida	Yemek
+FAVORITOS	FAVORİLER
+Quitar de favoritos	Favorilerden çıkar
+Añadir a favoritos	Favorilere ekle
+Guardar como Casa	Ev olarak kaydet
+Guardar como Trabajo	İş olarak kaydet
+Añadido a favoritos	Favorilere eklendi
+Quitado de favoritos	Favorilerden çıkarıldı
+Ruta aproximada (mapa local sin conexión)	Yaklaşık rota (çevrimdışı yerel harita)
+Ruta guardada (sin conexión)	Kayıtlı rota (çevrimdışı)
+Recalcular ruta	Rotayı yeniden hesapla
+ruta guardada	kayıtlı rota
+sin conexión · aproximada	çevrimdışı · yaklaşık
+aproximada	yaklaşık
+Para rutas largas o sin mapa local hace falta internet	Uzun rotalar veya yerel harita olmadan internet gerekir
+Mapa local	Yerel harita
+Pueblo	Kasaba
+Barrio	Mahalle
+Calle	Sokak
+Estación de servicio	Benzin istasyonu
+Hospital	Hastane
+Clínica	Klinik
+Farmacia	Eczane
+Parqueadero	Otopark
+Restaurante	Restoran
+Cafetería	Kafe
+Supermercado	Süpermarket
+Hotel	Otel
+Aeropuerto	Havalimanı
+Estación	İstasyon
+Lugar	Yer
+con tráfico	trafikle
+Tráfico en vivo activado	Canlı trafik açıldı
+Tráfico en vivo	Canlı trafik
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Haritada yoğunluğu gösterir ve trafikten kaçınır (ücretsiz TomTom anahtarı kullanır)
+Clave gratis de TomTom	Ücretsiz TomTom anahtarı
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Trafik katmanları ve trafikli rotalar için (developer.tomtom.com adresinde ücretsiz kayıt)
+Clave API gratis de TomTom	Ücretsiz TomTom API anahtarı
+Capa de tráfico propia (avanzado)	Özel trafik katmanı (gelişmiş)
+URL transparente de tráfico con {z}/{x}/{y}	{z}/{x}/{y} içeren saydam trafik URL'si
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	Trafik katmanı URL'si {z}/{x}/{y} (boş = otomatik)
+Servidor de rutas OSRM (avanzado)	OSRM rota sunucusu (gelişmiş)
+URL propia compatible con OSRM (vacío = automático)	OSRM uyumlu özel URL (boş = otomatik)
+URL servidor OSRM (vacío = automático)	OSRM sunucu URL'si (boş = otomatik)
+Compatibilidad TLS en rutas	Rotalar için TLS uyumluluğu
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Rota veya arama HTTPS'inin çalışmadığı eski teypler için
+Mostrando hora de llegada	Varış saati gösteriliyor
+Mostrando tiempo restante	Kalan süre gösteriliyor
+Radar	Radar
+Ir a Casa	Eve git
+Ir a Trabajo	İşe git
+Configura «{}» primero en Navegación	Önce Navigasyon bölümünde «{}» ayarlayın
+PARADAS	DURAKLAR
+Limpiar	Temizle
++ Añadir parada intermedia	+ Ara durak ekle
+Modo parada activo: elige una parada	Durak modu açık: bir durak seçin
+Buscar parada intermedia	Ara durak ara
+Añadir parada en ruta	Rotaya durak ekle
+Elegir destino final	Son hedefi seç
+Añadir como parada	Durak olarak ekle
+Parada añadida	Durak eklendi
+Elegir parada	Durak seç
+Elegir ruta	Rota seç
+Ruta	Rota
+Más rápida	En hızlı
+incidente	olay
+incidentes	olaylar
+incidente en la ruta	rotada olay
+incidentes en la ruta	rotada olaylar
+Incidentes en la ruta	Rotadaki olaylar
+Mostrar tiempo restante	Kalan süreyi göster
+Mostrar hora de llegada	Varış saatini göster
+Evitar peajes	Ücretli yollardan kaçın
+Intenta evitar vías de peaje al calcular la ruta	Rota hesaplarken ücretli yollardan kaçınmaya çalışır
+Evitar autopistas	Otoyollardan kaçın
+Intenta evitar autopistas o vías rápidas	Otoyol ve ekspres yollardan kaçınmaya çalışır
+Rutas alternativas	Alternatif rotalar
+Muestra 2 o 3 opciones de ruta antes de iniciar	Başlamadan önce 2 veya 3 rota seçeneği gösterir
+Muestra la hora estimada en lugar del tiempo restante	Kalan süre yerine tahmini varış saatini gösterir
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Rota hesaplarken kapanışları veya kazaları bir kez sorgular (TomTom)
+Límite y alerta de velocidad	Hız limiti ve uyarısı
+Muestra la señal de límite en el mapa y avisa al excederlo	Haritada hız limiti levhasını gösterir ve aşınca uyarır
+Tolerancia de exceso	Aşım toleransı
+Margen sobre el límite antes de activar alerta	Uyarı devreye girmeden önceki limit üstü pay
+Sonido al exceder límite	Hız aşımında ses
+Pitido de alerta cuando superas la tolerancia	Toleransı aştığında uyarı bipi çalar
+Alertas de radares sin conexión	Çevrimdışı radar uyarıları
+Avisa al acercarse a radares del mapa local .map	Yerel .map haritasındaki radarlara yaklaşınca uyarır
+Vía cerrada	Yol kapalı
+Carril cerrado	Şerit kapalı
+Accidente	Kaza
+Obras en la vía	Yolda çalışma
+Tráfico detenido	Trafik durdu
+Incidente en la vía	Yolda olay
+Radar de velocidad adelante	İleride hız radarı
+En 500 metros	500 metre sonra
+En 150 metros	150 metre sonra
+En 500 pies	500 fit sonra
+En un cuarto de milla	Çeyrek mil sonra
+Parada intermedia	Ara durak
+# 2.24: Personalización (temas)
+Personalización	Kişiselleştirme
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Ana ekranın görünümünü tek dokunuşla değiştirin. Her ayrıntıyı diğer bölümlerde ayarlamaya devam edebilirsiniz.
+Temas gratis	Ücretsiz temalar
+Temas premium	Premium temalar
+Próximamente	Yakında
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	StradaOS'u bağışla destekleyenlere özel temalar. Tüm özellikler ücretsiz kalır.
+En uso	Kullanımda
+Tema aplicado:	Tema uygulandı:
+Clásico	Klasik
+Música a la izquierda	Müzik solda
+Mapa amplio	Geniş harita
+Minimalista	Sade
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Araç solda, harita ortada ve müzik sağda
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Harita üstte; altta araç solda ve müzik sağda
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Müzik solda, harita ortada ve araç sağda
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Harita üstte; altta müzik solda ve araç sağda
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Araç kartı yok: daha geniş harita, hız göstergesi sol altta ve müzik sağda
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Araç kartı yok: hız göstergesi sol altta olan daha uzun harita ve tam genişlikte müzik
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Müzik solda, hız göstergesi sağ altta, bağlantı paneli kapalı ve kompakt çubuk
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Neredeyse tam harita: hız göstergesi sağ altta, bağlantı paneli kapalı, tam genişlikte müzik ve kompakt çubuk
+Cada tema se adapta solo a la orientación de la pantalla.	Her tema ekran yönüne kendiliğinden uyum sağlar.
+Tema premium	Premium tema
+Aurora en uso	Aurora kullanımda
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Tema ana ekranı düzenler. Buradaki kartlar, çubuk ve hız göstergesi, Kişiselleştirme'den kaldırınca yeniden kullanılır.
+Tema premium quitado	Premium tema kaldırıldı
+Premium	Premium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Yumuşak ve grenli renk yayı olan arka plan, yarı saydam kartlar, üstte müzik, araç ve hava durumuyla büyük saat, tam genişlikte harita ve hap şeklinde çubuk. «Yalnızca harita» düğmesi haritayı büyütür.
+Sigue el modo claro u oscuro de Apariencia.	Görünüm'deki açık veya koyu modu izler.
+Quitar el tema premium	Premium temayı kaldır
+Aplicar	Uygula
+Versión de prueba: se puede aplicar sin código.	Test sürümü: kod olmadan uygulanabilir.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Yakında bağışla. Tüm özellikler ücretsiz kalır.
+Cobalto	Kobalt
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Üç sütunda gece mavisi: harita yuvarlak kapaklı oynatıcıya doğru solar; aracın üstte hız göstergesini, ortada fotoğrafını ve altta bakımı gösterir. Sıcaklık haritanın üstündedir.
+Gratis	Ücretsiz
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Herkes için ücretsiz. Sonraki premium temaların kilidi bağışla açılacak.
+Brillo de la pantalla	Ekran parlaklığı
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Gün doğumu ve batımı: GPS ile, internetsiz hesaplanır. Parlaklık: farlar açılınca kararan ekranlar için
+Brillo actual	Mevcut parlaklık
+Prende y apaga las luces del carro para ver cuánto cambia	Ne kadar değiştiğini görmek için aracın farlarını açıp kapatın
+Oscuro con brillo menor a	Parlaklık şunun altındaysa koyu
+Elige un nivel entre el brillo de día y el de noche	Gündüz ve gece parlaklığı arasında bir seviye seçin
+Esta pantalla no informa su brillo	Bu ekran parlaklığını bildirmiyor
+Países del Golfo	Körfez ülkeleri
+Irlanda del Norte	Kuzey İrlanda
+Islas Canarias	Kanarya Adaları
+Tiempo en StradaOS: {}	StradaOS'taki süre: {}
+Último tiempo por Bluetooth: {}	Bluetooth'tan son süre: {}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Diyagonal bir ışık huzmesiyle kömür rengi arka plan (açık modda inci). Solda hız göstergesi ve gece farlarını yakan, yukarıdan görülen bir araba; ortada arka plana kaynaşan harita; sağda saatlik hava durumu ve yaklaşan bakımların, altında da oynatıcı ve uygulama çubuğu.
+Color del carro	Araba rengi
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Faro temasındaki araba, yukarıdan görünüm. Arabaya uzun basarak da değiştirebilirsin.
+Intensidad del mapa	Harita yoğunluğu
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Haritanın arka plan üzerinde ne kadar görüneceği. Otomatik, araç radyolarının basit ekranlarında daha belirgin, üst seviye ekranlarda daha yumuşak yapar. Güneşte zor görünüyorsa artır.
+Baja	Düşük
+Media	Orta
+Alta	Yüksek
+Negro	Siyah
+Sin mantenimientos programados	Planlanmış bakım yok
+Toca para agregar uno	Eklemek için dokun
+Navegar	Yol tarifi
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	Müzik çalıyor
+Toca para ver la canción	Şarkıyı görmek için dokun
+Ver la canción de tus apps	Uygulamalarının şarkısını gör
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Spotify, YouTube Music ve diğer uygulamaların şarkı, sanatçı ve kapağını göstermek için StradaOS'un «Bildirim erişimi»ne ihtiyacı var. Sadece çalanı okumak için kullanır: hiçbir şey kaydetmez veya göndermez.
+No volver a mostrar	Bir daha gösterme
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Bu ekranda «Bildirim erişimi» ayarı yok. ADB'li bir bilgisayardan bir kez açılabilir:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Ekrandaki Spotify, YouTube Music ve diğer uygulamalar (bildirim erişimi)
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	Açık
+Apagadas	Kapalı
+Espera para pasar a oscuro	Koyuya geçmeden önce bekleme
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Koyulaşmadan önce değişikliğin (farlar açık, düşük parlaklık…) ne kadar sürmesi gerektiği
+Espera para pasar a claro	Açığa geçmeden önce bekleme
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Gece arabayı kapatınca farlar sönüp ekran birden açık temaya geçiyorsa işe yarar
+Sin espera	Beklemesiz
+Marca de la pantalla	Ekran markası
+Genérica	Genel
+Detectada:	Algılandı:
+No se detectó una marca con funciones propias	Kendi işlevleri olan bir marka algılanmadı
+Datos del carro	Araç verileri
+Lectura actual	Güncel okuma
+Servicio com.syu.ms:	com.syu.ms hizmeti:
+sin caja CAN	CAN kutusu yok
+Esperando datos	Veri bekleniyor
+Luces del carro	Araç farları
+Sin datos	Veri yok
+sin conectar	bağlı değil
+conectando	bağlanıyor
+conectado	bağlı
+desconectado	bağlantı kesildi
+no se encontró com.syu.ms	com.syu.ms bulunamadı
+com.syu.ms no respondió	com.syu.ms yanıt vermedi
+com.syu.ms se reinició	com.syu.ms yeniden başladı
+Tema según las luces, batería y temperatura exterior	Farlara göre tema, akü ve dış sıcaklık
+Pantallas FYT (com.syu.ms)	FYT ekranlar (com.syu.ms)
+luces detectadas	farlar algılandı
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Otomatik: zamanlamaya göre. Sistem: araç farlarını izler (FYT ekran)
+Espera para cambiar de tema	Tema değişiminde bekleme
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Ani değişiklikleri önler, ör. gece arabayı kapatırken
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	İzlemek için Görünüm → Tema → Mod → Sistem seçin
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Üstte, Wi-Fi'nin yanında hangi araç verilerinin görüneceğini seçin
+Tensión de la batería	Akü voltajı
+Medida por la pantalla; no necesita la caja CAN	Ekran ölçer; CAN kutusu gerekmez
+Temperatura exterior	Dış sıcaklık
+Del sensor del carro; necesita la caja CAN	Araç sensöründen; CAN kutusu gerekir
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	FYT ekran algılandı: Aracınız → Ünite bölümünden seçin
+esta pantalla no informa las luces	bu ekran far bilgisini vermiyor
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	OBD-II tarayıcı
+Enciende el monitor del motor en «Escáner OBD-II»	«OBD-II tarayıcı» bölümünde motor monitörünü açın
+Conectando…	Bağlanıyor…
+Monitor del motor	Motor monitörü
+Está apagado: enciéndelo para conectar el escáner	Kapalı: tarayıcıyı bağlamak için açın
+Estado	Durum
+Abrir el panel del vehículo	Araç panelini aç
+Medidores, alertas y códigos encima del tema que tengas	Temanızın üzerinde göstergeler, uyarılar ve kodlar
+Diagnóstico	Teşhis
+Qué vigila StradaOS y cuándo avisa por voz	StradaOS neyi izler ve ne zaman sesli uyarır
+Todo normal	Her şey normal
+Qué significan y qué hacer; borrarlos con el motor apagado	Anlamları ve yapılacaklar; motor kapalıyken silin
+Cada dato que entrega tu auto, con gráficos	Aracınızın verdiği her veri, grafiklerle
+Más	Daha fazla
+Opcional: explica los códigos para tu auto en particular	İsteğe bağlı: kodları aracınıza göre açıklar
+Motor, protocolo, panel y escaneo completo	Motor, protokol, panel ve tam tarama
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Eşleşmiş Bluetooth, Wi-Fi (IP ve port) veya denemek için sanal araç
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Tarayıcıyı StradaOS'tan çıkmadan eşleştirin (PIN 1234 veya 0000)
+Reconectar	Yeniden bağlan
+Conectar al iniciar StradaOS	StradaOS başlarken bağlan
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	Uyarılar başka bir uygulamadayken de çalışır (kalıcı bildirimle)
+Cómo conectar el escáner	Tarayıcı nasıl bağlanır
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth: 1234 veya 0000 PIN ile eşleştirin. Wi-Fi: üniteyi tarayıcının ağına bağlayın ve IP ile portu yazın (neredeyse her zaman 192.168.0.10:35000).\n3. Yukarıda «Tarayıcı» bölümünden seçin.
+Lo que respondió el escáner (para reportar un problema)	Tarayıcının verdiği yanıt (sorun bildirmek için)
+Todo normal por ahora	Şimdilik her şey normal
+Alerta	Alarm
+Aviso	Uyarı
+Avisos	Uyarılar
+Habla aunque estés en Waze o con música	Waze'deyken veya müzik çalarken de konuşur
+Abrir el panel con una alerta grave	Ciddi bir alarmda paneli aç
+Por ejemplo, el motor muy caliente o la batería que no carga	Örneğin motor çok sıcak veya akü şarj olmuyor
+Más de 4 °C por minuto con el motor caliente	Motor sıcakken dakikada 4 °C'den fazla
+Cuándo avisa cada dato	Her veri ne zaman uyarır
+Códigos guardados en el auto	Araçta kayıtlı kodlar
+El auto no tiene códigos guardados	Araçta kayıtlı kod yok
+Se revisan al conectar y cada 30 segundos	Bağlanırken ve her 30 saniyede bir kontrol edilir
+Luz del motor encendida	Motor arıza lambası yanıyor
+El computador del motor confirmó una falla	Motor beyni bir arızayı doğruladı
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Motor kapalı ve kontak açıkken. Önce kodları not edin: geri alınamaz
+Conecta el escáner para ver los datos	Verileri görmek için tarayıcıyı bağlayın
+Gráficos	Grafikler
+Hasta 3 datos a la vez, de 1 a 30 minutos	Aynı anda en fazla 3 veri, 1 ile 30 dakika arası
+La tuya: cada consulta la cobra tu proveedor	Sizin anahtarınız: her sorgu sağlayıcınız tarafından ücretlendirilir
+Privacidad	Gizlilik
+Qué se envía	Ne gönderilir
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Yalnızca kod, yazdığınız araç ve o andaki motor verileri; asla konumunuz değil. Yanıtlar ünitede saklanır
+Tu vehículo (para la IA)	Aracınız (yapay zekâ için)
+Marca, modelo, año, motor y caja	Marka, model, yıl, motor ve şanzıman
+Identifica tu auto de forma única. Apagado por defecto	Aracınızı benzersiz şekilde tanımlar. Varsayılan olarak kapalı
+Probar	Dene
+Pregunta por un código de ejemplo	Örnek bir kodu sorar
+Motor	Motor
+Para calcular el consumo en motores sin sensor MAF	MAF sensörü olmayan motorlarda tüketimi hesaplamak için
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Neredeyse her zaman otomatik; tarayıcı algılamazsa birini zorlayın
+Panel del vehículo	Araç paneli
+Lado del panel	Panelin tarafı
+Pestaña en el borde	Kenardaki sekme
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Paneli açmak için sekmeye dokunun veya kaydırın. Sekme olmadan çubuktaki bir düğmeyle açın
+Informe de cada dato estándar y los propios de la marca. Solo lee	Her standart verinin ve markaya özel verilerin raporu. Yalnızca okur
+Ver el último informe	Son raporu gör
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Wi-Fi veya Bluetooth ELM327 tarayıcıyla: sıcaklık, akü, sesli uyarılar ve arıza kodları
+También con la pestaña del borde o con un botón de la barra	Kenardaki sekmeyle veya çubuktaki bir düğmeyle de
+Vehículo (OBD-II)	Araç (OBD-II)
+Sin elegir	Seçilmedi
+Apagada	Kapalı
+Alerta sobre	Şunun üstünde alarm
+Alerta bajo	Şunun altında alarm
+Alerta sobre ±	Şunun üstünde alarm ±
+No	Hayır
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Yapay zekânın kodları açıklaması için API anahtarınızı (Claude, Groq, Gemini veya başka) Ayarlar → Aracınız → OBD-II tarayıcı → Yapay zekâ bölümüne girin. Açıklamalar cihazda saklanır ve sonra internetsiz çalışır.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Motor arıza lambası söner ve servisin teşhis için kullandığı veriler silinir; emisyon monitörleri de sıfırlanır. Geri alınamaz ve arıza sürerse kod yeniden çıkar. Önce kodları not edin.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Örn.: Kia Picanto 2019 1.2 benzinli manuel
+Sin poner	Ayarlanmadı
+Escaneando… el avance se ve en el estado del escáner	Taranıyor… ilerleme tarayıcı durumunda görünür
+Todavía no hay un informe	Henüz rapor yok
+Sin monitor activo	Etkin monitör yok
+Sin códigos guardados	Kayıtlı kod yok
+Se revisan al conectar	Bağlanırken kontrol edilir
+Ver todo	Tümünü gör
+1 activa	1 etkin
+{} activas	{} etkin
+Vehículo	Araç
+Monitor del vehículo	Araç monitörü
+Batería	Akü
+Carga del motor	Motor yükü
+Acelerador	Gaz kelebeği
+Aire de admisión	Emme havası
+Combustible	Yakıt
+Mezcla corta	Kısa yakıt düzeltmesi
+Mezcla larga	Uzun yakıt düzeltmesi
+Flujo de aire	Hava akışı
+Presión del múltiple	Manifold basıncı
+Consumo del motor	Motor tüketimi
+Consumo por hora	Saatlik tüketim
+Aceite del motor	Motor yağı
+Datos del motor	Motor verileri
+Cilindrada del motor	Motor hacmi
+Cilindrada del motor (litros)	Motor hacmi (litre)
+Protocolo	Protokol
+CAN 11 bits · 500 kbps	CAN 11 bit · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 bit · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 bit · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 bit · 250 kbps
+Escribe un número entre 0,5 y 8	0,5 ile 8 arasında bir sayı yazın
+Conectando con el escáner…	Tarayıcıya bağlanıyor…
+Conectado	Bağlandı
+Esperando al auto (¿contacto apagado?)	Araç bekleniyor (kontak kapalı mı?)
+Escáner conectado. Vigilando el motor.	Tarayıcı bağlandı. Motor izleniyor.
+Se perdió la conexión con el escáner.	Tarayıcıyla bağlantı kesildi.
+Códigos borrados.	Kodlar silindi.
+El auto no aceptó borrar los códigos.	Araç kodların silinmesini kabul etmedi.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	Tarayıcı araçla konuşamıyor. Kontak açık mı?
+El escáner no responde	Tarayıcı yanıt vermiyor
+El escáner cerró la conexión	Tarayıcı bağlantıyı kapattı
+El Bluetooth está apagado	Bluetooth kapalı
+Este equipo no tiene Bluetooth	Bu cihazda Bluetooth yok
+No se pudo conectar	Bağlanılamadı
+Motor sobrecalentado: {}	Motor aşırı ısındı: {}
+Refrigerante alto: {}	Soğutma suyu yüksek: {}
+El refrigerante sube rápido: {} °C	Soğutma suyu hızla yükseliyor: {} °C
+Voltaje alto: {}	Voltaj yüksek: {}
+Voltaje bajo: {}	Voltaj düşük: {}
+RPM muy altas: {}	Devir çok yüksek: {}
+Motor muy exigido: {}	Motor çok zorlanıyor: {}
+Aire de admisión muy caliente: {}	Emme havası çok sıcak: {}
+Poco combustible: {}	Yakıt az: {}
+Aceite del motor muy caliente: {}	Motor yağı çok sıcak: {}
+Código de falla {}	Arıza kodu {}
+Código pendiente {}	Bekleyen kod {}
+revisa el detalle en la pantalla	ekrandaki ayrıntılara bakın
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Güvenli bir yerde durun ve motoru kapatın. Sıcakken radyatör kapağını açmayın. Soğumasını bekleyin, sonra soğutma suyu seviyesini, fanı ve kayışı kontrol edin.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Yükü azaltın: daha düşük vites kullanın, klimayı kapatın ve yükselmeye devam ederse kaloriferi sonuna açıp duracak yer arayın.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Yükü azaltın: daha düşük vites kullanın, klimayı kapatın ve radyatör fanının çalıştığını kontrol edin.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Alternatör fazla şarj ediyor ve aküye zarar verebilir. Yakında kontrol ettirin.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Alternatör düzgün şarj etmiyor: gereksiz olanları kapatın (klima, ek farlar) ve akü bitmeden servise gidin. Kayışı kontrol edin.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Yavaşlayın veya daha yüksek vites kullanın. Yokuş aşağı kırmızı bölgeye girmeden motor freni yapın.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Motor bir süredir tam yükte. Uzun yokuşlarda daha düşük vites kullanın ve motorla şanzımanı dinlendirin.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Motora giren hava çok sıcak, bu yüzden güç kaybediyor. Duruyorsanız havanın dolaştığı bir yere geçin.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Bir sonraki istasyonda yakıt alın. Dağlık bölgede başka istasyon olmayabilir.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Motor gerekenden az yakıt alıyor: vakum kaçağı, yakıt filtresi veya MAF sensörü olabilir. Yokuşlarda güç kaybedebilir.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Motor gerekenden fazla yakıt alıyor: hava filtresini, MAF sensörünü veya kaçıran bir enjektörü kontrol edin.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Yükü azaltın ve durabildiğinizde yağ seviyesini kontrol edin.
+código	kod
+códigos	kod
+Carrocería (airbag, cinturones, luces, cierre…)	Gövde (hava yastığı, emniyet kemerleri, farlar, kilitler…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Şasi (ABS frenler, direksiyon, süspansiyon, 4x4)
+Comunicación entre computadores del auto	Araç beyinleri arasındaki iletişim
+Motor: mezcla de aire y combustible	Motor: hava ve yakıt karışımı
+Motor: encendido y fallas de encendido	Motor: ateşleme ve tekleme
+Control de emisiones	Emisyon kontrolü
+Velocidad, ralentí y entradas auxiliares	Hız, rölanti ve yardımcı girişler
+Computador del motor y sus salidas	Motor beyni ve çıkışları
+Caja de cambios	Şanzıman
+Motor o caja (sistema híbrido u otro)	Motor veya şanzıman (hibrit veya diğer)
+código propio de la marca	üreticiye özel kod
+La API key no es válida	API anahtarı geçerli değil
+La IA está ocupada o sin saldo. Intenta más tarde.	Yapay zekâ meşgul veya kredisi yok. Daha sonra tekrar deneyin.
+La IA no quiso responder	Yapay zekâ yanıt vermeyi reddetti
+La IA respondió vacío	Yapay zekâ boş yanıt döndürdü
+Luz del motor	Motor arıza lambası
+Conectar	Bağlan
+Auto simulado	Sanal araç
+Apagado	Kapalı
+En vivo	Canlı
+Alertas	Uyarılar
+Códigos de falla	Arıza kodları
+Pendiente	Bekleyen
+Grave	Ciddi
+Leve	Hafif
+Revisar	Kontrol et
+Borrar códigos	Kodları sil
+Qué hacer	Ne yapmalı
+Explicación de la IA	Yapay zekâ açıklaması
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Bu kod çevrimdışı tabloda yok: genellikle üreticiye özel bir koddur. Yapay zekâ açıklayabilir.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Not: hava yastığı, ABS ve gövde kodları genel OBD-II ile genellikle okunamaz; burada görünüyorsa araç bunu motor beynine bildiriyordur.
+Volver a preguntar a la IA	Yapay zekâya tekrar sor
+Explicar con IA	Yapay zekâ ile açıkla
+Preguntando a la IA…	Yapay zekâya soruluyor…
+No se pudo consultar la IA	Yapay zekâya ulaşılamadı
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	Kodları silmek için motoru kapatın ve yalnızca kontağı açık bırakın.
+¿Borrar los códigos de falla?	Arıza kodları silinsin mi?
+Escáner	Tarayıcı
+Inteligencia artificial	Yapay zekâ
+Sin configurar	Ayarlanmadı
+Avisos por voz	Sesli uyarılar
+Sí	Evet
+Registro de la conexión	Bağlantı günlüğü
+Ajustes del vehículo	Araç ayarları
+Tu vehículo: marca, modelo, año, motor y caja	Aracınız: marka, model, yıl, motor ve şanzıman
+Escáner Wi-Fi (escribir IP y puerto)	Wi-Fi tarayıcı (IP ve port yazın)
+Auto simulado (para probar)	Sanal araç (denemek için)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Eşleşmiş Bluetooth tarayıcı yok: ünitenin ayarlarından eşleştirin
+Elige tu escáner	Tarayıcınızı seçin
+IP y puerto del escáner Wi-Fi	Wi-Fi tarayıcının IP ve portu
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	IP:port yazın, örneğin 192.168.0.10:35000
+Proveedor	Sağlayıcı
+Modelo	Model
+Dirección de la API	API adresi
+Borrar la API key	API anahtarını sil
+Aviso sobre	Şunun üstünde uyarı
+Aviso bajo	Şunun altında uyarı
+Aviso sobre ±	Şunun üstünde uyarı ±
+Otra compatible con OpenAI	OpenAI uyumlu başka
+elegir…	seç…
+Probar la IA	Yapay zekâyı dene
+Primero escribe la API key	Önce API anahtarını yazın
+Buscando los modelos del proveedor…	Sağlayıcının modelleri aranıyor…
+recomendado	önerilen
+Escribir otro…	Başka yaz…
+Preguntando por el código de ejemplo P0711…	Örnek kod P0711 soruluyor…
+La IA funciona · P0711 de ejemplo	Yapay zekâ çalışıyor · örnek P0711
+Volver	Geri
+Elige el modelo de la IA en los ajustes	Yapay zekâ modelini ayarlardan seçin
+Escribe la dirección de la API en los ajustes	API adresini ayarlara yazın
+Escaneando	Taranıyor
+Escaneo terminado.	Tarama bitti.
+El escaneo se cortó	Tarama yarıda kesildi
+Escanear todo lo que entrega el auto	Aracın verdiği her şeyi tara
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Tarayıcıyı kontak açıkken bağlayın (tercihen motor çalışırken) ve tekrar deneyin.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Araca her standart veriyi ve markaya özel motor ve şanzıman verilerini sorar. 2 dakikaya kadar sürer ve bu sırada uyarılar duraklar: dururken yapın. Yalnızca okur, araçta hiçbir şeyi değiştirmez.
+Escanear	Tara
+Guardado en	Kaydedildiği yer
+Lo que entrega tu auto	Aracınızın verdikleri
+Consumo	Yakıt tüketimi
+calculado	hesaplanan
+Panel	Gösterge paneli
+Todos los datos	Tüm veriler
+Datos en vivo	Canlı veriler
+Monitores de emisiones	Emisyon monitörleri
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ hazır · ✗ test henüz bitmedi (kodları sildikten veya aküyü söktükten sonra normaldir).
+Catalizador	Katalizör
+Preguntar a la IA	Yapay zekâya sor
+Ajustar esta alerta	Bu uyarıyı ayarla
+Alertas a vigilar	İzlenecek uyarılar
+Subida rápida del refrigerante	Soğutma suyunun hızlı yükselmesi
+Códigos de falla nuevos (aviso por voz)	Yeni arıza kodları (sesli uyarı)
+aviso	uyarı
+alerta	alarm
+bajo	düşük
+Vigilar	İzle
+Valores de fábrica	Fabrika değerleri
+Escribe un número	Bir sayı yazın
+Datos del motor cuando se registró la falla	Arıza kaydedildiğindeki motor verileri
+Buscar escáneres Bluetooth cercanos	Yakındaki Bluetooth tarayıcıları ara
+Emparejado	Eşleşti
+emparejado	eşleşmiş
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Eşleştirilemedi. 1234 veya 0000 PIN'ini deneyin.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Konum izni olmadan Android Bluetooth cihazı aramaya izin vermez
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Cihaz bulunamadı. Tarayıcı takılı ve kontak açık mı?
+Buscando… (enchufa el escáner y pon el contacto)	Aranıyor… (tarayıcıyı takın ve kontağı açın)
+Emparejando… si pide clave, escribe 1234 o 0000	Eşleştiriliyor… PIN isterse 1234 veya 0000 yazın
+Emparéjalo en los ajustes de Bluetooth del equipo	Ünitenin Bluetooth ayarlarından eşleştirin
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	Tarayıcıların adı genellikle OBDII, OBD2, V-LINK veya Vgate'tir.
+Buscar de nuevo	Tekrar ara
+Gráficos en vivo	Canlı grafikler
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Her anın değerini görmek için parmağınızı grafiğin üzerinde kaydırın. 3'e kadar karşılaştırmak için yukarıdaki verilere dokunun.
+mín	min
+máx	maks
+prom	ort
+ahora	şimdi
+hace	önce
+Esperando datos…	Veri bekleniyor…
+Monitor apagado · toca para conectar	Monitör kapalı · bağlanmak için dokunun
+monitor apagado	monitör kapalı
+Monitor apagado	Monitör kapalı
+Listo	Tamam
+límite	sınır
+ancho	genişlik
+APPS	UYGULAMALAR
+normal	normal
+Avance del encendido	Ateşleme avansı
+Sonda O2 banco 1	O2 sensörü sıra 1
+Sonda O2 banco 1 sensor 2	O2 sensörü sıra 1 sensör 2
+Tiempo de marcha	Çalışma süresi
+Distancia con la luz del motor	Arıza lambasıyla mesafe
+EGR comandada	Komut edilen EGR
+Arranques desde borrar códigos	Silmeden beri ısınma sayısı
+Distancia desde borrar códigos	Silmeden beri mesafe
+Presión barométrica	Barometrik basınç
+Catalizador banco 1	Katalizör sıra 1
+Catalizador banco 1 sensor 2	Katalizör sıra 1 sensör 2
+Carga absoluta	Mutlak yük
+Mezcla comandada	Komut edilen eşdeğerlik oranı
+Acelerador relativo	Bağıl gaz kelebeği
+Acelerador B	Gaz kelebeği B
+Pedal D	Pedal D
+Pedal E	Pedal E
+Acelerador comandado	Komut edilen gaz kelebeği
+Tiempo con la luz del motor	Arıza lambasıyla süre
+Tiempo desde borrar códigos	Silmeden beri süre
+Mezcla O2 banco 1	O2 düzeltmesi sıra 1
+Mezcla O2 banco 1 sensor 2	O2 düzeltmesi sıra 1 sensör 2
+API key	API anahtarı
+Enviar el VIN a la IA	VIN'i yapay zekâya gönder
+RPM	Devir
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	Fakir karışım ({}): {}
+Mezcla rica ({}): {}	Zengin karışım ({}): {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	Emme eksantrik mili beklenenden fazla avansta (CVVT değişkeni).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Yağ seviyesini ve durumunu kontrol edin: değişken yağ basıncıyla çalışır. Yağ iyiyse OCV solenoid valfini kontrol edin.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	Emme eksantrik mili beklenenden fazla rötarda (CVVT değişkeni).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Yağ seviyesini ve durumunu kontrol edin. Devam ederse OCV valfini ve triger zincirini kontrol edin.
+Árbol de levas de escape adelantado más de lo esperado.	Egzoz eksantrik mili beklenenden fazla avansta.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Yağ seviyesini ve durumunu kontrol edin. Devam ederse egzoz OCV valfini kontrol edin.
+La posición del cigüeñal y del árbol de levas no coinciden.	Krank mili ve eksantrik mili konumları uyuşmuyor.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	Triger zinciri uzamış veya diş atlamış olabilir. Motoru zorlamayın ve kısa sürede servise götürün.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	Hava akış sensörü (MAF) beklenmeyen değer gösteriyor.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Hava filtresini ve sensörden sonra gevşek hortum olmadığını kontrol edin. MAF'ı özel temizleyiciyle temizleyin.
+Señal baja del sensor de flujo de aire (MAF).	Hava akış sensörü (MAF) sinyali düşük.
+Revisa el conector y el cableado del MAF.	MAF soketini ve kablolarını kontrol edin.
+Señal alta del sensor de flujo de aire (MAF).	Hava akış sensörü (MAF) sinyali yüksek.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	Manifold basınç sensörü (MAP) beklenmeyen değer gösteriyor.
+Revisa mangueras de vacío y el conector del sensor MAP.	Vakum hortumlarını ve MAP sensörü soketini kontrol edin.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	Emme havası sıcaklık sensörü beklenmeyen değer gösteriyor.
+Revisa el conector del sensor. No suele dejarte botado.	Sensör soketini kontrol edin. Genelde yolda bırakmaz.
+Señal baja del sensor de temperatura del aire de admisión.	Emme havası sıcaklık sensörü sinyali düşük.
+Revisa el conector y el cableado del sensor.	Sensörün soketini ve kablolarını kontrol edin.
+Señal alta del sensor de temperatura del aire de admisión.	Emme havası sıcaklık sensörü sinyali yüksek.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	Soğutma suyu sıcaklık sensörü beklenmeyen değer gösteriyor.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Kontrol edilene kadar sıcaklık göstergesine güvenmeyin. Radyatör fanının çalıştığından emin olun.
+Señal baja del sensor de temperatura del refrigerante.	Soğutma suyu sıcaklık sensörü sinyali düşük.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Bu veri olmadan motor uyarı vermeden hararet yapabilir. Antifriz seviyesini ve sensör soketini kontrol edin.
+Señal alta del sensor de temperatura del refrigerante.	Soğutma suyu sıcaklık sensörü sinyali yüksek.
+El sensor de posición del acelerador marca fuera de lo esperado.	Gaz kelebeği konum sensörü beklenmeyen değer gösteriyor.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	Motor acil durum moduna geçebilir (düşük güç). Gaz kelebeği gövdesini ve soketini kontrol edin.
+Señal baja del sensor de posición del acelerador.	Gaz kelebeği konum sensörü sinyali düşük.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Acil durum moduna geçebilir. Gaz kelebeği gövdesinin soketini kontrol edin.
+Señal alta del sensor de posición del acelerador.	Gaz kelebeği konum sensörü sinyali yüksek.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	Motor karışım kontrolü için gereken sıcaklığa çok geç ulaşıyor.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	Genelde açık kalmış termostat veya sıcaklık sensörüdür. Serviste kontrol ettirin.
+El refrigerante no llega a la temperatura del termostato.	Soğutma suyu termostat sıcaklığına ulaşmıyor.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Neredeyse her zaman açık kalmış termostattır. Daha çok yakıt harcar ve kabini az ısıtır; fırsat bulunca değiştirin.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Ön oksijen sensörü devresinde arıza (1. sıra).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Sensör soketini kontrol edin. Yakıt tüketimi biraz artar.
+El sensor de oxígeno delantero responde lento.	Ön oksijen sensörü yavaş tepki veriyor.
+El sensor está viejo. Cámbialo cuando puedas.	Sensör eskimiş. Fırsat bulunca değiştirin.
+Falla en el calentador del sensor de oxígeno delantero.	Ön oksijen sensörü ısıtıcısında arıza.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Sigortayı ve sensör soketini kontrol edin. Yola devam edebilirsiniz.
+Falla en el calentador del sensor de oxígeno trasero.	Arka oksijen sensörü ısıtıcısında arıza.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Fakir karışım: olması gerekenden fazla hava giriyor veya az yakıt geliyor.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Vakum kaçağı arayın (hortumlar, emme contası), MAF'ı, yakıt basıncını ve filtreyi kontrol edin. Uzun yokuşlarda güç kaybedebilir.
+Mezcla rica: llega más combustible del que debería.	Zengin karışım: olması gerekenden fazla yakıt geliyor.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Hava filtresini, MAF'ı, damlatan enjektörleri ve basınç regülatörünü kontrol edin.
+Temperatura del motor excesiva.	Motor sıcaklığı aşırı yüksek.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	Güvenli bir yerde durun ve motoru kapatın. Sıcakken radyatör kapağını açmayın. Antifrizi, fanı ve kayışı kontrol edin.
+Falla en el circuito del relé de la bomba de combustible.	Yakıt pompası rölesi devresinde arıza.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	Motor uyarı vermeden stop edebilir. Pompa rölesini ve sigortasını kontrol edin.
+Falla en el inyector del cilindro {}.	{}. silindir enjektöründe arıza.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	{}. silindir tekleyebilir. Enjektör soketini kontrol edin.
+Fallas de encendido en varios cilindros.	Birden fazla silindirde ateşleme hatası.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Motor lambası yanıp sönüyorsa yavaşlayın ve motoru zorlamayın: katalitik konvertör zarar görebilir. Bujileri, bobinleri, yakıtı ve vakum kaçaklarını kontrol edin.
+Falla de encendido en el cilindro {}.	{}. silindirde ateşleme hatası.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Lamba yanıp sönüyorsa motoru zorlamayın. Arızanın yer değiştirip değiştirmediğini görmek için {}. silindirin bobinini başka biriyle değiştirin; bujiyi kontrol edin.
+Falla en el circuito del sensor de detonación.	Vuruntu sensörü devresinde arıza.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	Motor ateşlemeyi geciktirerek kendini korur: gücü azalır. Önerilen yakıtı kullanın ve sensör soketini kontrol edin.
+Falla en el sensor de posición del cigüeñal.	Krank mili konum sensöründe arıza.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	Motor stop edebilir veya tekrar çalışmayabilir. Issız yerlerden kaçının ve sensörü ve soketini kontrol edin.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	Krank mili konum sensörü beklenmeyen değer gösteriyor.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	Motor stop edebilir veya tekrar çalışmayabilir. Sensörü ve soketini kontrol edin.
+Falla en el sensor de posición del árbol de levas.	Eksantrik mili konum sensöründe arıza.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Zor çalışabilir veya stop edebilir. Sensörü ve soketini kontrol edin.
+El sensor del árbol de levas marca fuera de lo esperado.	Eksantrik mili sensörü beklenmeyen değer gösteriyor.
+Revisa el sensor, su conector y la distribución.	Sensörü, soketini ve trigeri kontrol edin.
+Falla en el circuito de la bobina del cilindro {}.	{}. silindir bobini devresinde arıza.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	{}. silindir tekleyebilir. Bobini ve soketini kontrol edin.
+El catalizador (banco 1) ya no limpia los gases como debería.	Katalitik konvertör (1. sıra) gazları artık olması gerektiği gibi temizlemiyor.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Sürmeye devam edebilirsiniz. Değiştirmeden önce ateşleme hatalarını, egzoz kaçaklarını ve oksijen sensörlerini eleyin.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Yakıt buharı sisteminde (EVAP) hatalı akış.
+No afecta cómo maneja. Revisa la válvula de purga.	Sürüşü etkilemez. Tahliye valfini kontrol edin.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Yakıt buharı sisteminde (EVAP) küçük kaçak.
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Depo kapağının iyi kapandığını kontrol edin. Sürüşü etkilemez.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Yakıt buharı sisteminde (EVAP) büyük kaçak.
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Depo kapağının takılı ve iyice kapalı olduğunu kontrol edin.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Yakıt buharı sisteminde (EVAP) çok küçük kaçak.
+Revisa la tapa del estanque. No afecta cómo maneja.	Depo kapağını kontrol edin. Sürüşü etkilemez.
+Falla en el sensor de velocidad del vehículo.	Araç hız sensöründe arıza.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	Otomatik şanzıman kötü vites değiştirebilir ve hız göstergesi çalışmayabilir. Sensörü ve soketini kontrol edin.
+Falla en el control de ralentí.	Rölanti kontrolünde arıza.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	Motor rölantide yüksek devirde kalabilir veya stop edebilir. Gaz kelebeği gövdesini temizleyin.
+Ralentí más bajo de lo esperado.	Rölanti beklenenden düşük.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Gaz kelebeği gövdesini temizleyin ve vakum kaçaklarını kontrol edin.
+Ralentí más alto de lo esperado.	Rölanti beklenenden yüksek.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	Genelde vakum kaçağı veya kirli gaz kelebeği gövdesidir.
+Voltaje del sistema bajo.	Sistem voltajı düşük.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	Alternatör şarj etmiyor olabilir. Uzun bir yolculuktan önce kayışı, akü kutup başlarını ve alternatörü kontrol edin.
+Voltaje del sistema alto.	Sistem voltajı yüksek.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	Alternatör regülatörü arızalanıyor ve aküye zarar verebilir. Kısa sürede kontrol ettirin.
+Falla de comunicación interna del computador del motor.	Motor beyninde dahili iletişim arızası.
+Revisa masas (tierras) y conectores del computador.	Beynin şase bağlantılarını ve soketlerini kontrol edin.
+Falla de memoria del computador del motor.	Motor beyninde bellek arızası.
+Llévalo al taller.	Servise götürün.
+La caja automática registró una falla (pide leer el computador de la caja).	Otomatik şanzıman bir arıza kaydetti (şanzıman beynini okutun).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	Şanzıman beyninde kayıtlı başka bir kod var. Şanzıman tek viteste kalırsa (acil durum modu) servise kadar yavaş sürün.
+Falla en el sensor de posición de la palanca de cambios.	Vites kolu konum sensöründe arıza.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	P veya N'de çalışmayabilir veya yanlış vites gösterebilir. Vites konum anahtarını kontrol edin.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Otomatik şanzıman yağ sıcaklık sensörü devresinde arıza.
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	Şanzıman sert vites değiştirebilir. Şanzıman yağının seviyesini ve rengini ve sensör soketini kontrol edin. Römork çekmekten veya şanzımanı zorlayarak uzun yokuş çıkmaktan kaçının.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	Otomatik şanzıman yağ sıcaklık sensörü beklenmeyen değer gösteriyor.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	Şanzıman sert vites değiştirebilir veya acil durum moduna geçebilir. Şanzıman yağının seviyesini ve rengini (koyu renk veya yanık kokusu kötüye işarettir) ve sensör soketini kontrol edin. Uzun yokuşlarda düşük vites kullanın ve şanzımanı dinlendirin.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Otomatik şanzıman yağ sıcaklık sensörü sinyali düşük.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Sensörün soketini ve kablolarını kontrol edin. Şanzıman sert vites değiştirebilir.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Otomatik şanzıman yağ sıcaklık sensörü sinyali yüksek.
+Falla en el sensor de velocidad de entrada de la caja.	Şanzıman giriş hız sensöründe arıza.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	Şanzıman sert vites değiştirebilir veya acil durum moduna geçebilir. Sensörü ve soketini kontrol edin.
+Falla en el sensor de velocidad de salida de la caja.	Şanzıman çıkış hız sensöründe arıza.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	Şanzıman sert vites değiştirebilir ve hız göstergesi çalışmayabilir. Sensörü ve soketini kontrol edin.
+La relación de cambios no es la correcta (la caja patina).	Vites oranı doğru değil (şanzıman kaçırıyor).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Şanzıman yağ seviyesini hemen kontrol edin. Yavaş sürün: zorlamaya devam etmek zarar verebilir.
+Relación incorrecta en 1ª: la caja patina en primera.	1. viteste hatalı oran: şanzıman birinci viteste kaçırıyor.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Şanzıman yağ seviyesini kontrol edin. Servise kadar yavaş sürün.
+Relación incorrecta en 2ª: la caja patina en segunda.	2. viteste hatalı oran: şanzıman ikinci viteste kaçırıyor.
+Relación incorrecta en 3ª: la caja patina en tercera.	3. viteste hatalı oran: şanzıman üçüncü viteste kaçırıyor.
+Relación incorrecta en 4ª: la caja patina en cuarta.	4. viteste hatalı oran: şanzıman dördüncü viteste kaçırıyor.
+Falla en el circuito del embrague del convertidor de torque.	Tork konvertörü kavraması devresinde arıza.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Daha çok yakıt harcar ve şanzıman daha çok ısınır. Şanzıman yağını kontrol edin.
+El embrague del convertidor de torque no acopla o patina.	Tork konvertörü kavraması kilitlemiyor veya kaçırıyor.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	Şanzıman daha çok ısınır: uzun ve zorlu yokuşlardan kaçının ve şanzıman yağını kontrol edin.
+Falla eléctrica en el embrague del convertidor de torque.	Tork konvertörü kavramasında elektrik arızası.
+Revisa el conector de la caja. Gastará más combustible.	Şanzıman soketini kontrol edin. Daha çok yakıt harcar.
+Falla en el solenoide de cambio {}.	{} vites solenoidinde arıza.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	Şanzıman tek viteste kalabilir. Servise kadar yavaş sürün.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	Arka oksijen sensörü katalitik konvertörden sonra fakir karışım görüyor.
+Revisa fugas de escape antes del sensor.	Sensörden önce egzoz kaçağı arayın.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	Arka oksijen sensörü katalitik konvertörden sonra zengin karışım görüyor.
+Revisa sensores de oxígeno y el catalizador.	Oksijen sensörlerini ve katalitik konvertörü kontrol edin.
+Mezcla pobre en ralentí.	Rölantide fakir karışım.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	Genelde vakum kaçağıdır. Hortumları ve PCV valfini kontrol edin.
+Mezcla rica en ralentí.	Rölantide zengin karışım.
+Revisa inyectores y la válvula de purga del EVAP.	Enjektörleri ve EVAP tahliye valfini kontrol edin.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	Ateşleme hatası
+Sistema de combustible	Yakıt sistemi
+Componentes	Bileşenler
+Catalizador calefaccionado	Isıtmalı katalizör
+Vapores de combustible (EVAP)	Yakıt buharı (EVAP)
+Aire secundario	İkincil hava
+Sensores de oxígeno	Oksijen sensörleri
+Calefactor de sensores de oxígeno	Oksijen sensörü ısıtıcısı
+Recirculación de gases (EGR)	Egzoz gazı geri dönüşümü (EGR)
+Escaneando: {}	Taranıyor: {}
+Datos estándar (modo 01)…	Standart veriler (mod 01)…
+Información del vehículo (modo 09)…	Araç bilgileri (mod 09)…
+Modo 01 · PID {}	Mod 01 · PID {}
+Sin conexión	Bağlantı yok
+Interrumpido	Kesildi
+Dirección no válida: {}	Geçersiz adres: {}
+Apps	Uygulamalar
+Guía del escáner	Tarayıcı rehberi
+Guía	Rehber
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Ne alınmalı, nasıl bağlanır ve her şey ne anlama gelir · internetsiz
+Desbloquear	Kilidi aç
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Bağışla açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Bu ekranda açıldı. Bağışınız için teşekkürler!
+Prueba: volver a aplicar sin código	Test: yeniden kodsuz uygula
+Prueba: desbloquear como en la versión normal	Test: normal sürümdeki gibi kilidi aç
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Ko-fi'de 5 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Bağış mesajına bu ekranın kimliğini yazın:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Size genellikle aynı gün bir STRD-XXXX-XXXX kodu göndeririz. Bunu «Kodum var» bölümüne yazın.
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	Tema bu ekranda kalır. Radyoyu değiştirir veya sıfırlarsanız, yeni kimlikle bize yazın, size ücretsiz yeni bir kod gönderelim.
+Desbloquear {}	{} kilidini aç
+Tengo un código	Kodum var
+Archivo por USB	USB ile dosya
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	Bu ekranın kimliği: {}. İnternet yalnızca bu seferlik gerekir.
+Escribe tu código	Kodunuzu yazın
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	Kodda STRD'den sonra 8 harf veya rakam vardır, örneğin STRD-7KQ2-M9XA.
+Comprobando el código…	Kod kontrol ediliyor…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	İnternet yok. Kısa bir süre bağlanın (örneğin telefonunuzu erişim noktası yaparak) ve yeniden deneyin ya da lisans dosyasını isteyip USB ile kopyalayın.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	Bu ekran için bu kodu bulamadık. Doğru yazıldığını ve gönderdiğiniz kimliğin {} olduğunu kontrol edin.
+No se pudo desbloquear	Kilit açılamadı
+Intentar de nuevo	Yeniden dene
+Buscando la licencia en la pantalla y en las USB…	Lisans ekranda ve USB belleklerde aranıyor…
+No encontramos la licencia	Lisans bulunamadı
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Gönderdiğimiz dosyayı (stradaos-licencia.txt) bir USB belleğin kök dizinine kopyalayın, takın ve yeniden deneyin. Dosya {} kimliği için olmalıdır.
+¡Listo!	Tamam!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	{} bu ekranda açıldı. StradaOS'u desteklediğiniz için teşekkürler.
+Aplicar ahora	Şimdi uygula
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Ko-fi'de bir tema için 5 USD veya iki tema için 8 USD bağışlayın: kodu telefonunuzla tarayın veya {} adresine gidin.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Bağış mesajına bu ekranın kimliğini ve istediğiniz temaları yazın:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	5 USD bağışla açılır, iki tema için 8 USD. StradaOS'un tüm özellikleri ücretsiz kalır.
+Usar la velocidad del escáner	Tarayıcının hızını kullan
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Tarayıcı bağlıyken ana ekran GPS hızı yerine aracın hızını gösterir: daha doğru, gecikmesiz
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth: 1234 veya 0000 PIN ile eşleştirin. Wi-Fi: üniteyi tarayıcının ağına bağlayın ve IP ile portu yazın (neredeyse her zaman 192.168.0.10:35000). USB kablo: ekrana takın ve Android'in istediği izni onaylayın.\n3. Yukarıda «Tarayıcı» bölümünden seçin.
+Escáner por cable USB	USB kablolu tarayıcı
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327 USB kablo (CH340, FTDI, PL2303 veya CP2102 çipli)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Eşleşmiş Bluetooth, Wi-Fi (IP ve port), USB kablo veya denemek için sanal araç
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Bağlı bir USB tarayıcı göremiyorum. ELM327 USB kabloyu ekrana takın (gerekirse OTG adaptörüyle), kontak açıkken OBD soketine takın ve tekrar deneyin. CH340, FTDI, PL2303 veya CP2102 çipli kablolar çalışır.
+No veo el cable USB del escáner: revisa que esté conectado	Tarayıcının USB kablosunu göremiyorum: takılı olduğunu kontrol edin
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	USB kabloyu kullanma izni yok: ekranda onaylayın
+El cable USB no responde como un escáner ELM327	USB kablo bir ELM327 tarayıcı gibi yanıt vermiyor
+Este cable USB no parece un escáner	Bu USB kablo bir tarayıcıya benzemiyor
+Android no dejó abrir el cable USB	Android USB kablonun açılmasına izin vermedi
+Este equipo no tiene USB para accesorios	Bu cihazda aksesuarlar için USB yok
+No se pudo preparar el cable USB	USB kablo hazırlanamadı
+El cable USB no tiene canal de datos	USB kablonun veri kanalı yok
+Otra app está usando el cable USB	Başka bir uygulama USB kabloyu kullanıyor
+El cable USB no aceptó la velocidad	USB kablo hızı kabul etmedi
+Se desconectó el cable USB	USB kablonun bağlantısı kesildi
+
+# 2.26–2.30: panel de datos OBD, tarjetas y widgets del inicio, viaje y diagnóstico con IA
+Panel de datos	Veri paneli
+Datos del panel	Panel verileri
+Máximo 6 datos	En fazla 6 veri
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	RPM, hız, soğutma sıvısı ve yakıt tüketimi gibi en fazla 6 tarayıcı verisi
+Conecta tu escáner OBD-II	OBD-II tarayıcınızı bağlayın
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. ELM327 tarayıcıyı OBD soketine (direksiyonun altında) takın ve kontağı açın.\n2. Bluetooth ise önce cihazın Bluetooth ayarlarından eşleştirin (PIN 1234 veya 0000).\n3. Seçmek için ⚙ simgesine, sonra Bağlan'a dokunun.\n\nStradaOS sıcaklığı, voltajı, karışımı ve arıza kodlarını izler; başka bir uygulamada olsanız bile sizi sesli uyarır.
+Elegir escáner	Tarayıcı seç
+Probar con un auto simulado	Simüle edilmiş araçla dene
+Todo normal por ahora.	Şimdilik her şey normal.
+Sin monitor activo.	Etkin monitör yok.
+El auto no tiene códigos guardados.	Araçta kayıtlı arıza kodu yok.
+Se revisan al conectar y cada 30 segundos.	Bağlanınca ve her 30 saniyede kontrol edilir.
+Toca para ver qué hacer	Ne yapılacağını görmek için dokunun
+Hace {} min	{} dk önce
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Kodları bir yapay zekanın açıklaması için ⚙ → Yapay zeka bölümüne API anahtarınızı (Claude, Groq, Gemini veya başka) girin. Açıklamalar cihazda saklanır ve sonra internetsiz çalışır.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Motor arıza lambası söner ve servisin tanı için kullandığı veriler silinir. Arıza devam ederse kod yeniden görünür. Kodları önce not alın.
+Mi vehículo (para la IA)	Aracım (yapay zeka için)
+Encender el monitor al iniciar StradaOS	StradaOS açılınca monitörü başlat
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Ör.: Kia Sorento 2010 2.4 benzinli 4x4 otomatik
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	Yapay zeka yalnızca kodu, girdiğiniz aracı ve motor verilerini alır; konumunuzu asla almaz. Her sorgu sağlayıcınız tarafından API anahtarınızla ücretlendirilir.
+alerta sobre	üst sınır uyarısı
+alerta bajo	alt sınır uyarısı
+alerta sobre ±	± üst sınır uyarısı
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Motor çalışırken 13,5 ile 14,8 V arasında olmalıdır. Motor kapalıyken 12,4–12,8 V normaldir.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Çalışırken normal: 85–98 °C. Ayrıca 95 °C üzerinde dakikada 4 °C'den fazla yükselirse uyarır.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Bilgisayarın karışımı ne kadar düzelttiği. Pozitif = yakıt eksik (hava kaçağı); negatif = fazla.
+Solo informativo: este dato no genera alertas.	Yalnızca bilgi amaçlı: bu veri uyarı üretmez.
+VEHÍCULO	ARAÇ
+Qué muestra cada tarjeta	Her kart ne gösterir
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	Müzik, araç monitörü (sıcaklık, voltaj, RPM ve uyarılar) veya canlı grafik
+Gráfico en vivo	Canlı grafik
+Gráfico del reproductor	Oynatıcı grafiği
+Dato del escáner que se grafica (últimos 5 minutos)	Grafikte gösterilen tarayıcı verisi (son 5 dakika)
+Tarjeta del centro	Orta kart
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	Harita, araç monitörü veya canlı grafik. Harita yoksa Android Auto ve CarPlay düğme çubuğundan açılır
+Gráfico del centro	Orta kart grafiği
+Velocidad (GPS)	Hız (GPS)
+Recuadro de la velocidad	Hız kutusu
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	GPS hızı veya büyük olarak başka bir tarayıcı verisi (örneğin soğutma sıvısı sıcaklığı)
+Esta tarjeta	Bu kart
+Cambiar esta tarjeta…	Bu kartı değiştir…
+¿Qué dato graficar?	Hangi veri grafikte gösterilsin?
+Cambiar qué muestra…	Neyi gösterdiğini değiştir…
+◀  Mover a la izquierda	◀  Sola taşı
+Mover a la derecha  ▶	Sağa taşı  ▶
+Ancho de la tarjeta…	Kart genişliği…
+Ancho de la tarjeta	Kart genişliği
+Volver al orden y tamaño de siempre	Varsayılan sıraya ve boyuta dön
+Ya está a la izquierda	Zaten solda
+Ya está a la derecha	Zaten sağda
+Ancha	Geniş
+Muy ancha	Çok geniş
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Parmakla ayarla (taşı ve boyutlandır)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	İki kart arasındaki tutamacı sürükleyerek genişliği değiştir · taşımak için kartı sürükle
+se ajusta solo	kendiliğinden ayarlanır
+VIAJE	YOLCULUK
+ALTITUD	İRTİFA
+pendiente —	eğim —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Yolculuğu sıfırlamak veya widget'ları değiştirmek için basılı tutun
+Quitar este acceso	Bu kısayolu kaldır
+Acceso directo {}	Kısayol {}
+Altitud, pendiente y rumbo	İrtifa, eğim ve yön
+Viaje (km, tiempo, consumo)	Yolculuk (km, süre, tüketim)
+Dato del vehículo…	Araç verisi…
+Accesos directos (3 apps)	Kısayollar (3 uygulama)
+Dato del vehículo	Araç verisi
+Widget	Widget
+Reiniciar el viaje	Yolculuğu sıfırla
+Quitar la franja	Şeridi kaldır
+Franja de widgets	Widget şeridi
+¿Qué dato mostrar?	Hangi veri gösterilsin?
+Viaje reiniciado	Yolculuk sıfırlandı
+Quitar la franja de widgets de abajo	Alttaki widget şeridini kaldır
+Franja de widgets debajo (altitud, viaje, apps…)	Altta widget şeridi (irtifa, yolculuk, uygulamalar…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Boyutları değiştirmek için tutamaçları sürükleyin · taşımak için kartı sürükleyin · değiştirmek için widget'a dokunun
+Agregar franja de widgets	Widget şeridi ekle
+Agregar un widget	Widget ekle
+Ajustar tamaños con el dedo	Boyutları parmakla ayarla
+Quitar este widget	Bu widget'ı kaldır
+Accesos directos (apps)	Kısayollar (uygulamalar)
+MÚSICA	MÜZİK
+Música (canción y controles)	Müzik (şarkı ve kontroller)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Boyutları değiştirmek için tutamaçları sürükleyin · taşımak için kartı sürükleyin · değiştirmek için widget'a dokunun · ✕ bir kartı gizler
+Ocultar la tarjeta del vehículo	Araç kartını gizle
+Ocultar la tarjeta de música	Müzik kartını gizle
+Mostrar la tarjeta del vehículo	Araç kartını göster
+Mostrar la tarjeta de música	Müzik kartını göster
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	Yapay zeka yalnızca kodu, girdiğiniz aracı ve motor verilerini alır; konumunuzu asla almaz. VIN yalnızca burada etkinleştirirseniz gönderilir. Her sorgu sağlayıcınız tarafından API anahtarınızla ücretlendirilir.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Bildirimi olan Android Auto / CarPlay uygulamaları: {} · medya: {}
+▶ sin nada sonando abre tu app de música: {}	▶ hiçbir şey çalmıyorken müzik uygulamanızı açar: {}
+no (Android Auto / CarPlay conectado)	hayır (Android Auto / CarPlay bağlı)
+Música de cualquier app (Android 5+): {}	Herhangi bir uygulamadan müzik (Android 5+): {}
+no aplica en este Android	bu Android sürümünde kullanılamaz
+acceso a notificaciones {} · lector conectado {}	bildirim erişimi {} · okuyucu bağlı {}
+SÍ	EVET
+NO	HAYIR
+Sonido de música en el sistema: {}	Sistemde müzik sesi: {}
+Sesiones multimedia: {}	Medya oturumları: {}
+ninguna (ninguna app publica lo que suena)	yok (çalanı yayınlayan uygulama yok)
+el lector no arrancó	okuyucu başlamadı
+sin acceso ({})	erişim yok ({})
+Pantalla HCN (servicio sourceinfo): {}	HCN ekranı (sourceinfo hizmeti): {}
+no aplica (esta pantalla no es HCN)	geçerli değil (bu ekran HCN değil)
+no se probó	denenmedi
+conectado, se consulta cada 2 s (sin avisos)	bağlı, 2 sn'de bir sorgulanıyor (bildirim yok)
+conectado, con avisos del servicio	bağlı, hizmet bildirimleriyle
+Bluetooth del sistema (AVRCP): {}	Sistem Bluetooth'u (AVRCP): {}
+ningún aviso	bildirim yok
+{} avisos, el último hace {} s: {}	{} bildirim, sonuncusu {} sn önce: {}
+Tráfico en vivo: {}	Canlı trafik: {}
+activo	etkin
+inactivo	etkin değil
+fuente del equipo: {}	cihaz kaynağı: {}
+última lectura: {}	son okuma: {}
+avisos recibidos: {}	alınan bildirimler: {}
+etiquetas del archivo: {}	dosya etiketleri: {}
+{} s, hace {} s	{} sn, {} sn önce
+simulado (gancho de prueba)	simüle (test kancası)
+leída: «{}» — {} · {}/{} s · {}	okunan: «{}» — {} · {}/{} sn · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} sn
+sonando	çalıyor
+en pausa	duraklatıldı
+estado ?	durum ?
+Gris magnético	Manyetik gri
+Blanco perla	İnci beyazı
+Negro profundo	Derin siyah
+Gris platino	Platin gri
+Grafito	Grafit
+Rojo carrera	Yarış kırmızısı
+Azul ártico	Arktik mavi
+Beige moderno	Modern bej
+Próximo mantenimiento	Sonraki bakım
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Carbono temasının aracı, yukarıdan görünüm. Araca uzun basarak da değiştirebilirsiniz.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Dokulu karbon zemin üzerinde aşağıdan gelen yumuşak bir ışıkla sade kartlar (açık modda inci grisi). Hız göstergesi ve en yakın iki bakımla büyük araç görünümü, üzerinde müzik çalar ve hava durumu olan harita ve hap şeklinde uygulama çubuğu.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	Hız göstergesinin yanında devir
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Yanında küçük bir devir göstergesi, OBD tarayıcısından gelen devirle (yalnızca bağlıyken)
+# kilometraje con el escáner OBD (#52)
+Odómetro	Kilometre sayacı
+Kilometraje del auto (escáner OBD)	Aracın kilometresi (OBD tarayıcı)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	Aracın kilometresi {} ve yağ değişiminin zamanı geldi (her {}).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	Ortadaki kartta
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Harita ve video: haritadan bellek ve USB belleklerdeki videolara geçmek için kartı kaydırın
+Mapa y video	Harita ve video
+Carpeta de videos	Video klasörü
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Seçmek için dokun. Seçmezsen tüm bellekte ve USB belleklerde arar
+Todas	Tümü
+Video en movimiento	Hareket halinde video
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	5 km/s üzerinde. Sürüş sırasında video izlemek yasaktır
+Tapar siempre	Her zaman kapat
+Sin permiso de almacenamiento no se pueden buscar videos	Depolama izni olmadan videolar aranamaz
+Buscando videos…	Videolar aranıyor…
+videos	video
+No se puede reproducir aquí	Burada oynatılamıyor
+ábrelo en pantalla completa	tam ekranda aç
+Buscando videos en la memoria y las USB…	Bellekte ve USB belleklerde videolar aranıyor…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Video yok. Videoları (MP4 veya MKV) belleğe ya da bir USB belleğe kopyala veya klasörü Ayarlar → Harita ve hava durumu'ndan seç.
+Ver en pantalla completa	Tam ekranda izle
+No hay una app de video para la pantalla completa	Tam ekran için video uygulaması yok
+¿Quieres seguir viendo el video?	Videoyu izlemeye devam etmek istiyor musunuz?
+Imagen en pausa mientras manejas · el audio sigue	Sürüş sırasında görüntü duraklatıldı · ses devam ediyor
+Solo se muestra con el carro detenido	Yalnızca araç dururken gösterilir
+Sin GPS ni escáner no se sabe si el carro va andando	GPS veya tarayıcı olmadan aracın hareket edip etmediği bilinmez
+Elegir video	Video seç
+Cuidado al manejar	Sürerken dikkat
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Gözünüzü yoldan ayırmayın. Araç kullanırken video izlemek tehlikelidir ve birçok ülkede yasaktır. Devam ederseniz sorumluluk size aittir.
+Seguir viendo	İzlemeye devam et
+Almacenamientos	Depolama alanları
+No hay videos en esta carpeta	Bu klasörde video yok
+Sin videos	Video yok
+Reproduciendo	Oynatılıyor
+Miniatura en curso: se abre igual	Küçük resim hazırlanıyor: yine de açılıyor
+Abrir	Aç
+reintento	yeniden deneme
+Preparado	Hazır
+Primer cuadro	İlk kare
+sin imagen	görüntü yok
+La pantalla no puede mostrar la imagen de este video	Ekran bu videonun görüntüsünü gösteremiyor
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	VLC'de veya başka bir uygulamada açmak için tam ekran düğmesini basılı tutun
+Ningún video de la lista se pudo abrir	Listedeki videoların hiçbiri açılamadı
+sin video	video yok
+Diagnóstico del video	Video tanılama
+Formato de cada video y lo que decodifica la pantalla	Her videonun biçimi ve ekranın çözebildikleri
+Decodificadores de video	Video kod çözücüleri
+Últimos videos	Son videolar
+Todavía no se ha abierto ningún video	Henüz hiç video açılmadı
+Se guarda en StradaDiag/video.txt	StradaDiag/video.txt dosyasına kaydedildi
+se leen con el video detenido	video durdurulmuşken okunur
+la pantalla no tiene decodificador	ekranda şunun için kod çözücü yok:
+pide más de lo que decodifica la pantalla	ekranın çözebildiğinden fazlasını istiyor
+No compatible con esta pantalla	Bu ekranla uyumlu değil
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Yatay 720p veya 1080p, saniyede 30 kare H.264'e dönüştürün
+Sin miniatura	Küçük resim yok
+Leer varios datos por consulta	Sorgu başına birden çok veri oku
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	Tarayıcınız bunu anlamıyor: StradaOS verileri tek tek okuyor. Yeniden denemek için açın
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Daha hızlı. Tarayıcınız sürekli bağlantıyı kesiyorsa kapatın
+Miniatura tomada del video	Küçük resim videodan alındı
+Enorme	Dev
+«Muy grande» y «Enorme» también agrandan los nombres	«Çok büyük» ve «Dev» adları da büyütür
+Buscar carátulas en internet	Albüm kapağını internette ara
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Şarkı kapaksız gelirse (ör. Bluetooth ile), MusicBrainz ve Cover Art Archive'da, bulunamazsa iTunes'da veya Deezer'da aranır. Yalnızca şarkı adı ve sanatçı gönderilir
+Borrar carátulas guardadas	Kayıtlı kapakları sil
+Las que se bajaron de internet y se guardaron en el equipo	İnternetten indirilip cihaza kaydedilenler
+Carátulas borradas	Kapaklar silindi
+Probando…	Test ediliyor…
+Probar la búsqueda de carátulas	Kapak aramasını test et
+Prueba cada servidor con la canción que suena y muestra el error exacto	Çalan şarkıyla her sunucuyu test eder ve tam hatayı gösterir
+Prueba de carátulas	Kapak testi
+Se guarda en StradaDiag/caratulas.txt	StradaDiag/caratulas.txt dosyasına kaydedilir
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	Buraya yol tarifi
+Posición del carro	Arabanın konumu
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Aşağıda: navigasyon sırasında önünüzdeki yolu daha fazla görürsünüz (harita gidiş yönündeyken)
+Centro	Orta
+Abajo	Aşağıda
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	Açılışta karşılama
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Logonun ve adın arkasından bir ışık geçer, her şey aydınlanır ve sizi selamlar (yaklaşık 7 saniye). Geçmek için dokunun
+Saludo por voz	Sesli selamlama
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	Ekranın sesiyle, internetsiz. Diliniz için ses yoksa yalnızca yazı görünür
+Ver la bienvenida	Karşılamayı izle
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Adınızla selamlanmak için Aracınız → Adınız bölümüne yazın
+No se encontró una voz en esta pantalla	Bu ekranda ses bulunamadı
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Bu ekranda bu dil için ses yok: yalnızca yazı gösterilir
+Exportar la app de Bluetooth de fábrica	Fabrika Bluetooth uygulamasını dışa aktar
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Bluetooth müziği ana ekranda görünmüyorsa: o uygulamayı bir .zip dosyasına kaydedin (ekrana veya USB belleğe), gönderin ve StradaOS onu okumayı öğrensin. ADB gerekmez
+Exportar app Bluetooth	Bluetooth uygulamasını dışa aktar
+No se encontraron apps de Bluetooth de fábrica	Fabrika Bluetooth uygulaması bulunamadı
+Todas las de Bluetooth y música de fábrica (recomendado)	Tüm fabrika Bluetooth ve müzik uygulamaları (önerilen)
+detectada	algılandı
+¿Qué app exportar?	Hangi uygulama dışa aktarılsın?
+¿Dónde guardar el archivo?	Dosya nereye kaydedilsin?
+No se pudo exportar	Dışa aktarılamadı
+No se pudo guardar el archivo	Dosya kaydedilemedi
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Bu .zip dosyasını GitHub bildiriminize (veya istendiği mesaja) ekleyin. 25 MB'tan büyükse Google Drive'a yükleyip bağlantıyı paylaşın.
+Exportación lista	Dışa aktarma hazır
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Vurgu renginle üç sütunda sade kartlar: büyük kapak görselli uzun oynatıcı (yana kaydırılarak gizlenir ve harita büyür), şehrinle birlikte harita, büyük saat, önümüzdeki günlerin hava durumu ve üç uygulama kısayoluyla bir sonraki bakım. Uygulama çubuğu altta ya da yanda durur.
+Acceso directo	Kısayol
+Cambiar la app	Uygulamayı değiştir
+Quitar el acceso	Kısayolu kaldır
+No se pudo abrir la app. Déjala presionada para elegir otra.	Uygulama açılamadı. Başka birini seçmek için basılı tut.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	Uygulama çubuğu → Çubuk düzeni bölümünde gizli. Yanlarda kartlar en alta kadar uzanır.
+A los costados, las tarjetas llegan hasta abajo.	Yanlarda kartlar en alta kadar uzanır.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Vurgu renginde hap biçiminde bir gösterge paneli: sportif hız göstergesi ve harita daireler içinde, ortada logo; saat, hava durumu ve tarih de sekmesinde. Haritayı büyütmek ya da video izlemek için hapı kaydırın. Altta yuvarlak kapaklı oynatıcı ve yaklaşan bakımlarınız (yerlerini değiştirebilirsiniz). Uygulama çubuğu bir yanda ya da altta durur.
+Próximos mantenimientos	Yaklaşan bakımlar
+Los mantenimientos van del otro lado.	Bakımlar diğer tarafa geçer.
+A un costado o abajo de todo.	Bir yanda ya da en altta.
+Está oculta en Barra de apps → Diseño de la barra.	Uygulama çubuğu → Çubuk düzeni bölümünde gizli.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Simgeyi düzenle
+El mismo en los dos temas	İki temada aynı
+Uno para cada tema	Her tema için ayrı
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Değiştirmek için bir simgeye dokunun. En iyisi şeffaf arka planlı kare bir PNG görseli
+Ícono para los dos temas	İki tema için simge
+Ícono para el tema claro	Açık tema için simge
+Ícono para el tema oscuro	Koyu tema için simge
+Ícono original	Orijinal simge
+Elige la imagen	Görseli seçin
+Buscando imágenes…	Görseller aranıyor…
+Abriendo la imagen…	Görsel açılıyor…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Görsel bulunamadı (.png/.jpg). Bunları USB belleğe veya Download klasörüne kopyalayın.
+No se pudo guardar el ícono	Simge kaydedilemedi
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Harita modu
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Arayüz temasından ayrı. Otomatik: zamanlamaya göre. Sistem: ekranın koyu modunu izler
+Igual que la interfaz	Arayüzle aynı
+Mapa oscuro desde	Koyu harita başlangıcı
+Mapa claro desde	Açık harita başlangıcı
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Göstergenizin birimi, yağ ve bakımlar için (ör. mil gösteren ithal bir araç)
+Como la velocidad	Hızla aynı
+Reproducir al abrir	Açılınca çal
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Uygulamadan çalmaya başlamasını ister. Neredeyse tüm müzik uygulamaları kabul eder; bazı fabrika radyoları etmez
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Hiç resim seçmediniz: simge olduğu gibi kalır. Seçmek için Açık veya Koyu'ya dokunun
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Dolandırıcılığa dikkat
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS ücretsizdir ve satılmaz. stradaos.com ve benzeri siteler bize ait değildir: oradan hiçbir şey ödemeyin ve indirmeyin. Tek resmi kaynaklar şunlardır:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Bir gün yeni bir site olursa, bunu burada ve StradaOS'u her zaman tanıttığımız yerlerde duyuracağız.
+Descarga oficial	Resmi indirme
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ücretsizdir. Yalnızca GitHub'dan veya web sitemizden indirin
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ücretsizdir ve satılmaz. Tek resmi kaynaklar GitHub (github.com/lordnordic-debug/StradaOS) ve web sitemizdir:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	{} temasında oynatıcı haritanın üzerindedir
+Con {} las tarjetas tienen un lugar fijo	{} temasında kartların yeri sabittir
+{} siempre muestra tu vehículo	{} aracınızı her zaman gösterir
+{} no tiene tarjeta del vehículo	{} temasında araç kartı yok
+{} tiene su propio velocímetro	{} temasının kendi hız göstergesi var
+Con {} se navega con «Ir a…» del mapa	{} temasında haritadaki «Git…» ile gezinilir
+La barra de {} no tiene espacio para los nombres	{} çubuğunda adlar için yer yok
+{} tiene su propia tarjeta de mantenimientos	{} temasının kendi bakım kartı var
+Tema en uso: {}	Kullanılan tema: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Soluk seçenekler bu temada hiçbir şeyi değiştirmez. Temayı değiştirirseniz yeniden çalışır.
+Cambiar tema	Temayı değiştir
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Premium bir temada çubuk ya görünür ya gizlidir. Tema izin veriyorsa konumu aşağıdadır
+Visible	Görünür
+Lado de la barra	Çubuğun konumu
+Del lado del conductor (volante a la derecha: Derecha)	Sürücü tarafında (sağdan direksiyonlu: Sağ)
+Con {}, Muy grande y Enorme se ven como Grande	{} temasında Çok büyük ve Devasa, Büyük gibi görünür
+Botones del mapa	Harita düğmeleri
+Ajustes de {}	{} ayarları
+Pantalla	Ekran
+Tu carro	Aracınız
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi 5 USD bağışla, iki tema için 8 USD ile açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora ve Cobalto ücretsizdir. Diğerlerinin kilidi bağışla açılır. StradaOS'un tüm özellikleri ücretsiz kalır.
+Quitar	Kaldır
+Ver más	Daha fazla

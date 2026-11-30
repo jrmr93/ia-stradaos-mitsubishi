@@ -1,0 +1,2026 @@
+# StradaOS · traducción de. Formato: español<TAB>traducción. Ver I18n.java.
+Radio	Radio
+Cámara	Kamera
+Archivos	Dateien
+Ajustes	Einstellungen
+Música	Musik
+Navegación	Navigation
+Navegador	Browser
+Navegador web	Webbrowser
+Equipo	Autoradio
+Elige primero la app de música Bluetooth	Wähle zuerst die Bluetooth-Musik-App
+Música Bluetooth	Bluetooth-Musik
+No se pudo abrir la app	App konnte nicht geöffnet werden
+Mi app	Meine App
+Mi vehículo	Mein Fahrzeug
+Toca para poner la foto de tu vehículo	Tippen, um ein Foto deines Fahrzeugs hinzuzufügen
+Velocidad	Geschwindigkeit
+Diagnóstico del mapa	Kartendiagnose
+Buscando GPS…	GPS wird gesucht…
+Buscando GPS	GPS-Suche
+En vivo · sin internet	Live · offline
+Última posición · sin internet	Letzte Position · offline
+Mapa en vivo	Live-Karte
+Última posición conocida	Letzte bekannte Position
+Nada sonando	Keine Wiedergabe
+Radio, Bluetooth o USB	Radio, Bluetooth oder USB
+Internet desde la pantalla	Internet auf dem Bildschirm
+No se pudo abrir «{}». Déjalo presionado para elegir otra app.	„{}“ konnte nicht geöffnet werden. Gedrückt halten, um eine andere App zu wählen.
+Botón {} · {}	Taste {} · {}
+Cambiar app o función	App oder Funktion ändern
+Cambiar el nombre	Umbenennen
+Restablecer ({})	Zurücksetzen ({})
+Botón restablecido	Taste zurückgesetzt
+Cerrar	Schließen
+Cerrar  ✕	Schließen  ✕
+★  Funciones de StradaOS (Música, Navegación, Android Auto…)	★  StradaOS-Funktionen (Musik, Navigation, Android Auto…)
+¿Qué abre el botón {}?	Was öffnet Taste {}?
+Función del botón {}	Funktion von Taste {}
+Nombre del botón {} (vacío = el de la app)	Name von Taste {} (leer = Name der App)
+Guardar	Speichern
+Cancelar	Abbrechen
+Guardado: {}	Gespeichert: {}
+Elige tu app de música	Wähle deine Musik-App
+Elige tu app de navegación	Wähle deine Navigations-App
+Automático · {}	Automatisch · {}
+{}\n    → {}	{}\n    → {}
+Buenos días	Guten Morgen
+Buenas tardes	Guten Tag
+Buenas noches	Guten Abend
+Diagnóstico del reproductor	Player-Diagnose
+Accesibilidad	Bedienungshilfen
+Activa «Carátula de Android Auto» (StradaOS)	Aktiviere „Android-Auto-Albumcover“ (StradaOS)
+No se pudo abrir Accesibilidad	Bedienungshilfen konnten nicht geöffnet werden
+Activa «Pista actual de AA» en Open Headunit	Aktiviere „AA aktueller Titel“ in Open Headunit
+«Ninguna aplic. funciona con este accesorio USB»	„Keine installierten Apps funktionieren mit diesem USB-Zubehör“
+Ese aviso lo causa una app de espejo de fábrica (EasyConnection/CarbitLink) que toma el USB antes que la app que elegiste.\n\n1. Desconecta el celular.\n2. Ajustes → Aplicaciones → EasyConnection → «Borrar datos».\n3. Apaga y enciende el carro.\n4. En Open Headunit → USB, si tu celular aparece como «Ignorado», tócalo para permitirlo.	Diese Meldung verursacht eine werkseitige Spiegel-App (EasyConnection/CarbitLink), die den USB-Anschluss vor der gewählten App belegt.\n\n1. Trenne das Handy.\n2. Einstellungen → Apps → EasyConnection → „Daten löschen“.\n3. Schalte das Auto aus und wieder ein.\n4. Wenn dein Handy in Open Headunit → USB als „Ignoriert“ erscheint, tippe darauf, um es zuzulassen.
+Abrir EasyConnection	EasyConnection öffnen
+No hay apps de espejo instaladas	Keine Spiegel-Apps installiert
+Exportando… puede tardar un minuto	Export läuft… das kann eine Minute dauern
+Diagnóstico listo	Diagnose fertig
+Se guardó en:\n{}\n\nCopia la carpeta StradaDiag a una memoria USB y adjúntala en un «issue» del repositorio de StradaOS en GitHub.	Gespeichert unter:\n{}\n\nKopiere den Ordner StradaDiag auf einen USB-Stick und hänge ihn an ein „Issue“ im StradaOS-Repository auf GitHub an.
+12 horas	12 Stunden
+24 horas	24 Stunden
+Automático	Automatisch
+Automática	Automatisch
+Auto	Auto
+12 horas (a.m./p.m.)	12 Stunden (a.m./p.m.)
+Formato de hora	Uhrzeitformat
+Se aplicará al reiniciar StradaOS	Wird beim Neustart von StradaOS übernommen
+Rojo	Rot
+Naranja	Orange
+Amarillo	Gelb
+Verde	Grün
+Turquesa	Türkis
+Azul	Blau
+Morado	Lila
+Rosa	Rosa
+Plata	Silber
+Bienvenido a StradaOS	Willkommen bei StradaOS
+Vamos a dejar el launcher a tu gusto: tu nombre, tu vehículo, el color y la foto. Toma menos de un minuto y lo puedes cambiar después en el engranaje ⚙.	Richten wir den Launcher nach deinem Geschmack ein: dein Name, dein Fahrzeug, die Farbe und das Foto. Das dauert weniger als eine Minute und lässt sich später über das Zahnrad ⚙ ändern.
+Empezar	Los geht's
+¿Cómo te llamas?	Wie heißt du?
+Nombre del vehículo (ej.: Mazda 2, Spark GT)	Fahrzeugname (z. B. VW Golf, Opel Corsa)
+Etiqueta corta (versión o placa). Déjalo vacío si no quieres	Kurzes Etikett (Ausstattung oder Kennzeichen). Leer lassen, wenn du keins willst
+Después	Später
+No encontrada	Nicht gefunden
+¿Qué app abre cada botón?	Welche App öffnet jede Taste?
+Están bien	Passt so
+Siguiente	Weiter
+Color de acento	Akzentfarbe
+Elegir otra foto	Anderes Foto wählen
+Quitar la foto	Foto entfernen
+Elegir foto	Foto wählen
+Foto del vehículo	Fahrzeugfoto
+¿De dónde sacamos la foto?	Woher nehmen wir das Foto?
+Consejo: usa una foto del carro de lado o de frente con fondo liso (blanco, gris o cielo). El fondo se quita solo.	Tipp: Nimm ein Foto des Autos von der Seite oder von vorn vor einfarbigem Hintergrund (weiß, grau oder Himmel). Der Hintergrund wird automatisch entfernt.
+Memoria / USB	Speicher / USB
+Galería	Galerie
+Elige la foto	Wähle das Foto
+Buscando fotos…	Fotos werden gesucht…
+No encontré fotos (.jpg/.png). Cópialas a la memoria USB o a Download.	Keine Fotos gefunden (.jpg/.png). Kopiere sie auf den USB-Stick oder nach Download.
+Quitando el fondo…	Hintergrund wird entfernt…
+No se pudo abrir la imagen	Bild konnte nicht geöffnet werden
+No se pudo abrir la imagen: {}	Bild konnte nicht geöffnet werden: {}
+La foto ya trae fondo transparente	Das Foto hat bereits einen transparenten Hintergrund
+No se detectó un fondo liso (se usará tal cual)	Kein einfarbiger Hintergrund erkannt (wird unverändert verwendet)
+Vista previa · nivel {} de 4	Vorschau · Stufe {} von 4
+Vista previa · nivel {} de 4 (también quita el reflejo del piso)	Vorschau · Stufe {} von 4 (entfernt auch die Bodenspiegelung)
+Usar esta	Dieses verwenden
+Foto guardada	Foto gespeichert
+No se pudo guardar la foto	Foto konnte nicht gespeichert werden
+Quitar más fondo	Mehr Hintergrund entfernen
+Quitando más fondo…	Weiterer Hintergrund wird entfernt…
+No es una imagen válida	Kein gültiges Bild
+App elegida	Gewählte App
+CarPlay necesita un chip de autenticación de Apple dentro del equipo, así que no se puede activar solo con una app.\n\n• Si tu pantalla trae CarPlay integrado, deja presionado este botón y elige su app (ZLink, CarLink, TLink…).\n• Si no, puedes usar un adaptador CarPlay USB para pantallas Android (tipo Carlinkit/AutoKit): instala su app y este botón la abrirá.	CarPlay braucht einen Apple-Authentifizierungschip im Autoradio, daher lässt es sich nicht allein mit einer App aktivieren.\n\n• Wenn dein Bildschirm CarPlay eingebaut hat, halte diese Taste gedrückt und wähle seine App (ZLink, CarLink, TLink…).\n• Sonst kannst du einen USB-CarPlay-Adapter für Android-Bildschirme verwenden (Typ Carlinkit/AutoKit): Installiere seine App und diese Taste öffnet sie.
+Entendido	Verstanden
+Elegir app	App wählen
+Volver al inicio	Zurück zum Start
+Tu vehículo	Dein Fahrzeug
+Apariencia	Darstellung
+Conexión	Verbindung
+Accesos y apps	Verknüpfungen & Apps
+Mapa y clima	Karte & Wetter
+Sistema	System
+Acerca de	Info
+Datos	Daten
+Tu nombre	Dein Name
+Aparece en el saludo de la pantalla de inicio	Erscheint in der Begrüßung auf dem Startbildschirm
+Nombre del vehículo	Fahrzeugname
+Etiqueta	Etikett
+Versión o placa. Déjala vacía para ocultarla	Ausstattung oder Kennzeichen. Leer lassen, um es auszublenden
+Etiqueta (vacío para ocultarla)	Etikett (leer zum Ausblenden)
+Foto	Foto
+Se recorta y se le quita el fondo automáticamente	Wird automatisch zugeschnitten und freigestellt
+Configurada	Eingerichtet
+Sin foto	Kein Foto
+Idioma	Sprache
+Automático: el del sistema	Automatisch: Systemsprache
+Tema	Design
+Modo	Modus
+Automático: claro de 6 a.m. a 6 p.m.	Automatisch: hell von 6 bis 18 Uhr
+Oscuro	Dunkel
+Claro	Hell
+Color	Farbe
+Botones, anillo del reproductor, ruta y etiquetas	Tasten, Player-Ring, Route und Etiketten
+Reloj	Uhr
+Celular	Handy
+Cómo conectar el celular	So verbindest du das Handy
+La app que se abre al conectar por USB	Die App, die sich beim Verbinden per USB öffnet
+Preguntar	Fragen
+App de Android Auto	Android-Auto-App
+Botón naranja de la tarjeta central	Orange Taste der mittleren Karte
+App de CarPlay	CarPlay-App
+Requiere pantalla con CarPlay o un adaptador	Braucht einen Bildschirm mit CarPlay oder einen Adapter
+Ninguna	Keine
+Ninguno	Keiner
+Ayuda	Hilfe
+El celular dice «Ninguna aplic. funciona…»	Das Handy meldet „Keine installierten Apps funktionieren…“
+Cómo evitar que EasyConnection tome el USB	So verhinderst du, dass EasyConnection den USB-Anschluss belegt
+Barra inferior (déjalos presionados en el inicio para cambiarlos)	Untere Leiste (auf dem Startbildschirm gedrückt halten, um sie zu ändern)
+App: {}	App: {}
+Función: {}	Funktion: {}
+Apps preferidas	Bevorzugte Apps
+Se abre al tocar el reproductor	Öffnet sich beim Tippen auf den Player
+Toca para elegir	Tippen zum Wählen
+Se abre con el botón del mapa	Öffnet sich mit der Kartentaste
+Apps de cada función	App für jede Funktion
+La app que hace sonar el Bluetooth (se usa para pasar el sonido)	Die App, die Bluetooth-Audio abspielt (zum Umschalten des Tons)
+Revisar todos los botones	Alle Tasten prüfen
+Lista rápida de qué abre cada uno, como en el asistente	Kurze Liste, was jede öffnet, wie im Einrichtungsassistenten
+Restablecer	Zurücksetzen
+Restablecer accesos	Verknüpfungen zurücksetzen
+La barra vuelve a lo de siempre y se buscan las apps de fábrica	Die Leiste wird wie gewohnt und die Werks-Apps werden erneut gesucht
+Accesos restablecidos	Verknüpfungen zurückgesetzt
+Clima	Wetter
+Mostrar el clima	Wetter anzeigen
+Arriba, junto al saludo (necesita internet)	Oben, neben der Begrüßung (braucht Internet)
+Unidad	Einheit
+Ciudad	Stadt
+Vacío = automática por GPS	Leer = automatisch per GPS
+{} (GPS)	{} (GPS)
+Ciudad (vacío = automática por GPS)	Stadt (leer = automatisch per GPS)
+App de navegación preferida	Bevorzugte Navigations-App
+Se abre con el botón del mapa (Waze, Maps, OsmAnd…)	Öffnet sich mit der Kartentaste (Waze, Maps, OsmAnd…)
+Mapa	Karte
+Brillo del mapa	Kartenhelligkeit
+Solo en modo oscuro	Nur im Dunkelmodus
+Bajo	Niedrig
+Medio	Mittel
+Alto	Hoch
+Fuentes probadas y errores	Getestete Quellen und Fehler
+Mapa no disponible	Karte nicht verfügbar
+Fuente del mapa (avanzado)	Kartenquelle (erweitert)
+URL propia con {z}/{x}/{y}	Eigene URL mit {z}/{x}/{y}
+Personalizada	Benutzerdefiniert
+URL de teselas {z}/{x}/{y} (vacío = automático)	Kachel-URL {z}/{x}/{y} (leer = automatisch)
+© colaboradores de OpenStreetMap	© OpenStreetMap-Mitwirkende
+App de música	Musik-App
+App de música preferida	Bevorzugte Musik-App
+Se abre al tocar el reproductor del inicio	Öffnet sich beim Tippen auf den Player des Startbildschirms
+Pista en reproducción	Aktueller Titel
+Carátula de Android Auto	Android-Auto-Albumcover
+Lee la notificación de Open Headunit (accesibilidad)	Liest die Benachrichtigung von Open Headunit (Bedienungshilfen)
+Activada	An
+Desactivada	Aus
+Activado	An
+Desactivado	Aus
+Música de cualquier app	Musik aus jeder App
+Android 5+: acceso a notificaciones	Android 5+: Benachrichtigungszugriff
+No se pudo abrir el ajuste	Einstellung konnte nicht geöffnet werden
+Fuente activa, lector de notificaciones y Bluetooth	Aktive Quelle, Benachrichtigungsleser und Bluetooth
+Audio Bluetooth	Bluetooth-Audio
+Volver al Bluetooth al desconectar Android Auto	Zurück zu Bluetooth, wenn Android Auto getrennt wird
+Al quitar el cable, abre un instante la app de música Bluetooth para que el sonido siga por Bluetooth	Wenn das Kabel abgezogen wird, öffnet sich kurz die Bluetooth-Musik-App, damit der Ton über Bluetooth weiterläuft
+Escuchar el Bluetooth	Bluetooth hören
+En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)	Tippe auf diesem Bildschirm auf dem Startbildschirm auf ▶: StradaOS schaltet den Ton auf Bluetooth um (z. B. wenn du vom Radio kommst)
+Pasar a Bluetooth al dar play en el celular (en prueba)	Zu Bluetooth wechseln, wenn du am Handy auf Play drückst (Test)
+Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular	Öffnet kurz „Bluetooth-Audio“ und kehrt zurück. Manche Bildschirme erkennen Play am Handy nicht
+Probar ahora	Jetzt testen
+Abre «Audio Bluetooth» un instante y vuelve al inicio	Öffnet kurz „Bluetooth-Audio“ und kehrt zum Startbildschirm zurück
+Abrir la app de música Bluetooth al conectar el celular	Bluetooth-Musik-App öffnen, wenn sich das Handy verbindet
+Para pantallas que solo dejan sonar el Bluetooth con su app abierta: la abre un momento y vuelve al inicio	Für Bildschirme, die Bluetooth nur mit geöffneter eigener App abspielen: öffnet sie kurz und kehrt zum Startbildschirm zurück
+App de música Bluetooth	Bluetooth-Musik-App
+La que hace sonar el Bluetooth en esta pantalla	Die App, die auf diesem Bildschirm Bluetooth abspielt
+Tiempo antes de volver al inicio	Zeit bis zur Rückkehr zum Startbildschirm
+Súbelo si el audio se corta al volver	Erhöhen, wenn der Ton beim Zurückkehren abbricht
+Abre la app de música Bluetooth y vuelve al inicio	Öffnet die Bluetooth-Musik-App und kehrt zum Startbildschirm zurück
+Avanzado	Erweitert
+Avisos extra de música	Zusätzliche Musik-Broadcasts
+Nombres de avisos (broadcast) de otros equipos	Broadcast-Namen anderer Autoradios
+Configurados	Eingerichtet
+Acciones de aviso extra (separadas por coma)	Zusätzliche Broadcast-Aktionen (durch Komma getrennt)
+Ajustes del equipo	Einstellungen des Autoradios
+Los ajustes de la pantalla (los de la marca si los tiene)	Die Einstellungen des Bildschirms (die des Herstellers, falls vorhanden)
+Asistente de configuración inicial	Einrichtungsassistent
+Nombre, vehículo, color y foto	Name, Fahrzeug, Farbe und Foto
+Compatibilidad	Kompatibilität
+Qué funciona en esta pantalla	Was auf diesem Bildschirm funktioniert
+Cada función, desde qué Android sirve y su estado aquí	Jede Funktion, ab welcher Android-Version sie geht und ihr Status hier
+Soporte	Support
+Exportar diagnóstico	Diagnose exportieren
+Guarda información de las apps de audio en la memoria interna	Speichert Informationen über die Audio-Apps im internen Speicher
+Esta pantalla:	Dieser Bildschirm:
+Ojo: la pantalla dice Android {}, pero por dentro es {}.	Achtung: Der Bildschirm zeigt Android {}, intern ist es aber {}.
+Requiere:	Benötigt:
+Aquí:	Hier:
+Inicio, mapa, clima, velocímetro	Start, Karte, Wetter, Tacho
+Pista y carátula por Bluetooth	Titel und Albumcover über Bluetooth
+app Bluetooth de fábrica detectada	werkseitige Bluetooth-App erkannt
+depende de la marca	hängt vom Hersteller ab
+Botón ▶ del inicio pasa el sonido a Bluetooth	Die ▶-Taste auf dem Startbildschirm schaltet den Ton auf Bluetooth
+Pantallas Clinkway / Autochips	Clinkway- / Autochips-Bildschirme
+funciona aunque vengas de la radio	funktioniert auch, wenn du vom Radio kommst
+en otras marcas: «Abrir la app de música Bluetooth al conectar»	bei anderen Marken: „Bluetooth-Musik-App öffnen, wenn sich das Handy verbindet“
+activado	an
+activada	an
+desactivado; en algunas pantallas no detecta el play del celular	aus; manche Bildschirme erkennen Play am Handy nicht
+Carátula de Android Auto (Open Headunit)	Android-Auto-Albumcover (Open Headunit)
+Android 4.1+ · accesibilidad	Android 4.1+ · Bedienungshilfen
+falta activar la accesibilidad	Bedienungshilfen noch nicht aktiviert
+Música de cualquier app (Spotify, YouTube…)	Musik aus jeder App (Spotify, YouTube…)
+falta dar acceso a notificaciones	Benachrichtigungszugriff noch nicht erteilt
+no disponible en {}	nicht verfügbar unter {}
+Android Auto con Open Headunit	Android Auto mit Open Headunit
+Android 4.1+ · cable USB	Android 4.1+ · USB-Kabel
+Open Headunit instalado	Open Headunit installiert
+falta instalar Open Headunit	Open Headunit noch nicht installiert
+Android Auto / CarPlay de la pantalla	Eigenes Android Auto / CarPlay des Bildschirms
+Si la pantalla lo trae	Falls der Bildschirm es hat
+no detectado	nicht erkannt
+Pantalla con CarPlay o adaptador USB	Bildschirm mit CarPlay oder USB-Adapter
+Mapa con internet seguro (TLS 1.2)	Karte mit sicherem Internet (TLS 1.2)
+Android 4.1+ (StradaOS lo activa)	Android 4.1+ (StradaOS aktiviert es)
+en Android 4.x solo algunos servidores de mapas responden	unter Android 4.x antworten nur einige Kartenserver
+Instalar actualizaciones desde la app	Updates aus der App installieren
+pide permiso «Instalar apps desconocidas»	fragt nach der Berechtigung „Unbekannte Apps installieren“
+No hay fallos registrados	Keine Abstürze protokolliert
+Registro de fallos	Absturzprotokoll
+Borrar	Löschen
+Registro borrado	Protokoll gelöscht
+Gratis y de código abierto. Una nueva vida para las pantallas Android del carro.	Kostenlos und Open Source. Ein neues Leben für Android-Autobildschirme.
+Versión	Version
+Android de la pantalla	Android des Bildschirms
+Real: {} · ver qué funciona aquí	Tatsächlich: {} · sehen, was hier funktioniert
+Cierres inesperados o bloqueos de StradaOS en esta pantalla	Unerwartete Abstürze oder Hänger von StradaOS auf diesem Bildschirm
+Sin fallos	Keine Abstürze
+Ver	Ansehen
+Actualizaciones	Updates
+Instalado desde {}	Installiert über {}
+Las actualizaciones llegan por esa app	Updates kommen über diese App
+Avisar también de versiones en GitHub	Auch über Versionen auf GitHub informieren
+Comprobar actualizaciones automáticamente	Automatisch nach Updates suchen
+Opcional: las descargas de GitHub no pasan por la revisión de la tienda	Optional: Downloads von GitHub durchlaufen nicht die Prüfung des Stores
+Al abrir StradaOS con internet, una vez al día	Beim Öffnen von StradaOS mit Internet, einmal am Tag
+Actualizaciones desde GitHub	Updates von GitHub
+Instalaste StradaOS desde {}. Si activas esto, StradaOS revisará una vez al día las versiones publicadas en github.com/{} y te ofrecerá descargarlas desde ahí.\n\nEsas descargas no pasan por la revisión de la tienda. Puede que GitHub tenga una versión un poco antes que la tienda.	Du hast StradaOS über {} installiert. Wenn du das aktivierst, prüft StradaOS einmal am Tag die auf github.com/{} veröffentlichten Versionen und bietet dir an, sie von dort herunterzuladen.\n\nDiese Downloads durchlaufen nicht die Prüfung des Stores. GitHub hat eine Version eventuell etwas früher als der Store.
+Activar	Aktivieren
+Canal de actualizaciones	Update-Kanal
+Buscar actualizaciones	Nach Updates suchen
+Aún no se ha comprobado	Noch nicht geprüft
+Última comprobación: {}	Zuletzt geprüft: {}
+Comunidad	Community
+Dar una estrella en GitHub	Auf GitHub einen Stern geben
+Ayuda a que más personas encuentren StradaOS	Hilft mehr Leuten, StradaOS zu finden
+Dar una estrella ⭐	Einen Stern geben ⭐
+Abre el repositorio y toca «Star». ¡Gracias!	Öffne das Repository und tippe auf „Star“. Danke!
+Donar	Spenden
+Si StradaOS revivió tu pantalla, invítame un café	Wenn StradaOS deinem Bildschirm neues Leben gegeben hat, spendier mir einen Kaffee
+Apoya el proyecto ☕	Unterstütze das Projekt ☕
+StradaOS es gratis. Las donaciones ayudan a mantenerlo y a probarlo en más pantallas.	StradaOS ist kostenlos. Spenden helfen, es zu pflegen und auf mehr Bildschirmen zu testen.
+Reportar un problema o sugerir algo	Problem melden oder etwas vorschlagen
+Crea un «issue» en GitHub (adjunta el diagnóstico)	Erstelle ein „Issue“ auf GitHub (hänge die Diagnose an)
+Reportar un problema	Problem melden
+Cuenta tu modelo de pantalla y su versión de Android. Puedes adjuntar la carpeta StradaDiag (Sistema → Exportar diagnóstico).	Nenne dein Bildschirmmodell und seine Android-Version. Du kannst den Ordner StradaDiag anhängen (System → Diagnose exportieren).
+Código fuente	Quellcode
+Licencia GPL-3.0	GPL-3.0-Lizenz
+Créditos y licencias	Danksagungen & Lizenzen
+Licencia	Lizenz
+Mapas	Karten
+© colaboradores de OpenStreetMap, OpenTopoMap, Esri	© OpenStreetMap-Mitwirkende, OpenTopoMap, Esri
+Open Headunit (GPL-3.0) · Android Auto es marca de Google	Open Headunit (GPL-3.0) · Android Auto ist eine Marke von Google
+Códigos QR	QR-Codes
+Íconos	Symbole
+Certificados raíz	Stammzertifikate
+Buscando actualizaciones…	Suche nach Updates…
+No se pudo comprobar	Prüfung nicht möglich
+Esta pantalla no logró conectarse con GitHub ({}). Puedes revisar las versiones desde tu celular:	Dieser Bildschirm konnte keine Verbindung zu GitHub herstellen ({}). Du kannst die Versionen auf deinem Handy prüfen:
+Tienes la última versión ({})	Du hast die neueste Version ({})
+Fuentes consultadas:\n{}	Abgefragte Quellen:\n{}
+cifrado no compatible	inkompatible Verschlüsselung
+sin internet	kein Internet
+sin internet / DNS	kein Internet / DNS
+tiempo agotado	Zeitüberschreitung
+error de red	Netzwerkfehler
+tu tienda de apps	dein App-Store
+Tienes la {} · nueva: {}	Du hast {} · neu: {}
+Mejoras y correcciones.	Verbesserungen und Fehlerbehebungen.
+Nueva versión de StradaOS	Neue StradaOS-Version
+Tienes la {} · en GitHub: {}\nActualiza desde {} cuando llegue. Descargar de GitHub omite la revisión de la tienda.	Du hast {} · auf GitHub: {}\nAktualisiere über {}, sobald sie dort ist. Der Download von GitHub umgeht die Prüfung des Stores.
+Ver en GitHub	Auf GitHub ansehen
+Descarga desde GitHub:	Download von GitHub:
+Descargar e instalar	Herunterladen und installieren
+Descarga la nueva versión desde:	Lade die neue Version herunter von:
+Omitir esta versión	Diese Version überspringen
+Más tarde	Später
+Descargando StradaOS {}…	StradaOS {} wird heruntergeladen…
+Descárgala desde tu celular	Lade sie auf dem Handy herunter
+Esta pantalla no pudo descargar el archivo. Escanea el código, descarga el APK y pásalo por USB.	Dieser Bildschirm konnte die Datei nicht herunterladen. Scanne den Code, lade die APK herunter und kopiere sie per USB.
+¿Disfrutando StradaOS?	Gefällt dir StradaOS?
+Si te gusta usar StradaOS, dale una estrella en GitHub. Y si revivió tu pantalla, considera invitarme un café ☕	Wenn du StradaOS gern nutzt, gib ihm einen Stern auf GitHub. Und wenn es deinem Bildschirm neues Leben gegeben hat, spendier mir doch einen Kaffee ☕
+Dar una estrella	Stern geben
+StradaOS es gratis. Las donaciones ayudan a mantenerlo.	StradaOS ist kostenlos. Spenden helfen, es zu pflegen.
+Escanéalo con la cámara de tu celular o entra a:	Scanne ihn mit der Handykamera oder öffne:
+Abrir aquí	Hier öffnen
+No hay navegador disponible	Kein Browser verfügbar
+Open Headunit · USB	Open Headunit · USB
+Toca para instalar	Zum Installieren tippen
+Pantalla o adaptador	Bildschirm oder Adapter
+Elige la app de ajustes de tu pantalla	Wähle die Einstellungs-App deines Bildschirms
+No se pudieron abrir los ajustes	Einstellungen konnten nicht geöffnet werden
+No encontré la app de {}. Elígela de la lista.	Die App für {} wurde nicht gefunden. Wähle sie aus der Liste.
+↺  Automático (por defecto)	↺  Automatisch (Standard)
+¿Qué app abre «{}»?	Welche App öffnet „{}“?
+Restablecido	Zurückgesetzt
+Esta pantalla no trae Android Auto integrado.\n\nInstala la app gratuita «Open Headunit» (github.com/andreknieriem/headunit-revived): copia su APK en la memoria USB o en Download y vuelve a tocar el botón. Luego conecta el celular por cable USB.	Dieser Bildschirm hat kein eingebautes Android Auto.\n\nInstalliere die kostenlose App „Open Headunit“ (github.com/andreknieriem/headunit-revived): Kopiere ihre APK auf den USB-Stick oder nach Download und tippe erneut auf die Taste. Verbinde dann das Handy per USB-Kabel.
+Android Auto por cable USB (necesita la app Android Auto en el celular)	Android Auto per USB-Kabel (braucht die Android-Auto-App auf dem Handy)
+Espejo de pantalla (necesita la app CarbitLink en el celular)	Bildschirmspiegelung (braucht die CarbitLink-App auf dem Handy)
+Android Auto / CarPlay integrados en la pantalla	Im Bildschirm eingebautes Android Auto / CarPlay
+Otra app…	Andere App…
+¿Cómo quieres conectar tu celular?	Wie möchtest du dein Handy verbinden?
+Conexión: {}. Cámbiala dejando presionado el botón.	Verbindung: {}. Zum Ändern die Taste gedrückt halten.
+el navegador	den Browser
+«{}» necesita un Android más nuevo que el de esta pantalla. Abro el navegador de fábrica.	„{}“ braucht ein neueres Android als das dieses Bildschirms. Ich öffne den Werksbrowser.
+No encontré un navegador. Déjalo presionado para elegir uno.	Kein Browser gefunden. Gedrückt halten, um einen zu wählen.
+Permite «Instalar apps desconocidas» para StradaOS y vuelve a tocar.	Erlaube „Unbekannte Apps installieren“ für StradaOS und tippe erneut.
+Activa «Orígenes desconocidos» y vuelve a tocar.	Aktiviere „Unbekannte Herkunft“ und tippe erneut.
+No se pudo preparar {}	{} konnte nicht vorbereitet werden
+No se pudo abrir el instalador para {}	Installationsprogramm für {} konnte nicht geöffnet werden
+Aplicaciones  ·  Android {} (API {})	Apps  ·  Android {} (API {})
+Despejado	Klar
+Parcialmente nublado	Teilweise bewölkt
+Nublado	Bewölkt
+Niebla	Nebel
+Llovizna	Nieselregen
+Lluvia	Regen
+Nieve	Schnee
+Tormenta	Gewitter
+Mapa en vivo apagado	Live-Karte aus
+Rendimiento	Leistung
+Apágalo si la pantalla va lenta: queda un mapa de adorno y el velocímetro sigue funcionando	Schalte sie aus, wenn der Bildschirm langsam ist: Eine Deko-Karte bleibt und der Tacho funktioniert weiter
+StradaOS aún no es tu pantalla de inicio	StradaOS ist noch nicht dein Startbildschirm
+Por eso al encender el carro o al tocar Inicio aparece el menú de fábrica.\n\nToca «Fijar ahora», elige StradaOS y luego «Siempre».	Deshalb erscheint beim Starten des Autos oder beim Tippen auf Home das Werksmenü.\n\nTippe auf „Jetzt festlegen“, wähle StradaOS und dann „Immer“.
+Fijar ahora	Jetzt festlegen
+Ahora no	Nicht jetzt
+No volver a preguntar	Nicht mehr fragen
+Elige StradaOS y toca «Siempre»	Wähle StradaOS und tippe auf „Immer“
+Listo: StradaOS es tu pantalla de inicio	Fertig: StradaOS ist dein Startbildschirm
+Fijar StradaOS a mano	StradaOS manuell festlegen
+Algunas pantallas no muestran la lista para elegir. Prueba así:\n\n1. Toca el botón Inicio (la casita) de la pantalla. Si pregunta qué app usar, elige StradaOS → Siempre.\n2. Si no pregunta: en los ajustes de la pantalla busca Aplicaciones → Aplicaciones predeterminadas → Pantalla de inicio (o «App de inicio») y elige StradaOS.\n3. Con Android 10 o más nuevo, no lo elijas desde el modo fábrica de la pantalla («Launcher», «Interfaz» o «UI»): en algunas marcas eso deja las demás apps sin poder abrirse. En Android 4 a 9 sí puedes usar esa opción.\n\nSi tu pantalla siempre vuelve a su menú de fábrica al encender, activa «Abrir StradaOS al encender» en Ajustes → Sistema.	Manche Bildschirme zeigen keine Auswahlliste. Versuch es so:\n\n1. Tippe auf die Home-Taste (das Häuschen) des Bildschirms. Wenn gefragt wird, welche App verwendet werden soll, wähle StradaOS → Immer.\n2. Wenn nicht gefragt wird: Suche in den Einstellungen des Bildschirms Apps → Standard-Apps → Startbildschirm-App und wähle StradaOS.\n3. Ab Android 10 nicht über den Werksmodus des Bildschirms wählen („Launcher“, „Oberfläche“ oder „UI“): bei manchen Marken lassen sich dann andere Apps nicht mehr öffnen. Unter Android 4 bis 9 kannst du diese Option nutzen.\n\nWenn dein Bildschirm beim Einschalten immer ins Werksmenü zurückkehrt, aktiviere „StradaOS beim Einschalten öffnen“ unter Einstellungen → System.
+Pantalla de inicio	Startbildschirm
+La que aparece al encender y al tocar Inicio	Der, der beim Einschalten und beim Tippen auf Home erscheint
+StradaOS ✓	StradaOS ✓
+Otra · toca para cambiar	Anderer · tippen zum Ändern
+Abrir StradaOS al encender	StradaOS beim Einschalten öffnen
+Para pantallas que siempre arrancan en su menú de fábrica (Android 4 a 9)	Für Bildschirme, die immer im Werksmenü starten (Android 4 bis 9)
+¿La música Bluetooth se corta o no aparece?	Bluetooth-Musik bricht ab oder wird nicht angezeigt?
+Qué hacer en cada caso	Was in jedem Fall zu tun ist
+• Se corta al salir de la app Bluetooth: sal con el botón Inicio (la casita), no con Atrás. Atrás cierra la app de fábrica y con ella la música.\n\n• No suena hasta abrir la app Bluetooth: activa «Abrir la app de música Bluetooth al conectar el celular» (aquí mismo). Abre la app un instante y vuelve al inicio.\n\n• La canción no aparece en el inicio (Android 5 o más nuevo): activa «Música de cualquier app» arriba y dale acceso a notificaciones a StradaOS.\n\n• Revisa en Ajustes → Accesos y apps que «Música Bluetooth» sea la app Bluetooth de tu pantalla.	• Sie bricht ab, wenn du die Bluetooth-App verlässt: Verlasse sie mit der Home-Taste (das Häuschen), nicht mit Zurück. Zurück schließt die Werks-App und damit die Musik.\n\n• Sie spielt erst, wenn du die Bluetooth-App öffnest: Aktiviere „Bluetooth-Musik-App öffnen, wenn sich das Handy verbindet“ (gleich hier). Die App öffnet sich kurz und es geht zurück zum Startbildschirm.\n\n• Der Titel erscheint nicht auf dem Startbildschirm (Android 5 oder neuer): Aktiviere oben „Musik aus jeder App“ und gib StradaOS Benachrichtigungszugriff.\n\n• Prüfe unter Einstellungen → Verknüpfungen & Apps, dass „Bluetooth-Musik“ die Bluetooth-App deines Bildschirms ist.
+Sin permiso	Keine Berechtigung
+GPS apagado	GPS aus
+Unidades	Einheiten
+Automático: mph en EE. UU. y Reino Unido	Automatisch: mph in den USA und im Vereinigten Königreich
+Permisos → Ubicación → Permitir	Berechtigungen → Standort → Zulassen
+Activa la ubicación para StradaOS en los ajustes de la pantalla	Aktiviere den Standort für StradaOS in den Einstellungen des Bildschirms
+Activa la ubicación (GPS)	Standort (GPS) aktivieren
+Activa la ubicación (GPS) en los ajustes de la pantalla	Aktiviere den Standort (GPS) in den Einstellungen des Bildschirms
+Sin permiso de ubicación · toca aquí	Keine Standortberechtigung · hier tippen
+Ubicación apagada · toca aquí	Standort aus · hier tippen
+Sin señal GPS · toca aquí	Kein GPS-Signal · hier tippen
+Versión de prueba	Testversion
+Simular pantalla	Bildschirm simulieren
+Para probar otros tamaños en una tablet o celular	Um andere Größen auf einem Tablet oder Handy zu testen
+Real	Tatsächlich
+Aceite	Öl
+Configurar	Einrichten
+¡Cambiar!	Wechseln!
+Kilometraje estimado	Geschätzter Kilometerstand
+Próximo cambio	Nächster Wechsel
+Faltan {}	Noch {}
+¡Ya toca!	Jetzt fällig!
+Cambio de aceite	Ölwechsel
+Ya hice el cambio de aceite	Ölwechsel ist erledigt
+Corregir el kilometraje actual	Aktuellen Kilometerstand korrigieren
+Cambiar cada cuánto se hace	Intervall ändern
+Desactivar el recordatorio	Erinnerung ausschalten
+Recordatorio de cambio de aceite	Ölwechsel-Erinnerung
+StradaOS no puede leer el kilometraje del tablero del carro. Escríbelo una vez y StradaOS le irá sumando lo que recorras con el GPS, para avisarte cuando toque el cambio.\n\nDe vez en cuando puedes corregirlo con el valor real del tablero.	StradaOS kann den Kilometerstand des Autos nicht auslesen. Gib ihn einmal ein, und StradaOS addiert die per GPS gemessene Strecke, um dich an den Wechsel zu erinnern.\n\nAb und zu kannst du ihn mit dem echten Tacho-Wert korrigieren.
+¿A cuántos {} fue el último cambio de aceite?	Bei wie viel {} war der letzte Ölwechsel?
+Kilometraje actual del tablero	Aktueller Kilometerstand laut Tacho
+¿Cada cuántos {} cambias el aceite?	Alle wie viel {} wechselst du das Öl?
+Escribe un número válido	Gib eine gültige Zahl ein
+Kilometraje del tablero al hacer el cambio	Kilometerstand beim Wechsel
+Es hora del cambio de aceite	Zeit für einen Ölwechsel
+El kilometraje estimado es ≈ {} y ya toca el cambio de aceite (cada {}).	Der geschätzte Kilometerstand ist ≈ {}, der Ölwechsel ist fällig (alle {}).
+¿Ya lo hiciste?	Schon erledigt?
+Ya lo hice	Erledigt
+Aún no	Noch nicht
+Se muestra al lado de la velocidad y avisa cuando toca	Neben der Geschwindigkeit; meldet sich, wenn es Zeit ist
+Kilometraje actual	Aktueller Kilometerstand
+Estimado con el GPS. Corrígelo con el del tablero cuando quieras	Per GPS geschätzt. Jederzeit mit dem Tacho-Wert korrigierbar
+Cada cuánto	Intervall
+Orientación del mapa	Kartenausrichtung
+El mapa apunta	Karte zeigt
+Según tu dirección: gira con el carro mientras te mueves	Fahrtrichtung: dreht sich beim Fahren mit dem Auto
+Norte arriba	Norden oben
+Según tu dirección	Fahrtrichtung
+# 2.13: aceite (último cambio, unidad) y apps ocultas del cajón
+Último cambio	Letzter Wechsel
+Corregir el último cambio	Letzten Wechsel korrigieren
+¿Tu tablero marca kilómetros o millas?	Zeigt dein Tacho Kilometer oder Meilen?
+Kilómetros (km)	Kilometer (km)
+Millas (mi)	Meilen (mi)
+Revisa el último cambio	Letzten Wechsel prüfen
+El último cambio ({}) queda por encima del kilometraje actual ({}). ¿Lo escribiste en otra unidad?	Der letzte Wechsel ({}) liegt über dem aktuellen Kilometerstand ({}). Hast du ihn in einer anderen Einheit eingegeben?
+Corregir	Korrigieren
+Guardar igual	Trotzdem speichern
+Kilometraje del tablero cuando se hizo	Kilometerstand beim Wechsel
+Ocultas: {}	Ausgeblendet: {}
+Ocultar del cajón	In der App-Liste ausblenden
+Información de la app	App-Info
+Oculta. Para volver a verla: Ajustes → Accesos y apps → Apps ocultas	Ausgeblendet. Wieder anzeigen: Einstellungen → Verknüpfungen & Apps → Ausgeblendete Apps
+Cajón de apps	App-Liste
+Apps ocultas	Ausgeblendete Apps
+No se ven en el cajón, pero siguen instaladas y se pueden poner en los botones	Nicht in der App-Liste, aber weiter installiert und für die Tasten wählbar
+Buscar app	App suchen
+Apps ocultas en el cajón	In der App-Liste ausgeblendet
+Se muestran todas las apps	Alle Apps werden angezeigt
+Apps ocultas: {}	Ausgeblendete Apps: {}
+# 2.14: desinstalar desde el cajón
+Desinstalar	Deinstallieren
+# 2.14: salir de StradaOS (issue #9)
+Salir de StradaOS	StradaOS verlassen
+Abrir el launcher de fábrica	Werks-Launcher öffnen
+Sale de StradaOS sin desinstalarlo	Verlässt StradaOS, ohne es zu deinstallieren
+Desactivar StradaOS	StradaOS deaktivieren
+Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android	Falls der Bildschirm in StradaOS feststeckt: schaltet sich selbst ab, ohne Android-Fenster
+Desinstalar StradaOS	StradaOS deinstallieren
+Android pide confirmar	Android fragt nach einer Bestätigung
+No encontré otra pantalla de inicio en este equipo	Kein anderer Startbildschirm auf diesem Gerät gefunden
+¿Cuál es el launcher de fábrica?	Welcher ist der Werks-Launcher?
+No se pudo abrir	Konnte nicht geöffnet werden
+No encontré otra pantalla de inicio: StradaOS no se puede desactivar en este equipo	Kein anderer Startbildschirm gefunden: StradaOS kann auf diesem Gerät nicht deaktiviert werden
+¿Desactivar StradaOS?	StradaOS deaktivieren?
+StradaOS deja de ser la pantalla de inicio, ya no se abre al encender y vuelve el launcher de fábrica. No pide confirmaciones de Android, así que sirve aunque la pantalla haya quedado atrapada.\n\nPara volver a usarlo después: desinstálalo desde los ajustes de la pantalla e instálalo de nuevo.	StradaOS ist dann nicht mehr der Startbildschirm, öffnet sich nicht mehr beim Einschalten und der Werks-Launcher kehrt zurück. Es braucht keine Android-Bestätigungen und funktioniert daher auch, wenn der Bildschirm feststeckt.\n\nUm es später wieder zu nutzen: in den Einstellungen des Bildschirms deinstallieren und neu installieren.
+Desactivar	Deaktivieren
+# 2.15: diseño del inicio
+Diseño del inicio	Startbildschirm-Layout
+Reproductor de música	Musikplayer
+Ponlo del lado del conductor para tenerlo a la mano	Auf die Fahrerseite, damit er griffbereit ist
+Derecha	Rechts
+Izquierda	Links
+Tarjeta del vehículo	Fahrzeugkarte
+Si la ocultas, la velocidad pasa arriba y el mapa y el reproductor ganan espacio	Wenn du sie ausblendest, wandert die Geschwindigkeit nach oben und Karte und Player bekommen mehr Platz
+Barra de botones	Tastenleiste
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480	Seitlich: die Tasten wandern zur Seite und alles wirkt auf niedrigen Bildschirmen wie 1280×480 größer
+Normal	Normal
+Compacta	Kompakt
+Lateral	Seitlich
+Aceite: configurar	Öl: einrichten
+¡Cambiar aceite!	Ölwechsel fällig!
+Aceite: {}	Öl: {}
+Mapa sin conexión	Offline-Karte
+Archivo del mapa	Kartendatei
+Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet	Eine .map-Datei (z. B. colombia.map) im Speicher des Bildschirms oder auf einem USB-Stick: die Karte funktioniert ohne Internet
+Error	Fehler
+No se pudo abrir: {}	Konnte nicht geöffnet werden: {}
+Toca para dejar de usarlo	Tippen, um sie nicht mehr zu verwenden
+Mapa sin conexión quitado	Offline-Karte entfernt
+¿Dónde consigo el mapa?	Woher bekomme ich die Karte?
+Mapas gratis de OpenStreetMap por país	Kostenlose OpenStreetMap-Karten nach Land
+Buscando mapas…	Karten werden gesucht…
+No se encontró ningún mapa	Keine Karte gefunden
+No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.	Weder im Speicher des Bildschirms noch auf angeschlossenen USB-Sticks gibt es .map-Dateien. Tippe auf „So bekommst du sie“, um zu sehen, wo du eine herunterladen kannst.
+Cómo conseguirlo	So bekommst du sie
+Elige el mapa	Karte auswählen
+No se pudo usar este archivo	Diese Datei kann nicht verwendet werden
+Debe ser un mapa de mapsforge (.map) copiado completo.	Es muss eine vollständig kopierte mapsforge-Karte (.map) sein.
+Mapa sin conexión listo: {}	Offline-Karte bereit: {}
+Sin permiso de almacenamiento no se pueden buscar mapas	Ohne Speicherberechtigung können keine Karten gesucht werden
+Última posición · mapa sin conexión	Letzte Position · Offline-Karte
+no se encuentra el archivo	Datei nicht gefunden
+sin permiso para leer el archivo	keine Berechtigung, die Datei zu lesen
+no es un mapa de mapsforge (.map)	keine mapsforge-Karte (.map)
+el archivo está incompleto (¿se copió entero?)	die Datei ist unvollständig (wurde sie ganz kopiert?)
+1. En un computador o celular, descarga el mapa de tu país (formato mapsforge, gratis):\ndownload.mapsforge.org/maps/v5\n\nColombia:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Cópialo a una memoria USB o a la carpeta Download de la pantalla.\n\n3. En Ajustes → Mapa y clima → Mapa sin conexión, toca «Archivo del mapa» y elígelo.\n\nEl mapa se usa en el inicio incluso con internet. Para actualizarlo, descarga uno nuevo y reemplaza el archivo.	1. Lade am Computer oder Handy die Karte deines Landes herunter (mapsforge-Format, kostenlos):\ndownload.mapsforge.org/maps/v5\n\nKolumbien:\ndownload.mapsforge.org/maps/v5/south-america/colombia.map\n\n2. Kopiere sie auf einen USB-Stick oder in den Ordner Download des Bildschirms.\n\n3. Tippe unter Einstellungen → Karte & Wetter → Offline-Karte auf „Kartendatei“ und wähle sie aus.\n\nDie Karte wird auf dem Startbildschirm auch mit Internet verwendet. Zum Aktualisieren eine neue herunterladen und die Datei ersetzen.
+Toca para dejar de usarlo o borrarlo	Tippen, um sie nicht mehr zu verwenden oder zu löschen
+Descargar un mapa	Karte herunterladen
+Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet	Wähle dein Land: kostenloser Download von OpenStreetMap (mapsforge), funktioniert ohne Internet
+Cargando la lista de mapas…	Kartenliste wird geladen…
+No se pudo cargar la lista de mapas	Kartenliste konnte nicht geladen werden
+Revisa la conexión a internet e inténtalo de nuevo.	Prüfe die Internetverbindung und versuche es erneut.
+por regiones	nach Regionen
+Elige el continente	Kontinent auswählen
+Tamaño	Größe
+Se guarda en	Gespeichert in
+Espacio libre	Freier Speicher
+memoria	Speicher
+Usa datos: mejor con WiFi o un plan amplio. Puedes seguir usando la pantalla; si se corta la señal o la apagas, la descarga continúa después.	Verbraucht Daten: am besten mit WLAN oder großem Tarif. Du kannst den Bildschirm weiter benutzen; bricht das Signal ab oder schaltest du ihn aus, wird der Download später fortgesetzt.
+No hay espacio suficiente en la memoria.	Nicht genug freier Speicher.
+Descargar	Herunterladen
+Descargando el mapa… puedes seguir usando la pantalla	Karte wird heruntergeladen… du kannst den Bildschirm weiter benutzen
+Descarga en curso	Download läuft
+Descarga en pausa	Download pausiert
+Pausar	Pausieren
+Continuar	Fortsetzen
+Cancelar descarga	Download abbrechen
+Descarga cancelada	Download abgebrochen
+Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio.	Diese Karte hat StradaOS heruntergeladen. Du kannst sie nicht mehr verwenden oder löschen, um Speicher freizugeben.
+Puedes dejar de usar este mapa (el archivo no se borra).	Du kannst diese Karte nicht mehr verwenden (die Datei wird nicht gelöscht).
+Dejar de usarlo	Nicht mehr verwenden
+Borrar el archivo	Datei löschen
+Mapa borrado	Karte gelöscht
+Mapa descargado y listo: {}	Karte heruntergeladen und bereit: {}
+Descargando	Lade herunter:
+África	Afrika
+Australia y Oceanía	Australien & Ozeanien
+Centroamérica y el Caribe	Mittelamerika & Karibik
+Europa	Europa
+Norteamérica	Nordamerika
+Rusia	Russland
+Sudamérica	Südamerika
+sin conexión, reintentando…	keine Verbindung, neuer Versuch…
+el archivo quedó incompleto	die Datei ist unvollständig
+no se pudo guardar el archivo	Datei konnte nicht gespeichert werden
+no hay espacio suficiente	nicht genug Speicher
+se cortó la descarga	der Download wurde unterbrochen
+Sin señal GPS · mapa sin conexión	Kein GPS-Signal · Offline-Karte
+Sin señal GPS ni internet	Weder GPS-Signal noch Internet
+Sin señal GPS · última posición	Kein GPS-Signal · letzte Position
+# 2.17: tema por horario o del sistema, íconos de Wi-Fi y Bluetooth, barra, diagnóstico del mapa
+Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)	Auto: nach Uhrzeit. System: folgt dem Dunkelmodus des Bildschirms (manche schalten ihn mit dem Licht um)
+Oscuro desde	Dunkel ab
+Claro desde	Hell ab
+Íconos de Wi-Fi y Bluetooth	WLAN- und Bluetooth-Symbole
+Arriba, junto al clima. Toca para encender o apagar; déjalo presionado para abrir sus ajustes	Oben, neben dem Wetter. Tippen zum Ein- oder Ausschalten; gedrückt halten öffnet die Einstellungen
+¿Apagar el Wi-Fi?	WLAN ausschalten?
+La pantalla se queda sin internet (mapa en vivo, clima y actualizaciones).	Der Bildschirm hat dann kein Internet (Live-Karte, Wetter und Updates).
+Apagar	Ausschalten
+Esta pantalla no deja cambiar el Wi-Fi desde otra app: abre sus ajustes	Dieser Bildschirm lässt andere Apps das WLAN nicht ändern: Einstellungen werden geöffnet
+Encendiendo el Wi-Fi…	WLAN wird eingeschaltet…
+Wi-Fi apagado	WLAN aus
+¿Apagar el Bluetooth?	Bluetooth ausschalten?
+Se desconecta el celular (música y llamadas).	Das Handy wird getrennt (Musik und Anrufe).
+Esta pantalla no deja cambiar el Bluetooth desde otra app: abre sus ajustes	Dieser Bildschirm lässt andere Apps Bluetooth nicht ändern: Einstellungen werden geöffnet
+Encendiendo el Bluetooth…	Bluetooth wird eingeschaltet…
+Bluetooth apagado	Bluetooth aus
+Lado de la barra lateral	Seite der Seitenleiste
+Automático: del lado del reproductor	Automatisch: auf der Seite des Players
+Nombres de los botones	Namen der Tasten
+Debajo de cada ícono de la barra	Unter jedem Symbol der Leiste
+Permiso de ubicación: {}	Standortberechtigung: {}
+NO (toca el letrero del mapa)	NEIN (tippe auf das Kartenschild)
+sí	ja
+GPS del equipo: {} · ubicación por red: {}	GPS des Geräts: {} · Netzwerkortung: {}
+no encontrado	nicht gefunden
+encendido	an
+apagado	aus
+encendida	an
+apagada	aus
+Última señal: {}	Letztes Signal: {}
+ninguna desde que abrió StradaOS	keins seit dem Start von StradaOS
+hace {} s	vor {} s
+hace {} min	vor {} min
+Buscando desde hace {} min	Suche seit {} min
+Posición: {}	Position: {}
+sin GPS	kein GPS
+Zoom: {}	Zoom: {}
+Mapa sin conexión: {}	Offline-Karte: {}
+ninguno	keine
+error: {}	Fehler: {}
+{} · en uso	{} · in Verwendung
+{} · fuera del área del archivo	{} · außerhalb des Dateibereichs
+Teselas dibujadas desde el archivo: {} · {} ms cada una	Aus der Datei gezeichnete Kacheln: {} · je {} ms
+Proveedor: {}	Anbieter: {}
+{} · ninguna fuente respondió ({} vueltas)	{} · keine Quelle antwortete ({} Runden)
+Teselas descargadas: {} · en caché: {}	Heruntergeladene Kacheln: {} · im Cache: {}
+Errores seguidos: {}	Fehler in Folge: {}
+Último error: {}	Letzter Fehler: {}
+Fuentes probadas:	Getestete Quellen:
+• {}: {}	• {}: {}
+sin probar	nicht getestet
+certificado	Zertifikat
+OSM Alemania	OSM Deutschland
+OSM Francia	OSM Frankreich
+OSM Humanitario	OSM Humanitär
+Esri gris oscuro	Esri dunkelgrau
+sin iniciar	nicht gestartet
+TLS listo ({}), {} raíces	TLS bereit ({}), {} Wurzeln
+TLS listo ({}), {} raíces, {} omitidas	TLS bereit ({}), {} Wurzeln, {} übersprungen
+TLS no disponible: {}	TLS nicht verfügbar: {}
+Íconos de Wi-Fi y Bluetooth arriba	WLAN- und Bluetooth-Symbole oben
+Bluetooth: estado del celular desde la app de fábrica; toca para abrirla	Bluetooth: Handystatus aus der Werks-App; tippen öffnet sie
+Tema según el modo oscuro del sistema	Design nach dem Dunkelmodus des Systems
+Pantallas que lo cambian (p. ej. con las luces)	Bildschirme, die ihn umschalten (z. B. mit dem Licht)
+el sistema está en modo oscuro	das System ist im Dunkelmodus
+el sistema está en modo claro	das System ist im Hellmodus
+# 2.18: botones de conexión, clima detallado, ocultar velocidad/aceite/reproductor, botón del navegador, foto tal cual
+Cargando…	Wird geladen…
+Esperando la ubicación…	Warte auf Standort…
+Máx {} · Mín {}	Max {} · Min {}
+Sensación {}	Gefühlt {}
+Humedad {}	Feuchtigkeit {}
+Viento {}	Wind {}
+PRÓXIMAS HORAS	NÄCHSTE STUNDEN
+PRÓXIMOS DÍAS	NÄCHSTE TAGE
+Ahora	Jetzt
+Hoy	Heute
+El clima está apagado en Ajustes → Mapa y clima	Das Wetter ist aus unter Einstellungen → Karte und Wetter
+Esperando la ubicación para el clima…	Warte auf Standort für das Wetter…
+Cargando el clima…	Wetter wird geladen…
+Velocidad y servicio	Geschwindigkeit und Service
+En la tarjeta del vehículo (o arriba si la ocultas). Apágalo si tu carro o pantalla no tiene GPS: la foto ocupa ese espacio	Auf der Fahrzeugkarte (oder oben, wenn du sie ausblendest). Schalte es aus, wenn Auto oder Bildschirm kein GPS hat: das Foto nimmt den Platz ein
+Aceite en el inicio	Öl auf dem Startbildschirm
+Junto a la velocidad. Aunque lo ocultes, el aviso del cambio de aceite sigue saliendo	Neben der Geschwindigkeit. Auch ausgeblendet erscheint der Ölwechsel-Hinweis weiterhin
+Tarjeta del reproductor	Player-Karte
+Si la ocultas, el mapa gana espacio	Wenn du sie ausblendest, bekommt die Karte mehr Platz
+Botones de conexión	Verbindungstasten
+Con uno o ninguno, el clima ocupa el espacio libre del mapa	Mit einer oder keiner zeigt das Wetter den freien Platz auf der Karte
+Android Auto y CarPlay	Android Auto und CarPlay
+Solo Android Auto	Nur Android Auto
+Solo CarPlay	Nur CarPlay
+Botón del navegador	Navigationstaste
+El botón redondo del mapa que abre tu app de navegación	Die runde Kartentaste, die deine Navigations-App öffnet
+Grande	Groß
+Muy grande	Sehr groß
+Oculto	Ausgeblendet
+Lado del botón del navegador	Seite der Navigationstaste
+Automático: del lado del reproductor (el del conductor)	Automatisch: auf der Seite des Players (Fahrerseite)
+Usar la foto original, sin recortar ni quitar el fondo	Originalfoto verwenden, ohne Zuschneiden und ohne Hintergrund zu entfernen
+Se le quita el fondo automáticamente, o la puedes usar tal cual	Der Hintergrund wird automatisch entfernt, oder du nutzt es so, wie es ist
+Lluvia {}	Regen {}
+Abriendo la foto…	Foto wird geöffnet…
+Vista previa	Vorschau
+Sin fondo · nivel {} de 4	Ohne Hintergrund · Stufe {} von 4
+Sin fondo · nivel {} de 4 (también quita el reflejo del piso)	Ohne Hintergrund · Stufe {} von 4 (entfernt auch die Bodenspiegelung)
+Usar la foto original, con fondo	Originalfoto mit Hintergrund verwenden
+Quitar el fondo	Hintergrund entfernen
+No se detectó un fondo liso: se usa la foto tal cual	Kein einfarbiger Hintergrund gefunden: das Foto wird so verwendet
+Se usa tal cual; si quieres, le puedes quitar el fondo	Wird so verwendet; auf Wunsch kannst du den Hintergrund entfernen
+# 2.19: cantidad y tamaño de los botones, íconos de apps, packs de íconos, barra oculta, tamaño de la letra
+Cantidad de botones	Anzahl der Tasten
+«Apps» siempre queda al final	„Apps“ bleibt immer am Ende
+Tamaño de los íconos	Symbolgröße
+Pequeño	Klein
+Pequeña	Klein
+Íconos de la barra	Leistensymbole
+Apps: el ícono de la app que abre cada botón (radio, cámara…)	Apps: das Symbol der App, die jede Taste öffnet (Radio, Kamera…)
+Pack de íconos	Symbolpaket
+Instala uno (los de Nova o ADW sirven) y elígelo aquí	Installiere eines (Nova- oder ADW-Pakete gehen) und wähle es hier
+Cambia los íconos de la barra y del cajón de apps	Ändert die Symbole der Leiste und der App-Übersicht
+Ninguno (íconos de siempre)	Keines (Standardsymbole)
+No hay packs de íconos instalados	Keine Symbolpakete installiert
+Ese pack no trae la lista de íconos (appfilter)	Dieses Paket hat keine Symbolliste (appfilter)
+Pack listo: {} íconos	Paket bereit: {} Symbole
+Lateral: los botones van al costado y todo se ve más grande en pantallas bajas como 1280×480. Oculta: el botón Apps va arriba	Seitlich: die Tasten kommen an die Seite und alles wirkt auf flachen Bildschirmen wie 1280×480 größer. Ausgeblendet: die Apps-Taste kommt nach oben
+Oculta	Ausgeblendet
+Tamaño de la letra	Schriftgröße
+Para leer mejor de lejos o que quepa más	Besser aus der Entfernung lesbar oder mehr Platz
+# 2.20: velocímetro analógico, velocímetro sobre el mapa, mantenimientos a medida
+Velocímetro	Tachometer
+En la tarjeta del vehículo. Toma el color de acento	Auf der Fahrzeugkarte. Nutzt die Akzentfarbe
+Digital	Digital
+Analógico	Analog
+Mixto	Gemischt
+Velocímetro sobre el mapa	Tachometer auf der Karte
+Redondo, en una esquina del mapa (en vez de la velocidad de arriba)	Rund, in einer Ecke der Karte (statt der Geschwindigkeit oben)
+Mantenimiento	Wartung
+Otros mantenimientos	Weitere Wartung
+Agregar mantenimiento	Wartung hinzufügen
+Filtros, bujías, frenos, correa, SOAT… Avisa por kilómetros, por tiempo o lo que llegue primero	Filter, Zündkerzen, Bremsen, Riemen, Versicherung… Erinnert nach Kilometern, nach Zeit oder was zuerst eintritt
+Filtro de aire	Luftfilter
+Bujías	Zündkerzen
+Pastillas de freno	Bremsbeläge
+Líquido de frenos	Bremsflüssigkeit
+Refrigerante	Kühlmittel
+Correa de distribución	Zahnriemen
+Rotación de llantas	Reifenwechsel (Rotation)
+Alineación y balanceo	Achsvermessung und Auswuchten
+Revisión de la batería	Batterieprüfung
+Seguro obligatorio (SOAT)	Pflichtversicherung
+Revisión técnico-mecánica	Hauptuntersuchung (TÜV)
+Otro (escribe el nombre)	Andere (Namen eingeben)
+Nombre del mantenimiento	Name der Wartung
+Por kilómetros	Nach Kilometern
+Por tiempo	Nach Zeit
+Lo que llegue primero	Was zuerst eintritt
+¿Cada cuántos meses?	Alle wie viele Monate?
+¿Cada cuántos {}?	Alle wie viele {}?
+¿A cuántos {} fue la última vez?	Bei wie vielen {} war es zuletzt?
+¿Cuándo fue la última vez?	Wann war es zuletzt?
+Kilometraje del tablero	Kilometerstand am Tacho
+StradaOS no puede leer el kilometraje del carro. Escríbelo una vez y StradaOS le suma lo que recorras con el GPS.	StradaOS kann den Kilometerstand nicht auslesen. Gib ihn einmal ein und StradaOS addiert die gefahrene Strecke per GPS.
+Escribirlo	Eingeben
+Última vez	Zuletzt
+Cambiar cada cuánto	Intervall ändern
+Corregir la última vez	Letztes Mal korrigieren
+¿Borrar «{}»?	„{}“ löschen?
+Kilometraje del tablero al hacerlo	Kilometerstand bei Erledigung
+Es hora de: {}	Zeit für: {}
+¡Toca: {}!	Fällig: {}!
+Cada {}	Alle {}
+cada {} mes	alle {} Monat
+cada {} meses	alle {} Monate
+¿Cada cuánto tiempo?	Wie oft?
+Días	Tage
+Semanas	Wochen
+Meses	Monate
+cada día	jeden Tag
+cada semana	jede Woche
+cada mes	jeden Monat
+cada {} días	alle {} Tage
+cada {} semanas	alle {} Wochen
+(lo primero)	(was zuerst eintritt)
+{} meses	{} Monate
+{} día	{} Tag
+{} días	{} Tage
+# 2.20: Ajustes reordenados, sección Mantenimientos, íconos, velocímetro del mapa
+Mantenimientos	Wartung
+Barra de apps	App-Leiste
+Tarjetas	Karten
+Barra de arriba	Obere Leiste
+Diseño de la barra	Leistenlayout
+Botones (déjalos presionados en el inicio para cambiarlos)	Tasten (auf dem Startbildschirm gedrückt halten, um sie zu ändern)
+Texto	Text
+Kilometraje	Kilometerstand
+Escríbelo una vez y StradaOS le suma lo que recorras con el GPS	Einmal eingeben, StradaOS addiert die Strecke per GPS
+Avisa cuando toca el cambio	Erinnert, wenn der Wechsel fällig ist
+En el inicio	Auf dem Startbildschirm
+Mantenimiento en el inicio	Wartung auf dem Startbildschirm
+Junto a la velocidad se ve el más próximo (el aceite u otro). Los avisos siguen saliendo aunque lo ocultes	Neben der Geschwindigkeit steht die nächste Wartung (Öl oder andere). Hinweise kommen trotzdem
+Se muestra junto a la velocidad: activa «Velocidad y servicio» en Pantalla de inicio	Erscheint neben der Geschwindigkeit: „Geschwindigkeit und Service“ unter Startbildschirm einschalten
+Aceite, filtros, SOAT y más	Öl, Filter, Versicherung und mehr
+Ahora están en su propia sección	Jetzt in einem eigenen Bereich
+Al encender	Beim Einschalten
+Launcher predeterminado	Standard-Launcher
+Esquina del velocímetro	Ecke des Tachometers
+Automático: arriba, en el lado contrario al botón del navegador	Automatisch: oben, gegenüber der Navigationstaste
+Arriba a la izquierda	Oben links
+Arriba a la derecha	Oben rechts
+Abajo a la izquierda	Unten links
+Abajo a la derecha	Unten rechts
+Tamaño del velocímetro	Größe des Tachometers
+En pantallas bajas se limita para no tapar el mapa	Auf flachen Bildschirmen begrenzt, damit die Karte frei bleibt
+Elige un ícono	Symbol wählen
+Cambiar el ícono	Symbol ändern
+Filtro de combustible	Kraftstofffilter
+Aire acondicionado	Klimaanlage
+Lavado	Autowäsche
+# 2.21: ventanas propias, diagnósticos traducidos, copia de seguridad, app al encender, diseño vertical
+Fuente: {}	Quelle: {}
+Pista: {}	Titel: {}
+Carátula: {}	Cover: {}
+Lector de notificaciones (accesibilidad): {}	Benachrichtigungsleser (Bedienungshilfe): {}
+ACTIVO	AKTIV
+Última notificación de Open Headunit: {}	Letzte Benachrichtigung von Open Headunit: {}
+ninguna	keine
+{} s, carátula {}, textos {}	{} s, Cover {}, Texte {}
+Open Headunit corriendo: {} · celular por USB en modo Android Auto: {}	Open Headunit läuft: {} · Handy per USB im Android-Auto-Modus: {}
+no se sabe	unbekannt
+Android Auto conectado (para StradaOS): {}	Android Auto verbunden (für StradaOS): {}
+App Bluetooth conectada: {}	Bluetooth-App verbunden: {}
+Audio Bluetooth automático: {}	Automatisches Bluetooth-Audio: {}
+desactivado	aus
+no aplica (otra marca)	nicht zutreffend (andere Marke)
+App de música Bluetooth: {} · abrir al conectar: {}	Bluetooth-Musik-App: {} · beim Verbinden öffnen: {}
+no encontrada	nicht gefunden
+Sonido en Bluetooth (estimado): {} · app al frente: {}	Ton über Bluetooth (geschätzt): {} · App im Vordergrund: {}
+Activaciones: {}	Aktivierungen: {}
+Eventos Bluetooth:	Bluetooth-Ereignisse:
+(sin eventos)	(keine Ereignisse)
+no	nein
+conectado a la app Bluetooth	mit der Bluetooth-App verbunden
+la app Bluetooth se cerró	die Bluetooth-App wurde geschlossen
+se reinicia muy seguido: pausa de 15 min	startet zu oft neu: 15 min Pause
+activar audio: el celular no está conectado por Bluetooth	Audio aktivieren: das Handy ist nicht per Bluetooth verbunden
+activar audio: el celular está en pausa	Audio aktivieren: das Handy ist pausiert
+modo de audio Bluetooth solicitado	Bluetooth-Audiomodus angefordert
+activar audio falló: {}	Audio aktivieren fehlgeschlagen: {}
+el celular empezó a sonar	das Handy hat die Wiedergabe gestartet
+revisión falló: {}	Prüfung fehlgeschlagen: {}
+otra fuente al frente: {}	andere Quelle im Vordergrund: {}
+no se cambió: StradaOS acaba de arrancar	nicht gewechselt: StradaOS wurde gerade gestartet
+no se cambió: llamada en curso	nicht gewechselt: Anruf läuft
+no se cambió: Android Auto tiene el sonido	nicht gewechselt: Android Auto hat den Ton
+el sonido ya es Bluetooth	der Ton läuft bereits über Bluetooth
+celular conectado por Bluetooth	Handy per Bluetooth verbunden
+no se abrió la app BT: cámara de reversa al frente	BT-App nicht geöffnet: Rückfahrkamera im Vordergrund
+no se abrió la app BT: no sé qué app está al frente	BT-App nicht geöffnet: unklar, welche App im Vordergrund ist
+no se abrió la app BT: ajustes abiertos	BT-App nicht geöffnet: Einstellungen sind offen
+abierta {} para tomar el sonido (luego vuelve a {})	{} geöffnet, um den Ton zu übernehmen (danach zurück zu {})
+abierta {} para tomar el sonido	{} geöffnet, um den Ton zu übernehmen
+no se volvió: el usuario abrió {}	nicht zurückgekehrt: der Nutzer hat {} geöffnet
+Android Auto se desconectó	Android Auto wurde getrennt
+Registro técnico para enviar al desarrollador (se guarda en español).	Technisches Protokoll für den Entwickler (wird auf Spanisch gespeichert).
+Preparando {}…	{} wird vorbereitet…
+Copia de seguridad	Sicherung
+Guardar una copia	Sicherung speichern
+Ajustes, mantenimientos, kilometraje y la foto del vehículo en un archivo, en la pantalla o en una USB. Nada se sube a internet	Einstellungen, Wartungen, Kilometerstand und Fahrzeugfoto in einer Datei, auf dem Bildschirm oder einem USB-Stick. Nichts wird ins Internet hochgeladen
+Restaurar una copia	Sicherung wiederherstellen
+Recupera todo después de restablecer la pantalla, o pásalo a otra pantalla	Hol dir alles zurück, nachdem der Bildschirm zurückgesetzt wurde, oder übertrage es auf einen anderen Bildschirm
+Copia automática	Automatische Sicherung
+Cada vez que cambias algo se actualiza una copia en la pantalla y en la USB que esté conectada	Bei jeder Änderung wird eine Sicherung auf dem Bildschirm und auf dem angeschlossenen USB-Stick aktualisiert
+Memoria de la pantalla	Speicher des Bildschirms
+Memoria USB	USB-Stick
+Elegir otra carpeta…	Anderen Ordner wählen…
+¿Dónde guardar la copia?	Wo soll die Sicherung gespeichert werden?
+No se pudo abrir el selector de archivos	Dateiauswahl konnte nicht geöffnet werden
+No se pudo guardar la copia	Sicherung konnte nicht gespeichert werden
+Esa memoria no dejó escribir el archivo. Prueba con otra memoria o con «Elegir otra carpeta…».	Dieser Speicher ließ das Schreiben der Datei nicht zu. Versuche einen anderen Speicher oder „Anderen Ordner wählen…“.
+Copia guardada	Sicherung gespeichert
+Se guardó en:	Gespeichert in:
+Al restablecer la pantalla de fábrica también se puede borrar su memoria: guarda otra copia en una USB para tenerla a salvo.	Beim Zurücksetzen des Bildschirms auf Werkseinstellungen kann auch sein Speicher gelöscht werden: Bewahre zur Sicherheit eine weitere Sicherung auf einem USB-Stick auf.
+No se pudo leer el archivo	Datei konnte nicht gelesen werden
+Buscando copias…	Sicherungen werden gesucht…
+No se encontró ninguna copia	Keine Sicherung gefunden
+No hay copias de StradaOS en la memoria de la pantalla ni en las USB conectadas. El archivo se llama «StradaOS-backup» y termina en .json.	Es gibt keine StradaOS-Sicherungen im Speicher des Bildschirms oder auf angeschlossenen USB-Sticks. Die Datei heißt „StradaOS-backup“ und endet auf .json.
+automática	automatisch
+Buscar el archivo…	Datei suchen…
+Elige la copia	Sicherung wählen
+No se pudo restaurar	Wiederherstellung nicht möglich
+Este archivo no es una copia de seguridad de StradaOS	Diese Datei ist keine StradaOS-Sicherung
+Copia del	Sicherung vom
+Pantalla:	Bildschirm:
+Ajustes guardados:	Gespeicherte Einstellungen:
+con la foto del vehículo	mit dem Fahrzeugfoto
+Se reemplaza toda la configuración actual de StradaOS por la de la copia.	Alle aktuellen StradaOS-Einstellungen werden durch die der Sicherung ersetzt.
+¿Restaurar esta copia?	Diese Sicherung wiederherstellen?
+Restaurar	Wiederherstellen
+Copia restaurada	Sicherung wiederhergestellt
+Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo	Diese Sicherung wurde mit einer neueren Version von StradaOS erstellt. Aktualisiere StradaOS und versuche es erneut
+No se pudo guardar la configuración	Einstellungen konnten nicht gespeichert werden
+La copia está dañada o incompleta	Die Sicherung ist beschädigt oder unvollständig
+Abrir una app al encender	App beim Einschalten öffnen
+StradaOS la abre un momento al arrancar (por ejemplo la radio, para que empiece a sonar) y vuelve al inicio	StradaOS öffnet sie beim Start kurz (zum Beispiel das Radio, damit es zu spielen beginnt) und kehrt zum Startbildschirm zurück
+Copia de seguridad en un archivo (pantalla o USB)	Sicherung in eine Datei (Bildschirm oder USB)
+en Android 10+ la carpeta se elige con el selector de archivos	unter Android 10+ wird der Ordner mit der Dateiauswahl gewählt
+Diseño vertical	Hochformat-Layout
+Pantallas en vertical (tipo Tesla)	Bildschirme im Hochformat (Tesla-Stil)
+en uso	in Verwendung
+esta pantalla es horizontal	dieser Bildschirm ist im Querformat
+# 2.21.1: PR #26 (wsx79)
+Pantalla completa	Vollbild
+Ocultar la barra del sistema	Systemleiste ausblenden
+Esconde también la barra de navegación de tu pantalla (abajo o al costado). Desliza desde el borde para verla un momento	Blendet auch die Navigationsleiste des Bildschirms aus (unten oder seitlich). Vom Rand wischen, um sie kurz zu sehen
+Corrección del velocímetro	Tachokorrektur
+Suma o resta a la velocidad del GPS para que coincida con el tablero de tu carro	Addiert oder subtrahiert etwas zur GPS-Geschwindigkeit, damit sie zum Tacho deines Autos passt
+# 2.22: diseño forzado, tema por amanecer, orden de apps y pantalla en reposo
+Diseño	Layout
+Diseño de la pantalla	Bildschirm-Layout
+Automático: según la forma de la pantalla. Elige Vertical si tu pantalla es vertical y se ve chica en el medio	Automatisch: je nach Form des Bildschirms. Wähle Hochformat, wenn dein Bildschirm hochkant ist und klein in der Mitte erscheint
+Horizontal	Querformat
+Vertical	Hochformat
+se puede elegir en Ajustes → Pantalla de inicio → Diseño	wählbar unter Einstellungen → Startbildschirm → Layout
+Área útil de la pantalla:	Nutzbare Bildschirmfläche:
+Horario	Zeitplan
+Amanecer y atardecer: se calcula con el GPS, sin internet	Sonnenauf- und -untergang: per GPS berechnet, ohne Internet
+Horas fijas	Feste Zeiten
+Amanecer y atardecer	Sonnenauf- und -untergang
+Amanecer	Sonnenaufgang
+Atardecer	Sonnenuntergang
+oscuro desde el atardecer hasta el amanecer	dunkel von Sonnenuntergang bis Sonnenaufgang
+Esperando la ubicación del GPS	Warte auf GPS-Standort
+Mientras tanto usa las horas fijas	Bis dahin gelten die festen Zeiten
+Orden	Sortierung
+Usadas recientemente	Zuletzt verwendet
+Instaladas recientemente	Zuletzt installiert
+A mano	Manuell
+Orden de las apps	App-Reihenfolge
+Deja presionada una app y elige «Mover» para cambiarla de lugar	Halte eine App gedrückt und wähle „Verschieben“, um ihren Platz zu ändern
+Mover	Verschieben
+Toca el lugar donde quieres poner «{}»	Tippe auf die Stelle, an die „{}“ soll
+Pantalla en reposo	Ruhebildschirm
+Si no tocas la pantalla un rato, se pone negra con la hora, la fecha y la velocidad. Un toque la quita	Wenn du den Bildschirm eine Weile nicht berührst, wird er schwarz mit Uhrzeit, Datum und Geschwindigkeit. Ein Tippen beendet ihn
+1 minuto	1 Minute
+{} minutos	{} Minuten
+Después de	Nach
+Tiempo sin tocar la pantalla	Zeit ohne Berührung
+Con el diseño de velocímetro que prefieras	Im Tacho-Stil deiner Wahl
+Sin velocidad	Ohne Geschwindigkeit
+Color de la letra	Schriftfarbe
+Blanco	Weiß
+Gris suave	Sanftes Grau
+Ámbar	Bernstein
+Ver ahora	Jetzt ansehen
+Toca la pantalla para volver	Tippe auf den Bildschirm, um zurückzukehren
+# 2.23: navegación en el mapa de StradaOS (código base de nothanks91, PR #31/#35)
+Ir a…	Ziel…
+Recalculando…	Neuberechnung…
+Llegaste a tu destino	Sie haben Ihr Ziel erreicht
+Activa el mapa en vivo en Ajustes → Mapa y clima	Live-Karte einschalten unter Einstellungen → Karte & Wetter
+Escribe una dirección o lugar	Adresse oder Ort eingeben
+RECIENTES	ZULETZT
+¿A dónde vamos?	Wohin geht's?
+Buscar	Suchen
+Detener	Stopp
+Buscando…	Suche…
+No se pudo buscar	Suche fehlgeschlagen
+No se encontraron resultados	Keine Ergebnisse gefunden
+Resultados	Ergebnisse
+Esperando señal GPS para calcular la ruta	Warte auf GPS-Signal zur Routenberechnung
+Calculando ruta…	Route wird berechnet…
+No se pudo calcular la ruta	Route konnte nicht berechnet werden
+Cambiar destino	Ziel ändern
+Silenciar voz de guía	Sprachansage stumm
+Activar voz de guía	Sprachansage ein
+Vista Norte arriba	Norden oben
+Vista en dirección de marcha	In Fahrtrichtung
+Abrir en otra app	In anderer App öffnen
+Detener navegación	Navigation beenden
+Navegación en el mapa	Navigation auf der Karte
+Voz activada	Sprache an
+Voz silenciada	Sprache stumm
+En el mapa de StradaOS	Auf der StradaOS-Karte
+Se abre con el botón del mapa (Waze, Maps, OsmAnd… o integrada en el mapa)	Öffnet sich mit der Kartentaste (Waze, Maps, OsmAnd… oder integriert in der Karte)
+Voz de navegación	Sprachnavigation
+Indicaciones paso a paso habladas durante el recorrido	Gesprochene Abbiegehinweise während der Fahrt
+★  En el mapa de StradaOS (integrada)	★  Auf der StradaOS-Karte (integriert)
+Guardado: Navegación en el mapa	Gespeichert: Navigation auf der Karte
+Coordenadas	Koordinaten
+No se encontró ruta	Keine Route gefunden
+Ruta recalculada	Route neu berechnet
+Sal por {}	Starten Sie auf {}
+Inicia el recorrido	Fahrt beginnen
+En la rotonda, salida {} hacia {}	Im Kreisverkehr Ausfahrt {} auf {}
+En la rotonda, toma la salida {}	Im Kreisverkehr Ausfahrt {} nehmen
+En la rotonda, sigue hacia {}	Im Kreisverkehr weiter auf {}
+En la rotonda, toma la salida	Im Kreisverkehr die Ausfahrt nehmen
+Haz un giro en U en {}	Wenden auf {}
+Haz un giro en U	Wenden
+Gira levemente a la derecha en {}	Leicht rechts abbiegen auf {}
+Gira levemente a la derecha	Leicht rechts abbiegen
+Gira a la derecha en {}	Rechts abbiegen auf {}
+Gira a la derecha	Rechts abbiegen
+Gira fuerte a la derecha en {}	Scharf rechts abbiegen auf {}
+Gira fuerte a la derecha	Scharf rechts abbiegen
+Gira levemente a la izquierda en {}	Leicht links abbiegen auf {}
+Gira levemente a la izquierda	Leicht links abbiegen
+Gira a la izquierda en {}	Links abbiegen auf {}
+Gira a la izquierda	Links abbiegen
+Gira fuerte a la izquierda en {}	Scharf links abbiegen auf {}
+Gira fuerte a la izquierda	Scharf links abbiegen
+Incorpórate a {}	Auffahren auf {}
+Toma el desvío	Ausfahrt nehmen
+Continúa por {}	Weiter auf {}
+Sigue recto	Geradeaus weiter
+En {}	In {}
+Sin conexión · vuelve a la ruta	Offline · zurück zur Route
+Casa	Zuhause
+Trabajo	Arbeit
+Toca para guardar GPS	Tippen, um GPS zu speichern
+Ir ahora	Jetzt los
+Actualizar con GPS actual	Mit aktuellem GPS aktualisieren
+Eliminado	Gelöscht
+Esperando señal GPS para guardar ubicación	Warte auf GPS-Signal zum Speichern des Orts
+Guardado en Casa	Als Zuhause gespeichert
+Guardado en Trabajo	Als Arbeit gespeichert
+Gasolina	Tankstelle
+Salud	Gesundheit
+Parqueo	Parken
+Comida	Essen
+FAVORITOS	FAVORITEN
+Quitar de favoritos	Aus Favoriten entfernen
+Añadir a favoritos	Zu Favoriten hinzufügen
+Guardar como Casa	Als Zuhause speichern
+Guardar como Trabajo	Als Arbeit speichern
+Añadido a favoritos	Zu Favoriten hinzugefügt
+Quitado de favoritos	Aus Favoriten entfernt
+Ruta aproximada (mapa local sin conexión)	Ungefähre Route (lokale Offline-Karte)
+Ruta guardada (sin conexión)	Gespeicherte Route (offline)
+Recalcular ruta	Route neu berechnen
+ruta guardada	gespeicherte Route
+sin conexión · aproximada	offline · ungefähr
+aproximada	ungefähr
+Para rutas largas o sin mapa local hace falta internet	Für lange Routen oder ohne lokale Karte wird Internet benötigt
+Mapa local	Lokale Karte
+Pueblo	Ort
+Barrio	Stadtteil
+Calle	Straße
+Estación de servicio	Tankstelle
+Hospital	Krankenhaus
+Clínica	Klinik
+Farmacia	Apotheke
+Parqueadero	Parkplatz
+Restaurante	Restaurant
+Cafetería	Café
+Supermercado	Supermarkt
+Hotel	Hotel
+Aeropuerto	Flughafen
+Estación	Bahnhof
+Lugar	Ort
+con tráfico	mit Verkehr
+Tráfico en vivo activado	Live-Verkehr aktiviert
+Tráfico en vivo	Live-Verkehr
+Muestra congestión en el mapa y evita trancones (usa clave gratis de TomTom)	Zeigt Staus auf der Karte und umfährt sie (nutzt kostenlosen TomTom-Schlüssel)
+Clave gratis de TomTom	Kostenloser TomTom-Schlüssel
+Para capas de tráfico y rutas con tráfico (regístrate gratis en developer.tomtom.com)	Für Verkehrsebenen und Routen mit Verkehr (kostenlos registrieren auf developer.tomtom.com)
+Clave API gratis de TomTom	Kostenloser TomTom-API-Schlüssel
+Capa de tráfico propia (avanzado)	Eigene Verkehrsebene (erweitert)
+URL transparente de tráfico con {z}/{x}/{y}	Transparente Verkehrs-URL mit {z}/{x}/{y}
+URL capa de tráfico {z}/{x}/{y} (vacío = automático)	URL der Verkehrsebene {z}/{x}/{y} (leer = automatisch)
+Servidor de rutas OSRM (avanzado)	OSRM-Routenserver (erweitert)
+URL propia compatible con OSRM (vacío = automático)	Eigene OSRM-kompatible URL (leer = automatisch)
+URL servidor OSRM (vacío = automático)	OSRM-Server-URL (leer = automatisch)
+Compatibilidad TLS en rutas	TLS-Kompatibilität für Routen
+Para radios antiguas donde falle el HTTPS de rutas o búsqueda	Für ältere Autoradios, bei denen HTTPS für Routen oder Suche fehlschlägt
+Mostrando hora de llegada	Ankunftszeit wird angezeigt
+Mostrando tiempo restante	Restzeit wird angezeigt
+Ir a Casa	Nach Hause
+Ir a Trabajo	Zur Arbeit
+Configura «{}» primero en Navegación	Zuerst „{}“ in Navigation einrichten
+PARADAS	STOPPS
+Limpiar	Leeren
+Modo parada activo: elige una parada	Stopp-Modus aktiv: Stopp wählen
+Buscar parada intermedia	Zwischenstopp suchen
+Añadir parada en ruta	Stopp auf der Route hinzufügen
+Elegir destino final	Endziel wählen
+Añadir como parada	Als Stopp hinzufügen
+Parada añadida	Stopp hinzugefügt
+Elegir parada	Stopp wählen
+Elegir ruta	Route wählen
+Ruta	Route
+Más rápida	Schnellste
+Mostrar tiempo restante	Restzeit anzeigen
+Mostrar hora de llegada	Ankunftszeit anzeigen
+Evitar peajes	Mautstraßen meiden
+Intenta evitar vías de peaje al calcular la ruta	Versucht, Mautstraßen bei der Routenberechnung zu meiden
+Evitar autopistas	Autobahnen meiden
+Intenta evitar autopistas o vías rápidas	Versucht, Autobahnen und Schnellstraßen zu meiden
+Rutas alternativas	Alternative Routen
+Muestra 2 o 3 opciones de ruta antes de iniciar	Zeigt 2 oder 3 Routen vor dem Start
+Muestra la hora estimada en lugar del tiempo restante	Zeigt die voraussichtliche Ankunftszeit statt der Restzeit
+En 500 metros	In 500 Metern
+En 150 metros	In 150 Metern
+En 500 pies	In 500 Fuß
+En un cuarto de milla	In einer Viertelmeile
+Parada intermedia	Zwischenstopp
+# 2.24: Personalización (temas)
+Personalización	Personalisierung
+Cambia el aspecto de la pantalla de inicio con un toque. Puedes seguir ajustando cada detalle en las demás secciones.	Ändere das Aussehen des Startbildschirms mit einem Tippen. Jedes Detail lässt sich weiter in den anderen Bereichen anpassen.
+Temas gratis	Kostenlose Designs
+Temas premium	Premium-Designs
+Próximamente	Demnächst
+Temas exclusivos para quienes apoyan StradaOS con una donación. Todas las funciones siguen siendo gratis.	Exklusive Designs für alle, die StradaOS mit einer Spende unterstützen. Alle Funktionen bleiben kostenlos.
+En uso	Aktiv
+Tema aplicado:	Design angewendet:
+Clásico	Klassisch
+Música a la izquierda	Musik links
+Mapa amplio	Große Karte
+Minimalista	Minimal
+Vehículo a la izquierda, mapa en el centro y música a la derecha	Fahrzeug links, Karte in der Mitte und Musik rechts
+Mapa arriba; debajo, vehículo a la izquierda y música a la derecha	Karte oben; darunter Fahrzeug links und Musik rechts
+Música a la izquierda, mapa en el centro y vehículo a la derecha	Musik links, Karte in der Mitte und Fahrzeug rechts
+Mapa arriba; debajo, música a la izquierda y vehículo a la derecha	Karte oben; darunter Musik links und Fahrzeug rechts
+Sin tarjeta del vehículo: mapa más ancho, velocímetro abajo a la izquierda y música a la derecha	Ohne Fahrzeugkarte: breitere Karte, Tacho unten links und Musik rechts
+Sin tarjeta del vehículo: mapa más alto con el velocímetro abajo a la izquierda y la música a lo ancho	Ohne Fahrzeugkarte: höhere Karte mit dem Tacho unten links und Musik über die ganze Breite
+Música a la izquierda, velocímetro abajo a la derecha, panel de conexión plegado y barra compacta	Musik links, Tacho unten rechts, Verbindungsleiste eingeklappt und kompakte Leiste
+Mapa casi completo: velocímetro abajo a la derecha, panel de conexión plegado, música a lo ancho y barra compacta	Fast ganze Karte: Tacho unten rechts, Verbindungsleiste eingeklappt, Musik über die ganze Breite und kompakte Leiste
+Cada tema se adapta solo a la orientación de la pantalla.	Jedes Design passt sich selbst an die Ausrichtung des Bildschirms an.
+Tema premium	Premium-Design
+Aurora en uso	Aurora aktiv
+El tema arma la pantalla de inicio. Las tarjetas, la barra y el velocímetro de aquí se usan otra vez al quitarlo en Personalización.	Das Design ordnet den Startbildschirm an. Karten, Leiste und Tacho von hier werden wieder genutzt, wenn du es unter Personalisierung entfernst.
+Tema premium quitado	Premium-Design entfernt
+Premium	Premium
+Fondo con un arco de color difuminado y granulado, tarjetas translúcidas, la hora en grande con música, vehículo y clima arriba, el mapa a lo ancho y una barra tipo píldora. El botón «Solo mapa» agranda el mapa.	Hintergrund mit weichem, körnigem Farbbogen, durchscheinende Karten, große Uhr mit Musik, Fahrzeug und Wetter oben, Karte über die ganze Breite und eine Pillen-Leiste. Die Taste «Nur Karte» vergrößert die Karte.
+Sigue el modo claro u oscuro de Apariencia.	Folgt dem hellen oder dunklen Modus aus Darstellung.
+Quitar el tema premium	Premium-Design entfernen
+Aplicar	Anwenden
+Versión de prueba: se puede aplicar sin código.	Testversion: ohne Code anwendbar.
+Disponible pronto con una donación. Todas las funciones siguen siendo gratis.	Bald mit einer Spende erhältlich. Alle Funktionen bleiben kostenlos.
+Cobalto	Kobalt
+Azul noche en tres columnas: el mapa se difumina hasta el reproductor de carátula redonda, y tu vehículo muestra el velocímetro arriba, su foto en el medio y el mantenimiento abajo. La temperatura va sobre el mapa.	Nachtblau in drei Spalten: Die Karte blendet zum Player mit rundem Cover aus, dein Fahrzeug zeigt oben den Tacho, in der Mitte sein Foto und unten die Wartung. Die Temperatur steht über der Karte.
+Gratis	Kostenlos
+Gratis para todos. Los próximos temas premium se desbloquearán con una donación.	Für alle kostenlos. Die nächsten Premium-Designs werden mit einer Spende freigeschaltet.
+Radar	Blitzer
++ Añadir parada intermedia	+ Zwischenstopp hinzufügen
+incidente	Störung
+incidentes	Störungen
+incidente en la ruta	Störung auf der Route
+incidentes en la ruta	Störungen auf der Route
+Incidentes en la ruta	Störungen auf der Route
+Consulta cierres o accidentes una sola vez al calcular ruta (TomTom)	Prüft Sperrungen oder Unfälle einmal bei der Routenberechnung (TomTom)
+Límite y alerta de velocidad	Tempolimit und Warnung
+Muestra la señal de límite en el mapa y avisa al excederlo	Zeigt das Tempolimit auf der Karte und warnt beim Überschreiten
+Tolerancia de exceso	Toleranz beim Überschreiten
+Margen sobre el límite antes de activar alerta	Spielraum über dem Limit, bevor gewarnt wird
+Sonido al exceder límite	Ton bei Überschreitung
+Pitido de alerta cuando superas la tolerancia	Signalton, wenn du die Toleranz überschreitest
+Alertas de radares sin conexión	Blitzerwarnungen offline
+Avisa al acercarse a radares del mapa local .map	Warnt vor Blitzern aus der lokalen .map-Karte
+Vía cerrada	Straße gesperrt
+Carril cerrado	Fahrstreifen gesperrt
+Accidente	Unfall
+Obras en la vía	Baustelle
+Tráfico detenido	Stillstand
+Incidente en la vía	Störung auf der Straße
+Radar de velocidad adelante	Blitzer voraus
+Brillo de la pantalla	Bildschirmhelligkeit
+Amanecer y atardecer: se calcula con el GPS, sin internet. Brillo: para pantallas que bajan el brillo al encender las luces	Sonnenauf- und -untergang: per GPS berechnet, ohne Internet. Helligkeit: für Bildschirme, die beim Einschalten des Lichts dunkler werden
+Brillo actual	Aktuelle Helligkeit
+Prende y apaga las luces del carro para ver cuánto cambia	Schalte das Licht am Auto ein und aus, um zu sehen, wie stark sie sich ändert
+Oscuro con brillo menor a	Dunkel bei Helligkeit unter
+Elige un nivel entre el brillo de día y el de noche	Wähle einen Wert zwischen der Helligkeit am Tag und in der Nacht
+Esta pantalla no informa su brillo	Dieser Bildschirm meldet seine Helligkeit nicht
+Países del Golfo	Golfstaaten
+Irlanda del Norte	Nordirland
+Islas Canarias	Kanarische Inseln
+Tiempo en StradaOS: {}	Zeit in StradaOS: {}
+Último tiempo por Bluetooth: {}	Letzte Zeit über Bluetooth: {}
+# Bloque 16 (2.25): tema premium Faro
+Fondo carbón (o perla en claro) con un haz de luz diagonal. A la izquierda, el velocímetro y un carro visto desde arriba que enciende los faros de noche; en el centro, el mapa integrado al fondo; a la derecha, el clima por horas y tus próximos mantenimientos, con el reproductor y la barra de apps debajo.	Anthrazitfarbener Hintergrund (perlweiß im hellen Modus) mit einem diagonalen Lichtstrahl. Links der Tacho und ein Auto von oben, das nachts die Scheinwerfer einschaltet; in der Mitte die Karte, in den Hintergrund eingebettet; rechts das Wetter nach Stunden und deine nächsten Wartungen, darunter der Player und die App-Leiste.
+Color del carro	Autofarbe
+El carro del tema Faro, visto desde arriba. También se cambia con una presión larga sobre el carro.	Das Auto im Faro-Design, von oben gesehen. Lässt sich auch durch langes Drücken auf das Auto ändern.
+Intensidad del mapa	Kartenintensität
+Qué tan visible es el mapa sobre el fondo. Auto lo pone más fuerte en las pantallas sencillas de los radios y suave en las de alta gama. Súbela si al sol no se ve bien.	Wie deutlich die Karte über dem Hintergrund zu sehen ist. Auto macht sie auf einfachen Autoradio-Bildschirmen kräftiger und auf hochwertigen Bildschirmen dezenter. Erhöhe sie, wenn sie in der Sonne schlecht zu sehen ist.
+Baja	Niedrig
+Media	Mittel
+Alta	Hoch
+Negro	Schwarz
+Sin mantenimientos programados	Keine Wartung geplant
+Toca para agregar uno	Tippe, um eine hinzuzufügen
+Navegar	Navigieren
+# 2.25: canción de las apps (acceso a notificaciones)
+Música sonando	Musik läuft
+Toca para ver la canción	Tippe, um den Titel zu sehen
+Ver la canción de tus apps	Titel deiner Apps anzeigen
+Para mostrar la canción, el artista y la carátula de Spotify, YouTube Music y otras apps, StradaOS necesita «Acceso a notificaciones». Solo lo usa para leer lo que suena: no guarda ni envía nada.	Um Titel, Interpret und Cover von Spotify, YouTube Music und anderen Apps zu zeigen, braucht StradaOS den „Zugriff auf Benachrichtigungen“. Er dient nur zum Lesen, was gerade läuft: Es wird nichts gespeichert oder gesendet.
+No volver a mostrar	Nicht mehr anzeigen
+Esta pantalla no tiene el ajuste de «Acceso a notificaciones». Se puede activar una sola vez desde una computadora con ADB:	Dieser Bildschirm hat die Einstellung „Zugriff auf Benachrichtigungen“ nicht. Du kannst sie einmalig von einem Computer mit ADB aktivieren:
+Spotify, YouTube Music y otras apps de la pantalla (acceso a notificaciones)	Spotify, YouTube Music und andere Apps des Bildschirms (Zugriff auf Benachrichtigungen)
+# Pantallas FYT: tema según las luces, espera para cambiar de tema y datos del carro
+Encendidas	An
+Apagadas	Aus
+Espera para pasar a oscuro	Verzögerung bis Dunkel
+Cuánto debe durar el cambio (luces encendidas, poco brillo…) antes de oscurecer	Wie lange die Änderung (Licht an, geringe Helligkeit …) anhalten muss, bevor es dunkel wird
+Espera para pasar a claro	Verzögerung bis Hell
+Útil si al apagar el carro de noche se apagan las luces y la pantalla pasa a claro de golpe	Nützlich, wenn beim Abstellen des Autos nachts das Licht ausgeht und der Bildschirm plötzlich hell wird
+Sin espera	Keine Verzögerung
+Marca de la pantalla	Marke des Autoradios
+Genérica	Generisch
+Detectada:	Erkannt:
+No se detectó una marca con funciones propias	Keine Marke mit eigenen Funktionen erkannt
+Datos del carro	Fahrzeugdaten
+Lectura actual	Aktueller Wert
+Servicio com.syu.ms:	Dienst com.syu.ms:
+sin caja CAN	ohne CAN-Box
+Esperando datos	Warte auf Daten
+Luces del carro	Fahrzeuglicht
+Sin datos	Keine Daten
+sin conectar	nicht verbunden
+conectando	verbinde
+conectado	verbunden
+desconectado	getrennt
+no se encontró com.syu.ms	com.syu.ms nicht gefunden
+com.syu.ms no respondió	com.syu.ms hat nicht geantwortet
+com.syu.ms se reinició	com.syu.ms wurde neu gestartet
+Tema según las luces, batería y temperatura exterior	Design nach Fahrlicht, Batterie und Außentemperatur
+Pantallas FYT (com.syu.ms)	FYT-Autoradios (com.syu.ms)
+luces detectadas	Licht erkannt
+Auto: por horario. Sistema: sigue las luces del carro (pantalla FYT)	Auto: nach Uhrzeit. System: folgt dem Fahrlicht (FYT-Autoradio)
+Espera para cambiar de tema	Verzögerung beim Designwechsel
+Evita cambios de golpe, p. ej. al apagar el carro de noche	Verhindert plötzliche Wechsel, z. B. beim Abstellen des Autos nachts
+Para seguirlas, elige Apariencia → Tema → Modo → Sistema	Dazu Darstellung → Design → Modus → System wählen
+Elige qué datos del carro se ven arriba, junto al Wi-Fi	Wähle, welche Fahrzeugdaten oben neben dem WLAN erscheinen
+Tensión de la batería	Batteriespannung
+Medida por la pantalla; no necesita la caja CAN	Vom Autoradio gemessen; keine CAN-Box nötig
+Temperatura exterior	Außentemperatur
+Del sensor del carro; necesita la caja CAN	Vom Fahrzeugsensor; CAN-Box nötig
+pantalla FYT detectada: elígela en Tu vehículo → Equipo	FYT-Autoradio erkannt: wähle es unter Dein Fahrzeug → Autoradio
+esta pantalla no informa las luces	dieses Autoradio meldet das Fahrlicht nicht
+# 2.26: escáner OBD-II (panel del vehículo y ajustes)
+Escáner OBD-II	OBD-II-Scanner
+Enciende el monitor del motor en «Escáner OBD-II»	Schalte den Motormonitor unter „OBD-II-Scanner“ ein
+Conectando…	Verbinde…
+Monitor del motor	Motormonitor
+Está apagado: enciéndelo para conectar el escáner	Er ist aus: Schalte ihn ein, um den Scanner zu verbinden
+Estado	Status
+Abrir el panel del vehículo	Fahrzeugpanel öffnen
+Medidores, alertas y códigos encima del tema que tengas	Anzeigen, Warnungen und Codes über deinem Design
+Diagnóstico	Diagnose
+Qué vigila StradaOS y cuándo avisa por voz	Was StradaOS überwacht und wann es per Sprache warnt
+Todo normal	Alles normal
+Qué significan y qué hacer; borrarlos con el motor apagado	Was sie bedeuten und was zu tun ist; bei ausgeschaltetem Motor löschen
+Cada dato que entrega tu auto, con gráficos	Jeder Wert, den dein Auto liefert, mit Diagrammen
+Más	Mehr
+Opcional: explica los códigos para tu auto en particular	Optional: erklärt die Codes für dein Auto
+Motor, protocolo, panel y escaneo completo	Motor, Protokoll, Panel und Komplettscan
+Bluetooth emparejado, Wi-Fi (IP y puerto) o un auto simulado para probar	Gekoppeltes Bluetooth, WLAN (IP und Port) oder ein simuliertes Auto zum Testen
+Empareja el escáner sin salir de StradaOS (clave 1234 o 0000)	Koppele den Scanner, ohne StradaOS zu verlassen (PIN 1234 oder 0000)
+Reconectar	Neu verbinden
+Conectar al iniciar StradaOS	Beim Start von StradaOS verbinden
+Las alertas funcionan aunque estés en otra app (con una notificación fija)	Warnungen funktionieren auch in anderen Apps (mit einer dauerhaften Benachrichtigung)
+Cómo conectar el escáner	So verbindest du den Scanner
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000).\n3. Elígelo arriba en «Escáner».	1. Stecke den ELM327-Scanner in die OBD-Buchse (unter dem Lenkrad) und schalte die Zündung ein.\n2. Bluetooth: koppele ihn mit PIN 1234 oder 0000. WLAN: verbinde das Autoradio mit dem Netz des Scanners und gib IP und Port ein (fast immer 192.168.0.10:35000).\n3. Wähle ihn oben unter „Scanner“.
+Lo que respondió el escáner (para reportar un problema)	Was der Scanner geantwortet hat (um ein Problem zu melden)
+Todo normal por ahora	Vorerst alles normal
+Alerta	Alarm
+Aviso	Warnung
+Avisos	Hinweise
+Habla aunque estés en Waze o con música	Spricht auch in Waze oder bei Musik
+Abrir el panel con una alerta grave	Panel bei ernstem Alarm öffnen
+Por ejemplo, el motor muy caliente o la batería que no carga	Zum Beispiel sehr heißer Motor oder Batterie, die nicht lädt
+Más de 4 °C por minuto con el motor caliente	Mehr als 4 °C pro Minute bei warmem Motor
+Cuándo avisa cada dato	Wann jeder Wert warnt
+Códigos guardados en el auto	Im Auto gespeicherte Codes
+El auto no tiene códigos guardados	Das Auto hat keine gespeicherten Codes
+Se revisan al conectar y cada 30 segundos	Werden beim Verbinden und alle 30 Sekunden geprüft
+Luz del motor encendida	Motorkontrollleuchte an
+El computador del motor confirmó una falla	Das Motorsteuergerät hat einen Fehler bestätigt
+Con el motor apagado y el contacto puesto. Anota los códigos antes: no se puede deshacer	Bei ausgeschaltetem Motor und eingeschalteter Zündung. Notiere die Codes vorher: Das lässt sich nicht rückgängig machen
+Conecta el escáner para ver los datos	Verbinde den Scanner, um die Daten zu sehen
+Gráficos	Diagramme
+Hasta 3 datos a la vez, de 1 a 30 minutos	Bis zu 3 Werte gleichzeitig, von 1 bis 30 Minuten
+La tuya: cada consulta la cobra tu proveedor	Dein eigener: Jede Anfrage rechnet dein Anbieter ab
+Privacidad	Datenschutz
+Qué se envía	Was gesendet wird
+Solo el código, el vehículo que escribas y los datos del motor de ese momento; nunca tu ubicación. Las respuestas se guardan en la pantalla	Nur der Code, das Fahrzeug, das du einträgst, und die Motordaten dieses Moments; nie dein Standort. Die Antworten werden auf dem Autoradio gespeichert
+Tu vehículo (para la IA)	Dein Fahrzeug (für die KI)
+Marca, modelo, año, motor y caja	Marke, Modell, Jahr, Motor und Getriebe
+Identifica tu auto de forma única. Apagado por defecto	Identifiziert dein Auto eindeutig. Standardmäßig aus
+Probar	Testen
+Pregunta por un código de ejemplo	Fragt nach einem Beispielcode
+Motor	Motor
+Para calcular el consumo en motores sin sensor MAF	Um den Verbrauch bei Motoren ohne MAF-Sensor zu berechnen
+Automático casi siempre; fuerza uno si el escáner no lo detecta	Fast immer automatisch; erzwinge eines, wenn der Scanner es nicht erkennt
+Panel del vehículo	Fahrzeugpanel
+Lado del panel	Seite des Panels
+Pestaña en el borde	Lasche am Rand
+Toca o desliza la pestaña para abrir el panel. Sin ella, ábrelo con un botón de la barra	Tippe oder wische über die Lasche, um das Panel zu öffnen. Ohne sie öffnest du es mit einer Leistentaste
+Informe de cada dato estándar y los propios de la marca. Solo lee	Bericht über jeden Standardwert und die markeneigenen. Nur Lesen
+Ver el último informe	Letzten Bericht ansehen
+Con un escáner ELM327 por Wi-Fi o Bluetooth: temperatura, batería, alertas por voz y códigos de falla	Mit einem ELM327-Scanner per WLAN oder Bluetooth: Temperatur, Batterie, Sprachwarnungen und Fehlercodes
+También con la pestaña del borde o con un botón de la barra	Auch über die Lasche am Rand oder eine Leistentaste
+Vehículo (OBD-II)	Fahrzeug (OBD-II)
+Sin elegir	Nicht gewählt
+Apagada	Aus
+Alerta sobre	Alarm über
+Alerta bajo	Alarm unter
+Alerta sobre ±	Alarm über ±
+No	Nein
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en Ajustes → Tu vehículo → Escáner OBD-II → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Damit eine KI die Codes erklärt, gib deinen API-Schlüssel (Claude, Groq, Gemini oder andere) unter Einstellungen → Dein Fahrzeug → OBD-II-Scanner → Künstliche Intelligenz ein. Die Erklärungen werden auf dem Gerät gespeichert und funktionieren danach offline.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar; también se reinician los monitores de emisiones. No se puede deshacer y, si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Die Motorkontrollleuchte geht aus und die Daten, die die Werkstatt zur Diagnose nutzt, werden gelöscht; auch die Abgasmonitore werden zurückgesetzt. Das lässt sich nicht rückgängig machen, und wenn der Fehler bleibt, kommt der Code zurück. Notiere die Codes vorher.
+Ej.: Kia Picanto 2019 1.2 gasolina mecánico	Z. B.: Kia Picanto 2019 1.2 Benzin Schaltgetriebe
+Sin poner	Nicht gesetzt
+Escaneando… el avance se ve en el estado del escáner	Scan läuft… der Fortschritt steht im Scannerstatus
+Todavía no hay un informe	Es gibt noch keinen Bericht
+Sin monitor activo	Kein aktiver Monitor
+Sin códigos guardados	Keine gespeicherten Codes
+Se revisan al conectar	Werden beim Verbinden geprüft
+Ver todo	Alle ansehen
+1 activa	1 aktiv
+{} activas	{} aktiv
+Vehículo	Fahrzeug
+Monitor del vehículo	Fahrzeugmonitor
+Batería	Batterie
+Carga del motor	Motorlast
+Acelerador	Drosselklappe
+Aire de admisión	Ansaugluft
+Combustible	Kraftstoff
+Mezcla corta	Kurzzeit-Gemischkorrektur
+Mezcla larga	Langzeit-Gemischkorrektur
+Flujo de aire	Luftmasse
+Presión del múltiple	Saugrohrdruck
+Consumo del motor	Motorverbrauch
+Consumo por hora	Verbrauch pro Stunde
+Aceite del motor	Motoröl
+Datos del motor	Motordaten
+Cilindrada del motor	Hubraum
+Cilindrada del motor (litros)	Hubraum (Liter)
+Protocolo	Protokoll
+CAN 11 bits · 500 kbps	CAN 11 Bit · 500 kbps
+CAN 29 bits · 500 kbps	CAN 29 Bit · 500 kbps
+CAN 11 bits · 250 kbps	CAN 11 Bit · 250 kbps
+CAN 29 bits · 250 kbps	CAN 29 Bit · 250 kbps
+Escribe un número entre 0,5 y 8	Gib eine Zahl zwischen 0,5 und 8 ein
+Conectando con el escáner…	Verbinde mit dem Scanner…
+Conectado	Verbunden
+Esperando al auto (¿contacto apagado?)	Warte auf das Auto (Zündung aus?)
+Escáner conectado. Vigilando el motor.	Scanner verbunden. Motor wird überwacht.
+Se perdió la conexión con el escáner.	Verbindung zum Scanner verloren.
+Códigos borrados.	Codes gelöscht.
+El auto no aceptó borrar los códigos.	Das Auto hat das Löschen der Codes nicht akzeptiert.
+El escáner no logra hablar con el auto. ¿Está el contacto puesto?	Der Scanner kann nicht mit dem Auto sprechen. Ist die Zündung an?
+El escáner no responde	Der Scanner antwortet nicht
+El escáner cerró la conexión	Der Scanner hat die Verbindung geschlossen
+El Bluetooth está apagado	Bluetooth ist aus
+Este equipo no tiene Bluetooth	Dieses Gerät hat kein Bluetooth
+No se pudo conectar	Verbindung fehlgeschlagen
+Motor sobrecalentado: {}	Motor überhitzt: {}
+Refrigerante alto: {}	Kühlmittel hoch: {}
+El refrigerante sube rápido: {} °C	Kühlmittel steigt schnell: {} °C
+Voltaje alto: {}	Spannung hoch: {}
+Voltaje bajo: {}	Spannung niedrig: {}
+RPM muy altas: {}	Drehzahl sehr hoch: {}
+Motor muy exigido: {}	Motor stark belastet: {}
+Aire de admisión muy caliente: {}	Ansaugluft sehr heiß: {}
+Poco combustible: {}	Wenig Kraftstoff: {}
+Aceite del motor muy caliente: {}	Motoröl sehr heiß: {}
+Código de falla {}	Fehlercode {}
+Código pendiente {}	Ausstehender Code {}
+revisa el detalle en la pantalla	Details auf dem Bildschirm ansehen
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Espera que enfríe y revisa el nivel de refrigerante, el electroventilador y la correa.	Halte an einem sicheren Ort und stelle den Motor ab. Öffne den Kühlerdeckel nicht im heißen Zustand. Lass ihn abkühlen und prüfe Kühlmittelstand, Lüfter und Riemen.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y, si sigue subiendo, pon la calefacción al máximo y busca dónde parar.	Weniger Last: niedrigeren Gang nutzen, Klimaanlage aus und, wenn es weiter steigt, Heizung auf Maximum und einen Halteplatz suchen.
+Baja la exigencia: usa una marcha más baja, apaga el aire acondicionado y vigila que el electroventilador encienda.	Weniger Last: niedrigeren Gang nutzen, Klimaanlage aus und prüfen, ob der Lüfter anspringt.
+El alternador está cargando de más y puede dañar la batería. Revísalo pronto.	Die Lichtmaschine lädt zu stark und kann die Batterie beschädigen. Bald prüfen lassen.
+El alternador no está cargando bien: apaga lo que no necesites (aire, luces extra) y ve a un taller antes de que se descargue la batería. Revisa la correa.	Die Lichtmaschine lädt nicht richtig: schalte Unnötiges aus (Klimaanlage, Zusatzlicht) und fahre in eine Werkstatt, bevor die Batterie leer ist. Prüfe den Riemen.
+Baja la velocidad o usa una marcha más alta. En bajadas, frena con motor sin pasar la zona roja.	Langsamer fahren oder höheren Gang nutzen. Bergab mit Motorbremse, ohne in den roten Bereich zu kommen.
+El motor va al máximo hace rato. En cuestas largas usa una marcha más baja y deja descansar el motor y la caja.	Der Motor läuft schon eine Weile unter Volllast. Bei langen Steigungen niedrigeren Gang nutzen und Motor und Getriebe schonen.
+El aire que entra al motor está muy caliente: pierde potencia. Si estás detenido, avanza para que circule aire.	Die Luft, die in den Motor strömt, ist sehr heiß, dadurch verliert er Leistung. Wenn du stehst, such dir einen Platz mit Luftzug.
+Carga combustible en la próxima estación. En la montaña puede no haber más adelante.	Tanke an der nächsten Tankstelle. In den Bergen gibt es vielleicht keine weitere.
+El motor recibe menos combustible del que necesita: puede ser una fuga de vacío, el filtro de combustible o el sensor MAF. Puede perder fuerza en subidas.	Der Motor bekommt weniger Kraftstoff als nötig: Falschluft, Kraftstofffilter oder MAF-Sensor. Er kann am Berg Leistung verlieren.
+El motor recibe más combustible del necesario: revisa el filtro de aire, el sensor MAF o un inyector que gotee.	Der Motor bekommt mehr Kraftstoff als nötig: prüfe Luftfilter, MAF-Sensor oder eine undichte Einspritzdüse.
+Baja la exigencia y revisa el nivel de aceite cuando puedas parar.	Weniger Last und den Ölstand prüfen, sobald du halten kannst.
+código	Code
+códigos	Codes
+Carrocería (airbag, cinturones, luces, cierre…)	Karosserie (Airbag, Gurte, Licht, Schlösser…)
+Chasis (frenos ABS, dirección, suspensión, 4x4)	Fahrwerk (ABS, Lenkung, Federung, 4x4)
+Comunicación entre computadores del auto	Kommunikation zwischen den Steuergeräten
+Motor: mezcla de aire y combustible	Motor: Luft-Kraftstoff-Gemisch
+Motor: encendido y fallas de encendido	Motor: Zündung und Zündaussetzer
+Control de emisiones	Abgasregelung
+Velocidad, ralentí y entradas auxiliares	Geschwindigkeit, Leerlauf und Zusatzeingänge
+Computador del motor y sus salidas	Motorsteuergerät und seine Ausgänge
+Caja de cambios	Getriebe
+Motor o caja (sistema híbrido u otro)	Motor oder Getriebe (Hybrid oder anderes)
+código propio de la marca	herstellerspezifischer Code
+La API key no es válida	Der API-Schlüssel ist ungültig
+La IA está ocupada o sin saldo. Intenta más tarde.	Die KI ist ausgelastet oder ohne Guthaben. Versuche es später.
+La IA no quiso responder	Die KI hat die Antwort verweigert
+La IA respondió vacío	Die KI hat eine leere Antwort geliefert
+Luz del motor	Motorkontrolle
+Conectar	Verbinden
+Auto simulado	Simuliertes Auto
+Apagado	Aus
+En vivo	Live
+Alertas	Warnungen
+Códigos de falla	Fehlercodes
+Pendiente	Ausstehend
+Grave	Ernst
+Leve	Leicht
+Revisar	Prüfen
+Borrar códigos	Codes löschen
+Qué hacer	Was tun
+Explicación de la IA	Erklärung der KI
+Este código no está en la tabla sin conexión: suele ser un código propio de la marca. La IA puede explicarlo.	Dieser Code steht nicht in der Offline-Tabelle: Meist ist es ein herstellerspezifischer Code. Die KI kann ihn erklären.
+Ojo: los códigos de airbag, ABS y carrocería normalmente no se leen con OBD-II genérico; si aparece aquí es porque el auto lo reporta al computador del motor.	Hinweis: Airbag-, ABS- und Karosseriecodes lassen sich mit generischem OBD-II meist nicht lesen; erscheint er hier, meldet das Auto ihn an das Motorsteuergerät.
+Volver a preguntar a la IA	Die KI erneut fragen
+Explicar con IA	Mit KI erklären
+Preguntando a la IA…	Frage die KI…
+No se pudo consultar la IA	KI nicht erreichbar
+Apaga el motor y deja solo el contacto puesto para borrar los códigos.	Stelle den Motor ab und lass nur die Zündung an, um die Codes zu löschen.
+¿Borrar los códigos de falla?	Fehlercodes löschen?
+Escáner	Scanner
+Inteligencia artificial	Künstliche Intelligenz
+Sin configurar	Nicht eingerichtet
+Avisos por voz	Sprachwarnungen
+Sí	Ja
+Registro de la conexión	Verbindungsprotokoll
+Ajustes del vehículo	Fahrzeugeinstellungen
+Tu vehículo: marca, modelo, año, motor y caja	Dein Fahrzeug: Marke, Modell, Jahr, Motor und Getriebe
+Escáner Wi-Fi (escribir IP y puerto)	WLAN-Scanner (IP und Port eingeben)
+Auto simulado (para probar)	Simuliertes Auto (zum Testen)
+No hay escáneres Bluetooth emparejados: emparéjalo en los ajustes del equipo	Keine gekoppelten Bluetooth-Scanner: koppele ihn in den Einstellungen des Autoradios
+Elige tu escáner	Wähle deinen Scanner
+IP y puerto del escáner Wi-Fi	IP und Port des WLAN-Scanners
+Escribe IP:puerto, por ejemplo 192.168.0.10:35000	Gib IP:Port ein, zum Beispiel 192.168.0.10:35000
+Proveedor	Anbieter
+Modelo	Modell
+Dirección de la API	API-Adresse
+Borrar la API key	API-Schlüssel löschen
+Aviso sobre	Warnung über
+Aviso bajo	Warnung unter
+Aviso sobre ±	Warnung über ±
+Otra compatible con OpenAI	Andere OpenAI-kompatible
+elegir…	wählen…
+Probar la IA	KI testen
+Primero escribe la API key	Gib zuerst den API-Schlüssel ein
+Buscando los modelos del proveedor…	Suche die Modelle des Anbieters…
+recomendado	empfohlen
+Escribir otro…	Anderes eingeben…
+Preguntando por el código de ejemplo P0711…	Frage nach dem Beispielcode P0711…
+La IA funciona · P0711 de ejemplo	Die KI funktioniert · Beispiel P0711
+Volver	Zurück
+Elige el modelo de la IA en los ajustes	Wähle das KI-Modell in den Einstellungen
+Escribe la dirección de la API en los ajustes	Gib die API-Adresse in den Einstellungen ein
+Escaneando	Scan läuft
+Escaneo terminado.	Scan abgeschlossen.
+El escaneo se cortó	Der Scan wurde unterbrochen
+Escanear todo lo que entrega el auto	Alles scannen, was das Auto liefert
+Conecta el escáner con el contacto puesto (mejor con el motor en marcha) y vuelve a intentarlo.	Verbinde den Scanner bei eingeschalteter Zündung (besser bei laufendem Motor) und versuche es erneut.
+Pregunta al auto por cada dato estándar y por los datos propios de la marca del motor y la caja. Tarda hasta 2 minutos y mientras tanto las alertas se pausan: hazlo detenido. Solo lee, no cambia nada en el auto.	Fragt das Auto nach jedem Standardwert und nach den markeneigenen Motor- und Getriebedaten. Dauert bis zu 2 Minuten, Warnungen pausieren so lange: im Stand durchführen. Liest nur, ändert nichts am Auto.
+Escanear	Scannen
+Guardado en	Gespeichert in
+Lo que entrega tu auto	Was dein Auto liefert
+Consumo	Verbrauch
+calculado	berechnet
+Panel	Übersicht
+Todos los datos	Alle Daten
+Datos en vivo	Live-Daten
+Monitores de emisiones	Abgasmonitore
+✓ listo · ✗ aún no termina su prueba (normal después de borrar códigos o desconectar la batería).	✓ bereit · ✗ Test noch nicht fertig (normal nach dem Löschen der Codes oder Abklemmen der Batterie).
+Catalizador	Katalysator
+Preguntar a la IA	Die KI fragen
+Ajustar esta alerta	Diese Warnung anpassen
+Alertas a vigilar	Zu überwachende Warnungen
+Subida rápida del refrigerante	Schneller Kühlmittelanstieg
+Códigos de falla nuevos (aviso por voz)	Neue Fehlercodes (Sprachwarnung)
+aviso	Warnung
+alerta	Alarm
+bajo	niedrig
+Vigilar	Überwachen
+Valores de fábrica	Werkswerte
+Escribe un número	Gib eine Zahl ein
+Datos del motor cuando se registró la falla	Motordaten beim Auftreten des Fehlers
+Buscar escáneres Bluetooth cercanos	Bluetooth-Scanner in der Nähe suchen
+Emparejado	Gekoppelt
+emparejado	gekoppelt
+No se pudo emparejar. Prueba con la clave 1234 o 0000.	Koppeln fehlgeschlagen. Versuche PIN 1234 oder 0000.
+Sin el permiso de ubicación Android no deja buscar equipos Bluetooth	Ohne Standortberechtigung lässt Android keine Suche nach Bluetooth-Geräten zu
+No se encontraron equipos. ¿Está el escáner enchufado y el contacto puesto?	Keine Geräte gefunden. Steckt der Scanner und ist die Zündung an?
+Buscando… (enchufa el escáner y pon el contacto)	Suche… (Scanner einstecken und Zündung einschalten)
+Emparejando… si pide clave, escribe 1234 o 0000	Koppeln… bei PIN-Abfrage 1234 oder 0000 eingeben
+Emparéjalo en los ajustes de Bluetooth del equipo	Koppele ihn in den Bluetooth-Einstellungen des Autoradios
+Los escáneres suelen llamarse OBDII, OBD2, V-LINK o Vgate.	Scanner heißen meist OBDII, OBD2, V-LINK oder Vgate.
+Buscar de nuevo	Erneut suchen
+Gráficos en vivo	Live-Diagramme
+Desliza el dedo sobre un gráfico para ver el valor de cada momento. Toca los datos de arriba para comparar hasta 3.	Fahre mit dem Finger über ein Diagramm, um den Wert jedes Moments zu sehen. Tippe oben auf Werte, um bis zu 3 zu vergleichen.
+mín	min
+máx	max
+prom	Ø
+ahora	jetzt
+hace	vor
+Esperando datos…	Warte auf Daten…
+Monitor apagado · toca para conectar	Monitor aus · zum Verbinden tippen
+monitor apagado	Monitor aus
+Monitor apagado	Monitor aus
+Listo	Fertig
+límite	Grenze
+ancho	Breite
+APPS	APPS
+normal	normal
+Avance del encendido	Zündzeitpunkt
+Sonda O2 banco 1	Lambdasonde Bank 1
+Sonda O2 banco 1 sensor 2	Lambdasonde Bank 1 Sensor 2
+Tiempo de marcha	Laufzeit
+Distancia con la luz del motor	Strecke mit Motorkontrollleuchte
+EGR comandada	AGR-Sollwert
+Arranques desde borrar códigos	Warmläufe seit dem Löschen
+Distancia desde borrar códigos	Strecke seit dem Löschen
+Presión barométrica	Luftdruck
+Catalizador banco 1	Katalysator Bank 1
+Catalizador banco 1 sensor 2	Katalysator Bank 1 Sensor 2
+Carga absoluta	Absolute Last
+Mezcla comandada	Soll-Lambda
+Acelerador relativo	Relative Drosselklappe
+Acelerador B	Drosselklappe B
+Pedal D	Pedal D
+Pedal E	Pedal E
+Acelerador comandado	Drosselklappen-Sollwert
+Tiempo con la luz del motor	Zeit mit Motorkontrollleuchte
+Tiempo desde borrar códigos	Zeit seit dem Löschen
+Mezcla O2 banco 1	Lambdakorrektur Bank 1
+Mezcla O2 banco 1 sensor 2	Lambdakorrektur Bank 1 Sensor 2
+API key	API-Schlüssel
+Enviar el VIN a la IA	VIN an die KI senden
+RPM	Drehzahl
+
+# 2.26: alertas de mezcla y explicación de los códigos de falla más comunes (assets/obd/dtc_es.tsv)
+Mezcla pobre ({}): {}	Mageres Gemisch ({}): {}
+Mezcla rica ({}): {}	Fettes Gemisch ({}): {}
+Árbol de levas de admisión adelantado más de lo esperado (variador CVVT).	Einlassnockenwelle weiter verstellt (früh) als erwartet (CVVT-Versteller).
+Revisa nivel y estado del aceite: el variador funciona con presión de aceite. Si el aceite está bien, revisar la válvula solenoide OCV.	Ölstand und Ölzustand prüfen: Der Versteller arbeitet mit Öldruck. Ist das Öl in Ordnung, das OCV-Magnetventil prüfen.
+Árbol de levas de admisión atrasado más de lo esperado (variador CVVT).	Einlassnockenwelle weiter verstellt (spät) als erwartet (CVVT-Versteller).
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV y la cadena de distribución.	Ölstand und Ölzustand prüfen. Bleibt der Fehler, das OCV-Ventil und die Steuerkette prüfen.
+Árbol de levas de escape adelantado más de lo esperado.	Auslassnockenwelle weiter verstellt (früh) als erwartet.
+Revisa nivel y estado del aceite. Si sigue, revisar la válvula OCV de escape.	Ölstand und Ölzustand prüfen. Bleibt der Fehler, das OCV-Ventil der Auslassseite prüfen.
+La posición del cigüeñal y del árbol de levas no coinciden.	Kurbelwellen- und Nockenwellenposition stimmen nicht überein.
+Puede ser la cadena de distribución estirada o saltada. Evita exigir el motor y llévalo al taller pronto.	Die Steuerkette kann gelängt oder übergesprungen sein. Motor schonen und bald in die Werkstatt.
+El sensor de flujo de aire (MAF) marca fuera de lo esperado.	Der Luftmassenmesser (MAF) zeigt unplausible Werte.
+Revisa el filtro de aire y que no haya mangueras sueltas después del sensor. Limpiar el MAF con limpiador especial.	Luftfilter prüfen und nach losen Schläuchen hinter dem Sensor suchen. Den MAF mit Spezialreiniger säubern.
+Señal baja del sensor de flujo de aire (MAF).	Signal des Luftmassenmessers (MAF) zu niedrig.
+Revisa el conector y el cableado del MAF.	Stecker und Kabel des MAF prüfen.
+Señal alta del sensor de flujo de aire (MAF).	Signal des Luftmassenmessers (MAF) zu hoch.
+El sensor de presión del múltiple (MAP) marca fuera de lo esperado.	Der Saugrohrdrucksensor (MAP) zeigt unplausible Werte.
+Revisa mangueras de vacío y el conector del sensor MAP.	Unterdruckschläuche und den Stecker des MAP-Sensors prüfen.
+El sensor de temperatura del aire de admisión marca fuera de lo esperado.	Der Ansauglufttemperatursensor zeigt unplausible Werte.
+Revisa el conector del sensor. No suele dejarte botado.	Stecker des Sensors prüfen. Damit bleibt man selten liegen.
+Señal baja del sensor de temperatura del aire de admisión.	Signal des Ansauglufttemperatursensors zu niedrig.
+Revisa el conector y el cableado del sensor.	Stecker und Kabel des Sensors prüfen.
+Señal alta del sensor de temperatura del aire de admisión.	Signal des Ansauglufttemperatursensors zu hoch.
+El sensor de temperatura del refrigerante marca fuera de lo esperado.	Der Kühlmitteltemperatursensor zeigt unplausible Werte.
+No confíes en el indicador de temperatura hasta revisarlo. Vigila que el electroventilador encienda.	Der Temperaturanzeige nicht trauen, bis es geprüft ist. Darauf achten, dass der Kühlerlüfter anläuft.
+Señal baja del sensor de temperatura del refrigerante.	Signal des Kühlmitteltemperatursensors zu niedrig.
+Sin este dato el motor puede sobrecalentarse sin avisar. Revisa nivel de refrigerante y el conector del sensor.	Ohne diesen Wert kann der Motor ohne Warnung überhitzen. Kühlmittelstand und den Stecker des Sensors prüfen.
+Señal alta del sensor de temperatura del refrigerante.	Signal des Kühlmitteltemperatursensors zu hoch.
+El sensor de posición del acelerador marca fuera de lo esperado.	Der Drosselklappensensor zeigt unplausible Werte.
+El motor puede entrar en modo de emergencia (poca potencia). Revisa el cuerpo de aceleración y su conector.	Der Motor kann ins Notlaufprogramm gehen (wenig Leistung). Drosselklappe und ihren Stecker prüfen.
+Señal baja del sensor de posición del acelerador.	Signal des Drosselklappensensors zu niedrig.
+Puede entrar en modo de emergencia. Revisa el conector del cuerpo de aceleración.	Kann ins Notlaufprogramm gehen. Den Stecker der Drosselklappe prüfen.
+Señal alta del sensor de posición del acelerador.	Signal des Drosselklappensensors zu hoch.
+El motor tarda mucho en llegar a temperatura para el control de mezcla.	Der Motor braucht zu lange bis zur Temperatur für die Gemischregelung.
+Suele ser el termostato abierto o el sensor de temperatura. Revisa en el taller.	Meist ein offen hängendes Thermostat oder der Temperatursensor. In der Werkstatt prüfen lassen.
+El refrigerante no llega a la temperatura del termostato.	Das Kühlmittel erreicht die Thermostattemperatur nicht.
+Casi siempre es el termostato pegado abierto. Gasta más combustible y calienta poco la cabina; cámbialo cuando puedas.	Fast immer ein offen hängendes Thermostat. Mehr Verbrauch und die Heizung wird kaum warm; bei Gelegenheit tauschen.
+Falla en el circuito del sensor de oxígeno delantero (banco 1).	Fehler im Stromkreis der vorderen Lambdasonde (Bank 1).
+Revisa el conector del sensor. Gastarás algo más de combustible.	Stecker des Sensors prüfen. Der Verbrauch steigt etwas.
+El sensor de oxígeno delantero responde lento.	Die vordere Lambdasonde reagiert zu langsam.
+El sensor está viejo. Cámbialo cuando puedas.	Die Sonde ist verschlissen. Bei Gelegenheit tauschen.
+Falla en el calentador del sensor de oxígeno delantero.	Fehler in der Heizung der vorderen Lambdasonde.
+Revisa el fusible y el conector del sensor. Se puede seguir.	Sicherung und Stecker des Sensors prüfen. Weiterfahren ist möglich.
+Falla en el calentador del sensor de oxígeno trasero.	Fehler in der Heizung der hinteren Lambdasonde.
+Mezcla pobre: entra más aire o llega menos combustible de lo que debería.	Mageres Gemisch: Es kommt mehr Luft oder weniger Kraftstoff an als vorgesehen.
+Busca fugas de vacío (mangueras, junta de admisión), revisa el MAF, la presión de combustible y el filtro. En subidas largas puede perder fuerza.	Nach Falschluft suchen (Schläuche, Ansaugdichtung), MAF, Kraftstoffdruck und Filter prüfen. An langen Steigungen kann Leistung fehlen.
+Mezcla rica: llega más combustible del que debería.	Fettes Gemisch: Es kommt mehr Kraftstoff an als vorgesehen.
+Revisa el filtro de aire, el MAF, inyectores que goteen y el regulador de presión.	Luftfilter, MAF, tropfende Einspritzdüsen und den Druckregler prüfen.
+Temperatura del motor excesiva.	Motortemperatur zu hoch.
+Detente en un lugar seguro y apaga el motor. No abras la tapa del radiador en caliente. Revisa refrigerante, ventilador y correa.	An einem sicheren Ort anhalten und den Motor abstellen. Den Kühlerdeckel nicht heiß öffnen. Kühlmittel, Lüfter und Riemen prüfen.
+Falla en el circuito del relé de la bomba de combustible.	Fehler im Stromkreis des Kraftstoffpumpenrelais.
+El motor puede apagarse sin aviso. Revisa relé y fusible de la bomba.	Der Motor kann ohne Vorwarnung ausgehen. Relais und Sicherung der Pumpe prüfen.
+Falla en el inyector del cilindro {}.	Fehler an der Einspritzdüse von Zylinder {}.
+Puede fallar el cilindro {}. Revisa el conector del inyector.	Zylinder {} kann aussetzen. Den Stecker der Einspritzdüse prüfen.
+Fallas de encendido en varios cilindros.	Zündaussetzer in mehreren Zylindern.
+Si la luz del motor parpadea, baja la velocidad y no exijas el motor: el catalizador se puede dañar. Revisa bujías, bobinas, combustible y fugas de vacío.	Blinkt die Motorkontrollleuchte, langsamer fahren und den Motor nicht belasten: Der Katalysator kann Schaden nehmen. Zündkerzen, Zündspulen, Kraftstoff und Falschluft prüfen.
+Falla de encendido en el cilindro {}.	Zündaussetzer in Zylinder {}.
+Si la luz parpadea, no exijas el motor. Intercambia la bobina del cilindro {} con otra para ver si la falla se mueve; revisa la bujía.	Blinkt die Leuchte, den Motor nicht belasten. Die Zündspule von Zylinder {} mit einer anderen tauschen und sehen, ob der Fehler mitwandert; die Zündkerze prüfen.
+Falla en el circuito del sensor de detonación.	Fehler im Stromkreis des Klopfsensors.
+El motor se protege atrasando el encendido: tendrá menos fuerza. Usa el combustible recomendado y revisa el conector del sensor.	Der Motor schützt sich mit späterer Zündung: Er hat weniger Leistung. Den empfohlenen Kraftstoff tanken und den Stecker des Sensors prüfen.
+Falla en el sensor de posición del cigüeñal.	Fehler am Kurbelwellensensor.
+El motor puede apagarse o no volver a arrancar. Evita lugares aislados y revisa el sensor y su conector.	Der Motor kann ausgehen oder nicht wieder anspringen. Abgelegene Orte meiden und den Sensor und seinen Stecker prüfen.
+El sensor de posición del cigüeñal marca fuera de lo esperado.	Der Kurbelwellensensor zeigt unplausible Werte.
+El motor puede apagarse o no volver a arrancar. Revisa el sensor y su conector.	Der Motor kann ausgehen oder nicht wieder anspringen. Den Sensor und seinen Stecker prüfen.
+Falla en el sensor de posición del árbol de levas.	Fehler am Nockenwellensensor.
+Puede costar arrancar o apagarse. Revisa el sensor y su conector.	Kann schlecht anspringen oder ausgehen. Den Sensor und seinen Stecker prüfen.
+El sensor del árbol de levas marca fuera de lo esperado.	Der Nockenwellensensor zeigt unplausible Werte.
+Revisa el sensor, su conector y la distribución.	Den Sensor, seinen Stecker und die Steuerzeiten prüfen.
+Falla en el circuito de la bobina del cilindro {}.	Fehler im Stromkreis der Zündspule von Zylinder {}.
+Puede fallar el cilindro {}. Revisa la bobina y su conector.	Zylinder {} kann aussetzen. Die Zündspule und ihren Stecker prüfen.
+El catalizador (banco 1) ya no limpia los gases como debería.	Der Katalysator (Bank 1) reinigt die Abgase nicht mehr ausreichend.
+Se puede seguir manejando. Antes de cambiarlo, descarta fallas de encendido, fugas de escape y sensores de oxígeno.	Weiterfahren ist möglich. Vor dem Tausch Zündaussetzer, Undichtigkeiten im Auspuff und die Lambdasonden ausschließen.
+Flujo incorrecto en el sistema de vapores de combustible (EVAP).	Falscher Durchfluss im Kraftstoffdampfsystem (EVAP).
+No afecta cómo maneja. Revisa la válvula de purga.	Beeinflusst das Fahren nicht. Das Spülventil prüfen.
+Pequeña fuga en el sistema de vapores de combustible (EVAP).	Kleines Leck im Kraftstoffdampfsystem (EVAP).
+Revisa que la tapa del estanque cierre bien. No afecta cómo maneja.	Prüfen, ob der Tankdeckel richtig schließt. Beeinflusst das Fahren nicht.
+Fuga grande en el sistema de vapores de combustible (EVAP).	Großes Leck im Kraftstoffdampfsystem (EVAP).
+Revisa que la tapa del estanque esté puesta y bien cerrada.	Prüfen, ob der Tankdeckel aufgesetzt und richtig geschlossen ist.
+Fuga muy pequeña en el sistema de vapores de combustible (EVAP).	Sehr kleines Leck im Kraftstoffdampfsystem (EVAP).
+Revisa la tapa del estanque. No afecta cómo maneja.	Den Tankdeckel prüfen. Beeinflusst das Fahren nicht.
+Falla en el sensor de velocidad del vehículo.	Fehler am Fahrzeuggeschwindigkeitssensor.
+La caja automática puede cambiar mal y el velocímetro fallar. Revisa el sensor y su conector.	Das Automatikgetriebe kann schlecht schalten und der Tacho ausfallen. Den Sensor und seinen Stecker prüfen.
+Falla en el control de ralentí.	Fehler in der Leerlaufregelung.
+El motor puede quedar acelerado o apagarse en ralentí. Limpia el cuerpo de aceleración.	Der Motor kann mit erhöhter Drehzahl laufen oder im Leerlauf ausgehen. Die Drosselklappe reinigen.
+Ralentí más bajo de lo esperado.	Leerlaufdrehzahl niedriger als erwartet.
+Limpia el cuerpo de aceleración y revisa fugas de vacío.	Die Drosselklappe reinigen und nach Falschluft suchen.
+Ralentí más alto de lo esperado.	Leerlaufdrehzahl höher als erwartet.
+Suele ser una fuga de vacío o el cuerpo de aceleración sucio.	Meist Falschluft oder eine verschmutzte Drosselklappe.
+Voltaje del sistema bajo.	Bordspannung zu niedrig.
+El alternador puede no estar cargando. Revisa la correa, los bornes de la batería y el alternador antes de un viaje largo.	Die Lichtmaschine lädt möglicherweise nicht. Vor einer langen Fahrt Riemen, Batteriepole und Lichtmaschine prüfen.
+Voltaje del sistema alto.	Bordspannung zu hoch.
+El regulador del alternador puede estar fallando y dañar la batería. Revísalo pronto.	Der Regler der Lichtmaschine kann defekt sein und die Batterie beschädigen. Bald prüfen lassen.
+Falla de comunicación interna del computador del motor.	Interner Kommunikationsfehler des Motorsteuergeräts.
+Revisa masas (tierras) y conectores del computador.	Masseverbindungen und Stecker des Steuergeräts prüfen.
+Falla de memoria del computador del motor.	Speicherfehler des Motorsteuergeräts.
+Llévalo al taller.	Ab in die Werkstatt.
+La caja automática registró una falla (pide leer el computador de la caja).	Das Automatikgetriebe hat einen Fehler gespeichert (Getriebesteuergerät auslesen).
+Hay otro código guardado en el computador de la caja. Si la caja queda en un solo cambio (modo de emergencia), maneja suave hasta el taller.	Im Getriebesteuergerät ist ein weiterer Code gespeichert. Bleibt das Getriebe in einem Gang (Notlauf), sanft bis zur Werkstatt fahren.
+Falla en el sensor de posición de la palanca de cambios.	Fehler am Wählhebel-Positionssensor.
+Puede no arrancar en P o N o mostrar mal el cambio. Revisa el interruptor de rango.	Springt in P oder N eventuell nicht an oder zeigt den falschen Gang. Den Wählbereichsschalter prüfen.
+Falla en el circuito del sensor de temperatura del aceite de la caja automática.	Fehler im Stromkreis des Getriebeöl-Temperatursensors (Automatik).
+La caja puede cambiar brusco. Revisa el nivel y el color del aceite de la caja y el conector del sensor. Evita remolcar o subir pendientes largas exigiendo la caja.	Das Getriebe kann hart schalten. Stand und Farbe des Getriebeöls und den Stecker des Sensors prüfen. Anhängerbetrieb und lange Steigungen unter Last vermeiden.
+El sensor de temperatura del aceite de la caja automática marca fuera de lo esperado.	Der Getriebeöl-Temperatursensor (Automatik) zeigt unplausible Werte.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa nivel y color del aceite de la caja (oscuro u olor a quemado es mala señal) y el conector del sensor. En subidas largas usa una marcha baja y descansa la caja.	Das Getriebe kann hart schalten oder in den Notlauf gehen. Stand und Farbe des Getriebeöls (dunkel oder verbrannter Geruch ist ein schlechtes Zeichen) und den Stecker des Sensors prüfen. An langen Steigungen einen kleinen Gang nutzen und das Getriebe schonen.
+Señal baja del sensor de temperatura del aceite de la caja automática.	Signal des Getriebeöl-Temperatursensors (Automatik) zu niedrig.
+Revisa el conector y el cableado del sensor. La caja puede cambiar brusco.	Stecker und Kabel des Sensors prüfen. Das Getriebe kann hart schalten.
+Señal alta del sensor de temperatura del aceite de la caja automática.	Signal des Getriebeöl-Temperatursensors (Automatik) zu hoch.
+Falla en el sensor de velocidad de entrada de la caja.	Fehler am Eingangsdrehzahlsensor des Getriebes.
+La caja puede cambiar brusco o quedar en modo de emergencia. Revisa el sensor y su conector.	Das Getriebe kann hart schalten oder in den Notlauf gehen. Den Sensor und seinen Stecker prüfen.
+Falla en el sensor de velocidad de salida de la caja.	Fehler am Ausgangsdrehzahlsensor des Getriebes.
+La caja puede cambiar brusco y el velocímetro fallar. Revisa el sensor y su conector.	Das Getriebe kann hart schalten und der Tacho ausfallen. Den Sensor und seinen Stecker prüfen.
+La relación de cambios no es la correcta (la caja patina).	Falsches Übersetzungsverhältnis (das Getriebe rutscht).
+Revisa el nivel del aceite de la caja de inmediato. Maneja suave: seguir exigiéndola puede dañarla.	Sofort den Getriebeölstand prüfen. Sanft fahren: Weitere Belastung kann es beschädigen.
+Relación incorrecta en 1ª: la caja patina en primera.	Falsche Übersetzung im 1. Gang: Das Getriebe rutscht im ersten Gang.
+Revisa el nivel del aceite de la caja. Maneja suave hasta el taller.	Den Getriebeölstand prüfen. Sanft bis zur Werkstatt fahren.
+Relación incorrecta en 2ª: la caja patina en segunda.	Falsche Übersetzung im 2. Gang: Das Getriebe rutscht im zweiten Gang.
+Relación incorrecta en 3ª: la caja patina en tercera.	Falsche Übersetzung im 3. Gang: Das Getriebe rutscht im dritten Gang.
+Relación incorrecta en 4ª: la caja patina en cuarta.	Falsche Übersetzung im 4. Gang: Das Getriebe rutscht im vierten Gang.
+Falla en el circuito del embrague del convertidor de torque.	Fehler im Stromkreis der Wandlerüberbrückungskupplung.
+Gastará más combustible y la caja se calentará más. Revisa el aceite de la caja.	Höherer Verbrauch und das Getriebe wird heißer. Das Getriebeöl prüfen.
+El embrague del convertidor de torque no acopla o patina.	Die Wandlerüberbrückungskupplung schließt nicht oder rutscht.
+La caja se calienta más: evita subidas largas exigentes y revisa el aceite de la caja.	Das Getriebe wird heißer: lange, anstrengende Steigungen meiden und das Getriebeöl prüfen.
+Falla eléctrica en el embrague del convertidor de torque.	Elektrischer Fehler der Wandlerüberbrückungskupplung.
+Revisa el conector de la caja. Gastará más combustible.	Den Getriebestecker prüfen. Der Verbrauch steigt.
+Falla en el solenoide de cambio {}.	Fehler am Schaltmagnetventil {}.
+La caja puede quedar en un solo cambio. Maneja suave hasta el taller.	Das Getriebe kann in einem Gang bleiben. Sanft bis zur Werkstatt fahren.
+El sensor de oxígeno trasero ve mezcla pobre después del catalizador.	Die hintere Lambdasonde sieht nach dem Katalysator ein mageres Gemisch.
+Revisa fugas de escape antes del sensor.	Vor dem Sensor nach Undichtigkeiten im Auspuff suchen.
+El sensor de oxígeno trasero ve mezcla rica después del catalizador.	Die hintere Lambdasonde sieht nach dem Katalysator ein fettes Gemisch.
+Revisa sensores de oxígeno y el catalizador.	Die Lambdasonden und den Katalysator prüfen.
+Mezcla pobre en ralentí.	Mageres Gemisch im Leerlauf.
+Suele ser una fuga de vacío. Revisa mangueras y la válvula PCV.	Meist Falschluft. Die Schläuche und das PCV-Ventil prüfen.
+Mezcla rica en ralentí.	Fettes Gemisch im Leerlauf.
+Revisa inyectores y la válvula de purga del EVAP.	Die Einspritzdüsen und das EVAP-Spülventil prüfen.
+
+# 2.26: monitores de emisiones y avance del escaneo
+Fallas de encendido	Zündaussetzer
+Sistema de combustible	Kraftstoffsystem
+Componentes	Bauteile
+Catalizador calefaccionado	Beheizter Katalysator
+Vapores de combustible (EVAP)	Kraftstoffdampf (EVAP)
+Aire secundario	Sekundärluft
+Sensores de oxígeno	Lambdasonden
+Calefactor de sensores de oxígeno	Lambdasondenheizung
+Recirculación de gases (EGR)	Abgasrückführung (AGR)
+Escaneando: {}	Scan läuft: {}
+Datos estándar (modo 01)…	Standarddaten (Modus 01)…
+Información del vehículo (modo 09)…	Fahrzeuginformationen (Modus 09)…
+Modo 01 · PID {}	Modus 01 · PID {}
+Sin conexión	Keine Verbindung
+Interrumpido	Unterbrochen
+Dirección no válida: {}	Ungültige Adresse: {}
+Apps	Apps
+Guía del escáner	Scanner-Anleitung
+Guía	Anleitung
+Qué comprar, cómo conectarlo y qué significa cada cosa · sin internet	Was du kaufen solltest, wie du ihn verbindest und was alles bedeutet · ohne Internet
+Desbloquear	Freischalten
+Se desbloquea con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Wird mit einer Spende freigeschaltet. Alle Funktionen von StradaOS bleiben kostenlos.
+Desbloqueado en esta pantalla. ¡Gracias por tu donación!	Auf diesem Bildschirm freigeschaltet. Danke für deine Spende!
+Prueba: volver a aplicar sin código	Test: wieder ohne Code anwenden
+Prueba: desbloquear como en la versión normal	Test: freischalten wie in der normalen Version
+1. Dona 5 USD en Ko-fi: escanea el código con tu celular o entra a {}.	1. Spende 5 USD auf Ko-fi: Scanne den Code mit dem Handy oder geh auf {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla:	2. Schreib in die Nachricht zur Spende die ID dieses Bildschirms:
+3. Te enviamos un código STRD-XXXX-XXXX, casi siempre el mismo día. Escríbelo en «Tengo un código».	3. Wir schicken dir einen Code STRD-XXXX-XXXX, meist am selben Tag. Gib ihn unter „Ich habe einen Code“ ein.
+El tema queda en esta pantalla. Si cambias de radio o la restableces, escríbenos con el ID nuevo y te enviamos otro código sin costo.	Das Design bleibt auf diesem Bildschirm. Wenn du das Radio wechselst oder es zurücksetzt, schreib uns mit der neuen ID und du bekommst kostenlos einen neuen Code.
+Desbloquear {}	{} freischalten
+Tengo un código	Ich habe einen Code
+Archivo por USB	Datei per USB
+ID de esta pantalla: {}. Necesitas internet solo esta vez.	ID dieses Bildschirms: {}. Internet brauchst du nur dieses eine Mal.
+Escribe tu código	Gib deinen Code ein
+El código tiene 8 letras o números después de STRD, por ejemplo STRD-7KQ2-M9XA.	Der Code hat 8 Buchstaben oder Ziffern nach STRD, zum Beispiel STRD-7KQ2-M9XA.
+Comprobando el código…	Code wird geprüft…
+No hay internet. Conéctate un momento (por ejemplo, con el celular como módem) y vuelve a intentarlo, o pide el archivo de licencia y pásalo por USB.	Kein Internet. Verbinde dich kurz (zum Beispiel über den Hotspot deines Handys) und versuch es noch einmal, oder lass dir die Lizenzdatei schicken und kopiere sie per USB.
+No encontramos ese código para esta pantalla. Revisa que esté bien escrito y que el ID que enviaste sea {}.	Diesen Code finden wir für diesen Bildschirm nicht. Prüfe, ob er richtig geschrieben ist und ob die gesendete ID {} ist.
+No se pudo desbloquear	Freischalten nicht möglich
+Intentar de nuevo	Noch einmal versuchen
+Buscando la licencia en la pantalla y en las USB…	Lizenz wird auf dem Bildschirm und auf USB-Sticks gesucht…
+No encontramos la licencia	Lizenz nicht gefunden
+Copia el archivo que te enviamos (stradaos-licencia.txt) en la raíz de una USB, conéctala y vuelve a intentarlo. Tiene que ser para el ID {}.	Kopiere die Datei, die wir dir geschickt haben (stradaos-licencia.txt), ins Hauptverzeichnis eines USB-Sticks, steck ihn ein und versuch es noch einmal. Sie muss für die ID {} sein.
+¡Listo!	Fertig!
+{} quedó desbloqueado en esta pantalla. Gracias por apoyar StradaOS.	{} ist auf diesem Bildschirm freigeschaltet. Danke, dass du StradaOS unterstützt.
+Aplicar ahora	Jetzt anwenden
+1. Dona en Ko-fi 5 USD por un tema o 8 USD por dos: escanea el código con tu celular o entra a {}.	1. Spende auf Ko-fi 5 USD für ein Design oder 8 USD für zwei: Scanne den Code mit dem Handy oder geh auf {}.
+2. En el mensaje de la donación escribe el ID de esta pantalla y qué temas quieres:	2. Schreib in die Nachricht zur Spende die ID dieses Bildschirms und welche Designs du möchtest:
+Se desbloquea con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Wird mit einer Spende von 5 USD freigeschaltet, oder 8 USD für zwei Designs. Alle Funktionen von StradaOS bleiben kostenlos.
+Usar la velocidad del escáner	Geschwindigkeit vom Scanner verwenden
+Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso	Mit verbundenem Scanner zeigt der Startbildschirm die Geschwindigkeit des Autos statt der GPS-Geschwindigkeit: genauer und ohne Verzögerung
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Bluetooth: emparéjalo con la clave 1234 o 0000. Wi-Fi: conecta la pantalla a la red del escáner y escribe su IP y puerto (casi siempre 192.168.0.10:35000). Cable USB: conéctalo a la pantalla y acepta el permiso que pide Android.\n3. Elígelo arriba en «Escáner».	1. Stecke den ELM327-Scanner in die OBD-Buchse (unter dem Lenkrad) und schalte die Zündung ein.\n2. Bluetooth: koppele ihn mit PIN 1234 oder 0000. WLAN: verbinde das Autoradio mit dem Netz des Scanners und gib IP und Port ein (fast immer 192.168.0.10:35000). USB-Kabel: Schließe es am Bildschirm an und erlaube den Zugriff, den Android anfragt.\n3. Wähle ihn oben unter „Scanner“.
+Escáner por cable USB	Scanner per USB-Kabel
+Cable ELM327 USB (chips CH340, FTDI, PL2303 o CP2102)	ELM327-USB-Kabel (Chips CH340, FTDI, PL2303 oder CP2102)
+Bluetooth emparejado, Wi-Fi (IP y puerto), cable USB o un auto simulado para probar	Gekoppeltes Bluetooth, WLAN (IP und Port), USB-Kabel oder ein simuliertes Auto zum Testen
+No veo ningún escáner USB conectado. Conecta el cable ELM327 USB a la pantalla (si hace falta, con un adaptador OTG), enchúfalo en el conector OBD con el contacto puesto y vuelve a intentar. Sirven los cables con chip CH340, FTDI, PL2303 o CP2102.	Ich sehe keinen USB-Scanner. Schließe das ELM327-USB-Kabel am Bildschirm an (wenn nötig mit einem OTG-Adapter), stecke es bei eingeschalteter Zündung in die OBD-Buchse und versuche es erneut. Kabel mit Chip CH340, FTDI, PL2303 oder CP2102 funktionieren.
+No veo el cable USB del escáner: revisa que esté conectado	Ich sehe das USB-Kabel des Scanners nicht: Prüfe, ob es angeschlossen ist
+Falta el permiso para usar el cable USB: acéptalo en la pantalla	Die Erlaubnis für das USB-Kabel fehlt: Bestätige sie auf dem Bildschirm
+El cable USB no responde como un escáner ELM327	Das USB-Kabel antwortet nicht wie ein ELM327-Scanner
+Este cable USB no parece un escáner	Dieses USB-Kabel scheint kein Scanner zu sein
+Android no dejó abrir el cable USB	Android hat das Öffnen des USB-Kabels nicht erlaubt
+Este equipo no tiene USB para accesorios	Dieses Gerät hat kein USB für Zubehör
+No se pudo preparar el cable USB	Das USB-Kabel konnte nicht eingerichtet werden
+El cable USB no tiene canal de datos	Das USB-Kabel hat keinen Datenkanal
+Otra app está usando el cable USB	Eine andere App nutzt das USB-Kabel
+El cable USB no aceptó la velocidad	Das USB-Kabel hat die Geschwindigkeit nicht akzeptiert
+Se desconectó el cable USB	Das USB-Kabel wurde getrennt
+Panel de datos	Datenpanel
+Datos del panel	Paneldaten
+Máximo 6 datos	Maximal 6 Werte
+Hasta 6 datos del escáner, por ejemplo RPM, velocidad, refrigerante y consumo	Bis zu 6 Scannerwerte, zum Beispiel Drehzahl, Geschwindigkeit, Kühlmittel und Verbrauch
+Conecta tu escáner OBD-II	Verbinde deinen OBD-II-Scanner
+1. Enchufa el escáner ELM327 en el conector OBD (bajo el volante) y pon el contacto.\n2. Si es Bluetooth, emparéjalo primero en los ajustes de Bluetooth del equipo (clave 1234 o 0000).\n3. Toca ⚙ para elegirlo y luego Conectar.\n\nStradaOS vigila la temperatura, el voltaje, la mezcla y los códigos de falla, y te avisa por voz aunque estés en otra app.	1. Stecke den ELM327-Scanner in die OBD-Buchse (unter dem Lenkrad) und schalte die Zündung ein.\n2. Bei Bluetooth koppelst du ihn zuerst in den Bluetooth-Einstellungen des Geräts (PIN 1234 oder 0000).\n3. Tippe auf ⚙, um ihn auszuwählen, und dann auf Verbinden.\n\nStradaOS überwacht Temperatur, Spannung, Gemisch und Fehlercodes und warnt dich per Sprache, auch wenn du in einer anderen App bist.
+Elegir escáner	Scanner wählen
+Probar con un auto simulado	Mit einem simulierten Auto testen
+Todo normal por ahora.	Alles normal bis jetzt.
+Sin monitor activo.	Kein Monitor aktiv.
+El auto no tiene códigos guardados.	Das Auto hat keine gespeicherten Codes.
+Se revisan al conectar y cada 30 segundos.	Sie werden beim Verbinden und alle 30 Sekunden geprüft.
+Toca para ver qué hacer	Tippen, um zu sehen, was zu tun ist
+Hace {} min	vor {} Min.
+Para que una IA explique los códigos, pon tu API key (Claude, Groq, Gemini u otra) en ⚙ → Inteligencia artificial. Las explicaciones se guardan en el equipo y después funcionan sin internet.	Damit eine KI die Codes erklärt, trage deinen API-Schlüssel (Claude, Groq, Gemini oder einen anderen) unter ⚙ → Künstliche Intelligenz ein. Die Erklärungen werden auf dem Gerät gespeichert und funktionieren danach ohne Internet.
+Se apaga la luz del motor y se borran los datos que usa el taller para diagnosticar. Si la falla sigue, el código volverá a aparecer. Anota los códigos antes.	Die Motorkontrollleuchte erlischt und die Daten, die die Werkstatt zur Diagnose nutzt, werden gelöscht. Besteht der Fehler weiter, erscheint der Code wieder. Notiere die Codes vorher.
+Mi vehículo (para la IA)	Mein Fahrzeug (für die KI)
+Encender el monitor al iniciar StradaOS	Monitor beim Start von StradaOS einschalten
+Ej.: Kia Sorento 2010 2.4 bencina 4x4 automático	Z. B.: Kia Sorento 2010 2.4 Benzin 4x4 Automatik
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. Cada consulta la cobra tu proveedor con tu API key.	Die KI erhält nur den Code, das eingegebene Fahrzeug und die Motordaten, nie deinen Standort. Jede Anfrage berechnet dir dein Anbieter über deinen API-Schlüssel.
+alerta sobre	Warnung über
+alerta bajo	Warnung unter
+alerta sobre ±	Warnung über ±
+Con el motor en marcha debe estar entre 13,5 y 14,8 V. Con el motor apagado, 12,4 a 12,8 V es normal.	Bei laufendem Motor sollte sie zwischen 13,5 und 14,8 V liegen. Bei ausgeschaltetem Motor sind 12,4 bis 12,8 V normal.
+Normal en marcha: 85 a 98 °C. También avisa si sube más de 4 °C por minuto sobre 95 °C.	Normal im Betrieb: 85 bis 98 °C. Warnt auch, wenn sie über 95 °C um mehr als 4 °C pro Minute steigt.
+Cuánto corrige el computador la mezcla. Positivo = le falta combustible (fuga de aire); negativo = le sobra.	Wie stark das Steuergerät das Gemisch korrigiert. Positiv = zu wenig Kraftstoff (Falschluft); negativ = zu viel.
+Solo informativo: este dato no genera alertas.	Nur zur Information: Dieser Wert löst keine Warnungen aus.
+VEHÍCULO	FAHRZEUG
+Qué muestra cada tarjeta	Was jede Karte zeigt
+Música, el monitor del vehículo (temperatura, voltaje, RPM y alertas) o un gráfico en vivo	Musik, der Fahrzeugmonitor (Temperatur, Spannung, Drehzahl und Warnungen) oder ein Live-Diagramm
+Gráfico en vivo	Live-Diagramm
+Gráfico del reproductor	Diagramm der Player-Karte
+Dato del escáner que se grafica (últimos 5 minutos)	Scannerwert für das Diagramm (letzte 5 Minuten)
+Tarjeta del centro	Mittlere Karte
+El mapa, el monitor del vehículo o un gráfico en vivo. Sin el mapa, Android Auto y CarPlay se abren desde la barra de botones	Die Karte, der Fahrzeugmonitor oder ein Live-Diagramm. Ohne Karte öffnen sich Android Auto und CarPlay über die Tastenleiste
+Gráfico del centro	Diagramm der mittleren Karte
+Velocidad (GPS)	Geschwindigkeit (GPS)
+Recuadro de la velocidad	Geschwindigkeitsfeld
+La velocidad del GPS o, en grande, otro dato del escáner (por ejemplo la temperatura del refrigerante)	Die GPS-Geschwindigkeit oder groß ein anderer Scannerwert (zum Beispiel die Kühlmitteltemperatur)
+Esta tarjeta	Diese Karte
+Cambiar esta tarjeta…	Diese Karte ändern…
+¿Qué dato graficar?	Welchen Wert darstellen?
+Cambiar qué muestra…	Ändern, was sie zeigt…
+◀  Mover a la izquierda	◀  Nach links verschieben
+Mover a la derecha  ▶	Nach rechts verschieben  ▶
+Ancho de la tarjeta…	Kartenbreite…
+Ancho de la tarjeta	Kartenbreite
+Volver al orden y tamaño de siempre	Zur üblichen Reihenfolge und Größe zurück
+Ya está a la izquierda	Sie ist schon links
+Ya está a la derecha	Sie ist schon rechts
+Ancha	Breit
+Muy ancha	Sehr breit
+✋  Ajustar con el dedo (mover y cambiar tamaño)	✋  Mit dem Finger anpassen (verschieben und Größe ändern)
+Arrastra la manija entre dos tarjetas para cambiar el ancho · arrastra una tarjeta para moverla	Ziehe den Griff zwischen zwei Karten, um die Breite zu ändern · ziehe eine Karte, um sie zu verschieben
+se ajusta solo	passt sich selbst an
+VIAJE	FAHRT
+ALTITUD	HÖHE
+pendiente —	Steigung —
+Mantén presionado para reiniciar el viaje o cambiar los widgets	Lange drücken, um die Fahrt zurückzusetzen oder die Widgets zu ändern
+Quitar este acceso	Diese Verknüpfung entfernen
+Acceso directo {}	Verknüpfung {}
+Altitud, pendiente y rumbo	Höhe, Steigung und Richtung
+Viaje (km, tiempo, consumo)	Fahrt (km, Zeit, Verbrauch)
+Dato del vehículo…	Fahrzeugwert…
+Accesos directos (3 apps)	Verknüpfungen (3 Apps)
+Dato del vehículo	Fahrzeugwert
+Widget	Widget
+Reiniciar el viaje	Fahrt zurücksetzen
+Quitar la franja	Leiste entfernen
+Franja de widgets	Widget-Leiste
+¿Qué dato mostrar?	Welchen Wert anzeigen?
+Viaje reiniciado	Fahrt zurückgesetzt
+Quitar la franja de widgets de abajo	Untere Widget-Leiste entfernen
+Franja de widgets debajo (altitud, viaje, apps…)	Widget-Leiste unten (Höhe, Fahrt, Apps…)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo	Ziehe die Griffe, um Größen zu ändern · ziehe eine Karte, um sie zu verschieben · tippe auf ein Widget, um es zu ändern
+Agregar franja de widgets	Widget-Leiste hinzufügen
+Agregar un widget	Ein Widget hinzufügen
+Ajustar tamaños con el dedo	Größen mit dem Finger anpassen
+Quitar este widget	Dieses Widget entfernen
+Accesos directos (apps)	Verknüpfungen (Apps)
+MÚSICA	MUSIK
+Música (canción y controles)	Musik (Titel und Steuerung)
+Arrastra las manijas para cambiar tamaños · arrastra una tarjeta para moverla · toca un widget para cambiarlo · ✕ oculta una tarjeta	Ziehe die Griffe, um Größen zu ändern · ziehe eine Karte, um sie zu verschieben · tippe auf ein Widget, um es zu ändern · ✕ blendet eine Karte aus
+Ocultar la tarjeta del vehículo	Fahrzeugkarte ausblenden
+Ocultar la tarjeta de música	Musikkarte ausblenden
+Mostrar la tarjeta del vehículo	Fahrzeugkarte einblenden
+Mostrar la tarjeta de música	Musikkarte einblenden
+La IA recibe solo el código, el vehículo que escribiste y los datos del motor; nunca tu ubicación. El VIN solo se envía si lo activas aquí. Cada consulta la cobra tu proveedor con tu API key.	Die KI erhält nur den Code, das eingegebene Fahrzeug und die Motordaten, nie deinen Standort. Die FIN wird nur gesendet, wenn du es hier aktivierst. Jede Anfrage berechnet dir dein Anbieter über deinen API-Schlüssel.
+Apps de Android Auto / CarPlay con notificación: {} · multimedia: {}	Android-Auto-/CarPlay-Apps mit Benachrichtigung: {} · Medien: {}
+▶ sin nada sonando abre tu app de música: {}	▶ ohne Wiedergabe öffnet deine Musik-App: {}
+no (Android Auto / CarPlay conectado)	nein (Android Auto / CarPlay verbunden)
+Música de cualquier app (Android 5+): {}	Musik aus jeder App (Android 5+): {}
+no aplica en este Android	auf diesem Android nicht verfügbar
+acceso a notificaciones {} · lector conectado {}	Benachrichtigungszugriff {} · Leser verbunden {}
+SÍ	JA
+NO	NEIN
+Sonido de música en el sistema: {}	Musikton im System: {}
+Sesiones multimedia: {}	Mediensitzungen: {}
+ninguna (ninguna app publica lo que suena)	keine (keine App meldet, was läuft)
+el lector no arrancó	der Leser ist nicht gestartet
+sin acceso ({})	kein Zugriff ({})
+Pantalla HCN (servicio sourceinfo): {}	HCN-Bildschirm (Dienst sourceinfo): {}
+no aplica (esta pantalla no es HCN)	nicht zutreffend (dieser Bildschirm ist kein HCN)
+no se probó	nicht geprüft
+conectado, se consulta cada 2 s (sin avisos)	verbunden, Abfrage alle 2 s (ohne Ereignisse)
+conectado, con avisos del servicio	verbunden, mit Ereignissen des Dienstes
+Bluetooth del sistema (AVRCP): {}	System-Bluetooth (AVRCP): {}
+ningún aviso	keine Ereignisse
+{} avisos, el último hace {} s: {}	{} Ereignisse, das letzte vor {} s: {}
+Tráfico en vivo: {}	Live-Verkehr: {}
+activo	aktiv
+inactivo	inaktiv
+fuente del equipo: {}	Quelle des Geräts: {}
+última lectura: {}	letzte Abfrage: {}
+avisos recibidos: {}	empfangene Ereignisse: {}
+etiquetas del archivo: {}	Tags der Datei: {}
+{} s, hace {} s	{} s, vor {} s
+simulado (gancho de prueba)	simuliert (Testhaken)
+leída: «{}» — {} · {}/{} s · {}	gelesen: «{}» — {} · {}/{} s · {}
+«{}» — {} · {} · {} s	«{}» — {} · {} · {} s
+sonando	läuft
+en pausa	pausiert
+estado ?	Status ?
+Gris magnético	Magnetgrau
+Blanco perla	Perlweiß
+Negro profundo	Tiefschwarz
+Gris platino	Platingrau
+Grafito	Graphit
+Rojo carrera	Rennrot
+Azul ártico	Arktisblau
+Beige moderno	Modernes Beige
+Próximo mantenimiento	Nächste Wartung
+El carro del tema Carbono, visto desde arriba. También se cambia con una presión larga sobre el carro.	Das Auto des Themas Carbono, von oben gesehen. Du kannst es auch mit langem Drücken auf das Auto ändern.
+Tarjetas limpias sobre un fondo carbón con textura y una luz suave desde abajo (o gris perla en claro). Tu vehículo en grande con el velocímetro y los dos mantenimientos más cercanos, el mapa con el reproductor y el clima flotando encima, y una barra de apps tipo píldora.	Klare Karten auf strukturiertem Carbon-Hintergrund mit sanftem Licht von unten (oder Perlgrau im hellen Modus). Dein Fahrzeug groß mit Tacho und den zwei nächsten Wartungen, die Karte mit Player und Wetter darüber und eine App-Leiste in Pillenform.
+# cuentarrevoluciones junto al velocímetro (Tach)
+Revoluciones junto al velocímetro	Drehzahl neben dem Tacho
+Un cuentarrevoluciones chico al lado, con las RPM del escáner OBD (solo mientras está conectado)	Ein kleiner Drehzahlmesser daneben, mit der Drehzahl vom OBD-Scanner (nur solange er verbunden ist)
+# kilometraje con el escáner OBD (#52)
+Odómetro	Kilometerzähler
+Kilometraje del auto (escáner OBD)	Kilometerstand des Autos (OBD-Scanner)
+El kilometraje del auto es {} y ya toca el cambio de aceite (cada {}).	Der Kilometerstand des Autos ist {}, der Ölwechsel ist fällig (alle {}).
+# video en lugar del mapa (VideoCard)
+En la tarjeta del centro	In der mittleren Karte
+Mapa y video: desliza la tarjeta para pasar del mapa a los videos de la memoria y las USB	Karte und Video: Wische über die Karte, um von der Karte zu den Videos im Speicher und auf USB-Sticks zu wechseln
+Mapa y video	Karte und Video
+Carpeta de videos	Videoordner
+Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB	Tippen zum Auswählen. Ohne Auswahl wird der ganze Speicher und alle USB-Sticks durchsucht
+Todas	Alle
+Video en movimiento	Video während der Fahrt
+Sobre 5 km/h. La ley prohíbe ver video mientras se conduce	Über 5 km/h. Video schauen während der Fahrt ist gesetzlich verboten
+Tapar siempre	Immer verdecken
+Sin permiso de almacenamiento no se pueden buscar videos	Ohne Speicherberechtigung können keine Videos gesucht werden
+Buscando videos…	Videos werden gesucht…
+videos	Videos
+No se puede reproducir aquí	Kann hier nicht abgespielt werden
+ábrelo en pantalla completa	im Vollbild öffnen
+Buscando videos en la memoria y las USB…	Videos im Speicher und auf USB-Sticks werden gesucht…
+No hay videos. Copia videos (MP4 o MKV) a la memoria o a una USB, o elige la carpeta en Ajustes → Mapa y clima.	Keine Videos. Kopiere Videos (MP4 oder MKV) in den Speicher oder auf einen USB-Stick, oder wähle den Ordner in Einstellungen → Karte & Wetter.
+Ver en pantalla completa	Im Vollbild ansehen
+No hay una app de video para la pantalla completa	Keine Video-App für das Vollbild
+¿Quieres seguir viendo el video?	Möchtest du das Video weiter ansehen?
+Imagen en pausa mientras manejas · el audio sigue	Bild angehalten während der Fahrt · der Ton läuft weiter
+Solo se muestra con el carro detenido	Wird nur bei stehendem Auto angezeigt
+Sin GPS ni escáner no se sabe si el carro va andando	Ohne GPS oder Scanner ist unbekannt, ob das Auto fährt
+Elegir video	Video auswählen
+Cuidado al manejar	Vorsicht beim Fahren
+Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.	Behalte die Straße im Blick. Videos während der Fahrt anzusehen ist gefährlich und in vielen Ländern verboten. Wenn du fortfährst, tust du das auf eigene Verantwortung.
+Seguir viendo	Weiter ansehen
+Almacenamientos	Speicher
+No hay videos en esta carpeta	Keine Videos in diesem Ordner
+Sin videos	Keine Videos
+Reproduciendo	Wird abgespielt
+Miniatura en curso: se abre igual	Vorschaubild wird erstellt: wird trotzdem geöffnet
+Abrir	Öffnen
+reintento	neuer Versuch
+Preparado	Bereit
+Primer cuadro	Erstes Bild
+sin imagen	kein Bild
+La pantalla no puede mostrar la imagen de este video	Der Bildschirm kann das Bild dieses Videos nicht anzeigen
+Mantén presionado el botón de pantalla completa para abrirlo en VLC u otra app	Halte die Vollbild-Taste gedrückt, um es in VLC oder einer anderen App zu öffnen
+Ningún video de la lista se pudo abrir	Keines der Videos in der Liste konnte geöffnet werden
+sin video	kein Video
+Diagnóstico del video	Video-Diagnose
+Formato de cada video y lo que decodifica la pantalla	Format jedes Videos und was der Bildschirm dekodieren kann
+Decodificadores de video	Video-Decoder
+Últimos videos	Letzte Videos
+Todavía no se ha abierto ningún video	Es wurde noch kein Video geöffnet
+Se guarda en StradaDiag/video.txt	Gespeichert in StradaDiag/video.txt
+se leen con el video detenido	werden bei gestopptem Video gelesen
+la pantalla no tiene decodificador	der Bildschirm hat keinen Decoder für
+pide más de lo que decodifica la pantalla	verlangt mehr, als der Bildschirm dekodieren kann
+No compatible con esta pantalla	Nicht kompatibel mit diesem Bildschirm
+Conviértelo a H.264 de 720p o 1080p horizontal, a 30 cuadros por segundo	Wandle es in H.264 mit 720p oder 1080p im Querformat und 30 Bildern pro Sekunde um
+Sin miniatura	Kein Vorschaubild
+Leer varios datos por consulta	Mehrere Werte pro Abfrage lesen
+Tu escáner no lo entiende: StradaOS lee de a un dato. Actívalo para volver a probar	Dein Scanner versteht das nicht: StradaOS liest einen Wert nach dem anderen. Einschalten, um es erneut zu versuchen
+Más rápido. Apágalo si tu escáner se desconecta a cada rato	Schneller. Ausschalten, wenn dein Scanner ständig die Verbindung verliert
+Miniatura tomada del video	Vorschaubild aus dem Video
+Enorme	Riesig
+«Muy grande» y «Enorme» también agrandan los nombres	«Sehr groß» und «Riesig» vergrößern auch die Namen
+Buscar carátulas en internet	Albumcover im Internet suchen
+Si la canción llega sin carátula (p. ej. por Bluetooth), la busca en MusicBrainz y Cover Art Archive y, si no está, en iTunes o Deezer. Solo se envían el título y el artista	Kommt ein Titel ohne Cover (z. B. über Bluetooth), wird es bei MusicBrainz und im Cover Art Archive gesucht, sonst bei iTunes oder Deezer. Gesendet werden nur Titel und Interpret
+Borrar carátulas guardadas	Gespeicherte Cover löschen
+Las que se bajaron de internet y se guardaron en el equipo	Aus dem Internet geladene und auf dem Gerät gespeicherte Cover
+Carátulas borradas	Cover gelöscht
+Probando…	Wird getestet…
+Probar la búsqueda de carátulas	Cover-Suche testen
+Prueba cada servidor con la canción que suena y muestra el error exacto	Testet jeden Server mit dem laufenden Titel und zeigt den genauen Fehler
+Prueba de carátulas	Cover-Test
+Se guarda en StradaDiag/caratulas.txt	Gespeichert in StradaDiag/caratulas.txt
+# mapa: navegar hasta aquí y posición del carro (#68)
+Navegar hasta aquí	Hierhin navigieren
+Posición del carro	Position des Autos
+Abajo: al navegar ves más camino por delante (con el mapa según tu dirección)	Unten: beim Navigieren mehr Straße voraus sehen (mit der Karte in Fahrtrichtung)
+Centro	Mitte
+Abajo	Unten
+# 2.38: bienvenida (#80, #48) y exportar la app Bluetooth de fábrica (#79)
+Bienvenida al encender	Begrüßung beim Einschalten
+Una luz pasa detrás del logo y del nombre, todo se ilumina y te saluda (unos 7 segundos). Tócala para saltarla	Ein Licht gleitet hinter Logo und Namen vorbei, alles leuchtet auf und du wirst begrüßt (etwa 7 Sekunden). Tippen zum Überspringen
+Saludo por voz	Sprachbegrüßung
+Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto	Mit der Stimme des Displays, ohne Internet. Gibt es keine Stimme für deine Sprache, erscheint nur der Text
+Ver la bienvenida	Begrüßung ansehen
+Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre	Damit du mit Namen begrüßt wirst, trage ihn unter Dein Fahrzeug → Dein Name ein
+No se encontró una voz en esta pantalla	Auf diesem Display wurde keine Stimme gefunden
+No hay voz para este idioma en esta pantalla: solo se muestra el texto	Für diese Sprache gibt es auf diesem Display keine Stimme: Es wird nur der Text angezeigt
+Exportar la app de Bluetooth de fábrica	Bluetooth-App ab Werk exportieren
+Si la música Bluetooth no aparece en el inicio: guarda esa app en un archivo .zip (en la pantalla o en una USB) para enviarlo y que StradaOS aprenda a leerla. Sin ADB	Wenn die Bluetooth-Musik nicht auf dem Startbildschirm erscheint: Speichere diese App als .zip-Datei (auf dem Display oder einem USB-Stick), damit du sie schicken kannst und StradaOS lernt, sie zu lesen. Ohne ADB
+Exportar app Bluetooth	Bluetooth-App exportieren
+No se encontraron apps de Bluetooth de fábrica	Keine Bluetooth-Apps ab Werk gefunden
+Todas las de Bluetooth y música de fábrica (recomendado)	Alle Bluetooth- und Musik-Apps ab Werk (empfohlen)
+detectada	erkannt
+¿Qué app exportar?	Welche App exportieren?
+¿Dónde guardar el archivo?	Wo soll die Datei gespeichert werden?
+No se pudo exportar	Export fehlgeschlagen
+No se pudo guardar el archivo	Die Datei konnte nicht gespeichert werden
+Adjunta ese archivo .zip en tu reporte de GitHub (o en el mensaje donde te lo pidieron). Si pesa más de 25 MB, súbelo a Google Drive y comparte el enlace.	Hänge diese .zip-Datei an deine Meldung auf GitHub an (oder an die Nachricht, in der sie angefragt wurde). Ist sie größer als 25 MB, lade sie bei Google Drive hoch und teile den Link.
+Exportación lista	Export fertig
+Tarjetas sobrias en tres columnas con tu color de acento: el reproductor alto con la carátula grande (se esconde hacia un lado y el mapa se agranda), el mapa con la ciudad, la hora en grande, el clima de los próximos días y el próximo mantenimiento con tres accesos a tus apps. La barra de apps va abajo o a un costado.	Schlichte Karten in drei Spalten in deiner Akzentfarbe: der hohe Player mit großem Cover (er lässt sich zur Seite schieben und die Karte wird größer), die Karte mit deiner Stadt, die Uhrzeit groß, das Wetter der nächsten Tage und die nächste Wartung mit drei App-Verknüpfungen. Die App-Leiste sitzt unten oder seitlich.
+Acceso directo	Verknüpfung
+Cambiar la app	App ändern
+Quitar el acceso	Verknüpfung entfernen
+No se pudo abrir la app. Déjala presionada para elegir otra.	Die App ließ sich nicht öffnen. Gedrückt halten, um eine andere zu wählen.
+Está oculta en Barra de apps → Diseño de la barra. A los costados, las tarjetas llegan hasta abajo.	Sie ist unter App-Leiste → Leistenlayout ausgeblendet. Seitlich reichen die Karten bis ganz nach unten.
+A los costados, las tarjetas llegan hasta abajo.	Seitlich reichen die Karten bis ganz nach unten.
+Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.	Ein Cockpit in Pillenform in deiner Akzentfarbe: der sportliche Tacho und die Karte in Kreisen mit dem Logo in der Mitte, dazu Uhrzeit, Wetter und Datum in seinem Reiter. Wische über die Pille, um die Karte zu vergrößern oder ein Video anzusehen. Darunter der Player mit rundem Cover und deine nächsten Wartungen (Seiten tauschbar). Die App-Leiste kommt an eine Seite oder nach unten.
+Próximos mantenimientos	Nächste Wartungen
+Los mantenimientos van del otro lado.	Die Wartungen kommen auf die andere Seite.
+A un costado o abajo de todo.	An einer Seite oder ganz unten.
+Está oculta en Barra de apps → Diseño de la barra.	Sie ist unter App-Leiste → Leistenlayout ausgeblendet.
+# ícono propio de cada app: el mismo para los dos temas o uno para cada tema
+Editar ícono	Symbol bearbeiten
+El mismo en los dos temas	Gleich in beiden Designs
+Uno para cada tema	Eines pro Design
+Toca un ícono para cambiarlo. Mejor una imagen PNG cuadrada con fondo transparente	Tippe auf ein Symbol, um es zu ändern. Am besten ein quadratisches PNG mit transparentem Hintergrund
+Ícono para los dos temas	Symbol für beide Designs
+Ícono para el tema claro	Symbol für das helle Design
+Ícono para el tema oscuro	Symbol für das dunkle Design
+Ícono original	Originalsymbol
+Elige la imagen	Wähle das Bild
+Buscando imágenes…	Bilder werden gesucht…
+Abriendo la imagen…	Bild wird geöffnet…
+No encontré imágenes (.png/.jpg). Cópialas a la memoria USB o a Download.	Keine Bilder gefunden (.png/.jpg). Kopiere sie auf den USB-Stick oder nach Download.
+No se pudo guardar el ícono	Symbol konnte nicht gespeichert werden
+# 2.41: modo del mapa aparte (#86), unidad de los mantenimientos (#87) y reproducir al encender (#60)
+Modo del mapa	Kartenmodus
+Aparte del tema de la interfaz. Auto: por horario. Sistema: sigue el modo oscuro de la pantalla	Getrennt vom Design der Oberfläche. Auto: nach Uhrzeit. System: folgt dem Dunkelmodus des Bildschirms
+Igual que la interfaz	Wie die Oberfläche
+Mapa oscuro desde	Dunkle Karte ab
+Mapa claro desde	Helle Karte ab
+La de tu tablero, para el aceite y los mantenimientos (p. ej. un carro importado que marca millas)	Die Einheit deines Tachos, für Öl und Wartung (z. B. ein Importauto, das Meilen anzeigt)
+Como la velocidad	Wie die Geschwindigkeit
+Reproducir al abrir	Beim Öffnen abspielen
+Le pide a la app que empiece a sonar. Casi todas las apps de música lo aceptan; algunas radios de fábrica no	Bittet die App, mit der Wiedergabe zu beginnen. Fast alle Musik-Apps machen das; manche Werksradios nicht
+No elegiste ninguna imagen: el ícono queda como estaba. Toca Claro u Oscuro para elegir una	Du hast kein Bild gewählt: das Symbol bleibt, wie es war. Tippe auf Hell oder Dunkel, um eins zu wählen
+# 2.41: aviso contra páginas falsas (stradaos.com)
+Cuidado con las estafas	Vorsicht vor Betrug
+StradaOS es gratis y no se vende. stradaos.com y páginas parecidas no son nuestras: no pagues ni descargues nada de ahí. Las únicas fuentes oficiales son:	StradaOS ist kostenlos und wird nicht verkauft. stradaos.com und ähnliche Seiten gehören nicht uns: Bezahle dort nichts und lade nichts herunter. Die einzigen offiziellen Quellen sind:
+Si algún día hay una página nueva, lo anunciaremos aquí y donde siempre hemos promocionado StradaOS.	Falls es einmal eine neue Website gibt, kündigen wir sie hier an und dort, wo wir StradaOS immer vorgestellt haben.
+Descarga oficial	Offizieller Download
+StradaOS es gratis. Descárgalo solo desde GitHub o desde nuestra página	StradaOS ist kostenlos. Lade es nur von GitHub oder von unserer Website herunter
+StradaOS es gratis y no se vende. Las únicas fuentes oficiales son GitHub (github.com/lordnordic-debug/StradaOS) y nuestra página:	StradaOS ist kostenlos und wird nicht verkauft. Die einzigen offiziellen Quellen sind GitHub (github.com/lordnordic-debug/StradaOS) und unsere Website:
+# 2.42 (Bloque 28): opciones según el tema, Personalización y Ajustes en grupos
+Con {} el reproductor va sobre el mapa	Bei {} liegt der Player auf der Karte
+Con {} las tarjetas tienen un lugar fijo	Bei {} haben die Karten einen festen Platz
+{} siempre muestra tu vehículo	{} zeigt immer dein Fahrzeug
+{} no tiene tarjeta del vehículo	{} hat keine Fahrzeugkarte
+{} tiene su propio velocímetro	{} hat einen eigenen Tacho
+Con {} se navega con «Ir a…» del mapa	Bei {} navigierst du mit „Ziel…“ auf der Karte
+La barra de {} no tiene espacio para los nombres	Die Leiste von {} hat keinen Platz für Namen
+{} tiene su propia tarjeta de mantenimientos	{} hat eine eigene Wartungskarte
+Tema en uso: {}	Aktives Design: {}
+Las opciones atenuadas no cambian nada con este tema. Vuelven a funcionar si cambias de tema.	Abgeblendete Optionen ändern bei diesem Design nichts. Sie funktionieren wieder, wenn du das Design wechselst.
+Cambiar tema	Design wechseln
+Con un tema premium, la barra se ve o se oculta. El lado está aquí debajo si el tema lo permite	Bei einem Premium-Design wird die Leiste angezeigt oder ausgeblendet. Die Seite steht darunter, wenn das Design es erlaubt
+Visible	Sichtbar
+Lado de la barra	Seite der Leiste
+Del lado del conductor (volante a la derecha: Derecha)	Auf der Fahrerseite (Rechtslenker: Rechts)
+Con {}, Muy grande y Enorme se ven como Grande	Bei {} sehen Sehr groß und Riesig wie Groß aus
+Botones del mapa	Kartentasten
+Ajustes de {}	Einstellungen von {}
+Pantalla	Anzeige
+Tu carro	Dein Auto
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación de 5 USD, o 8 USD por dos temas. Todas las funciones de StradaOS siguen siendo gratis.	Aurora und Cobalto sind kostenlos. Die anderen werden mit einer Spende von 5 USD freigeschaltet, oder 8 USD für zwei Designs. Alle Funktionen von StradaOS bleiben kostenlos.
+Aurora y Cobalto son gratis. Los demás se desbloquean con una donación. Todas las funciones de StradaOS siguen siendo gratis.	Aurora und Cobalto sind kostenlos. Die anderen werden mit einer Spende freigeschaltet. Alle Funktionen von StradaOS bleiben kostenlos.
+Quitar	Entfernen
+Ver más	Mehr
