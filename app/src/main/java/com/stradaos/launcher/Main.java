@@ -311,6 +311,18 @@ public class Main extends Activity {
             sf.addAction(Intent.ACTION_POWER_CONNECTED);
             sf.addAction(Intent.ACTION_BATTERY_CHANGED);
             sf.addAction(Intent.ACTION_SHUTDOWN);
+            sf.addAction(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
+            // Señales exactas de Reglink (k80_bsp) registradas de inmediato sin esperar escaneo
+            sf.addAction("com.reglink.action.acc_state_changed");
+            sf.addAction("com.reglink.action.SCREEN_OFF");
+            sf.addAction("com.reglink.action.SCREEN_ON");
+            sf.addAction("com.reglink.action.screen_state_changed");
+            sf.addAction("com.reglink.action.power_state_changed");
+            sf.addAction("com.reglink.action.backlight_state_changed");
+            sf.addAction("com.reglink.action.ShutdownCommunication");
+            sf.addAction("com.reglink.action.HOME");
+            sf.addAction("com.reglink.action.KEY_HOME");
+            sf.addAction("com.reglink.action.GO_HOME");
             sf.addAction(android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION);
             sf.addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED);
             sf.addAction("android.media.STREAM_MUTE_CHANGED_ACTION");
@@ -647,6 +659,11 @@ public class Main extends Activity {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent e) {
+        if (e.getAction() == MotionEvent.ACTION_DOWN && powerBtnOff && accWaitingWake
+                && SystemClock.elapsedRealtime() - screenOffAt >= 500L) {
+            powerBtnOff = false;
+            onAccPowerOn(true, true, "TouchWakeAfterPowerOff");
+        }
         if (idleView != null || idleSwallow) {
             // el toque que despierta la pantalla no hace nada más
             if (e.getAction() == MotionEvent.ACTION_DOWN) { hideIdle(); idleSwallow = true; }
@@ -655,6 +672,22 @@ public class Main extends Activity {
         }
         if (e.getAction() == MotionEvent.ACTION_DOWN) idleReset();
         return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        if (e != null) {
+            int kc = e.getKeyCode();
+            if ((kc == android.view.KeyEvent.KEYCODE_POWER || kc == android.view.KeyEvent.KEYCODE_WAKEUP)
+                    && e.getAction() == android.view.KeyEvent.ACTION_DOWN
+                    && powerBtnOff && accWaitingWake && SystemClock.elapsedRealtime() - screenOffAt >= 500L) {
+                powerBtnOff = false;
+                onAccPowerOn(true, true, "KeyWakePower");
+            } else if (kc == android.view.KeyEvent.KEYCODE_HOME && e.getAction() == android.view.KeyEvent.ACTION_UP) {
+                goLauncherHome();
+            }
+        }
+        return super.dispatchKeyEvent(e);
     }
 
     private int idleColor() {
@@ -842,18 +875,36 @@ public class Main extends Activity {
         } catch (Throwable e) { Guard.log("Cambio de tema del sistema: " + e); }
     }
 
+    /** Vuelve al inicio limpio del launcher (cierra ajustes, cajón, panel Parkia, video expandido y vuelve a página 0). */
+    private void goLauncherHome() {
+        closeDrawer();
+        if (settingsView != null) closeSettings();
+        if (parkiaPanel != null && parkiaPanel.isOpen()) parkiaPanel.close();
+        if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
+        if (premium && Prem.autopilot() && centerPager != null && centerPager.page() != 0) {
+            centerPager.setPage(0);
+        }
+    }
+
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        closeDrawer();
-        if (i != null && i.getBooleanExtra("acc_wake", false)) {
+        boolean isVeh = i != null && i.getBooleanExtra("vehiculo", false);
+        boolean isAcc = i != null && i.getBooleanExtra("acc_wake", false);
+        boolean isTest = i != null && i.getStringExtra("prueba") != null;
+        if (!isVeh && !isTest) {
+            goLauncherHome();
+        } else {
+            closeDrawer();
+        }
+        if (isAcc) {
             accWaitingWake = true;
             accPowerCut = true;
             onAccPowerOn(true, true, i.getStringExtra("acc_ev") != null ? i.getStringExtra("acc_ev") : "QuickBoot");
         } else {
             checkDeepSleepWake();
         }
-        if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
+        if (isVeh) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         testHook(i);
     }
 
@@ -16095,7 +16146,19 @@ public class Main extends Activity {
                         if (isFinishing() || actions.isEmpty()) return;
                         unregisterReglinkReceiver();
                         IntentFilter f = new IntentFilter();
-                        for (String a : actions) f.addAction(a);
+                        for (String a : actions) {
+                            if ("com.reglink.action.acc_state_changed".equals(a)
+                                    || "com.reglink.action.SCREEN_OFF".equals(a)
+                                    || "com.reglink.action.SCREEN_ON".equals(a)
+                                    || "com.reglink.action.screen_state_changed".equals(a)
+                                    || "com.reglink.action.power_state_changed".equals(a)
+                                    || "com.reglink.action.backlight_state_changed".equals(a)
+                                    || "com.reglink.action.ShutdownCommunication".equals(a)
+                                    || "com.reglink.action.HOME".equals(a)
+                                    || "com.reglink.action.KEY_HOME".equals(a)
+                                    || "com.reglink.action.GO_HOME".equals(a)) continue;
+                            f.addAction(a);
+                        }
                         reglinkReceiver = new BroadcastReceiver() {
                             public void onReceive(Context c, Intent i) {
                                 handleReglinkBroadcast(i);
@@ -16117,12 +16180,18 @@ public class Main extends Activity {
         reglinkReceiver = null;
     }
 
+    private boolean powerBtnOff;
+
     private void handleReglinkBroadcast(Intent i) {
         if (i == null || i.getAction() == null) return;
         String act = i.getAction();
         String low = act.toLowerCase(Locale.US);
+        if (low.contains("systemui.send")) return;
+
         StringBuilder ex = new StringBuilder();
         int stateGuess = -1; // 0 = OFF/SLEEP, 1 = ON/WAKE
+        int rawBoolInt = -1; // 0 = false/0/off, 1 = true/1/on (independiente del nombre de la clave)
+        boolean isHomeExtra = false;
         try {
             Bundle b = i.getExtras();
             if (b != null) {
@@ -16131,24 +16200,79 @@ public class Main extends Activity {
                     if (ex.length() > 0) ex.append(',');
                     ex.append(k).append('=').append(v);
                     String kl = k.toLowerCase(Locale.US);
-                    String vl = v != null ? v.toString().toLowerCase(Locale.US) : "";
+                    String vl = v != null ? v.toString().toLowerCase(Locale.US).trim() : "";
+                    if ("home".equals(vl) || "homekey".equals(vl) || "key_home".equals(vl)) isHomeExtra = true;
+                    if ("0".equals(vl) || "false".equals(vl) || "off".equals(vl) || "sleep".equals(vl) || "suspend".equals(vl) || "poweroff".equals(vl)) {
+                        rawBoolInt = 0;
+                    } else if ("1".equals(vl) || "true".equals(vl) || "on".equals(vl) || "wake".equals(vl) || "wakeup".equals(vl) || "resume".equals(vl) || "poweron".equals(vl)) {
+                        rawBoolInt = 1;
+                    }
                     if (kl.contains("acc") || kl.contains("state") || kl.contains("status")
                             || kl.contains("power") || kl.contains("on") || kl.contains("sleep")
                             || kl.contains("wake") || kl.contains("screen") || kl.contains("backlight")
                             || kl.contains("val") || kl.contains("cmd") || kl.contains("event")) {
-                        boolean isSleepKey = kl.contains("sleep") || kl.contains("off") || kl.contains("suspend");
+                        boolean isOffKey = kl.contains("sleep") || kl.contains("off") || kl.contains("suspend");
                         if ("0".equals(vl) || "false".equals(vl) || "off".equals(vl) || "sleep".equals(vl) || "suspend".equals(vl) || "poweroff".equals(vl)) {
-                            stateGuess = isSleepKey ? 1 : 0;
+                            stateGuess = isOffKey ? 1 : 0;
                         } else if ("1".equals(vl) || "true".equals(vl) || "on".equals(vl) || "wake".equals(vl) || "wakeup".equals(vl) || "resume".equals(vl) || "poweron".equals(vl)) {
-                            stateGuess = isSleepKey ? 0 : 1;
+                            stateGuess = isOffKey ? 0 : 1;
                         }
                     }
                 }
             }
         } catch (Throwable ignored) { }
 
-        String shortAct = act.length() > 36 ? act.substring(act.lastIndexOf('.') + 1) : act;
+        String shortAct = act.lastIndexOf('.') >= 0 ? act.substring(act.lastIndexOf('.') + 1) : act;
         logAccEvent("RL:" + shortAct + (ex.length() > 0 ? ("[" + ex + "]") : ""));
+
+        // Botón táctil de la casita (Home) enviado por Reglink
+        if (low.endsWith(".home") || low.contains("key_home") || low.contains("go_home") || isHomeExtra) {
+            bringHomeToFront();
+            return;
+        }
+
+        // 1) Señal principal ACC de Reglink: com.reglink.action.acc_state_changed
+        if ("com.reglink.action.acc_state_changed".equals(act)) {
+            int st = stateGuess >= 0 ? stateGuess : rawBoolInt;
+            if (st == 0) {
+                powerBtnOff = false;
+                onAccPowerOff(true, "RL:acc_off");
+            } else if (st == 1) {
+                powerBtnOff = false;
+                accWaitingWake = true;
+                accPowerCut = true;
+                onAccPowerOn(true, true, "RL:acc_on");
+            } else {
+                // Sin extra: alternar según estado previo
+                if (!accWaitingWake) onAccPowerOff(true, "RL:acc_toggle_off");
+                else onAccPowerOn(true, true, "RL:acc_toggle_on");
+            }
+            return;
+        }
+
+        // 2) Botón táctil de apagar pantalla: com.reglink.action.SCREEN_OFF (puede venir con extra o actuar como toggle)
+        if ("com.reglink.action.SCREEN_OFF".equals(act)) {
+            if (rawBoolInt == 0) {
+                // screen_off = false / 0 → pantalla encendida de nuevo
+                powerBtnOff = false;
+                accWaitingWake = true;
+                accPowerCut = true;
+                onAccPowerOn(true, true, "RL:SCREEN_OFF(0)");
+            } else if (rawBoolInt == 1) {
+                powerBtnOff = true;
+                onAccPowerOff(true, "RL:SCREEN_OFF(1)");
+            } else {
+                // Sin extra: si estaba prendida apaga; si ya estaba apagada (>= 400 ms) vuelve a prender
+                if (!accWaitingWake || (SystemClock.elapsedRealtime() - screenOffAt < 400L)) {
+                    powerBtnOff = true;
+                    onAccPowerOff(true, "RL:SCREEN_OFF");
+                } else {
+                    powerBtnOff = false;
+                    onAccPowerOn(true, true, "RL:SCREEN_OFF_WAKE");
+                }
+            }
+            return;
+        }
 
         boolean isOffAct = low.contains("acc_off") || low.endsWith(".acc.off") || low.contains("accoff")
                 || low.contains("sleep") || low.contains("suspend") || low.contains("standby")
@@ -16160,16 +16284,21 @@ public class Main extends Activity {
                 || low.contains("screen_on") || low.contains("screenon") || low.contains("backlight_on");
 
         if (isOffAct && !isOnAct) {
+            if (low.contains("screen") || low.contains("backlight") || low.contains("standby")) powerBtnOff = true;
             onAccPowerOff(true, "RL:" + shortAct);
         } else if (isOnAct && !isOffAct) {
+            powerBtnOff = false;
             accWaitingWake = true;
             accPowerCut = true;
             onAccPowerOn(true, true, "RL:" + shortAct);
         } else if (low.contains("acc") || low.contains("power") || low.contains("sleep")
-                || low.contains("wake") || low.contains("screen") || low.contains("backlight") || low.contains("mcu")) {
-            if (stateGuess == 0) {
+                || low.contains("wake") || low.contains("screen") || low.contains("backlight")) {
+            int st = stateGuess >= 0 ? stateGuess : rawBoolInt;
+            if (st == 0) {
+                if (low.contains("screen") || low.contains("backlight")) powerBtnOff = true;
                 onAccPowerOff(true, "RL:" + shortAct);
-            } else if (stateGuess == 1) {
+            } else if (st == 1) {
+                powerBtnOff = false;
                 accWaitingWake = true;
                 accPowerCut = true;
                 onAccPowerOn(true, true, "RL:" + shortAct);
@@ -16177,8 +16306,19 @@ public class Main extends Activity {
         }
     }
 
+    private void bringHomeToFront() {
+        goLauncherHome();
+        if (!resumed) {
+            try {
+                startActivity(new Intent(Main.this, Main.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+            } catch (Throwable ignored) { }
+        }
+    }
+
     private void onAccPowerOff(boolean explicitAcc, String tag) {
         screenOffAt = SystemClock.elapsedRealtime();
+        lastAccWelcomeFiredAt = 0; // Cada nuevo apagado permite que el siguiente encendido muestre la bienvenida sin bloqueo
         accWaitingWake = true;
         if (explicitAcc) accPowerCut = true;
         accWelcomePending = false;
@@ -16220,12 +16360,13 @@ public class Main extends Activity {
         screenOffAt = 0;
         persistSleepSnapshot();
         try { prefs.edit().putBoolean("acc_was_off", false).apply(); } catch (Throwable ignored) { }
-        // Antirrebote de 4 s por si varias capas (kernel + DisplayManager + SCREEN_ON + ACC_ON) avisan juntas
-        if (now - lastAccWelcomeFiredAt < 4000L) return;
+        powerBtnOff = false;
+        // Antirrebote corto (1.5 s) para evitar disparos duplicados del mismo encendido, sin bloquear pruebas rápidas
+        if (now - lastAccWelcomeFiredAt < 1500L) return;
         lastAccWelcomeFiredAt = now;
         h.removeCallbacks(accWelcomeRun);
-        // Pausa breve (180 ms) para que la pantalla y el HAL de audio de Android Oreo terminen de despertar sin trabarse
-        h.postDelayed(accWelcomeRun, 180L);
+        // Pausa breve (120 ms) para que la pantalla y el HAL de audio de Android Oreo terminen de despertar sin trabarse
+        h.postDelayed(accWelcomeRun, 120L);
     }
 
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
@@ -16233,6 +16374,16 @@ public class Main extends Activity {
             String act = i != null ? i.getAction() : null;
             if (act == null) return;
             String low = act.toLowerCase(Locale.US);
+
+            if (Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(act)) {
+                String reason = i.getStringExtra("reason");
+                if ("homekey".equals(reason)) bringHomeToFront();
+                return;
+            }
+            if (act.startsWith("com.reglink.")) {
+                handleReglinkBroadcast(i);
+                return;
+            }
 
             if (android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION.equals(act)) {
                 int ws = i.getIntExtra(android.net.wifi.WifiManager.EXTRA_WIFI_STATE, -1);

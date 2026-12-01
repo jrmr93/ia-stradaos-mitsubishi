@@ -71,6 +71,9 @@
                 <action android:name="com.forfan.action.QB_POWERON"/>
                 <action android:name="com.atc.action.QB_POWERON"/>
                 <action android:name="com.ts.MainUI.QB_POWERON"/>
+                <action android:name="com.reglink.action.acc_state_changed"/>
+                <action android:name="com.reglink.action.SCREEN_ON"/>
+                <action android:name="com.reglink.action.ACC_ON"/>
             </intent-filter>
         </receiver>
         <service android:name="com.stradaos.launcher.NotifArt" android:label="@string/acc_label"

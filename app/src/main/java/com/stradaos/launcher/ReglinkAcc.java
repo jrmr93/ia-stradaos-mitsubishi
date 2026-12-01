@@ -33,7 +33,7 @@ final class ReglinkAcc {
     }
 
     private static final int MAX_SCAN_BYTES = 6 * 1024 * 1024;
-    private static final int MAX_ACTIONS = 160;
+    private static final int MAX_ACTIONS = 240;
 
     private ReglinkAcc() { }
 
@@ -215,21 +215,24 @@ final class ReglinkAcc {
         if (low.contains(".permission.") || low.startsWith("java.") || low.startsWith("javax.")
                 || low.startsWith("dalvik.") || low.startsWith("sun.")) return;
 
-        boolean looksReglink = low.contains("reglink") && (low.contains("action") || low.contains("intent")
-                || low.contains("acc") || low.contains("sleep") || low.contains("wake")
+        boolean looksReglink = low.contains("reglink") && (
+                low.contains("acc") || low.contains("sleep") || low.contains("wake")
                 || low.contains("power") || low.contains("screen") || low.contains("backlight")
                 || low.contains("standby") || low.contains("suspend") || low.contains("resume")
-                || low.contains("boot") || low.contains("mcu") || low.contains("shutdown")
-                || low.contains("state") || low.contains("event") || low.contains("key"));
+                || low.contains("boot") || low.contains("shutdown") || low.contains("home")
+                || low.contains("key"));
         boolean looksPowerAction = (low.contains(".action.") || low.contains(".intent.") || low.contains("broadcast"))
                 && (low.contains("acc") || low.contains("sleep") || low.contains("wake")
                 || low.contains("power") || low.contains("standby") || low.contains("suspend")
                 || low.contains("backlight") || low.contains("screen") || low.contains("qb_")
-                || low.contains("quickboot") || low.contains("ignition") || low.contains("mcu"));
+                || low.contains("quickboot") || low.contains("ignition"));
         if (!looksReglink && !looksPowerAction) return;
-        // Excluir falsos positivos
+        // Excluir falsos positivos y eventos ruidosos (como systemui.SEND que se dispara 15x/seg)
         if (low.contains("accessibility") || low.contains("account") || low.contains("package")
-                || low.contains("widget") || low.contains("wallpaper")) return;
+                || low.contains("widget") || low.contains("wallpaper") || low.contains("systemui.send")
+                || low.contains("camera") || low.contains("mqtt") || low.contains("tinker")
+                || low.contains("hotfix") || low.contains("factory") || low.contains("debug")
+                || low.contains("theme_change") || low.contains("textview")) return;
         out.add(s);
     }
 }
