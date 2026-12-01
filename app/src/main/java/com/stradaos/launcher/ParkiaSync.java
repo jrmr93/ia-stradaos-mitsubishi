@@ -8,31 +8,39 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
+import java.io.FileReader;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
+import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InterfaceAddress;
+import java.net.NetworkInterface;
 import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Cliente de sincronización local Wi-Fi / Hotspot entre StradaOS y la app móvil ia-parkia.
- * Descubre automáticamente la IP del teléfono mediante:
- *  1) Última IP válida guardada en caché
- *  2) Puerta de enlace DHCP del Hotspot Wi-Fi (ej. 192.168.43.1 / 192.168.137.1)
- *  3) Broadcast UDP en puerto 8766 (cuando ambos están en el mismo Wi-Fi de casa/garaje)
- * Luego realiza un POST JSON bidireccional a http://<ip>:8765/parkia/sync y aplica el merge.
+ * Cliente de sincronización local Wi-Fi entre StradaOS y la app móvil ia-parkia.
+ * Compatible automáticamente con los 3 modos:
+ *  1) Hotspot del celular (puerta de enlace DHCP: 192.168.43.1 / 192.168.137.1 / etc.)
+ *  2) Wi-Fi de Android Auto inalámbrico creado por el radio (tabla ARP /proc/net/arp + interfaces ap0/p2p/wlan)
+ *  3) Wi-Fi local compartido (broadcast UDP en puerto 8766 por todas las interfaces activas)
+ * Realiza un POST JSON bidireccional a http://<ip>:8765/parkia/sync y aplica el merge.
  */
 final class ParkiaSync {
     private static final String TAG = "ParkiaSync";
@@ -88,16 +96,18 @@ final class ParkiaSync {
             public void run() {
                 boolean ok = false;
                 boolean changed = false;
-                String msg = "No se encontró ia-parkia en la red Wi-Fi";
+                String msg = "No se encontró ia-parkia en Wi-Fi / Android Auto";
                 try {
                     String payload = ParkiaStore.exportSyncJson(app);
-                    List<String> candidates = gatherCandidates(app);
+                    Set<String> localIps = gatherLocalIpv4s();
+                    List<String> candidates = gatherCandidates(app, localIps);
                     String syncedIp = null;
                     String responseJson = null;
 
-                    // 1. Probar caché y puerta de enlace del Hotspot
+                    // 1. Probar puerta de enlace del Hotspot, pares ARP de Android Auto y caché
+                    int timeout = manual ? 1200 : 800;
                     for (String ip : candidates) {
-                        String resp = postSync(ip, HTTP_PORT, payload, manual ? 1500 : 1000);
+                        String resp = postSync(ip, HTTP_PORT, payload, timeout);
                         if (resp != null) {
                             syncedIp = ip;
                             responseJson = resp;
@@ -105,9 +115,9 @@ final class ParkiaSync {
                         }
                     }
 
-                    // 2. Fallback: descubrimiento UDP en la red Wi-Fi local
+                    // 2. Fallback: descubrimiento UDP por todas las interfaces activas (Wi-Fi, ap0, p2p, casa)
                     if (responseJson == null) {
-                        String[] discovered = discoverViaUdp(app);
+                        String[] discovered = discoverViaUdp(app, localIps);
                         if (discovered != null) {
                             String dIp = discovered[0];
                             int dPort = HTTP_PORT;
@@ -115,7 +125,7 @@ final class ParkiaSync {
                                 dPort = Integer.parseInt(discovered[1]);
                             } catch (Throwable ignored) {
                             }
-                            String resp = postSync(dIp, dPort, payload, 1800);
+                            String resp = postSync(dIp, dPort, payload, 1600);
                             if (resp != null) {
                                 syncedIp = dIp;
                                 responseJson = resp;
@@ -160,38 +170,124 @@ final class ParkiaSync {
         return "Sinc. " + fmt.format(new Date(ts));
     }
 
-    private static List<String> gatherCandidates(Context ctx) {
+    private static Set<String> gatherLocalIpv4s() {
+        HashSet<String> set = new HashSet<String>();
+        try {
+            Enumeration<NetworkInterface> ifaces = NetworkInterface.getNetworkInterfaces();
+            while (ifaces != null && ifaces.hasMoreElements()) {
+                NetworkInterface nif = ifaces.nextElement();
+                if (nif == null || nif.isLoopback()) continue;
+                Enumeration<InetAddress> addrs = nif.getInetAddresses();
+                while (addrs != null && addrs.hasMoreElements()) {
+                    InetAddress a = addrs.nextElement();
+                    if (a instanceof Inet4Address && !a.isLoopbackAddress()) {
+                        String ip = a.getHostAddress();
+                        if (isValidLocalIp(ip)) set.add(ip);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return set;
+    }
+
+    private static List<String> gatherCandidates(Context ctx, Set<String> localIps) {
         LinkedHashSet<String> ips = new LinkedHashSet<String>();
+
+        // 1. Última IP válida guardada en caché (acierto inmediato si sigue en la misma red)
+        String cached = ParkiaStore.lastSyncIp(ctx);
+        if (isValidLocalIp(cached) && !localIps.contains(cached)) {
+            ips.add(cached);
+        }
+
+        // 2. Puerta de enlace DHCP del Hotspot del celular (192.168.43.1, 192.168.137.1, etc.)
         try {
             WifiManager wm = (WifiManager) ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null && wm.isWifiEnabled()) {
                 DhcpInfo dhcp = wm.getDhcpInfo();
                 if (dhcp != null) {
                     String gw = intToIp(dhcp.gateway);
-                    if (isValidLocalIp(gw)) ips.add(gw);
+                    if (isValidLocalIp(gw) && !localIps.contains(gw)) ips.add(gw);
                     String srv = intToIp(dhcp.serverAddress);
-                    if (isValidLocalIp(srv)) ips.add(srv);
+                    if (isValidLocalIp(srv) && !localIps.contains(srv)) ips.add(srv);
                 }
             }
         } catch (Throwable ignored) {
         }
-        String cached = ParkiaStore.lastSyncIp(ctx);
-        if (isValidLocalIp(cached)) {
-            // Priorizar la puerta de enlace del Hotspot actual y luego la caché (o viceversa si coincide)
-            ips.add(cached);
+
+        // 3. Pares conectados directamente al radio en /proc/net/arp (Wi-Fi de Android Auto: ap0, p2p-wlan0-*, wlan0)
+        List<String> arpPeers = readArpPeers(localIps);
+        for (String peer : arpPeers) {
+            ips.add(peer);
+            if (ips.size() >= 10) break;
         }
+
         return new ArrayList<String>(ips);
     }
 
-    private static String[] discoverViaUdp(Context ctx) {
+    /** Lee la tabla ARP del kernel para descubrir la IP del teléfono conectado al AP / Wi-Fi Direct de Android Auto. */
+    private static List<String> readArpPeers(Set<String> localIps) {
+        ArrayList<String> priority = new ArrayList<String>();
+        ArrayList<String> others = new ArrayList<String>();
+        BufferedReader br = null;
+        try {
+            br = new BufferedReader(new FileReader("/proc/net/arp"));
+            String line = br.readLine(); // cabecera
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.trim().split("\\s+");
+                if (parts.length < 6) continue;
+                String ip = parts[0];
+                String flags = parts[2];
+                String mac = parts[3];
+                String dev = parts[5].toLowerCase(Locale.US);
+                if (!isValidLocalIp(ip) || localIps.contains(ip)) continue;
+                if ("0x0".equals(flags) || "00:00:00:00:00:00".equals(mac)) continue;
+                if (dev.contains("ap") || dev.contains("p2p") || dev.contains("wlan") || dev.contains("swlan")) {
+                    priority.add(ip);
+                } else {
+                    others.add(ip);
+                }
+            }
+        } catch (Throwable ignored) {
+        } finally {
+            if (br != null) {
+                try { br.close(); } catch (Throwable ignored) { }
+            }
+        }
+        priority.addAll(others);
+        return priority;
+    }
+
+    private static String[] discoverViaUdp(Context ctx, Set<String> localIps) {
         DatagramSocket ds = null;
         try {
             ds = new DatagramSocket();
             ds.setBroadcast(true);
-            ds.setSoTimeout(1100);
+            ds.setSoTimeout(1300);
             byte[] q = UDP_QUERY.getBytes("UTF-8");
 
             LinkedHashSet<String> targets = new LinkedHashSet<String>();
+            // A) Broadcast de TODAS las interfaces de red activas (wlan0, ap0, p2p-wlan0-*, etc.)
+            try {
+                Enumeration<NetworkInterface> ifaces = NetworkInterface.getNetworkInterfaces();
+                while (ifaces != null && ifaces.hasMoreElements()) {
+                    NetworkInterface nif = ifaces.nextElement();
+                    if (nif == null || nif.isLoopback() || !nif.isUp()) continue;
+                    List<InterfaceAddress> list = nif.getInterfaceAddresses();
+                    if (list == null) continue;
+                    for (InterfaceAddress ia : list) {
+                        if (ia == null) continue;
+                        InetAddress b = ia.getBroadcast();
+                        if (b instanceof Inet4Address) {
+                            String bIp = b.getHostAddress();
+                            if (isValidLocalIp(bIp)) targets.add(bIp);
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+
+            // B) Broadcast por máscara DHCP de Wi-Fi cliente
             try {
                 WifiManager wm = (WifiManager) ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
                 if (wm != null) {
@@ -215,14 +311,17 @@ final class ParkiaSync {
             }
 
             byte[] buf = new byte[256];
-            DatagramPacket pkt = new DatagramPacket(buf, buf.length);
-            ds.receive(pkt);
-            String resp = new String(pkt.getData(), pkt.getOffset(), pkt.getLength(), "UTF-8").trim();
-            if (resp.startsWith(UDP_PREFIX) && pkt.getAddress() != null) {
-                String portStr = resp.substring(UDP_PREFIX.length()).trim();
-                String hostIp = pkt.getAddress().getHostAddress();
-                if (isValidLocalIp(hostIp)) {
-                    return new String[] { hostIp, portStr };
+            long deadline = SystemClock.elapsedRealtime() + 1300L;
+            while (SystemClock.elapsedRealtime() < deadline) {
+                DatagramPacket pkt = new DatagramPacket(buf, buf.length);
+                ds.receive(pkt);
+                String resp = new String(pkt.getData(), pkt.getOffset(), pkt.getLength(), "UTF-8").trim();
+                if (resp.startsWith(UDP_PREFIX) && pkt.getAddress() != null) {
+                    String portStr = resp.substring(UDP_PREFIX.length()).trim();
+                    String hostIp = pkt.getAddress().getHostAddress();
+                    if (isValidLocalIp(hostIp) && !localIps.contains(hostIp)) {
+                        return new String[] { hostIp, portStr };
+                    }
                 }
             }
         } catch (Throwable ignored) {

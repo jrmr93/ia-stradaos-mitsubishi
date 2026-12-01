@@ -330,6 +330,8 @@ public class Main extends Activity {
             sf.addAction("com.reglink.action.GO_HOME");
             sf.addAction(android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION);
             sf.addAction(android.net.wifi.WifiManager.NETWORK_STATE_CHANGED_ACTION);
+            sf.addAction("android.net.wifi.WIFI_AP_STATE_CHANGED");
+            sf.addAction("android.net.wifi.p2p.CONNECTION_STATE_CHANGE");
             sf.addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED);
             sf.addAction("android.media.STREAM_MUTE_CHANGED_ACTION");
             sf.addAction("android.hardware.usb.action.USB_DEVICE_DETACHED");
@@ -17612,6 +17614,12 @@ public class Main extends Activity {
                 if (ni != null && ni.isConnected()) {
                     h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); } }, 1200);
                 }
+                return;
+            }
+            if ("android.net.wifi.WIFI_AP_STATE_CHANGED".equals(act)
+                    || "android.net.wifi.p2p.CONNECTION_STATE_CHANGE".equals(act)) {
+                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 2800);
+                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 7000);
                 return;
             }
             if (android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED.equals(act)) {
