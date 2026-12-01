@@ -467,6 +467,7 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (apRoad != null) apRoad.stopTicker();
         if (parkiaPill != null) parkiaPill.stopTicker();
         if (parkiaPanel != null) parkiaPanel.closeNow();
         hideWakeSplash(false);
@@ -537,6 +538,7 @@ public class Main extends Activity {
             parkiaPill.startTicker();
         }
         if (parkiaPanel != null) parkiaPanel.onHostResume();
+        if (apRoad != null) apRoad.startTicker();
     }
 
     // ───────────────────────── pantalla en reposo (2.22, #27 / #28) ─────────────────────────
@@ -704,6 +706,7 @@ public class Main extends Activity {
         h.removeCallbacks(progressTick);
         if (parkiaPill != null) parkiaPill.stopTicker();
         if (parkiaPanel != null) parkiaPanel.onHostPause();
+        if (apRoad != null) apRoad.stopTicker();
     }
 
     @Override
@@ -1503,6 +1506,9 @@ public class Main extends Activity {
         ckClock = false; ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null;
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
+        if (apRoad != null) { apRoad.stopTicker(); apRoad = null; }
+        apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null;
+        apWxTv = null; apTripTv = null; apBattTv = null; apStreetLimit = 0;
         if (liveMap != null) liveMap.clearHoleFocus();
         if (premium) buildPremium();
         else {
@@ -2218,6 +2224,7 @@ public class Main extends Activity {
     private void updateOilBadge() {
         startOdo();
         renderFaroMaint();
+        renderAutopilotTrip();
         // 2.20: con mantenimientos propios, el recuadro y la barra de arriba muestran el más próximo
         int ni = nearestMaint();
         badgeTask = ni;
@@ -3495,6 +3502,7 @@ public class Main extends Activity {
         renderFaroWx();
         renderCardsWx();
         renderCockpitWx();
+        renderAutopilotWx();
         if (panelWx == null) return;
         Weather.Now n = weatherNow;
         if (n == null) {
@@ -3719,8 +3727,12 @@ public class Main extends Activity {
                 updateNavHud();
             }
         }
-        if (liveMap == null || l == null) return;
+        if (l == null) return;
         float kmh = l.hasSpeed() ? l.getSpeed() * 3.6f : 0;
+        if (apRoad != null) {
+            apRoad.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 1.5f ? l.getBearing() : Float.NaN, kmh);
+        }
+        if (liveMap == null) return;
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
@@ -4631,6 +4643,7 @@ public class Main extends Activity {
         premPillH = noDock ? 0 : vertical ? 68 : 64;
         dockTop = noDock ? boardH : boardH - 16 - premPillH;
         premHeadY = 60;
+        if (Prem.autopilot()) { autopilotMetrics(); return; }
         if (Prem.cockpit()) { cockpitMetrics(); return; }
         if (Prem.cards()) { cardsMetrics(); return; }
         if (Prem.carb()) { carbMetrics(); return; }
@@ -4657,6 +4670,7 @@ public class Main extends Activity {
     private void buildPremium() {
         carCard = null; mapGauge = null; mapGaugeBox = null; carGauge = null; chipTv = null; carDataTv = null;
         faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; carbMaintBox = null; carbRpm = null;
+        if (Prem.autopilot()) { buildAutopilot(); setGps(false, 0); return; }
         if (Prem.cockpit()) { buildCockpit(); setGps(false, 0); return; }
         if (Prem.cards()) { buildCards(); setGps(false, 0); return; }
         if (Prem.carb()) { buildCarbono(); setGps(false, 0); return; }
@@ -7109,6 +7123,396 @@ public class Main extends Activity {
         }
     }
 
+    // ───────────────────────── tema premium «Autopilot» (Cluster 2.5D estilo Tesla/ADAS) ─────────────────────────
+
+    private Autopilot.RoadView apRoad;
+    private Autopilot.GearBar apGearBar;
+    private Autopilot.StatusRail apRail;
+    private Autopilot.SteerBadge apSteer;
+    private Autopilot.LimitSign apLimit;
+    private Autopilot.PowerBar apPower;
+    private TextView apWxTv, apTripTv, apBattTv;
+    private int apStreetLimit;
+    private float apTopH, apFootH, apBodyX, apBodyY, apBodyW, apBodyH;
+
+    private void autopilotMetrics() {
+        float W0 = premW(), H = boardH, m = 12;
+        premHeadH = 0;
+        premWide = false;
+        String d = noDock ? "none" : prefs.getString("ap_dock", "bottom");
+        if (!"left".equals(d) && !"right".equals(d) && !"bottom".equals(d) && !"none".equals(d)) d = "bottom";
+        cdDock = d;
+        boolean side = "left".equals(d) || "right".equals(d);
+        cdRailW = side ? (vertical ? 78 : 76) : 0;
+        cdRailX = "right".equals(d) ? W0 - cdRailW : 0;
+        float x0 = "left".equals(d) ? cdRailW + m : m;
+        float x1 = "right".equals(d) ? W0 - cdRailW - m : W0 - m;
+        apTopH = 38;
+        cbTopH = apTopH;
+        boolean bottomDock = "bottom".equals(d);
+        premPillH = bottomDock ? (vertical ? 68 : 58) : 0;
+        cdDockH = premPillH; cdDockX = x0; cdDockW = x1 - x0; cdDockY = H - 6 - cdDockH;
+        dockTop = bottomDock ? cdDockY : H;
+        apFootH = 32;
+        float top = 8 + apTopH + 6;
+        float bottom = (bottomDock ? cdDockY - 4 : H - 8) - apFootH;
+        apBodyX = x0; apBodyY = top; apBodyW = x1 - x0; apBodyH = Math.max(160, bottom - top);
+        mapX = apBodyX; mapY = apBodyY; mapW = apBodyW; mapH = apBodyH;
+        cardH = apBodyH; rowY = apBodyY; insL = insR = 0;
+        carX = audX = 16; audW = 248;
+    }
+
+    private void buildAutopilot() {
+        premHeadViews.clear();
+        faroGauge = null; faroBar = null; faroWxIc = null; faroMaintBox = null; faroPillTv = null; faroPillIc = null;
+        carbMaintBox = null; carbSetOpen = null;
+        cdMaintBox = null; cdPlayerOuter = null; cdPlayerTab = null; cdMapShadow = null;
+        cdPosTv = null; cdDurTv = null; cdVolTv = null; cdCityTv = null; cdTopWxTv = null; cdTopWxIc = null; cdTopWx = null;
+        cdWxIc = null; cdWxDays = null;
+        ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null; ckMapUi = null;
+        ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
+        liveMap = null; centerPager = null; mapCardView = null; mapClipView = null; videoCard = null;
+        carGauge = null; mapGauge = null; mapTagTv = null; navHud = null; mapTagBox = null;
+        topSpeedTv = null; topOilTv = null; topIconName = null; weatherBox = null; panelWx = null;
+        topNavPill = null; topNavIc = null; topNavDistTv = null;
+        gpsDot = new View(this);
+        gpsTv = tv("GPS", 11, MUTED, false);
+        carTv = tv(prefs.getString("car_name", "Mi vehículo"), 13, MUTED, true);
+        dateTv = tv("", 12, MUTED, false);
+        greetTv = tv("", 12, MUTED, false);
+        chipTv = null;
+        oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
+
+        LiveMapView.loadFile(this);
+
+        buildAutopilotTop();
+        if (cdRailW > 0) buildCardsRail();
+
+        float bx = apBodyX, by = apBodyY, bw = apBodyW, bh = apBodyH;
+        float lx, ly, lw, lh, rx, ry, rw, rh;
+        if (!vertical) {
+            lw = bw * 0.46f; lh = bh; lx = bx; ly = by;
+            rw = bw - lw - 8; rh = bh; rx = bx + lw + 8; ry = by;
+        } else {
+            lw = bw; lh = bh * 0.44f; lx = bx; ly = by;
+            rw = bw; rh = bh - lh - 8; rx = bx; ry = by + lh + 8;
+        }
+
+        float railW = 30;
+        apRail = new Autopilot.StatusRail(this, s, LIGHT);
+        place(board, apRail, lx + 2, ly + 8, railW, lh - 16);
+
+        float cx0 = lx + railW + 10, cw = Math.max(120, lw - railW - 14);
+        float topY = ly + 6;
+        float badgeSz = Math.min(36, lh * 0.14f);
+        apSteer = new Autopilot.SteerBadge(this, s, LIGHT);
+        place(board, apSteer, cx0 + 6, topY, badgeSz, badgeSz);
+        apSteer.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+        }});
+        apLimit = new Autopilot.LimitSign(this, s);
+        apLimit.setVisibility(View.INVISIBLE);
+        place(board, apLimit, cx0 + cw - badgeSz - 6, topY, badgeSz, badgeSz);
+
+        boolean compactPl = showPlayer && !vertical && lh >= 240;
+        float heroTop = topY + badgeSz * 0.45f;
+        float heroH = compactPl ? (lh - badgeSz * 0.45f - 84) : (lh - badgeSz * 0.45f - 18);
+        float speedFont = Math.max(54, Math.min(110, heroH * 0.56f));
+        speedTv = tv("0", speedFont, TEXT, false);
+        speedTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        speedTv.setGravity(Gravity.CENTER);
+        speedTv.setIncludeFontPadding(false);
+        float speedH = speedFont * 1.12f;
+        float speedY = heroTop + Math.max(0, (heroH - speedH - 36) * 0.42f);
+        place(board, speedTv, cx0, speedY, cw, speedH);
+
+        TextView unitTv = tv(useMph() ? "MPH" : "KM/H", 13, MUTED, true);
+        unitTv.setGravity(Gravity.CENTER);
+        place(board, unitTv, cx0, speedY + speedH + 2, cw, 20);
+
+        apPower = new Autopilot.PowerBar(this, s, LIGHT);
+        place(board, apPower, cx0 + 8, speedY + speedH + 28, cw - 16, 14);
+
+        if (compactPl) {
+            buildAutopilotMiniPlayer(cx0, ly + lh - 68, cw, 64);
+        } else {
+            trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        }
+
+        Bitmap carPhoto = CarPhoto.load(this, LIGHT);
+        boolean carCut = false;
+        if (carPhoto != null) {
+            try { carCut = CarPhoto.hasTransparency(carPhoto); } catch (Throwable ignored) { }
+        }
+        boolean preferUser = prefs.getBoolean("ap_user_car", false);
+        String apBody = Autopilot.body(prefs.getString("ap_body", "sedan"));
+        String apColor = Autopilot.color(prefs.getString("ap_color", "silver"));
+        apRoad = new Autopilot.RoadView(this, s, LIGHT, RED, carPhoto, carCut, preferUser, apBody, apColor,
+            new Autopilot.RoadView.OnRoadInfo() {
+                public void onRoadInfo(int mapMaxSpeedKmh, String streetName) {
+                    apStreetLimit = mapMaxSpeedKmh;
+                    showSpeed();
+                }
+            });
+        apRoad.bindCluster(apGearBar, apSteer);
+        place(board, apRoad, rx, ry, rw, rh);
+        apRoad.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+            }
+        });
+        apRoad.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                autopilotCarMenu();
+                return true;
+            }
+        });
+        Location lastL = savedLoc();
+        if (lastL != null) apRoad.setPosition(lastL.getLatitude(), lastL.getLongitude(), lastL.hasBearing() ? lastL.getBearing() : Float.NaN, 0f);
+        else if (!Double.isNaN(wLat) && !Double.isNaN(wLon)) apRoad.setPosition(wLat, wLon, Float.NaN, 0f);
+
+        float footY = by + bh + 2;
+        buildAutopilotFooter(bx, footY, bw, apFootH);
+
+        if ("bottom".equals(cdDock)) buildCardsDockRow();
+        updateOilBadge();
+        renderAutopilotWx();
+        updateAutopilotBattery();
+    }
+
+    private void buildAutopilotTop() {
+        float W0 = premW(), x = "left".equals(cdDock) ? cdRailW + 12 : 12;
+        float xr = "right".equals(cdDock) ? W0 - cdRailW - 12 : W0 - 12, w = xr - x, y = 8;
+
+        LinearLayout proj = new LinearLayout(this);
+        proj.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        String cm = prefs.getString("conn_buttons", "both");
+        aaBtnTv = null; aaSubTv = null; cpSubTv = null;
+        if ("both".equals(cm) || "aa".equals(cm)) {
+            LinearLayout aa = carbProj("navigation", "Android Auto", true);
+            aaBtnTv = (TextView) aa.getTag();
+            aaSubTv = aaBtnTv;
+            proj.addView(aa, new LinearLayout.LayoutParams(-2, (int) (apTopH * s)));
+            aa.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openAndroidAuto(); } });
+            aa.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { chooseConnection(null); return true; } });
+        }
+        if ("both".equals(cm) || "cp".equals(cm)) {
+            LinearLayout cp = carbProj("phone_iphone", "CarPlay", false);
+            cpSubTv = (TextView) cp.getTag();
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, (int) (apTopH * s));
+            lp.leftMargin = (int) (8 * s);
+            proj.addView(cp, lp);
+            cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
+            cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
+        }
+        place(board, proj, x, y, w * 0.36f, apTopH);
+
+        apGearBar = new Autopilot.GearBar(this, s, LIGHT);
+        float gw = Math.min(220, w * 0.34f);
+        place(board, apGearBar, x + (w - gw) * 0.5f, y, gw, apTopH);
+
+        LinearLayout right = new LinearLayout(this);
+        right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        addCarData(right);
+        wifiIc = null; btIc = null;
+        if (prefs.getBoolean("status_icons", true)) {
+            wifiIc = statusIcon(right, "wifi", new Runnable() { public void run() { toggleWifi(); } },
+                new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
+            btIc = statusIcon(right, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
+                new Runnable() { public void run() {
+                    if (clwBt) openSlot(1);
+                    else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
+                } });
+        }
+        if (noDock) {
+            FrameLayout apps = faroIconBtn(Faro.I_APPS, 34, 16, Faro.tile(LIGHT));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+            alp.leftMargin = (int) (10 * s);
+            right.addView(apps, alp);
+            apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
+        }
+        FrameLayout gear = circleIcon("settings", 34, 18, 0);
+        GradientDrawable gd = round(Faro.tile(LIGHT), 17);
+        gd.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
+        gear.setBackground(gd);
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+        glp.leftMargin = (int) (10 * s);
+        right.addView(gear, glp);
+        gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
+        premTopRow = right;
+        place(board, right, x + w * 0.64f, y, w * 0.36f, apTopH);
+    }
+
+    private void buildAutopilotMiniPlayer(float x, float y, float w, float hh) {
+        FrameLayout card = new FrameLayout(this);
+        GradientDrawable d = round(Autopilot.glass(LIGHT), 14);
+        d.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        card.setBackground(d);
+        place(board, card, x, y, w, hh);
+
+        float artSz = hh - 16;
+        playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
+        place(card, playerArt, 8, 8, artSz, artSz);
+
+        float btnSz = 30, ctrlW = btnSz * 3 + 10;
+        float tx = 8 + artSz + 10, tw = Math.max(40, w - tx - ctrlW - 10);
+        trackTv = tv("Sin reproducción", 12.5f, TEXT, true);
+        place(card, trackTv, tx, 12, tw, 18 * FONT);
+        artistTv = tv("", 11, MUTED, false);
+        place(card, artistTv, tx, 12 + 18 * FONT + 2, tw, 15 * FONT);
+        sourceTv = tv("", 10, MUTED, true);   // no se muestra (renderTrack lo llena)
+        timePosTv = tv("", 10, MUTED, false); // no se muestra (updateProgress lo llena)
+
+        float bx = w - ctrlW - 8, by = (hh - btnSz) * 0.5f;
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, btnSz, 14, 0);
+        place(card, prev, bx, by, btnSz, btnSz);
+        prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+
+        FrameLayout play = new FrameLayout(this);
+        play.setBackground(round(Autopilot.tile(LIGHT), btnSz * 0.5f));
+        playIc = new ImageView(this);
+        playIc.setImageBitmap(asset("ic/play_arrow.png"));
+        playIc.setColorFilter(TEXT);
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (16 * s), (int) (16 * s));
+        plp.gravity = Gravity.CENTER;
+        play.addView(playIc, plp);
+        place(card, play, bx + btnSz + 5, by, btnSz, btnSz);
+        play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, btnSz, 14, 0);
+        place(card, next, bx + (btnSz + 5) * 2, by, btnSz, btnSz);
+        next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+
+        faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF217BF4 : 0xFF4CA8FF);
+        place(card, faroBar, 10, hh - 5, w - 20, 4);
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
+        renderTrack();
+    }
+
+    private void buildAutopilotFooter(float x, float y, float w, float hh) {
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding((int) (8 * s), 0, (int) (8 * s), 0);
+
+        timeTv = tv("00:00", 13.5f, TEXT, true);
+        bar.addView(timeTv);
+
+        apWxTv = tv("--°", 13.5f, SOFT, true);
+        apWxTv.setPadding((int) (18 * s), 0, 0, 0);
+        apWxTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
+        bar.addView(apWxTv);
+
+        apTripTv = tv("", 12.5f, MUTED, false);
+        apTripTv.setPadding((int) (18 * s), 0, 0, 0);
+        apTripTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { badgeMenu(); } });
+        bar.addView(apTripTv, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        apBattTv = tv("", 13f, TEXT, true);
+        apBattTv.setGravity(Gravity.RIGHT);
+        bar.addView(apBattTv);
+
+        place(board, bar, x, y, w, hh);
+    }
+
+    private void renderAutopilotWx() {
+        if (apWxTv == null) return;
+        Weather.Now n = weatherNow;
+        apWxTv.setText(n != null ? deg(n.temp) : "--°");
+    }
+
+    private void renderAutopilotTrip() {
+        if (apTripTv == null) return;
+        if (oilOn()) {
+            float left = Math.max(0, oilNextKm() - odoKm());
+            float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
+            float done = Math.max(0, iv - left);
+            apTripTv.setText(fmtDist(done) + " / " + fmtDist(iv));
+        } else {
+            apTripTv.setText(fmtDist(odoKm()));
+        }
+    }
+
+    private void updateAutopilotBattery() {
+        if (apBattTv == null) return;
+        if (obdOn() && Obd.status == Obd.LIVE && Obd.VOLT.has()) {
+            apBattTv.setText(String.format(java.util.Locale.US, "%.1f V", Obd.VOLT.value));
+            return;
+        }
+        if (fyt != null && fyt.voltDeci > 0) {
+            apBattTv.setText(String.format(java.util.Locale.US, "%.1f V", fyt.voltDeci / 10f));
+            return;
+        }
+        try {
+            Intent bi = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+            if (bi != null) {
+                int lv = bi.getIntExtra("level", -1), sc = bi.getIntExtra("scale", 100);
+                if (lv >= 0 && sc > 0) {
+                    apBattTv.setText(Math.round(lv * 100f / sc) + "%");
+                    return;
+                }
+            }
+        } catch (Throwable ignored) { }
+        apBattTv.setText("");
+    }
+
+    private int autopilotTurnDir() {
+        if (Nav.active == null) return 0;
+        Nav.Step st = Nav.currentStep();
+        if (st == null || Nav.distToStepM > 450) return 0;
+        if (st.icon >= 1 && st.icon <= 3) return 1;
+        if (st.icon >= 5 && st.icon <= 7) return -1;
+        return 0;
+    }
+
+    private void autopilotCarMenu() {
+        final boolean usingUser = prefs.getBoolean("ap_user_car", false);
+        new TB(this, dlg())
+            .setTitle("Vehículo y carretera Autopilot")
+            .setItems(new String[]{
+                "Tipo de vehículo (Sedán, SUV, Hatchback, Pickup, Deportivo)",
+                "Color del vehículo",
+                usingUser ? "Usar modelo 3D del tema" : "Usar foto de tu vehículo (oscuro / claro)",
+                "Cambiar foto del vehículo",
+                "Buscar destino / Navegar"
+            }, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w == 0) {
+                        new TB(Main.this, dlg())
+                            .setTitle("Tipo de vehículo")
+                            .setItems(Autopilot.BODY_NAMES, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d2, int idx) {
+                                    prefs.edit().putString("ap_body", Autopilot.BODY_IDS[idx]).putBoolean("ap_user_car", false).apply();
+                                    rebuild();
+                                }
+                            }).setNegativeButton("Cancelar", null).show();
+                    } else if (w == 1) {
+                        new TB(Main.this, dlg())
+                            .setTitle("Color del vehículo")
+                            .setItems(Autopilot.COLOR_NAMES, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d2, int idx) {
+                                    prefs.edit().putString("ap_color", Autopilot.COLOR_IDS[idx]).putBoolean("ap_user_car", false).apply();
+                                    rebuild();
+                                }
+                            }).setNegativeButton("Cancelar", null).show();
+                    } else if (w == 2) {
+                        if (!usingUser && CarPhoto.load(Main.this, LIGHT) == null) {
+                            photoMenu();
+                            return;
+                        }
+                        prefs.edit().putBoolean("ap_user_car", !usingUser).apply();
+                        rebuild();
+                    } else if (w == 3) {
+                        photoMenu();
+                    } else {
+                        if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+                    }
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
     // ───────────────────────── tema premium «Carbono» (2.33) ─────────────────────────
     // Horizontal: barra de arriba (Wi-Fi/Bluetooth, Android Auto y CarPlay, hora y fecha, Ajustes); barra de apps vertical
     // tipo píldora a la izquierda; tarjeta del vehículo (velocímetro grande, el carro y los dos mantenimientos más
@@ -8181,6 +8585,8 @@ public class Main extends Activity {
         body.addView(note);
         int perRow = portrait ? 3 : 2;
         float gap = 12;
+        int rest = Prem.IDS.length % perRow;
+        int lastRowStart = rest > 0 ? Prem.IDS.length - rest : Prem.IDS.length;
         LinearLayout rowL = null;
         for (int k = 0; k < Prem.IDS.length; k++) {
             if (k % perRow == 0) {
@@ -8190,14 +8596,13 @@ public class Main extends Activity {
                 rlp.bottomMargin = (int) (gap * s);
                 body.addView(rowL, rlp);
             }
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -1, 1f);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, k >= lastRowStart ? -2 : -1, 1f);
             if (k % perRow != perRow - 1) clp.rightMargin = (int) (gap * s);
             rowL.addView(premiumCell(portrait, Prem.IDS[k]), clp);
         }
-        // la última fila incompleta: celdas vacías para que las tarjetas no se estiren
-        int rest = Prem.IDS.length % perRow;
+        // la última fila incompleta: celdas vacías sin colapsar la altura de la fila
         if (rest > 0 && rowL != null) for (int k = rest; k < perRow; k++) {
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, 1, 1f);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1f);
             if (k != perRow - 1) clp.rightMargin = (int) (gap * s);
             rowL.addView(new View(this), clp);
         }
@@ -8209,6 +8614,7 @@ public class Main extends Activity {
         if (Carbono.ID.equals(id)) { Carbono.Thumb t = new Carbono.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cards.ID.equals(id)) { Cards.Thumb t = new Cards.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         if (Cockpit.ID.equals(id)) { Cockpit.Thumb t = new Cockpit.Thumb(this, s, portrait, light); t.selected = sel; return t; }
+        if (Autopilot.ID.equals(id)) { Autopilot.Thumb t = new Autopilot.Thumb(this, s, portrait, light); t.selected = sel; return t; }
         Aurora.Thumb t = new Aurora.Thumb(this, s, portrait, light); t.selected = sel; return t;
     }
 
@@ -9554,6 +9960,7 @@ public class Main extends Activity {
         if (faroGauge != null) faroGauge.setRpm(r);
         if (ckGauge != null) ckGauge.setRpm(r);
         if (carbRpm != null) carbRpm.set(r);
+        if (apPower != null && !Float.isNaN(r)) apPower.setValue(r / 7000f, r >= 5500f);
     }
 
     private void showSpeed() {
@@ -9584,6 +9991,27 @@ public class Main extends Activity {
             ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
             ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
                 ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+        }
+        if (apRoad != null) {
+            float disp = kmh < 2 ? 0 : v;
+            int turnD = autopilotTurnDir();
+            int rawLim = (Nav.active != null && Nav.curSpeedLimitKmh > 0) ? Nav.curSpeedLimitKmh : apStreetLimit;
+            int lim = rawLim > 0 ? (useMph() ? Math.max(5, (int) (Math.round((rawLim / 1.60934) / 5.0) * 5)) : rawLim) : 0;
+            boolean overLim = ok && lim > 0 && disp > lim + 3;
+            apRoad.setDrivingState(kmh < 2 ? 0 : kmh, ok, turnD, overLim);
+            if (apGearBar != null) apGearBar.setState(ok && kmh >= 2f, turnD);
+            if (apSteer != null) apSteer.setActive(ok);
+            if (apLimit != null) apLimit.setLimit(lim, overLim);
+            if (apPower != null && Float.isNaN(obdRpm())) {
+                float maxSp = useMph() ? 110f : 180f;
+                apPower.setValue(ok ? disp / maxSp : 0f, apRoad.getDecelFraction(), overLim);
+            }
+            if (apRail != null) {
+                boolean hasObd = obdOn() && Obd.status == Obd.LIVE;
+                boolean hasAlert = hasObd && !Obd.alerts.isEmpty();
+                apRail.setStates(!ok || kmh < 2f, ok, !LIGHT, hasObd, hasAlert, Nav.active != null);
+            }
+            updateAutopilotBattery();
         }
         if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
@@ -10176,20 +10604,19 @@ public class Main extends Activity {
         if (curTitle == null && curArtist == null) {
             notifHint = wantsNotifAccess();
             trackTv.setText(I18n.t(notifHint ? "Música sonando" : "Nada sonando"));
-            artistTv.setText(I18n.t(notifHint ? "Toca para ver la canción" : "Radio, Bluetooth o USB"));
-            sourceTv.setText("");
-            timePosTv.setText("");
-            playerArt.setArt(null);
-            playerArt.setProgress(-1);
+            if (artistTv != null) artistTv.setText(I18n.t(notifHint ? "Toca para ver la canción" : "Radio, Bluetooth o USB"));
+            if (sourceTv != null) sourceTv.setText("");
+            if (timePosTv != null) timePosTv.setText("");
+            if (playerArt != null) { playerArt.setArt(null); playerArt.setProgress(-1); }
             if (faroBar != null) faroBar.set(-1);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
         } else {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
             trackTv.setText(curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : ""));
-            artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
-            sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
-            playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
+            if (artistTv != null) artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
+            if (sourceTv != null) sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
+            if (playerArt != null) playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
             updateProgress();
         }
         if (playIc != null) {
@@ -10266,15 +10693,15 @@ public class Main extends Activity {
         if (durMs > 0 && posKnown) {
             long p = currentPos();
             playerArt.setProgress(p / (float) durMs);
-            timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
+            if (timePosTv != null) timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
             if (faroBar != null) faroBar.set(p / (float) durMs);
         } else if (durMs > 0) {
             playerArt.setProgress(-1);
-            timePosTv.setText(fmt(durMs));
+            if (timePosTv != null) timePosTv.setText(fmt(durMs));
             if (faroBar != null) faroBar.set(-1);
         } else {
             playerArt.setProgress(-1);
-            timePosTv.setText("");
+            if (timePosTv != null) timePosTv.setText("");
             if (faroBar != null) faroBar.set(-1);
         }
     }
@@ -11977,16 +12404,16 @@ public class Main extends Activity {
         String id = themeId();
         if (id == null) return null;
         boolean au = Aurora.ID.equals(id), cob = Cobalto.ID.equals(id), fa = Faro.ID.equals(id), cb = Carbono.ID.equals(id),
-            cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id);
+            cd = Cards.ID.equals(id), ck = Cockpit.ID.equals(id), ap = Autopilot.ID.equals(id);
         String r = null;
-        if ("player_side".equals(opt)) r = cb ? "Con {} el reproductor va sobre el mapa" : au || cob || fa ? "Con {} las tarjetas tienen un lugar fijo" : null;
+        if ("player_side".equals(opt)) r = cb ? "Con {} el reproductor va sobre el mapa" : au || cob || fa || ap ? "Con {} las tarjetas tienen un lugar fijo" : null;
         else if ("show_player".equals(opt)) r = au || cob ? "Con {} las tarjetas tienen un lugar fijo" : null;
-        else if ("show_car".equals(opt)) r = au || cob ? "Con {} las tarjetas tienen un lugar fijo" : fa || cb ? "{} siempre muestra tu vehículo" : "{} no tiene tarjeta del vehículo";
-        else if ("speedo".equals(opt)) r = cb || cd || ck ? "{} tiene su propio velocímetro" : null;
+        else if ("show_car".equals(opt)) r = au || cob ? "Con {} las tarjetas tienen un lugar fijo" : fa || cb || ap ? "{} siempre muestra tu vehículo" : "{} no tiene tarjeta del vehículo";
+        else if ("speedo".equals(opt)) r = cb || cd || ck || ap ? "{} tiene su propio velocímetro" : null;
         else if ("map_gauge".equals(opt)) r = "{} tiene su propio velocímetro";
-        else if ("nav_btn".equals(opt)) r = fa || cb || cd || ck ? "Con {} se navega con «Ir a…» del mapa" : null;
+        else if ("nav_btn".equals(opt)) r = fa || cb || cd || ck || ap ? "Con {} se navega tocando la vista del mapa" : null;
         else if ("dock_labels".equals(opt)) r = au || cob || fa || cb ? "La barra de {} no tiene espacio para los nombres" : null;
-        else if ("oil_home".equals(opt)) r = fa || cb || cd || ck ? "{} tiene su propia tarjeta de mantenimientos" : null;
+        else if ("oil_home".equals(opt)) r = fa || cb || cd || ck || ap ? "{} tiene su propia barra de mantenimientos" : null;
         return r == null ? null : r.replace("{}", Prem.name(id));
     }
 
@@ -12575,8 +13002,19 @@ public class Main extends Activity {
     private void secThemeOwn(LinearLayout body) {
         if (!premiumActive()) return;
         String pid = prefs.getString("premium_theme", Aurora.ID);
-        if (!(Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid))) return;
+        if (!(Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid) || Autopilot.ID.equals(pid))) return;
         LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
+        if (Autopilot.ID.equals(pid)) {
+            int bi = Math.max(0, java.util.Arrays.asList(Autopilot.BODY_IDS).indexOf(Autopilot.body(prefs.getString("ap_body", "sedan"))));
+            choice(pn, "Tipo de vehículo", "Silueta 3D mostrada en la carretera (también manteniendo pulsado sobre el carro).", Autopilot.BODY_NAMES, bi, new IntCb() { public void on(int i) {
+                prefs.edit().putString("ap_body", Autopilot.BODY_IDS[i]).putBoolean("ap_user_car", false).apply(); rebuild(); showSettings(settingsCat);
+            }});
+            int ci = Math.max(0, java.util.Arrays.asList(Autopilot.COLOR_IDS).indexOf(Autopilot.color(prefs.getString("ap_color", "silver"))));
+            choice(pn, "Color del vehículo", "Acabado metálico de la carrocería en el tablero Autopilot.", Autopilot.COLOR_NAMES, ci, new IntCb() { public void on(int i) {
+                prefs.edit().putString("ap_color", Autopilot.COLOR_IDS[i]).putBoolean("ap_user_car", false).apply(); rebuild(); showSettings(settingsCat);
+            }});
+            return;
+        }
         if (Carbono.ID.equals(pid)) {
             final String[] ccols = Carbono.CAR_COLORS;
             int cci = Math.max(0, java.util.Arrays.asList(ccols).indexOf(Carbono.car(prefs.getString("carb_car", "silver"))));
@@ -12648,13 +13086,14 @@ public class Main extends Activity {
                     "right".equals(prefs.getString("carb_dock", "left")) ? 1 : 0, new IntCb() { public void on(int i) {
                         prefs.edit().putString("carb_dock", i == 1 ? "right" : "left").apply(); rebuild();
                     }});
-            } else if (Cards.ID.equals(tid) || Cockpit.ID.equals(tid)) {
+            } else if (Cards.ID.equals(tid) || Cockpit.ID.equals(tid) || Autopilot.ID.equals(tid)) {
                 final boolean cd = Cards.ID.equals(tid);
-                final String key = cd ? "cards_dock" : "ck_dock";
-                String cur = prefs.getString(key, cd ? "bottom" : "left");
+                final boolean ap = Autopilot.ID.equals(tid);
+                final String key = ap ? "ap_dock" : cd ? "cards_dock" : "ck_dock";
+                String cur = prefs.getString(key, (cd || ap) ? "bottom" : "left");
                 final String[] keys = {"left", "bottom", "right"};
                 int sel = "bottom".equals(cur) ? 1 : "right".equals(cur) ? 2 : 0;
-                segmented(lay, "Lado de la barra", cd ? "A los costados, las tarjetas llegan hasta abajo." : "A un costado o abajo de todo.",
+                segmented(lay, "Lado de la barra", (cd || ap) ? "A los costados, el tablero llega hasta abajo." : "A un costado o abajo de todo.",
                     new String[]{"Izquierda", "Abajo", "Derecha"}, sel, new IntCb() { public void on(int i) {
                         prefs.edit().putString(key, keys[i]).apply(); rebuild();
                     }});

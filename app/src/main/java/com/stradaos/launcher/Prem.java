@@ -10,10 +10,10 @@ import android.graphics.Canvas;
 final class Prem {
     private Prem() { }
 
-    static final String[] IDS = {Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID};
+    static final String[] IDS = {Aurora.ID, Cobalto.ID, Faro.ID, Carbono.ID, Cards.ID, Cockpit.ID, Autopilot.ID};
     static String style = Aurora.ID;
 
-    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id); }
+    static boolean known(String id) { return Aurora.ID.equals(id) || Cobalto.ID.equals(id) || Faro.ID.equals(id) || Carbono.ID.equals(id) || Cards.ID.equals(id) || Cockpit.ID.equals(id) || Autopilot.ID.equals(id); }
 
     /** Todos los temas están desbloqueados. */
     static boolean free(String id) { return known(id); }
@@ -31,13 +31,16 @@ final class Prem {
     static boolean carb() { return Carbono.ID.equals(style); }
     static boolean cards() { return Cards.ID.equals(style); }
     static boolean cockpit() { return Cockpit.ID.equals(style); }
-    /** Faro, Carbono, Premium Cards y Sport Cockpit comparten el mapa limpio y las piezas de las tarjetas. */
-    static boolean faroFam() { return faro() || carb() || cards() || cockpit(); }
+    static boolean autopilot() { return Autopilot.ID.equals(style); }
+    /** Faro, Carbono, Premium Cards, Sport Cockpit y Autopilot comparten las piezas limpias de tarjetas. */
+    static boolean faroFam() { return faro() || carb() || cards() || cockpit() || autopilot(); }
     /** Solo Aurora tiene «Solo mapa» (Cobalto y Faro son fijos). */
     static boolean mapOnlyOk() { return Aurora.ID.equals(style); }
 
-    static String name(String id) { return Cobalto.ID.equals(id) ? "Cobalto" : Faro.ID.equals(id) ? "Faro" : Carbono.ID.equals(id) ? "Carbono" : Cards.ID.equals(id) ? "Premium Cards" : Cockpit.ID.equals(id) ? "Sport Cockpit" : "Aurora"; }
+    static String name(String id) { return Cobalto.ID.equals(id) ? "Cobalto" : Faro.ID.equals(id) ? "Faro" : Carbono.ID.equals(id) ? "Carbono" : Cards.ID.equals(id) ? "Premium Cards" : Cockpit.ID.equals(id) ? "Sport Cockpit" : Autopilot.ID.equals(id) ? "Autopilot" : "Aurora"; }
     static String desc(String id) {
+        if (Autopilot.ID.equals(id))
+            return "Tablero minimalista estilo Tesla/ADAS de muy bajo consumo: a la izquierda, velocidad digital grande, límite de velocidad, barra de potencia y reproductor compacto; a la derecha, tu vehículo en vista 2.5D sobre la vía graficada en tiempo real por GPS, ruta o mapa offline.";
         if (Cockpit.ID.equals(id))
             return "Un tablero en píldora con tu color de acento: el velocímetro deportivo y el mapa redondos con el logo al medio, y la hora, el clima y la fecha en su pestaña. Desliza la píldora para agrandar el mapa o ver un video. Abajo, el reproductor con la carátula redonda y tus próximos mantenimientos (cámbialos de lado). La barra de apps va a un costado o abajo.";
         if (Cards.ID.equals(id))
@@ -77,13 +80,15 @@ final class Prem {
             return b;
         }
         Canvas c = new Canvas(b);
-        if (cockpit()) Cockpit.paint(c, bw, bh, light, accent);
+        if (autopilot()) Autopilot.paint(c, bw, bh, light, accent);
+        else if (cockpit()) Cockpit.paint(c, bw, bh, light, accent);
         else if (cards()) Cards.paint(c, bw, bh, light, accent);
         else if (carb()) Carbono.paint(c, bw, bh, light, accent);
         else if (faro()) Faro.paint(c, bw, bh, light, accent);
         else if (cob()) Cobalto.paint(c, bw, bh, light, accent);
         else Aurora.paint(c, bw, bh, light, accent);
-        if (cockpit()) Aurora.grain(b, Cockpit.grain(light));
+        if (autopilot()) Aurora.grain(b, Autopilot.grain(light));
+        else if (cockpit()) Aurora.grain(b, Cockpit.grain(light));
         else if (cards()) Aurora.grain(b, Cards.grain(light));
         else if (carb()) Carbono.texture(b, light);
         else if (faro()) Aurora.grain(b, Faro.grain(light)); else Aurora.grain(b, light);
