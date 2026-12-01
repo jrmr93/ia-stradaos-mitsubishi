@@ -129,7 +129,7 @@ public class Main extends Activity {
     private TextView topSpeedTv, topOilTv;
     private Gauge carGauge, mapGauge;
     private View mapGaugeBox;   // velocímetro del mapa en una esquina de abajo: baja junto con el panel
-    private ImageView wifiIc, btIc;
+    private ImageView wifiIc, btIc, hotspotIc;
     private TextView wifiSsidTv;
     private android.net.wifi.WifiManager cachedWm;
     private android.net.ConnectivityManager cachedCm;
@@ -1735,7 +1735,7 @@ public class Main extends Activity {
         if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
         apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apNavCancelBtn = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
-        wifiSsidTv = null; lastWifiSt = -99; lastBtSt = -99; lastWifiSsid = null; lastApParkiaTxt = null; lastApParkiaCol = -1; lastApParkiaBarW = -1;
+        wifiSsidTv = null; hotspotIc = null; lastWifiSt = -99; lastBtSt = -99; lastWifiSsid = null; lastApParkiaTxt = null; lastApParkiaCol = -1; lastApParkiaBarW = -1;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
         apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
         apStreetLimit = 0;
@@ -2058,6 +2058,20 @@ public class Main extends Activity {
                 wifiSsidTv.setVisibility(View.GONE);
             }
         }
+        if (hotspotIc != null) {
+            String target = prefs != null ? prefs.getString("force_hotspot_ssid", "").trim() : "";
+            boolean onTarget = ws == 2 && target.length() > 0 && target.equalsIgnoreCase(ssid);
+            if (onTarget) {
+                hotspotIc.setColorFilter(0xFF10B981);
+                hotspotIc.setAlpha(1f);
+            } else if (target.length() > 0) {
+                hotspotIc.setColorFilter(TEXT);
+                hotspotIc.setAlpha(0.75f);
+            } else {
+                hotspotIc.setColorFilter(TEXT);
+                hotspotIc.setAlpha(0.42f);
+            }
+        }
         lastWifiSt = ws;
         lastWifiSsid = ssid;
 
@@ -2100,6 +2114,338 @@ public class Main extends Activity {
             if (s0.length() == 0 || "<unknown ssid>".equalsIgnoreCase(s0) || "0x".equalsIgnoreCase(s0)) return "";
             return s0;
         } catch (Throwable e) { return ""; }
+    }
+
+    /** Limpia comillas alrededor de un SSID devuelto por Android WifiConfiguration / WifiInfo. */
+    private static String cleanSsid(String raw) {
+        if (raw == null) return "";
+        String s0 = raw.trim();
+        if (s0.length() >= 2 && s0.charAt(0) == '"' && s0.charAt(s0.length() - 1) == '"') {
+            s0 = s0.substring(1, s0.length() - 1).trim();
+        }
+        return s0;
+    }
+
+    /** Comprueba si el SSID aparece visible en los resultados de escaneo Wi-Fi actuales. */
+    @SuppressWarnings("deprecation")
+    private boolean isSsidInAir(android.net.wifi.WifiManager wm, String target) {
+        try {
+            List<android.net.wifi.ScanResult> scans = wm.getScanResults();
+            if (scans == null || scans.isEmpty()) return true; // sin permiso/resultados: no descartar
+            for (android.net.wifi.ScanResult sr : scans) {
+                if (sr != null && sr.SSID != null && target.equalsIgnoreCase(sr.SSID.trim())) return true;
+            }
+            return false;
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
+    /** Comprueba si el supplicant ya está asociando/autenticando/obteniendo IP con el SSID destino. */
+    private boolean isConnectingToTarget(android.net.wifi.WifiManager wm, String target) {
+        try {
+            android.net.wifi.WifiInfo wi = wm.getConnectionInfo();
+            if (wi == null) return false;
+            if (!target.equalsIgnoreCase(cleanSsid(wi.getSSID()))) return false;
+            android.net.wifi.SupplicantState st = wi.getSupplicantState();
+            return st == android.net.wifi.SupplicantState.ASSOCIATING
+                    || st == android.net.wifi.SupplicantState.ASSOCIATED
+                    || st == android.net.wifi.SupplicantState.FOUR_WAY_HANDSHAKE
+                    || st == android.net.wifi.SupplicantState.GROUP_HANDSHAKE
+                    || st == android.net.wifi.SupplicantState.COMPLETED;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Espera hasta ~10 s en segundo plano a que Android termine el handshake + DHCP con el Hotspot. */
+    private void waitForHotspotConnection(final String target) {
+        new Thread(new Runnable() {
+            public void run() {
+                boolean ok = false;
+                for (int i = 0; i < 25; i++) {
+                    if (wifiState() == 2 && target.equalsIgnoreCase(wifiSsid())) {
+                        ok = true;
+                        break;
+                    }
+                    try { Thread.sleep(400L); } catch (InterruptedException ignored) { break; }
+                }
+                final boolean fOk = ok;
+                h.post(new Runnable() {
+                    public void run() {
+                        lastWifiSt = -99;
+                        updateStatusIcons();
+                        if (fOk) {
+                            toast("Conectado a «" + target + "» ✓");
+                            maybeSyncParkia(false);
+                        } else {
+                            toast("No terminó de conectar a «" + target + "» · revisa señal o Hotspot");
+                        }
+                    }
+                });
+            }
+        }, "StradaWaitHotspot").start();
+    }
+
+    /** Fuerza la conexión Wi-Fi del radio hacia la red Hotspot configurada del celular. */
+    @SuppressWarnings("deprecation")
+    private void forceConnectHotspot(final View btn) {
+        final String target = prefs != null ? prefs.getString("force_hotspot_ssid", "").trim() : "";
+        if (target.length() == 0) {
+            configureHotspotNetwork();
+            return;
+        }
+        final String savedPass = prefs != null ? prefs.getString("force_hotspot_pass", "") : "";
+        if (btn != null) {
+            try {
+                btn.animate().cancel();
+                btn.setScaleX(0.86f); btn.setScaleY(0.86f);
+                btn.animate().scaleX(1f).scaleY(1f).setDuration(220).start();
+            } catch (Throwable ignored) { }
+        }
+        if (wifiState() == 2 && target.equalsIgnoreCase(wifiSsid())) {
+            toast("Ya conectado a «" + target + "»");
+            maybeSyncParkia(false);
+            return;
+        }
+        toast("Conectando a «" + target + "»…");
+        new Thread(new Runnable() {
+            public void run() {
+                boolean connected = false;
+                try {
+                    android.net.wifi.WifiManager wm = wifiMgr();
+                    if (wm != null) {
+                        if (!wm.isWifiEnabled()) {
+                            try { wm.setWifiEnabled(true); } catch (Throwable ignored) { }
+                            for (int i = 0; i < 14 && !wm.isWifiEnabled(); i++) {
+                                try { Thread.sleep(220L); } catch (InterruptedException ignored) { break; }
+                            }
+                        }
+
+                        // 1) Buscar red guardada en Android
+                        int netId = -1;
+                        List<android.net.wifi.WifiConfiguration> saved = null;
+                        try { saved = wm.getConfiguredNetworks(); } catch (Throwable ignored) { }
+                        android.net.wifi.WifiConfiguration exact = null;
+                        android.net.wifi.WifiConfiguration ci = null;
+                        if (saved != null) {
+                            for (android.net.wifi.WifiConfiguration cfg : saved) {
+                                String cs = cleanSsid(cfg != null ? cfg.SSID : null);
+                                if (cs.length() == 0) continue;
+                                if (cs.equals(target)) { exact = cfg; break; }
+                                if (ci == null && cs.equalsIgnoreCase(target)) ci = cfg;
+                            }
+                        }
+                        android.net.wifi.WifiConfiguration match = exact != null ? exact : ci;
+                        if (match != null) {
+                            netId = match.networkId;
+                        } else if (savedPass.length() > 0) {
+                            // Si no existe aún en Ajustes y tenemos contraseña guardada, registrarla
+                            try {
+                                android.net.wifi.WifiConfiguration wc = new android.net.wifi.WifiConfiguration();
+                                wc.SSID = "\"" + target + "\"";
+                                wc.preSharedKey = "\"" + savedPass + "\"";
+                                wc.allowedKeyManagement.set(android.net.wifi.WifiConfiguration.KeyMgmt.WPA_PSK);
+                                int added = wm.addNetwork(wc);
+                                if (added >= 0) {
+                                    try { wm.saveConfiguration(); } catch (Throwable ignored) { }
+                                    netId = added;
+                                }
+                            } catch (Throwable ignored) { }
+                        }
+
+                        // 2) Etapa 1: enableNetwork(netId, true) limpio SIN llamar reconnect() encima
+                        //    (llamar reconnect() inmediatamente cancela SELECT_NETWORK en Android 8.1)
+                        if (netId >= 0) {
+                            boolean enOk = false;
+                            try { enOk = wm.enableNetwork(netId, true); } catch (Throwable ignored) { }
+                            if (enOk) {
+                                int maxChecks = 8; // 2.8 s base; si empieza a asociar/DHCP se extiende hasta 9.8 s
+                                for (int i = 0; i < maxChecks; i++) {
+                                    try { Thread.sleep(350L); } catch (InterruptedException ignored) { break; }
+                                    if (wifiState() == 2 && target.equalsIgnoreCase(wifiSsid())) {
+                                        connected = true;
+                                        break;
+                                    }
+                                    if (maxChecks == 8 && isConnectingToTarget(wm, target)) {
+                                        maxChecks = 28;
+                                    }
+                                }
+                            }
+                            // Si no hay Accesibilidad, hacer un segundo intento desconectando la red actual primero
+                            if (!connected && !NotifArt.isReady()) {
+                                try { wm.disconnect(); } catch (Throwable ignored) { }
+                                try { Thread.sleep(300L); } catch (InterruptedException ignored) { }
+                                try { enOk = wm.enableNetwork(netId, true); } catch (Throwable ignored) { }
+                                if (!enOk) {
+                                    try { wm.enableNetwork(netId, false); wm.reconnect(); } catch (Throwable ignored) { }
+                                }
+                                int maxChecks = 10;
+                                for (int i = 0; i < maxChecks; i++) {
+                                    try { Thread.sleep(350L); } catch (InterruptedException ignored) { break; }
+                                    if (wifiState() == 2 && target.equalsIgnoreCase(wifiSsid())) {
+                                        connected = true;
+                                        break;
+                                    }
+                                    if (maxChecks == 10 && isConnectingToTarget(wm, target)) {
+                                        maxChecks = 28;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) { }
+
+                final boolean fConn = connected;
+                h.post(new Runnable() {
+                    public void run() {
+                        lastWifiSt = -99;
+                        updateStatusIcons();
+                        if (fConn) {
+                            toast("Conectado a «" + target + "» ✓");
+                            maybeSyncParkia(false);
+                            return;
+                        }
+                        // Etapa 2: en radios Android 8.1 donde solo Ajustes Wi-Fi puede cambiar de red,
+                        // abrir brevemente Ajustes Wi-Fi, pulsar «target» automáticamente con Accesibilidad y volver.
+                        if (NotifArt.isReady()) {
+                            toast("Conectando a «" + target + "» vía Ajustes Wi-Fi…");
+                            try {
+                                Intent wi = new Intent(Settings.ACTION_WIFI_SETTINGS);
+                                wi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY);
+                                startActivity(wi);
+                            } catch (Throwable e) {
+                                openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } });
+                            }
+                            NotifArt.connectWifiInSettingsAsync(target, savedPass, new NotifArt.WifiConnectCallback() {
+                                public void onResult(boolean clicked, String detail) {
+                                    if (clicked) {
+                                        if (wifiState() == 2 && target.equalsIgnoreCase(wifiSsid())) {
+                                            lastWifiSt = -99;
+                                            updateStatusIcons();
+                                            toast("Conectado a «" + target + "» ✓");
+                                            maybeSyncParkia(false);
+                                        } else {
+                                            toast("Conectando a «" + target + "»…");
+                                            waitForHotspotConnection(target);
+                                        }
+                                    } else {
+                                        toast("«" + target + "» no apareció en Ajustes Wi-Fi · activa el Hotspot (2.4 GHz)");
+                                    }
+                                }
+                            });
+                        } else {
+                            new TB(Main.this, dlg())
+                                .setTitle("Conexión automática a «" + target + "»")
+                                .setMessage("En esta radio Android 8.1, solo Ajustes Wi-Fi puede forzar el cambio de red.\n\nActiva el servicio de Accesibilidad de StradaOS para que pulse «" + target + "» automáticamente y regrese solo, o abre Ajustes Wi-Fi ahora.")
+                                .setPositiveButton("Abrir Ajustes Wi-Fi", new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface d, int w) {
+                                        openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } });
+                                    }
+                                })
+                                .setNeutralButton("Activar Accesibilidad", new DialogInterface.OnClickListener() {
+                                    public void onClick(DialogInterface d, int w) { openAccessibility(); }
+                                })
+                                .setNegativeButton("Cerrar", null)
+                                .show();
+                        }
+                    }
+                });
+            }
+        }, "StradaForceHotspot").start();
+    }
+
+    private void askHotspotPassword(final String target) {
+        String curPass = prefs != null ? prefs.getString("force_hotspot_pass", "") : "";
+        ask("force_hotspot_pass", "Contraseña del Hotspot «" + target + "»", curPass, new Runnable() {
+            public void run() {
+                String p0 = prefs.getString("force_hotspot_pass", "");
+                if (p0.length() > 0) {
+                    toast("Contraseña guardada · conectando a «" + target + "»…");
+                    forceConnectHotspot(hotspotIc);
+                }
+            }
+        });
+    }
+
+    /** Permite elegir (de las redes Wi-Fi guardadas o manualmente) la red Hotspot del celular a la que forzar conexión. */
+    @SuppressWarnings("deprecation")
+    private void configureHotspotNetwork() {
+        final String curTarget = prefs != null ? prefs.getString("force_hotspot_ssid", "").trim() : "";
+        final String curPass = prefs != null ? prefs.getString("force_hotspot_pass", "") : "";
+        final String curConnected = wifiState() == 2 ? wifiSsid() : "";
+        final ArrayList<String> ssids = new ArrayList<String>();
+        final java.util.LinkedHashSet<String> seen = new java.util.LinkedHashSet<String>();
+        if (curConnected.length() > 0 && seen.add(curConnected)) ssids.add(curConnected);
+        if (curTarget.length() > 0 && seen.add(curTarget)) ssids.add(curTarget);
+        try {
+            android.net.wifi.WifiManager wm = wifiMgr();
+            if (wm != null) {
+                List<android.net.wifi.WifiConfiguration> saved = wm.getConfiguredNetworks();
+                if (saved != null) {
+                    ArrayList<String> extra = new ArrayList<String>();
+                    for (android.net.wifi.WifiConfiguration cfg : saved) {
+                        String cs = cleanSsid(cfg != null ? cfg.SSID : null);
+                        if (cs.length() > 0 && seen.add(cs)) extra.add(cs);
+                    }
+                    java.util.Collections.sort(extra, String.CASE_INSENSITIVE_ORDER);
+                    ssids.addAll(extra);
+                }
+            }
+        } catch (Throwable ignored) { }
+
+        final ArrayList<String> labels = new ArrayList<String>();
+        for (String net : ssids) {
+            StringBuilder lb = new StringBuilder(net);
+            if (net.equalsIgnoreCase(curTarget)) lb.append("  ✓");
+            if (net.equalsIgnoreCase(curConnected)) lb.append("  (Conectada)");
+            labels.add(lb.toString());
+        }
+        final int idxPass = curTarget.length() > 0 ? labels.size() : -1;
+        if (idxPass >= 0) labels.add(curPass.length() > 0 ? "Cambiar contraseña de «" + curTarget + "» (guardada ✓)" : "Guardar contraseña de «" + curTarget + "» (recomendado Android 8.1)");
+        final int idxManual = labels.size();
+        labels.add("Escribir nombre de red (SSID) manualmente…");
+        final int idxClear = curTarget.length() > 0 ? labels.size() : -1;
+        if (idxClear >= 0) labels.add("Quitar red configurada");
+
+        new TB(this, dlg())
+            .setTitle("Red Hotspot a forzar")
+            .setItems(labels.toArray(new String[0]), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w < ssids.size()) {
+                        String chosen = ssids.get(w);
+                        boolean changed = !chosen.equals(curTarget);
+                        SharedPreferences.Editor ed = prefs.edit().putString("force_hotspot_ssid", chosen);
+                        if (changed) ed.remove("force_hotspot_pass");
+                        ed.apply();
+                        lastWifiSt = -99;
+                        updateStatusIcons();
+                        toast("Red Hotspot guardada: «" + chosen + "»");
+                        forceConnectHotspot(hotspotIc);
+                    } else if (w == idxPass) {
+                        askHotspotPassword(curTarget);
+                    } else if (w == idxManual) {
+                        ask("force_hotspot_ssid", "Nombre exacto de la red Hotspot (SSID)", curTarget, new Runnable() {
+                            public void run() {
+                                lastWifiSt = -99;
+                                updateStatusIcons();
+                                String saved = prefs.getString("force_hotspot_ssid", "").trim();
+                                if (saved.length() > 0) {
+                                    toast("Red Hotspot guardada: «" + saved + "»");
+                                    askHotspotPassword(saved);
+                                }
+                            }
+                        });
+                    } else if (w == idxClear) {
+                        prefs.edit().remove("force_hotspot_ssid").remove("force_hotspot_pass").apply();
+                        lastWifiSt = -99;
+                        updateStatusIcons();
+                        toast("Red Hotspot quitada");
+                    }
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
     }
 
     /** -1 sin Wi-Fi, 0 apagado, 1 encendido sin conexión, 2 conectado. */
@@ -8023,8 +8369,18 @@ public class Main extends Activity {
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
 
         addCarData(right);
-        wifiIc = null; wifiSsidTv = null; btIc = null;
+        wifiIc = null; wifiSsidTv = null; hotspotIc = null; btIc = null;
         if (prefs.getBoolean("status_icons", true)) {
+            // Botón rápido para forzar conexión al Hotspot del celular (mantener presionado = elegir red)
+            final FrameLayout hsBox = new FrameLayout(this);
+            hotspotIc = icon("phone_android", 22);
+            FrameLayout.LayoutParams hslp = new FrameLayout.LayoutParams((int) (22 * s), (int) (22 * s));
+            hslp.gravity = Gravity.CENTER;
+            hsBox.addView(hotspotIc, hslp);
+            hsBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { forceConnectHotspot(hsBox); } });
+            hsBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { configureHotspotNetwork(); return true; } });
+            right.addView(hsBox, new LinearLayout.LayoutParams((int) (34 * s), (int) (36 * s)));
+
             // Wi-Fi más grande + nombre de red conectada (SSID)
             LinearLayout wfBox = new LinearLayout(this);
             wfBox.setOrientation(LinearLayout.HORIZONTAL);

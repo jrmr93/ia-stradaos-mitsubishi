@@ -39,9 +39,11 @@ public class NotifArt extends AccessibilityService {
     static boolean running;
     private static volatile NotifArt instance;
     private static final AtomicBoolean CLEANING = new AtomicBoolean(false);
+    private static final AtomicBoolean WIFI_CONNECTING = new AtomicBoolean(false);
     private static final Handler UI = new Handler(Looper.getMainLooper());
 
     public interface CleanCallback { void onFinished(boolean clearedAll, int cardsClosed); }
+    public interface WifiConnectCallback { void onResult(boolean clicked, String detail); }
 
     static boolean isReady() { return running && instance != null; }
 
@@ -725,5 +727,391 @@ public class NotifArt extends AccessibilityService {
 
     private static String lower(CharSequence cs) {
         return cs == null ? "" : cs.toString().trim().toLowerCase(Locale.US);
+    }
+
+    // ───────────────────────── Conexión Wi-Fi automática desde Ajustes Wi-Fi ─────────────────────────
+
+    /**
+     * Busca la red {@code ssid} dentro de Ajustes Wi-Fi del sistema (que el llamador acaba de abrir),
+     * pulsa su fila — y el botón «Conectar» si aparece diálogo (rellenando la contraseña si se solicita) —
+     * y vuelve automáticamente a StradaOS.
+     */
+    static boolean connectWifiInSettingsAsync(final String ssid, final String password, final WifiConnectCallback cb) {
+        final NotifArt svc = instance;
+        if (!running || svc == null || ssid == null || ssid.trim().length() == 0) return false;
+        if (!WIFI_CONNECTING.compareAndSet(false, true)) return true;
+
+        final String target = ssid.trim();
+        final String pass = password != null ? password : "";
+
+        UI.postDelayed(new Runnable() {
+            int step = 0;
+            int waitWin = 0;
+            int waitScan = 0;
+            int scrollsDown = 0;
+            boolean scrolledBack = false;
+            boolean rowClicked = false;
+            boolean passFilled = false;
+            int postClickTicks = 0;
+
+            public void run() {
+                if (!running || instance != svc || step++ >= 24) {
+                    finishWifiConnect(svc, rowClicked, rowClicked ? "timeout_after_click" : "not_found", cb);
+                    return;
+                }
+                List<AccessibilityNodeInfo> roots = collectWifiSettingsRoots(svc);
+                if (roots.isEmpty()) {
+                    if (waitWin++ < 7) {
+                        UI.postDelayed(this, 350L);
+                    } else {
+                        finishWifiConnect(svc, false, "no_settings_window", cb);
+                    }
+                    return;
+                }
+
+                try {
+                    if (!rowClicked) {
+                        // Si ya hubiera un diálogo abierto con «Conectar», pulsarlo directo
+                        AccessibilityNodeInfo preBtn = findWifiConnectButton(roots);
+                        if (preBtn != null) {
+                            boolean ok = clickSelfOrParent(preBtn);
+                            preBtn.recycle();
+                            if (ok) {
+                                rowClicked = true;
+                                UI.postDelayed(new Runnable() {
+                                    public void run() { finishWifiConnect(svc, true, "dialog_pre", cb); }
+                                }, 650L);
+                                return;
+                            }
+                        }
+
+                        // Buscar fila cuyo texto coincida exactamente con el SSID
+                        AccessibilityNodeInfo ssidNode = findExactTextNode(roots, target);
+                        if (ssidNode != null) {
+                            if (hasRowConnectingState(ssidNode)) {
+                                ssidNode.recycle();
+                                finishWifiConnect(svc, true, "already_connecting", cb);
+                                return;
+                            }
+                            boolean ok = clickSelfOrParent(ssidNode);
+                            if (!ok && Build.VERSION.SDK_INT >= 24) {
+                                ok = tapNodeCenter(svc, ssidNode);
+                            }
+                            ssidNode.recycle();
+                            if (ok) {
+                                rowClicked = true;
+                                postClickTicks = 0;
+                                UI.postDelayed(this, 550L);
+                                return;
+                            }
+                        }
+
+                        // Esperar un momento a que Ajustes termine el primer escaneo antes de desplazar la lista
+                        if (waitScan++ < 3) {
+                            UI.postDelayed(this, 450L);
+                            return;
+                        }
+
+                        // Desplazar la lista de redes hacia abajo hasta 5 veces
+                        if (scrollsDown < 5) {
+                            boolean moved = false;
+                            for (AccessibilityNodeInfo r : roots) {
+                                AccessibilityNodeInfo sc = findScrollable(r);
+                                if (sc != null) {
+                                    moved = sc.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);
+                                    sc.recycle();
+                                    if (moved) break;
+                                }
+                            }
+                            scrollsDown++;
+                            if (moved) {
+                                UI.postDelayed(this, 420L);
+                                return;
+                            }
+                        }
+
+                        // Volver arriba 1 vez por si el Hotspot apareció al principio tras refrescarse el escaneo
+                        if (!scrolledBack) {
+                            scrolledBack = true;
+                            for (AccessibilityNodeInfo r : roots) {
+                                AccessibilityNodeInfo sc = findScrollable(r);
+                                if (sc != null) {
+                                    for (int k = 0; k < 4; k++) {
+                                        if (!sc.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) break;
+                                    }
+                                    sc.recycle();
+                                    break;
+                                }
+                            }
+                            UI.postDelayed(this, 500L);
+                            return;
+                        }
+
+                        finishWifiConnect(svc, false, "not_found", cb);
+                        return;
+                    }
+
+                    // Ya se tocó la fila del SSID: revisar si apareció diálogo de contraseña / «Conectar»
+                    postClickTicks++;
+
+                    // 1) Si apareció campo de contraseña y tenemos clave guardada, escribirla primero
+                    if (!passFilled && pass.length() > 0 && Build.VERSION.SDK_INT >= 21) {
+                        AccessibilityNodeInfo edit = findEditablePasswordField(roots);
+                        if (edit != null) {
+                            try {
+                                android.os.Bundle args = new android.os.Bundle();
+                                args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, pass);
+                                edit.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args);
+                                passFilled = true;
+                            } catch (Throwable ignored) { }
+                            edit.recycle();
+                            if (passFilled) {
+                                UI.postDelayed(this, 380L);
+                                return;
+                            }
+                        }
+                    }
+
+                    // 2) Buscar botón «Conectar» / «Connect» habilitado en el diálogo
+                    AccessibilityNodeInfo connBtn = findWifiConnectButton(roots);
+                    if (connBtn != null) {
+                        boolean ok = clickSelfOrParent(connBtn);
+                        if (!ok && Build.VERSION.SDK_INT >= 24) {
+                            ok = tapNodeCenter(svc, connBtn);
+                        }
+                        connBtn.recycle();
+                        if (ok) {
+                            UI.postDelayed(new Runnable() {
+                                public void run() { finishWifiConnect(svc, true, "dialog", cb); }
+                            }, 680L);
+                            return;
+                        }
+                    }
+
+                    // 3) Si no hubo diálogo, verificar si la fila ya muestra «Conectando… / Obteniendo IP… / Conectado»
+                    AccessibilityNodeInfo ssidAgain = findExactTextNode(roots, target);
+                    boolean activeState = false;
+                    if (ssidAgain != null) {
+                        activeState = hasRowConnectingState(ssidAgain);
+                        ssidAgain.recycle();
+                    }
+                    if (activeState) {
+                        UI.postDelayed(new Runnable() {
+                            public void run() { finishWifiConnect(svc, true, "direct", cb); }
+                        }, 450L);
+                        return;
+                    }
+
+                    if (postClickTicks < 3) {
+                        UI.postDelayed(this, 450L);
+                        return;
+                    }
+                    finishWifiConnect(svc, true, "tapped", cb);
+                } finally {
+                    recycleAll(roots);
+                }
+            }
+        }, 520L);
+        return true;
+    }
+
+    private static List<AccessibilityNodeInfo> collectWifiSettingsRoots(NotifArt svc) {
+        ArrayList<AccessibilityNodeInfo> out = new ArrayList<AccessibilityNodeInfo>();
+        String myPkg = svc.getPackageName();
+        if (Build.VERSION.SDK_INT >= 21) {
+            try {
+                List<AccessibilityWindowInfo> wins = svc.getWindows();
+                if (wins != null) {
+                    for (AccessibilityWindowInfo w : wins) {
+                        if (w == null) continue;
+                        if (w.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) continue;
+                        AccessibilityNodeInfo r = null;
+                        try { r = w.getRoot(); } catch (Throwable ignored) { }
+                        if (r == null) continue;
+                        String ps = r.getPackageName() != null ? r.getPackageName().toString() : "";
+                        if (ps.length() > 0 && !myPkg.equals(ps)
+                                && !ps.contains("systembar") && !"com.android.systemui".equals(ps)) {
+                            out.add(r);
+                        } else {
+                            try { r.recycle(); } catch (Throwable ignored) { }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) { }
+        }
+        try {
+            AccessibilityNodeInfo act = svc.getRootInActiveWindow();
+            if (act != null) {
+                String ps = act.getPackageName() != null ? act.getPackageName().toString() : "";
+                if (ps.length() > 0 && !myPkg.equals(ps) && !ps.contains("systembar")) {
+                    out.add(act);
+                } else {
+                    try { act.recycle(); } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    private static AccessibilityNodeInfo findExactTextNode(List<AccessibilityNodeInfo> roots, String target) {
+        for (AccessibilityNodeInfo r : roots) {
+            AccessibilityNodeInfo hit = findExactTextNodeRec(r, target);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo findExactTextNodeRec(AccessibilityNodeInfo n, String target) {
+        if (n == null) return null;
+        if (n.isVisibleToUser()) {
+            CharSequence t = n.getText();
+            if (t != null && target.equalsIgnoreCase(t.toString().trim())) {
+                // Evitar seleccionar campos editables (EditText) como fila de red
+                String cls = n.getClassName() != null ? n.getClassName().toString() : "";
+                if (!cls.contains("EditText")) {
+                    return AccessibilityNodeInfo.obtain(n);
+                }
+            }
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findExactTextNodeRec(ch, target);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo findWifiConnectButton(List<AccessibilityNodeInfo> roots) {
+        for (AccessibilityNodeInfo r : roots) {
+            AccessibilityNodeInfo hit = findWifiConnectButtonRec(r);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo findWifiConnectButtonRec(AccessibilityNodeInfo n) {
+        if (n == null) return null;
+        if (n.isVisibleToUser() && n.isEnabled()) {
+            String txt = lower(n.getText());
+            String cls = n.getClassName() != null ? n.getClassName().toString() : "";
+            boolean isBtn = cls.contains("Button") || n.isClickable();
+            if (isBtn && (txt.equals("conectar") || txt.equals("connect")
+                    || txt.equals("conectar ahora") || txt.equals("connect now")
+                    || txt.equals("连接"))) {
+                return AccessibilityNodeInfo.obtain(n);
+            }
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findWifiConnectButtonRec(ch);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo findEditablePasswordField(List<AccessibilityNodeInfo> roots) {
+        for (AccessibilityNodeInfo r : roots) {
+            AccessibilityNodeInfo hit = findEditablePasswordFieldRec(r);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo findEditablePasswordFieldRec(AccessibilityNodeInfo n) {
+        if (n == null) return null;
+        if (n.isVisibleToUser() && n.isEnabled()) {
+            String cls = n.getClassName() != null ? n.getClassName().toString() : "";
+            if (cls.contains("EditText") || (Build.VERSION.SDK_INT >= 18 && n.isEditable())) {
+                return AccessibilityNodeInfo.obtain(n);
+            }
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findEditablePasswordFieldRec(ch);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static boolean hasRowConnectingState(AccessibilityNodeInfo ssidNode) {
+        AccessibilityNodeInfo parent = null;
+        try {
+            parent = ssidNode.getParent();
+            if (parent == null) return false;
+            return containsConnectingSummaryRec(parent, 0);
+        } catch (Throwable ignored) {
+            return false;
+        } finally {
+            try { if (parent != null) parent.recycle(); } catch (Throwable ignored) { }
+        }
+    }
+
+    private static boolean containsConnectingSummaryRec(AccessibilityNodeInfo n, int depth) {
+        if (n == null || depth > 3) return false;
+        String t = lower(n.getText());
+        if (t.contains("conectando") || t.contains("connecting")
+                || t.contains("obteniendo") || t.contains("obtaining")
+                || t.contains("autenticando") || t.contains("authenticating")
+                || t.startsWith("conectado") || t.startsWith("connected")
+                || t.contains("comprobando") || t.contains("verificando")) {
+            return true;
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            boolean ok = containsConnectingSummaryRec(ch, depth + 1);
+            ch.recycle();
+            if (ok) return true;
+        }
+        return false;
+    }
+
+    private static boolean tapNodeCenter(NotifArt svc, AccessibilityNodeInfo n) {
+        if (Build.VERSION.SDK_INT < 24 || svc == null || n == null) return false;
+        try {
+            Rect r = new Rect();
+            n.getBoundsInScreen(r);
+            if (r.width() <= 0 || r.height() <= 0) return false;
+            Path p = new Path();
+            p.moveTo(r.centerX(), r.centerY());
+            GestureDescription.StrokeDescription sd = new GestureDescription.StrokeDescription(p, 0L, 80L);
+            return svc.dispatchGesture(new GestureDescription.Builder().addStroke(sd).build(), null, null);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static void finishWifiConnect(final NotifArt svc, final boolean clicked, final String detail, final WifiConnectCallback cb) {
+        try {
+            if (svc != null) {
+                android.content.Intent back = new android.content.Intent(svc, Main.class);
+                back.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                        | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        | android.content.Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                svc.startActivity(back);
+            }
+        } catch (Throwable ignored) {
+            try {
+                if (Build.VERSION.SDK_INT >= 16 && svc != null) svc.performGlobalAction(GLOBAL_ACTION_HOME);
+            } catch (Throwable ignored2) { }
+        }
+        WIFI_CONNECTING.set(false);
+        if (cb != null) {
+            UI.postDelayed(new Runnable() {
+                public void run() {
+                    cb.onResult(clicked, detail);
+                }
+            }, 220L);
+        }
     }
 }
