@@ -116,6 +116,11 @@ public class VideoCard extends FrameLayout {
     private Aurora.Corners bigIcon;
     /** 0 en su tarjeta, 1 «Solo video», 2 pantalla completa. */
     int mode;
+    /**
+     * Si es true, en modo tarjeta (mode == 0) el video se ajusta de forma expansiva
+     * cubriendo toda la tarjeta sin deformarse.
+     */
+    private boolean expansive;
     private final float s;
     /**
      * Donde se dibuja el video. 2.35 r5: se cambia por uno nuevo en cada video y en
@@ -1337,6 +1342,9 @@ public class VideoCard extends FrameLayout {
         if (mode == 1) {
             bw = cw;
             bh = Math.min(ch, Math.round(cw * hh / (float) w));
+        } else if (expansive && mode == 0) {
+            bw = cw;
+            bh = ch;
         } else {
             float k = Math.min(cw / (float) w, ch / (float) hh);
             bw = Math.round(w * k);
@@ -1344,9 +1352,11 @@ public class VideoCard extends FrameLayout {
         }
         // el TextureView estira el video a su tamaño: se corrige para que quede con su
         // proporción, recortado al centro
-        float sx = 1, sy = 1, natH = bw * hh / (float) w;
+        float sx = 1, sy = 1, natH = bw * hh / (float) w, natW = bh * w / (float) hh;
         if (natH > bh + 1)
             sy = natH / bh;
+        else if (natW > bw + 1)
+            sx = natW / bw;
         android.graphics.Matrix m = new android.graphics.Matrix();
         m.setScale(sx, sy, bw / 2f, bh / 2f);
         texMatrix = m;
@@ -1468,6 +1478,18 @@ public class VideoCard extends FrameLayout {
     @Override
     protected void onSizeChanged(int w, int hh, int ow, int oh) {
         super.onSizeChanged(w, hh, ow, oh);
+        if (vw > 0)
+            post(new Runnable() {
+                public void run() {
+                    fit(vw, vh);
+                }
+            });
+    }
+
+    void setExpansive(boolean on) {
+        if (expansive == on)
+            return;
+        expansive = on;
         if (vw > 0)
             post(new Runnable() {
                 public void run() {

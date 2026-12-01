@@ -56,8 +56,21 @@
         <receiver android:name="com.stradaos.launcher.BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="autochips.intent.action.QB_POWERON"/>
+                <action android:name="com.autochips.intent.action.QB_POWERON"/>
+                <action android:name="android.intent.action.QB_POWERON"/>
+                <action android:name="android.intent.action.ACTION_QB_POWERON"/>
+                <action android:name="com.yecon.action.QB_POWERON"/>
+                <action android:name="com.yecon.action.ACC_ON"/>
+                <action android:name="com.xyauto.action.ACC_ON"/>
+                <action android:name="com.xyauto.broadcast.ACC_ON"/>
+                <action android:name="com.xyauto.broadcast.QB_POWERON"/>
+                <action android:name="com.forfan.action.QB_POWERON"/>
+                <action android:name="com.atc.action.QB_POWERON"/>
+                <action android:name="com.ts.MainUI.QB_POWERON"/>
             </intent-filter>
         </receiver>
         <service android:name="com.stradaos.launcher.NotifArt" android:label="@string/acc_label"

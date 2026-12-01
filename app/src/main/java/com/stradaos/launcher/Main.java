@@ -307,10 +307,87 @@ public class Main extends Activity {
             IntentFilter sf = new IntentFilter(Intent.ACTION_SCREEN_OFF);
             sf.addAction(Intent.ACTION_SCREEN_ON);
             sf.addAction(Intent.ACTION_USER_PRESENT);
+            sf.addAction(Intent.ACTION_POWER_DISCONNECTED);
+            sf.addAction(Intent.ACTION_POWER_CONNECTED);
+            sf.addAction(Intent.ACTION_BATTERY_CHANGED);
+            sf.addAction(Intent.ACTION_SHUTDOWN);
+            sf.addAction(android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION);
+            sf.addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED);
+            sf.addAction("android.media.STREAM_MUTE_CHANGED_ACTION");
+            sf.addAction("android.hardware.usb.action.USB_DEVICE_DETACHED");
+            sf.addAction("android.hardware.usb.action.USB_DEVICE_ATTACHED");
+            // Señales ACC 12V e Inicio Rápido habituales en radios Android Oreo (Allwinner/Rockchip/MTK/FYT/TS/XYAuto/Clinkway/HCT/NWD)
+            String[] accActs = {
+                "android.intent.action.ACC_OFF", "android.intent.action.ACC_ON",
+                "com.android.intent.action.ACC_OFF", "com.android.intent.action.ACC_ON",
+                "com.android.car.action.ACC_OFF", "com.android.car.action.ACC_ON",
+                "com.syu.ms.action.ACC_OFF", "com.syu.ms.action.ACC_ON",
+                "com.tw.action.ACC_OFF", "com.tw.action.ACC_ON",
+                "com.car.acc.off", "com.car.acc.on",
+                "com.xyauto.broadcast.ACC_OFF", "com.xyauto.broadcast.ACC_ON",
+                "com.xyauto.broadcast.sleep", "com.xyauto.broadcast.wakeup",
+                "com.ts.MainUI.ACC_OFF", "com.ts.MainUI.ACC_ON",
+                "com.ts.MainUI.POWER_OFF", "com.ts.MainUI.POWER_ON",
+                "com.autochips.acc.off", "com.autochips.acc.on",
+                "com.autochips.sleep", "com.autochips.wakeup",
+                "com.atc.action.ACC_OFF", "com.atc.action.ACC_ON",
+                "com.clw.acc.off", "com.clw.acc.on",
+                "com.forfan.acc.off", "com.forfan.acc.on",
+                "com.qb.qtranslator.acc.off", "com.qb.qtranslator.acc.on",
+                "com.hct.acc.off", "com.hct.acc.on",
+                "com.fyt.acc.off", "com.fyt.acc.on",
+                "com.mct.acc.off", "com.mct.acc.on",
+                "com.qf.action.ACC_OFF", "com.qf.action.ACC_ON",
+                "com.zx.action.ACC_OFF", "com.zx.action.ACC_ON",
+                "com.zjinnova.zlink.ACC_OFF", "com.zjinnova.zlink.ACC_ON",
+                "com.nwd.action.ACTION_MCU_SLEEP", "com.nwd.action.ACTION_MCU_WAKEUP",
+                "com.ecarx.action.ACC_OFF", "com.ecarx.action.ACC_ON",
+                "com.jancar.acc.off", "com.jancar.acc.on",
+                "com.goodocom.acc.off", "com.goodocom.acc.on",
+                "com.softwinner.acc.off", "com.softwinner.acc.on",
+                "com.allwinner.acc.off", "com.allwinner.acc.on",
+                "com.rockchip.acc.off", "com.rockchip.acc.on",
+                "com.sprd.acc.off", "com.sprd.acc.on",
+                "android.intent.action.QUICKBOOT_POWERON",
+                "com.htc.intent.action.QUICKBOOT_POWERON",
+                "autochips.intent.action.QB_POWEROFF", "autochips.intent.action.QB_POWERON",
+                "com.autochips.intent.action.QB_POWEROFF", "com.autochips.intent.action.QB_POWERON",
+                "android.intent.action.QB_POWEROFF", "android.intent.action.QB_POWERON",
+                "android.intent.action.ACTION_QB_POWEROFF", "android.intent.action.ACTION_QB_POWERON",
+                "com.android.intent.action.QB_POWEROFF", "com.android.intent.action.QB_POWERON",
+                "action.qb.poweroff", "action.qb.poweron",
+                "com.android.qb.poweroff", "com.android.qb.poweron",
+                "com.yecon.action.ACC_OFF", "com.yecon.action.ACC_ON",
+                "com.yecon.action.QB_POWEROFF", "com.yecon.action.QB_POWERON",
+                "com.xyauto.action.ACC_OFF", "com.xyauto.action.ACC_ON",
+                "com.xyauto.broadcast.acc.off", "com.xyauto.broadcast.acc.on",
+                "com.xyauto.broadcast.QB_POWEROFF", "com.xyauto.broadcast.QB_POWERON",
+                "com.forfan.action.ACC_OFF", "com.forfan.action.ACC_ON",
+                "com.forfan.action.QB_POWEROFF", "com.forfan.action.QB_POWERON",
+                "com.atc.action.QB_POWEROFF", "com.atc.action.QB_POWERON",
+                "com.ts.MainUI.QB_POWEROFF", "com.ts.MainUI.QB_POWERON",
+                "com.tw.action.QB_POWEROFF", "com.tw.action.QB_POWERON",
+                "com.syu.ms.action.QB_POWEROFF", "com.syu.ms.action.QB_POWERON",
+                "com.qf.action.QB_POWEROFF", "com.qf.action.QB_POWERON",
+                "com.mtk.intent.action.QB_POWEROFF", "com.mtk.intent.action.QB_POWERON",
+                "com.mediatek.intent.action.QB_POWEROFF", "com.mediatek.intent.action.QB_POWERON",
+                "com.car.broadcast.ACC_OFF", "com.car.broadcast.ACC_ON",
+                "com.android.action.ACC_OFF", "com.android.action.ACC_ON",
+                "com.zxw.action.ACC_OFF", "com.zxw.action.ACC_ON",
+                "com.junsun.acc.off", "com.junsun.acc.on",
+                "android.intent.action.ACC_CHANGED",
+                "com.microntek.bootcheck"
+            };
+            for (String a : accActs) sf.addAction(a);
             registerReceiver(screenReceiver, sf);
         } catch (Throwable ignored) { }
+        migrateWakeToWelcome();
+        initAccHwMonitors();
+        registerDisplayWakeListener();
+        registerSettingsAccObserver();
+        initReglinkAccDiscovery();
+        Welcome.preloadAsync(this);
         maybeWelcomeAtBoot();
-        maybeWakeSplashAtStart();
         maybeBootApp();
         bt.onPhoneStarted = new Runnable() { public void run() { onPhoneStartedBt(); } };
         bt.onLost = new Runnable() { public void run() { btRouted = false; } };
@@ -479,6 +556,9 @@ public class Main extends Activity {
         h.removeCallbacks(themeRecheck);
         stopFyt();
         try { unregisterReceiver(screenReceiver); } catch (Throwable ignored) { }
+        unregisterDisplayWakeListener();
+        unregisterSettingsAccObserver();
+        unregisterReglinkReceiver();
         try { prefs.unregisterOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
         try { unregisterReceiver(pkgReceiver); } catch (Exception ignored) { }
         try { unregisterReceiver(timeReceiver); } catch (Exception ignored) { }
@@ -503,6 +583,7 @@ public class Main extends Activity {
     protected void onStart() {
         super.onStart();
         stopped = false;
+        checkDeepSleepWake();
     }
 
     @Override
@@ -510,8 +591,12 @@ public class Main extends Activity {
         super.onResume();
         resumed = true;
         stopped = false;
-        triggerWakeSplashIfArmed(false, false);
+        logAccEvent("onResume(scrOff=" + isScreenOff() + ",dispOff=" + isDisplayOff() + ",bl=" + readBacklightLevel() + ")");
+        checkDeepSleepWake();
+        pollAccDisplayState();
+        triggerAccWelcomeIfPending(false);
         if (videoCard != null) videoCard.onResume();
+        if (apRoad != null && welcome == null && wakeSplashView == null && (centerPager == null || centerPager.page() == 0)) apRoad.onResume();
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
         if (homeFixing && SDK < 29) h.postDelayed(new Runnable() { public void run() { homeResult(); } }, 700);
@@ -696,6 +781,10 @@ public class Main extends Activity {
     protected void onPause() {
         resumed = false;
         pausedAt = SystemClock.elapsedRealtime();
+        persistSleepSnapshot();
+        int blP = readBacklightLevel();
+        logAccEvent("onPause(scrOff=" + isScreenOff() + ",dispOff=" + isDisplayOff() + ",bl=" + blP + ")");
+        if (isScreenOff() || isDisplayOff() || blP == 0) onAccPowerOff(true, "PauseOff");
         super.onPause();
         if (videoCard != null) videoCard.onPause();
         Obd.removeListener(obdWatch);
@@ -706,12 +795,27 @@ public class Main extends Activity {
         h.removeCallbacks(progressTick);
         if (parkiaPill != null) parkiaPill.stopTicker();
         if (parkiaPanel != null) parkiaPanel.onHostPause();
-        if (apRoad != null) apRoad.stopTicker();
+        if (apRoad != null) apRoad.onPause();
     }
 
     @Override
     protected void onStop() {
         stopped = true;
+        persistSleepSnapshot();
+        int blS = readBacklightLevel();
+        logAccEvent("onStop(scrOff=" + isScreenOff() + ",dispOff=" + isDisplayOff() + ",bl=" + blS + ")");
+        if (isScreenOff() || isDisplayOff() || blS == 0) {
+            onAccPowerOff(true, "StopScreenOff");
+        } else {
+            String tp = topPackage();
+            if (tp != null) {
+                String tl = tp.toLowerCase(Locale.US);
+                if (tl.contains("sleep") || tl.contains("standby") || tl.contains("poweroff")
+                        || tl.contains("blackscreen") || tl.contains("screenoff") || tl.contains("bootcheck")) {
+                    onAccPowerOff(true, "McuSleep:" + tp);
+                }
+            }
+        }
         super.onStop();
     }
 
@@ -720,6 +824,8 @@ public class Main extends Activity {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
             immersive();
+            checkDeepSleepWake();
+            triggerAccWelcomeIfPending(false);
             triggerWakeSplashIfArmed(false, false);
         }
     }
@@ -740,6 +846,13 @@ public class Main extends Activity {
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         closeDrawer();
+        if (i != null && i.getBooleanExtra("acc_wake", false)) {
+            accWaitingWake = true;
+            accPowerCut = true;
+            onAccPowerOn(true, true, i.getStringExtra("acc_ev") != null ? i.getStringExtra("acc_ev") : "QuickBoot");
+        } else {
+            checkDeepSleepWake();
+        }
         if (i != null && i.getBooleanExtra("vehiculo", false)) h.post(new Runnable() { public void run() { openVehiclePanel(); } });
         testHook(i);
     }
@@ -1348,8 +1461,12 @@ public class Main extends Activity {
                 Modern.rebindListener(Main.this);
                 if (mediaWatcher != null) mediaWatcher.start();
             }
+            checkDeepSleepWake();
+            pollAccDisplayState();
+            if (usbTick % 2 == 0) persistSleepSnapshot();
             updatePlayIcon();
             updateStatusIcons();
+            renderAutopilotParkia();
             if (++themeTick % 30 == 0) {
                 int was = themeKey();
                 applyTheme();
@@ -1507,8 +1624,10 @@ public class Main extends Activity {
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
         if (apRoad != null) { apRoad.stopTicker(); apRoad = null; }
-        apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null;
-        apWxTv = null; apTripTv = null; apBattTv = null; apStreetLimit = 0;
+        apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
+        apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
+        apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null;
+        apStreetLimit = 0;
         if (liveMap != null) liveMap.clearHoleFocus();
         if (premium) buildPremium();
         else {
@@ -3020,7 +3139,9 @@ public class Main extends Activity {
                 root.addView(videoBig, new FrameLayout.LayoutParams(-1, -1));
             } else {
                 videoBig.setBackgroundColor(premium ? Prem.base(LIGHT) : BG);
-                if (premium && Prem.cockpit()) {
+                if (premium && Prem.autopilot()) {
+                    place(board, videoBig, apBodyX, apBodyY, apBodyW, apBodyH);
+                } else if (premium && Prem.cockpit()) {
                     place(board, videoBig, ckBodyX, ckBodyY, ckBodyW, ckBodyH);
                 } else if (premium && Prem.cards()) {
                     place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
@@ -7131,7 +7252,14 @@ public class Main extends Activity {
     private Autopilot.SteerBadge apSteer;
     private Autopilot.LimitSign apLimit;
     private Autopilot.PowerBar apPower;
-    private TextView apWxTv, apTripTv, apBattTv;
+    private Autopilot.ArcSpeedo apSpeedo;
+    private Faro.Icon apWxIc;
+    private TextView apWxTv, apTripTv, apBattTv, apParkiaTv;
+    private View apOilBarBg, apOilBar, apParkiaBarBg, apParkiaBar;
+    private ImageView apOilIc, apParkiaIc;
+    private TextView apCarOdoTv, apCarOdoSubTv, apCarOilLeftTv, apCarOilNextTv, apCarOilDetailTv, apCarOilPctTv;
+    private View apCarOilBarBg, apCarOilBar;
+    private ImageView apCarOilIc;
     private int apStreetLimit;
     private float apTopH, apFootH, apBodyX, apBodyY, apBodyW, apBodyH;
 
@@ -7147,16 +7275,16 @@ public class Main extends Activity {
         cdRailX = "right".equals(d) ? W0 - cdRailW : 0;
         float x0 = "left".equals(d) ? cdRailW + m : m;
         float x1 = "right".equals(d) ? W0 - cdRailW - m : W0 - m;
-        apTopH = 38;
+        apTopH = 40;
         cbTopH = apTopH;
         boolean bottomDock = "bottom".equals(d);
-        premPillH = bottomDock ? (vertical ? 68 : 58) : 0;
+        premPillH = bottomDock ? (vertical ? 68 : 56) : 0;
         cdDockH = premPillH; cdDockX = x0; cdDockW = x1 - x0; cdDockY = H - 6 - cdDockH;
         dockTop = bottomDock ? cdDockY : H;
-        apFootH = 32;
-        float top = 8 + apTopH + 6;
-        float bottom = (bottomDock ? cdDockY - 4 : H - 8) - apFootH;
-        apBodyX = x0; apBodyY = top; apBodyW = x1 - x0; apBodyH = Math.max(160, bottom - top);
+        apFootH = 0;
+        float top = 8 + apTopH + 4;
+        float bottom = bottomDock ? cdDockY - 6 : H - 10;
+        apBodyX = x0; apBodyY = top; apBodyW = x1 - x0; apBodyH = Math.max(180, bottom - top);
         mapX = apBodyX; mapY = apBodyY; mapW = apBodyW; mapH = apBodyH;
         cardH = apBodyH; rowY = apBodyY; insL = insR = 0;
         carX = audX = 16; audW = 248;
@@ -7171,15 +7299,19 @@ public class Main extends Activity {
         cdWxIc = null; cdWxDays = null;
         ckGauge = null; ckLogo = null; ckRing = null; ckHoleMask = null; ckTap = null; ckDot = null; ckMapUi = null;
         ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
-        liveMap = null; centerPager = null; mapCardView = null; mapClipView = null; videoCard = null;
+        if (videoBig != null) { ((ViewGroup) videoBig.getParent()).removeView(videoBig); videoBig = null; videoHome = null; }
+        if (videoCard != null) { videoCard.release(); videoCard = null; }
+        liveMap = null; centerPager = null; mapCardView = null; mapClipView = null;
         carGauge = null; mapGauge = null; mapTagTv = null; navHud = null; mapTagBox = null;
         topSpeedTv = null; topOilTv = null; topIconName = null; weatherBox = null; panelWx = null;
         topNavPill = null; topNavIc = null; topNavDistTv = null;
+        apRail = null; apPower = null;
         gpsDot = new View(this);
         gpsTv = tv("GPS", 11, MUTED, false);
         carTv = tv(prefs.getString("car_name", "Mi vehículo"), 13, MUTED, true);
         dateTv = tv("", 12, MUTED, false);
         greetTv = tv("", 12, MUTED, false);
+        speedTv = tv("0", 14, TEXT, false); // oculto: ArcSpeedo dibuja el velocímetro curvo en «L»
         chipTv = null;
         oilValTv = null; oilBar = null; oilBarBg = null; oilLblTv = null; oilIc = null;
 
@@ -7191,62 +7323,27 @@ public class Main extends Activity {
         float bx = apBodyX, by = apBodyY, bw = apBodyW, bh = apBodyH;
         float lx, ly, lw, lh, rx, ry, rw, rh;
         if (!vertical) {
-            lw = bw * 0.46f; lh = bh; lx = bx; ly = by;
-            rw = bw - lw - 8; rh = bh; rx = bx + lw + 8; ry = by;
+            lw = bw * 0.53f; lh = bh; lx = bx; ly = by;
+            rw = bw - lw - 6; rh = bh; rx = bx + lw + 6; ry = by;
         } else {
-            lw = bw; lh = bh * 0.44f; lx = bx; ly = by;
-            rw = bw; rh = bh - lh - 8; rx = bx; ry = by + lh + 8;
+            lw = bw; lh = bh * 0.52f; lx = bx; ly = by;
+            rw = bw; rh = bh - lh - 6; rx = bx; ry = by + lh + 6;
         }
 
-        float railW = 30;
-        apRail = new Autopilot.StatusRail(this, s, LIGHT);
-        place(board, apRail, lx + 2, ly + 8, railW, lh - 16);
+        // ── MITAD IZQUIERDA DESLIZABLE: Página 0 = Escena 3D Autopilot · Página 1 = Mapa tradicional de StradaOS ──
+        centerPager = new CenterPager(this, s);
+        place(board, centerPager, lx, ly, lw, lh);
 
-        float cx0 = lx + railW + 10, cw = Math.max(120, lw - railW - 14);
-        float topY = ly + 6;
-        float badgeSz = Math.min(36, lh * 0.14f);
-        apSteer = new Autopilot.SteerBadge(this, s, LIGHT);
-        place(board, apSteer, cx0 + 6, topY, badgeSz, badgeSz);
-        apSteer.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
-        }});
-        apLimit = new Autopilot.LimitSign(this, s);
-        apLimit.setVisibility(View.INVISIBLE);
-        place(board, apLimit, cx0 + cw - badgeSz - 6, topY, badgeSz, badgeSz);
-
-        boolean compactPl = showPlayer && !vertical && lh >= 240;
-        float heroTop = topY + badgeSz * 0.45f;
-        float heroH = compactPl ? (lh - badgeSz * 0.45f - 84) : (lh - badgeSz * 0.45f - 18);
-        float speedFont = Math.max(54, Math.min(110, heroH * 0.56f));
-        speedTv = tv("0", speedFont, TEXT, false);
-        speedTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-        speedTv.setGravity(Gravity.CENTER);
-        speedTv.setIncludeFontPadding(false);
-        float speedH = speedFont * 1.12f;
-        float speedY = heroTop + Math.max(0, (heroH - speedH - 36) * 0.42f);
-        place(board, speedTv, cx0, speedY, cw, speedH);
-
-        TextView unitTv = tv(useMph() ? "MPH" : "KM/H", 13, MUTED, true);
-        unitTv.setGravity(Gravity.CENTER);
-        place(board, unitTv, cx0, speedY + speedH + 2, cw, 20);
-
-        apPower = new Autopilot.PowerBar(this, s, LIGHT);
-        place(board, apPower, cx0 + 8, speedY + speedH + 28, cw - 16, 14);
-
-        if (compactPl) {
-            buildAutopilotMiniPlayer(cx0, ly + lh - 68, cw, 64);
-        } else {
-            trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
-        }
-
-        Bitmap carPhoto = CarPhoto.load(this, LIGHT);
+        // Página 0: Escena 3D OpenGL + reloj grande arriba + botones circulares laterales
+        FrameLayout page3d = new FrameLayout(this);
+        Bitmap carPhoto = loadApNavCar();
         boolean carCut = false;
         if (carPhoto != null) {
             try { carCut = CarPhoto.hasTransparency(carPhoto); } catch (Throwable ignored) { }
         }
-        boolean preferUser = prefs.getBoolean("ap_user_car", false);
-        String apBody = Autopilot.body(prefs.getString("ap_body", "sedan"));
-        String apColor = Autopilot.color(prefs.getString("ap_color", "silver"));
+        boolean preferUser = prefs.getBoolean("ap_user_car", false) && carPhoto != null;
+        String apBody = Autopilot.body(prefs.getString("ap_body", "suv"));
+        String apColor = Autopilot.color(prefs.getString("ap_color", "white"));
         apRoad = new Autopilot.RoadView(this, s, LIGHT, RED, carPhoto, carCut, preferUser, apBody, apColor,
             new Autopilot.RoadView.OnRoadInfo() {
                 public void onRoadInfo(int mapMaxSpeedKmh, String streetName) {
@@ -7254,8 +7351,7 @@ public class Main extends Activity {
                     showSpeed();
                 }
             });
-        apRoad.bindCluster(apGearBar, apSteer);
-        place(board, apRoad, rx, ry, rw, rh);
+        place(page3d, apRoad, 0, 0, lw, lh);
         apRoad.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
@@ -7267,16 +7363,161 @@ public class Main extends Activity {
                 return true;
             }
         });
+
+        // Reloj grande y limpio flotando sobre el horizonte de la vía + información del clima justo debajo
+        float clkFont = Math.max(36, Math.min(56, lh * 0.140f));
+        float clkY = Math.max(6, lh * 0.06f);
+        timeTv = tv("00:00", clkFont, TEXT, false);
+        timeTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        timeTv.setGravity(Gravity.CENTER);
+        timeTv.setIncludeFontPadding(false);
+        place(page3d, timeTv, 24, clkY, lw - 48, clkFont * 1.20f);
+
+        // Transparencia suave solo en el borde final del mapa 3D hacia el velocímetro
+        int apBaseCol = Autopilot.base(LIGHT);
+        int apBaseT = apBaseCol & 0x00FFFFFF;
+        View ap3dFade = new View(this);
+        if (!vertical) {
+            float fw3d = 76;
+            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
+            place(page3d, ap3dFade, lw - fw3d, 0, fw3d, lh);
+        } else {
+            float fh3d = 58;
+            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
+            place(page3d, ap3dFade, 0, lh - fh3d, lw, fh3d);
+        }
+
+        // Clima + ciudad centrado justo debajo del reloj (ícono + temperatura + condición + ciudad)
+        LinearLayout wxRow = new LinearLayout(this);
+        wxRow.setGravity(Gravity.CENTER);
+        apWxIc = new Faro.Icon(this, Faro.I_CLOUD, MUTED);
+        wxRow.addView(apWxIc, new LinearLayout.LayoutParams((int) (18 * s), (int) (18 * s)));
+        apWxTv = tv("--°", 13f, MUTED, true);
+        apWxTv.setPadding((int) (6 * s), 0, 0, 0);
+        wxRow.addView(apWxTv);
+        wxRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
+        place(page3d, wxRow, 12, clkY + clkFont * 1.15f + 2, lw - 24, 24);
+
+        // Botón circular ADAS / Navegación en el borde izquierdo
+        float badgeSz = Math.min(38, lh * 0.115f);
+        apSteer = new Autopilot.SteerBadge(this, s, LIGHT);
+        place(page3d, apSteer, 4, lh * 0.46f, badgeSz, badgeSz);
+        apSteer.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+        }});
+        apSteer.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+            autopilotCarMenu(); return true;
+        }});
+        centerPager.addPage(page3d);
+
+        // Página 1: Mapa tradicional de StradaOS con difuminado blanco/cerámico hacia el velocímetro
+        FrameLayout pageMap = new FrameLayout(this);
+        LiveMapView.speedSrc = new LiveMapView.Speed() { public float kmh() { return currentKmh(); } };
+        liveMap = new LiveMapView(this, s, 0);
+        liveMap.setOwnButtons(true);
+        liveMap.setDragExplores(false);
+        liveMap.setTone(Faro.mapTone(MAP_LIGHT));
+        liveMap.setAttribution(14 * s, 26 * s);
+        if (premBg != null) {
+            liveMap.setBackdrop(premBg, premBgHolder, 1f);
+            // Transparencia suave y no agresiva únicamente en la parte final del mapa hacia el velocímetro
+            liveMap.setFade(vertical ? 2 : 1, (vertical ? 58 : 76) * s);
+        }
+        liveMap.setVisibility(View.VISIBLE);
+        liveMap.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                pickFor("nav_app", "Navegación");
+                return true;
+            }
+        });
+        pageMap.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
+
+        // Controles discretos del mapa (buscar, centrar, zoom + / −)
+        int mBtnBg = LIGHT ? 0xEEFFFFFF : 0xEB1A1E28;
+        FrameLayout mNav = faroIconBtn(Faro.I_SEARCH, 36, 17, mBtnBg);
+        place(pageMap, mNav, 10, 10, 36, 36);
+        mNav.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
+            if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
+        }});
+        mNav.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+            pickFor("nav_app", "Navegación");
+            return true;
+        }});
+        FrameLayout mLoc = faroIconBtn(Faro.I_LOCATE, 36, 17, mBtnBg);
+        place(pageMap, mLoc, 10, 54, 36, 36);
+        mLoc.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.autoZoom(); } });
+        FrameLayout mIn = faroIconBtn(Faro.I_PLUS, 36, 16, mBtnBg);
+        place(pageMap, mIn, 10, lh - 90, 36, 36);
+        mIn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(1); } });
+        FrameLayout mOut = faroIconBtn(Faro.I_MINUS, 36, 16, mBtnBg);
+        place(pageMap, mOut, 10, lh - 48, 36, 36);
+        mOut.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(-1); } });
+        centerPager.addPage(pageMap);
+
+        // Página 2: Foto del vehículo general rodeada con información del auto (kilometraje estimado y cambio de aceite)
+        FrameLayout pageCar = buildAutopilotCarPage(lw, lh);
+        centerPager.addPage(pageCar);
+
+        // Página 3: Reproductor de video de StradaOS ajustado de forma expansiva
+        FrameLayout pageVideo = new FrameLayout(this);
+        videoCard = new VideoCard(this, s, prefs, new VideoCard.Speed() { public float kmh() { return currentKmh(); } },
+            new VideoCard.Host() {
+                public void videoMode(VideoCard v, int mode) { Main.this.videoMode(v, mode); }
+                public void pickVideo(VideoCard v) { Main.this.pickVideo(v); }
+                public void confirmMoving(VideoCard v) { Main.this.confirmVideoMoving(v); }
+            });
+        videoCard.setExpansive(true);
+        pageVideo.addView(videoCard, new FrameLayout.LayoutParams(-1, -1));
+        centerPager.addPage(pageVideo);
+
+        centerPager.setListener(new CenterPager.Listener() {
+            public void onPage(int p) {
+                prefs.edit().putInt("ap_stage_page", p).apply();
+                if (apRoad != null) {
+                    if (p == 0) apRoad.onResume(); else apRoad.onPause();
+                }
+                if (p == 1 && liveMap != null) liveMap.follow();
+                if (p == 2) renderAutopilotCarPage();
+                if (videoCard != null && videoBig == null) videoCard.setActive(p == 3);
+            }
+        });
+        int savedPage = prefs.getInt("ap_stage_page", 0);
+        if (savedPage < 0 || savedPage > 3) savedPage = 0;
+        centerPager.setPage(savedPage);
+
+        apRoad.bindCluster(null, apSteer);
+        seedLastLocation();
         Location lastL = savedLoc();
         if (lastL != null) apRoad.setPosition(lastL.getLatitude(), lastL.getLongitude(), lastL.hasBearing() ? lastL.getBearing() : Float.NaN, 0f);
         else if (!Double.isNaN(wLat) && !Double.isNaN(wLon)) apRoad.setPosition(wLat, wLon, Float.NaN, 0f);
 
-        float footY = by + bh + 2;
-        buildAutopilotFooter(bx, footY, bw, apFootH);
+        // ── MITAD DERECHA (exacto a la referencia): Velocímetro curvo en «L» + Minireproductor debajo ──
+        boolean showMini = showPlayer && rh >= 210;
+        float plH = showMini ? Math.max(66, Math.min(82, rh * 0.22f)) : 0;
+        float spH = showMini ? (rh - plH - 12) : rh;
+
+        apSpeedo = new Autopilot.ArcSpeedo(this, s, LIGHT, RED);
+        place(board, apSpeedo, rx, ry, rw, spH);
+
+
+
+        apLimit = new Autopilot.LimitSign(this, s);
+        apLimit.setVisibility(View.INVISIBLE);
+        float limSz = Math.min(38, spH * 0.16f);
+        place(board, apLimit, rx + 10, ry + 10, limSz, limSz);
+
+        if (showMini) {
+            buildAutopilotMiniPlayer(rx + 6, ry + spH + 10, rw - 12, plH);
+        } else {
+            trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        }
 
         if ("bottom".equals(cdDock)) buildCardsDockRow();
         updateOilBadge();
         renderAutopilotWx();
+        renderAutopilotParkia();
         updateAutopilotBattery();
     }
 
@@ -7284,6 +7525,7 @@ public class Main extends Activity {
         float W0 = premW(), x = "left".equals(cdDock) ? cdRailW + 12 : 12;
         float xr = "right".equals(cdDock) ? W0 - cdRailW - 12 : W0 - 12, w = xr - x, y = 8;
 
+        // Izquierda superior: botones con texto de Android Auto y CarPlay
         LinearLayout proj = new LinearLayout(this);
         proj.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         String cm = prefs.getString("conn_buttons", "both");
@@ -7305,14 +7547,113 @@ public class Main extends Activity {
             cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
             cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
         }
-        place(board, proj, x, y, w * 0.36f, apTopH);
+        place(board, proj, x, y, w * 0.42f, apTopH);
 
-        apGearBar = new Autopilot.GearBar(this, s, LIGHT);
-        float gw = Math.min(220, w * 0.34f);
-        place(board, apGearBar, x + (w - gw) * 0.5f, y, gw, apTopH);
+        // Centro superior: logo de marca del vehículo (elegido desde galería; sin marchas ni direccionales)
+        apGearBar = null;
+        float bwLogo = Math.min(126, w * 0.16f);
+        FrameLayout brandBox = new FrameLayout(this);
+        Bitmap brandBmp = loadBrandLogo();
+        if (brandBmp != null) {
+            ImageView bv = new ImageView(this);
+            bv.setImageBitmap(brandBmp);
+            bv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-1, -1);
+            int padV = (int) (2 * s);
+            blp.topMargin = padV; blp.bottomMargin = padV;
+            brandBox.addView(bv, blp);
+        } else {
+            TextView bh = tv("Logo marca", 11.5f, MUTED, true);
+            bh.setGravity(Gravity.CENTER);
+            GradientDrawable bhd = round(Autopilot.pill(LIGHT), 12);
+            bhd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            bh.setBackground(bhd);
+            bh.setPadding((int) (10 * s), (int) (4 * s), (int) (10 * s), (int) (4 * s));
+            FrameLayout.LayoutParams bhlp = new FrameLayout.LayoutParams(-2, -2);
+            bhlp.gravity = Gravity.CENTER;
+            brandBox.addView(bh, bhlp);
+        }
+        brandBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { autopilotBrandMenu(); } });
+        brandBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotBrandMenu(); return true; } });
+        place(board, brandBox, x + (w - bwLogo) * 0.48f, y, bwLogo, apTopH);
 
+        // Derecha superior: Parkia (gemelo de aceite) + Cambio de aceite (ícono + línea verde) + OBD + Wi-Fi + BT + Claro/Oscuro + Apps + Ajustes
         LinearLayout right = new LinearLayout(this);
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
+        int pillH = (int) ((apTopH - 4) * s);
+
+        // 1. Píldora de Parkia (mismo estilo que cambio de aceite, colocada justo a su lado)
+        apParkiaTv = null; apParkiaBarBg = null; apParkiaBar = null; apParkiaIc = null;
+        if (parkiaOn()) {
+            FrameLayout pkPill = new FrameLayout(this);
+            GradientDrawable pkd = round(Autopilot.pill(LIGHT), 11);
+            pkd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            pkPill.setBackground(pkd);
+
+            LinearLayout pkRow = new LinearLayout(this);
+            pkRow.setGravity(Gravity.CENTER_VERTICAL);
+            pkRow.setPadding((int) (9 * s), 0, (int) (9 * s), (int) (4 * s));
+            apParkiaIc = icon("local_parking", 14);
+            apParkiaIc.setColorFilter(ParkiaPanel.BLUE);
+            pkRow.addView(apParkiaIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+            apParkiaTv = tv("$0.00", 11.5f, TEXT, true);
+            apParkiaTv.setPadding((int) (5 * s), 0, 0, 0);
+            pkRow.addView(apParkiaTv);
+            pkPill.addView(pkRow, new FrameLayout.LayoutParams(-2, -1));
+
+            FrameLayout pkTrack = new FrameLayout(this);
+            pkTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
+            apParkiaBarBg = pkTrack;
+            apParkiaBar = new View(this);
+            apParkiaBar.setBackground(round(0xFF10B981, 2));
+            pkTrack.addView(apParkiaBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
+            FrameLayout.LayoutParams ptLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (3 * s)), Gravity.BOTTOM);
+            ptLp.leftMargin = (int) (7 * s); ptLp.rightMargin = (int) (7 * s); ptLp.bottomMargin = (int) (3 * s);
+            pkPill.addView(pkTrack, ptLp);
+
+            pkPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openParkiaPanel(); } });
+            pkPill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { quickToggleParkia(); return true; } });
+
+            LinearLayout.LayoutParams pklp = new LinearLayout.LayoutParams(-2, pillH);
+            pklp.rightMargin = (int) (6 * s);
+            right.addView(pkPill, pklp);
+        }
+
+        // 2. Píldora de cambio de aceite (ícono de gota de aceite + km + línea verde de progreso abajo)
+        FrameLayout oilPill = new FrameLayout(this);
+        GradientDrawable pd = round(Autopilot.pill(LIGHT), 11);
+        pd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        oilPill.setBackground(pd);
+
+        LinearLayout oilRow = new LinearLayout(this);
+        oilRow.setGravity(Gravity.CENTER_VERTICAL);
+        oilRow.setPadding((int) (9 * s), 0, (int) (9 * s), (int) (4 * s));
+        apOilIc = icon("water_drop", 14);
+        apOilIc.setColorFilter(0xFF2DBE6C);
+        oilRow.addView(apOilIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+        apTripTv = tv("0 km", 11.5f, TEXT, true);
+        apTripTv.setPadding((int) (5 * s), 0, 0, 0);
+        oilRow.addView(apTripTv);
+        apBattTv = tv("", 11f, MUTED, false);
+        apBattTv.setVisibility(View.GONE);
+        oilRow.addView(apBattTv);
+        oilPill.addView(oilRow, new FrameLayout.LayoutParams(-2, -1));
+
+        FrameLayout oilTrack = new FrameLayout(this);
+        oilTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
+        apOilBarBg = oilTrack;
+        apOilBar = new View(this);
+        apOilBar.setBackground(round(0xFF2DBE6C, 2));
+        oilTrack.addView(apOilBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
+        FrameLayout.LayoutParams otLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (3 * s)), Gravity.BOTTOM);
+        otLp.leftMargin = (int) (7 * s); otLp.rightMargin = (int) (7 * s); otLp.bottomMargin = (int) (3 * s);
+        oilPill.addView(oilTrack, otLp);
+
+        oilPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { badgeMenu(); } });
+        LinearLayout.LayoutParams splp = new LinearLayout.LayoutParams(-2, pillH);
+        splp.rightMargin = (int) (6 * s);
+        right.addView(oilPill, splp);
+
         addCarData(right);
         wifiIc = null; btIc = null;
         if (prefs.getBoolean("status_icons", true)) {
@@ -7325,111 +7666,409 @@ public class Main extends Activity {
                 } });
         }
         if (noDock) {
-            FrameLayout apps = faroIconBtn(Faro.I_APPS, 34, 16, Faro.tile(LIGHT));
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
-            alp.leftMargin = (int) (10 * s);
+            // Botón de modo claro / oscuro justo al lado del botón de Aplicaciones cuando el dock está oculto
+            FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 32, 16, 0);
+            GradientDrawable td = round(Autopilot.tile(LIGHT), 16);
+            td.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            themeBtn.setBackground(td);
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+            tlp.leftMargin = (int) (6 * s);
+            right.addView(themeBtn, tlp);
+            themeBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleDarkLightMode(); } });
+            themeBtn.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockThemeBtnMenu(); return true; } });
+
+            FrameLayout apps = faroIconBtn(Faro.I_APPS, 32, 16, Autopilot.tile(LIGHT));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+            alp.leftMargin = (int) (6 * s);
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
-        FrameLayout gear = circleIcon("settings", 34, 18, 0);
-        GradientDrawable gd = round(Faro.tile(LIGHT), 17);
-        gd.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
+        FrameLayout gear = circleIcon("settings", 32, 17, 0);
+        GradientDrawable gd = round(Autopilot.tile(LIGHT), 16);
+        gd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
         gear.setBackground(gd);
-        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
-        glp.leftMargin = (int) (10 * s);
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+        glp.leftMargin = (int) (6 * s);
         right.addView(gear, glp);
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
         premTopRow = right;
-        place(board, right, x + w * 0.64f, y, w * 0.36f, apTopH);
+        place(board, right, x + w * 0.50f, y, w * 0.50f, apTopH);
     }
 
+    /** Minireproductor estilo referencia: carátula cuadrada redondeada a la izquierda, título arriba y barra ⏮ ⏸ ⏭ debajo. */
     private void buildAutopilotMiniPlayer(float x, float y, float w, float hh) {
         FrameLayout card = new FrameLayout(this);
-        GradientDrawable d = round(Autopilot.glass(LIGHT), 14);
-        d.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
-        card.setBackground(d);
         place(board, card, x, y, w, hh);
 
-        float artSz = hh - 16;
+        float artSz = Math.min(hh - 4, 68);
+        float artX = Math.max(16, w * 0.14f);
+        FrameLayout artWrap = new FrameLayout(this);
+        GradientDrawable aw = round(Autopilot.tile(LIGHT), 14);
+        artWrap.setBackground(aw);
+        place(card, artWrap, artX, (hh - artSz) * 0.5f, artSz, artSz);
+
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
-        place(card, playerArt, 8, 8, artSz, artSz);
+        place(artWrap, playerArt, 2, 2, artSz - 4, artSz - 4);
 
-        float btnSz = 30, ctrlW = btnSz * 3 + 10;
-        float tx = 8 + artSz + 10, tw = Math.max(40, w - tx - ctrlW - 10);
-        trackTv = tv("Sin reproducción", 12.5f, TEXT, true);
-        place(card, trackTv, tx, 12, tw, 18 * FONT);
+        float tx = artX + artSz + 14;
+        float tw = Math.max(80, w - tx - 8);
+        trackTv = tv("Esperando reproducción", 13.5f, TEXT, true);
+        place(card, trackTv, tx, 4, tw, 20 * FONT);
         artistTv = tv("", 11, MUTED, false);
-        place(card, artistTv, tx, 12 + 18 * FONT + 2, tw, 15 * FONT);
-        sourceTv = tv("", 10, MUTED, true);   // no se muestra (renderTrack lo llena)
-        timePosTv = tv("", 10, MUTED, false); // no se muestra (updateProgress lo llena)
+        artistTv.setVisibility(View.GONE); // look ultra limpio como en la foto
+        sourceTv = tv("", 10, MUTED, true);
+        timePosTv = tv("", 10, MUTED, false);
 
-        float bx = w - ctrlW - 8, by = (hh - btnSz) * 0.5f;
-        FrameLayout prev = faroIconBtn(Faro.I_PREV, btnSz, 14, 0);
-        place(card, prev, bx, by, btnSz, btnSz);
+        // Barra píldora con ⏮  ⏸/▶  ⏭ debajo del título (exacto a la referencia)
+        float barH = Math.min(34, hh - 28);
+        float barY = hh - barH - 4;
+        LinearLayout ctrl = new LinearLayout(this);
+        ctrl.setGravity(Gravity.CENTER);
+        ctrl.setBackground(round(Autopilot.tile(LIGHT), 10));
+        place(card, ctrl, tx, barY, tw, barH);
+
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, barH, 15, 0);
+        ctrl.addView(prev, new LinearLayout.LayoutParams(0, -1, 1f));
         prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
 
         FrameLayout play = new FrameLayout(this);
-        play.setBackground(round(Autopilot.tile(LIGHT), btnSz * 0.5f));
         playIc = new ImageView(this);
         playIc.setImageBitmap(asset("ic/play_arrow.png"));
         playIc.setColorFilter(TEXT);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (16 * s), (int) (16 * s));
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
         plp.gravity = Gravity.CENTER;
         play.addView(playIc, plp);
-        place(card, play, bx + btnSz + 5, by, btnSz, btnSz);
+        ctrl.addView(play, new LinearLayout.LayoutParams(0, -1, 1f));
         play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
 
-        FrameLayout next = faroIconBtn(Faro.I_NEXT, btnSz, 14, 0);
-        place(card, next, bx + (btnSz + 5) * 2, by, btnSz, btnSz);
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, barH, 15, 0);
+        ctrl.addView(next, new LinearLayout.LayoutParams(0, -1, 1f));
         next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
 
-        faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF217BF4 : 0xFF4CA8FF);
-        place(card, faroBar, 10, hh - 5, w - 20, 4);
+        faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF3A4150 : 0xFF56B8FF);
+        place(card, faroBar, tx + 2, barY - 4, tw - 4, 2.5f);
+
         card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
         renderTrack();
     }
 
-    private void buildAutopilotFooter(float x, float y, float w, float hh) {
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding((int) (8 * s), 0, (int) (8 * s), 0);
-
-        timeTv = tv("00:00", 13.5f, TEXT, true);
-        bar.addView(timeTv);
-
-        apWxTv = tv("--°", 13.5f, SOFT, true);
-        apWxTv.setPadding((int) (18 * s), 0, 0, 0);
-        apWxTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        bar.addView(apWxTv);
-
-        apTripTv = tv("", 12.5f, MUTED, false);
-        apTripTv.setPadding((int) (18 * s), 0, 0, 0);
-        apTripTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { badgeMenu(); } });
-        bar.addView(apTripTv, new LinearLayout.LayoutParams(0, -2, 1f));
-
-        apBattTv = tv("", 13f, TEXT, true);
-        apBattTv.setGravity(Gravity.RIGHT);
-        bar.addView(apBattTv);
-
-        place(board, bar, x, y, w, hh);
-    }
-
     private void renderAutopilotWx() {
-        if (apWxTv == null) return;
         Weather.Now n = weatherNow;
-        apWxTv.setText(n != null ? deg(n.temp) : "--°");
+        if (apWxTv != null) {
+            if (n != null) {
+                String desc = Weather.describe(n.code);
+                StringBuilder sb = new StringBuilder(deg(n.temp));
+                if (desc.length() > 0) sb.append(" · ").append(I18n.t(desc));
+                if (n.city != null && n.city.trim().length() > 0) sb.append(" · ").append(n.city.trim());
+                apWxTv.setText(sb.toString());
+                if (apWxIc != null) apWxIc.set(Faro.weatherIcon(n.code, n.day));
+            } else {
+                apWxTv.setText("--°");
+                if (apWxIc != null) apWxIc.set(Faro.I_CLOUD);
+            }
+        }
+        if (apRoad != null) {
+            String ov = prefs.getString("ap_wx_fx", "auto");
+            int mode = Autopilot.weatherMode(n != null ? n.code : -1, n == null || n.day, ov);
+            apRoad.setWeather(mode);
+        }
     }
 
     private void renderAutopilotTrip() {
         if (apTripTv == null) return;
+        final float used;
+        final boolean warn;
         if (oilOn()) {
-            float left = Math.max(0, oilNextKm() - odoKm());
+            float left = oilNextKm() - odoKm();
             float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
-            float done = Math.max(0, iv - left);
-            apTripTv.setText(fmtDist(done) + " / " + fmtDist(iv));
+            used = Math.max(0.04f, Math.min(1f, 1f - left / iv));
+            warn = left < iv * 0.1f;
+            if (Math.round(toUnit(left)) <= 0) {
+                apTripTv.setText(I18n.t("¡Aceite!"));
+                apTripTv.setTextColor(RED);
+            } else {
+                apTripTv.setText(fmtDist(left));
+                apTripTv.setTextColor(warn ? RED : TEXT);
+            }
         } else {
+            used = 0.25f;
+            warn = false;
             apTripTv.setText(fmtDist(odoKm()));
+            apTripTv.setTextColor(TEXT);
+        }
+        final int barCol = warn ? RED : 0xFF2DBE6C;
+        if (apOilIc != null) apOilIc.setColorFilter(barCol);
+        if (apOilBarBg != null && apOilBar != null) {
+            apOilBarBg.post(new Runnable() {
+                public void run() {
+                    if (apOilBarBg == null || apOilBar == null) return;
+                    int bw = apOilBarBg.getWidth();
+                    if (bw <= 0) return;
+                    ViewGroup.LayoutParams lp = apOilBar.getLayoutParams();
+                    lp.width = Math.max((int) (4 * s), Math.round(bw * used));
+                    apOilBar.setLayoutParams(lp);
+                    apOilBar.setBackground(round(barCol, 2));
+                }
+            });
+        }
+        renderAutopilotCarPage();
+    }
+
+    /** Página 2 del carrusel Autopilot: foto del vehículo rodeada de kilometraje estimado e información del cambio de aceite. */
+    private FrameLayout buildAutopilotCarPage(float lw, float lh) {
+        FrameLayout page = new FrameLayout(this);
+        float padL = 12, padR = vertical ? 12 : 24;
+        float usableW = Math.max(160, lw - padL - padR);
+
+        // Encabezado con el nombre del vehículo
+        TextView title = tv(prefs.getString("car_name", "Mi vehículo"), 15.5f, TEXT, true);
+        title.setGravity(Gravity.CENTER);
+        title.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
+        place(page, title, padL, 6, usableW, 24);
+
+        // Dos tarjetas superiores flanqueando al vehículo: Kilometraje estimado (izquierda) y Cambio de aceite (derecha)
+        float topY = 34;
+        float cardH = Math.max(58, Math.min(72, lh * 0.17f));
+        float gap = 10;
+        float halfW = (usableW - gap) * 0.5f;
+
+        // Tarjeta 1: Kilometraje actual estimado (mismo cálculo GPS/OBD usado para el cambio de aceite)
+        LinearLayout odoCard = new LinearLayout(this);
+        odoCard.setOrientation(LinearLayout.VERTICAL);
+        odoCard.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable odBg = round(Autopilot.glass(LIGHT), 14);
+        odBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        odoCard.setBackground(odBg);
+        odoCard.setPadding((int) (11 * s), (int) (6 * s), (int) (11 * s), (int) (6 * s));
+
+        LinearLayout odoHead = new LinearLayout(this);
+        odoHead.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView odoIc = icon("speed", 14);
+        odoIc.setColorFilter(0xFF1A73E8);
+        odoHead.addView(odoIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+        TextView odoLbl = tv("Kilometraje", 10.5f, MUTED, true);
+        odoLbl.setPadding((int) (5 * s), 0, 0, 0);
+        odoHead.addView(odoLbl);
+        odoCard.addView(odoHead);
+
+        apCarOdoTv = tv("0 km", 16f, TEXT, true);
+        apCarOdoTv.setPadding(0, (int) (2 * s), 0, 0);
+        odoCard.addView(apCarOdoTv);
+
+        apCarOdoSubTv = tv("Estimado GPS", 9.5f, MUTED, false);
+        odoCard.addView(apCarOdoSubTv);
+        odoCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
+        place(page, odoCard, padL, topY, halfW, cardH);
+
+        // Tarjeta 2: Restante para cambio de aceite
+        LinearLayout oilCard = new LinearLayout(this);
+        oilCard.setOrientation(LinearLayout.VERTICAL);
+        oilCard.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable oiBg = round(Autopilot.glass(LIGHT), 14);
+        oiBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        oilCard.setBackground(oiBg);
+        oilCard.setPadding((int) (11 * s), (int) (6 * s), (int) (11 * s), (int) (6 * s));
+
+        LinearLayout oilHead = new LinearLayout(this);
+        oilHead.setGravity(Gravity.CENTER_VERTICAL);
+        apCarOilIc = icon("water_drop", 14);
+        apCarOilIc.setColorFilter(0xFF2DBE6C);
+        oilHead.addView(apCarOilIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+        TextView oilLbl = tv("Cambio de aceite", 10.5f, MUTED, true);
+        oilLbl.setPadding((int) (5 * s), 0, 0, 0);
+        oilHead.addView(oilLbl);
+        oilCard.addView(oilHead);
+
+        apCarOilLeftTv = tv("Configurar", 16f, TEXT, true);
+        apCarOilLeftTv.setPadding(0, (int) (2 * s), 0, 0);
+        oilCard.addView(apCarOilLeftTv);
+
+        apCarOilNextTv = tv("Toca para ajustar", 9.5f, MUTED, false);
+        oilCard.addView(apCarOilNextTv);
+        oilCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
+        place(page, oilCard, padL + halfW + gap, topY, halfW, cardH);
+
+        // Tarjeta inferior: progreso completo del cambio de aceite
+        float botH = Math.max(54, Math.min(66, lh * 0.155f));
+        float botY = lh - botH - 14;
+
+        LinearLayout botCard = new LinearLayout(this);
+        botCard.setOrientation(LinearLayout.VERTICAL);
+        botCard.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable btBg = round(Autopilot.glass(LIGHT), 14);
+        btBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        botCard.setBackground(btBg);
+        botCard.setPadding((int) (12 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
+
+        LinearLayout botTop = new LinearLayout(this);
+        botTop.setGravity(Gravity.CENTER_VERTICAL);
+        apCarOilDetailTv = tv("Cambio de aceite", 11f, TEXT, true);
+        botTop.addView(apCarOilDetailTv, new LinearLayout.LayoutParams(0, -2, 1f));
+        apCarOilPctTv = tv("", 11f, 0xFF2DBE6C, true);
+        apCarOilPctTv.setPadding((int) (8 * s), 0, 0, 0);
+        botTop.addView(apCarOilPctTv);
+        botCard.addView(botTop);
+
+        FrameLayout track = new FrameLayout(this);
+        track.setBackground(round(LIGHT ? 0x1A000000 : 0x24FFFFFF, 4));
+        apCarOilBarBg = track;
+        apCarOilBar = new View(this);
+        apCarOilBar.setBackground(round(0xFF2DBE6C, 4));
+        track.addView(apCarOilBar, new FrameLayout.LayoutParams((int) (20 * s), -1));
+        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, Math.max(4, (int) (6 * s)));
+        trLp.topMargin = (int) (8 * s);
+        botCard.addView(track, trLp);
+        botCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
+        place(page, botCard, padL, botY, usableW, botH);
+
+        // Centro: Foto general del vehículo (CarPhoto.load) rodeada por la información
+        float midY = topY + cardH + 6;
+        float midH = Math.max(80, botY - midY - 6);
+        FrameLayout carHolder = new FrameLayout(this);
+        Bitmap genCar = CarPhoto.load(this, LIGHT);
+        if (genCar != null) {
+            ImageView iv = new ImageView(this);
+            iv.setImageBitmap(genCar);
+            iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            carHolder.addView(iv, new FrameLayout.LayoutParams(-1, -1));
+        } else {
+            LinearLayout emptyCar = new LinearLayout(this);
+            emptyCar.setOrientation(LinearLayout.VERTICAL);
+            emptyCar.setGravity(Gravity.CENTER);
+            GradientDrawable eb = round(Autopilot.pill(LIGHT), 18);
+            eb.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            emptyCar.setBackground(eb);
+            emptyCar.setPadding((int) (18 * s), (int) (14 * s), (int) (18 * s), (int) (14 * s));
+            ImageView ci = icon("directions_car", 34);
+            ci.setColorFilter(MUTED);
+            emptyCar.addView(ci, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
+            TextView ct = tv("Toca para elegir la foto de tu vehículo", 12f, MUTED, true);
+            ct.setPadding(0, (int) (6 * s), 0, 0);
+            emptyCar.addView(ct);
+            FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(-2, -2);
+            elp.gravity = Gravity.CENTER;
+            carHolder.addView(emptyCar, elp);
+        }
+        carHolder.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
+        carHolder.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
+        place(page, carHolder, padL, midY, usableW, midH);
+
+        // Transparencia suave en el borde final hacia el velocímetro
+        int apBaseCol = Autopilot.base(LIGHT);
+        int apBaseT = apBaseCol & 0x00FFFFFF;
+        View apCarFade = new View(this);
+        if (!vertical) {
+            float fwC = 54;
+            apCarFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{apBaseT, apBaseT | 0x44000000, apBaseCol}));
+            place(page, apCarFade, lw - fwC, 0, fwC, lh);
+        } else {
+            float fhC = 44;
+            apCarFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{apBaseT, apBaseT | 0x44000000, apBaseCol}));
+            place(page, apCarFade, 0, lh - fhC, lw, fhC);
+        }
+        return page;
+    }
+
+    private void renderAutopilotCarPage() {
+        if (apCarOdoTv == null) return;
+        float odo = odoKm();
+        boolean fromObd = odoFromCar();
+        apCarOdoTv.setText((fromObd ? "" : "≈ ") + fmtDist(odo));
+        if (apCarOdoSubTv != null) apCarOdoSubTv.setText(fromObd ? I18n.t("Escáner OBD") : I18n.t("Estimado GPS · Toca"));
+
+        final float barFrac;
+        final int barCol;
+        if (oilOn()) {
+            float left = oilNextKm() - odo;
+            float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
+            float lastKm = prefs.getFloat("oil_last_km", 0);
+            float used = Math.max(0f, Math.min(1f, 1f - left / iv));
+            int pctLeft = Math.max(0, Math.min(100, Math.round((1f - used) * 100f)));
+            boolean overdue = Math.round(toUnit(left)) <= 0;
+            boolean warn = left < iv * 0.12f;
+            barFrac = Math.max(0.05f, used);
+            barCol = overdue || warn ? RED : (used >= 0.72f ? 0xFFF59E0B : 0xFF2DBE6C);
+
+            if (apCarOilLeftTv != null) {
+                apCarOilLeftTv.setText(overdue ? I18n.t("¡Ya toca!") : fmtDist(left));
+                apCarOilLeftTv.setTextColor(overdue || warn ? RED : TEXT);
+            }
+            if (apCarOilNextTv != null) apCarOilNextTv.setText(I18n.t("Próximo: ") + fmtDist(oilNextKm()));
+            if (apCarOilDetailTv != null) apCarOilDetailTv.setText(I18n.t("Último: ") + fmtDist(lastKm) + " · " + I18n.t("Cada ") + fmtDist(iv));
+            if (apCarOilPctTv != null) {
+                apCarOilPctTv.setText(overdue ? I18n.t("¡Cambiar!") : (pctLeft + "% " + I18n.t("restante")));
+                apCarOilPctTv.setTextColor(barCol);
+            }
+        } else {
+            barFrac = 0.05f;
+            barCol = 0xFF2DBE6C;
+            if (apCarOilLeftTv != null) {
+                apCarOilLeftTv.setText(I18n.t("Configurar"));
+                apCarOilLeftTv.setTextColor(MUTED);
+            }
+            if (apCarOilNextTv != null) apCarOilNextTv.setText(I18n.t("Toca para iniciar"));
+            if (apCarOilDetailTv != null) apCarOilDetailTv.setText(I18n.t("Toca aquí para configurar cambio de aceite"));
+            if (apCarOilPctTv != null) apCarOilPctTv.setText("");
+        }
+        if (apCarOilIc != null) apCarOilIc.setColorFilter(barCol);
+        if (apCarOilBarBg != null && apCarOilBar != null) {
+            apCarOilBarBg.post(new Runnable() {
+                public void run() {
+                    if (apCarOilBarBg == null || apCarOilBar == null) return;
+                    int bw = apCarOilBarBg.getWidth();
+                    if (bw <= 0) return;
+                    ViewGroup.LayoutParams lp = apCarOilBar.getLayoutParams();
+                    lp.width = Math.max((int) (6 * s), Math.round(bw * barFrac));
+                    apCarOilBar.setLayoutParams(lp);
+                    apCarOilBar.setBackground(round(barCol, 4));
+                }
+            });
+        }
+    }
+
+    private void renderAutopilotParkia() {
+        if (apParkiaTv == null) return;
+        double bal = ParkiaStore.balance(this);
+        boolean active = ParkiaStore.isActive(this);
+        double rateAmt = ParkiaStore.rateAmount(this);
+        int rateMin = ParkiaStore.rateMinutes(this);
+        boolean debt = ParkiaStore.isDebt(bal);
+        boolean low = ParkiaStore.isLowBalance(bal, rateAmt, rateMin);
+
+        if (active) {
+            long sec = ParkiaStore.elapsedSeconds(this);
+            double cost = ParkiaStore.accumulatedCost(this);
+            apParkiaTv.setText(ParkiaStore.formatClock(sec) + " · " + ParkiaStore.money(cost));
+        } else {
+            apParkiaTv.setText(ParkiaStore.signedMoney(bal));
+        }
+        final int col = debt ? ParkiaPanel.DANGER : (active || low) ? ParkiaPanel.AMBER : ParkiaPanel.GREEN;
+        apParkiaTv.setTextColor(debt ? ParkiaPanel.DANGER : TEXT);
+        if (apParkiaIc != null) apParkiaIc.setColorFilter(active ? ParkiaPanel.AMBER : ParkiaPanel.BLUE);
+
+        final float frac;
+        if (debt) frac = 1f;
+        else if (active) {
+            double initB = Math.max(0.01, ParkiaStore.sessionInitialBalance(this));
+            frac = (float) Math.max(0.08, Math.min(1.0, bal / initB));
+        } else {
+            double ref = Math.max(rateAmt * 5.0, 5.0);
+            frac = (float) Math.max(0.08, Math.min(1.0, bal / ref));
+        }
+        if (apParkiaBarBg != null && apParkiaBar != null) {
+            apParkiaBarBg.post(new Runnable() {
+                public void run() {
+                    if (apParkiaBarBg == null || apParkiaBar == null) return;
+                    int bw = apParkiaBarBg.getWidth();
+                    if (bw <= 0) return;
+                    ViewGroup.LayoutParams lp = apParkiaBar.getLayoutParams();
+                    lp.width = Math.max((int) (4 * s), Math.round(bw * frac));
+                    apParkiaBar.setLayoutParams(lp);
+                    apParkiaBar.setBackground(round(col, 2));
+                }
+            });
         }
     }
 
@@ -7465,21 +8104,88 @@ public class Main extends Activity {
         return 0;
     }
 
+    private File apNavCarFile() { return new File(getFilesDir(), "ap_nav_car.png"); }
+
+    private Bitmap loadApNavCar() {
+        File f = apNavCarFile();
+        if (!f.exists() || f.length() <= 0) return null;
+        try { return BitmapFactory.decodeFile(f.getAbsolutePath()); } catch (Throwable ignored) { return null; }
+    }
+
+    private void pickApNavCar() {
+        final boolean has = apNavCarFile().exists();
+        String[] items = has
+            ? new String[]{"Elegir imagen desde galería", "Buscar en memoria / USB", "Quitar imagen de navegación 3D"}
+            : new String[]{"Elegir imagen desde galería", "Buscar en memoria / USB"};
+        new TB(this, dlg())
+            .setTitle("Imagen del vehículo en navegación 3D")
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w == 0) {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                            i.setType("image/*");
+                            startActivityForResult(Intent.createChooser(i, "Elige la imagen para navegación 3D"), REQ_AP_NAV_CAR);
+                        } catch (Throwable e) { browseImages(IMG_AP_NAV_CAR); }
+                    } else if (w == 1) {
+                        browseImages(IMG_AP_NAV_CAR);
+                    } else {
+                        apNavCarFile().delete();
+                        prefs.edit().putBoolean("ap_user_car", false).apply();
+                        rebuild();
+                        toast("Imagen de navegación 3D quitada");
+                    }
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void processApNavCar(final CarPhoto.Opener opener) {
+        final ProgressDialogLite pd = new ProgressDialogLite("Guardando imagen 3D…");
+        new Thread(new Runnable() {
+            public void run() {
+                String err = null;
+                try {
+                    Bitmap src = Welcome.decodeCustomLogo(Main.this, opener);
+                    if (src == null) throw new Exception("imagen inválida");
+                    Bitmap out = CarPhoto.scaled(src, 960);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(apNavCarFile());
+                    try { out.compress(Bitmap.CompressFormat.PNG, 95, fos); } finally { fos.close(); }
+                } catch (Throwable e) {
+                    err = e.getMessage();
+                }
+                final String ferr = err;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        pd.dismiss();
+                        if (ferr != null) { toast("No se pudo guardar la imagen: " + ferr); return; }
+                        prefs.edit().putBoolean("ap_user_car", true).apply();
+                        rebuild();
+                        toast("Imagen de navegación 3D actualizada");
+                    }
+                });
+            }
+        }).start();
+    }
+
     private void autopilotCarMenu() {
-        final boolean usingUser = prefs.getBoolean("ap_user_car", false);
+        final boolean hasNavCar = apNavCarFile().exists();
+        final boolean usingUser = prefs.getBoolean("ap_user_car", false) && hasNavCar;
         new TB(this, dlg())
             .setTitle("Vehículo y carretera Autopilot")
             .setItems(new String[]{
-                "Tipo de vehículo (Sedán, SUV, Hatchback, Pickup, Deportivo)",
-                "Color del vehículo",
-                usingUser ? "Usar modelo 3D del tema" : "Usar foto de tu vehículo (oscuro / claro)",
-                "Cambiar foto del vehículo",
+                "Tipo de vehículo 3D (Sedán, SUV, Hatchback, Pickup, Deportivo)",
+                "Color del vehículo 3D",
+                usingUser ? "Usar modelo 3D del tema" : "Usar imagen propia en navegación 3D",
+                "Configurar imagen de navegación 3D (independiente)",
+                "Efecto de clima en 3D (Auto / Sol / Lluvia / Tormenta…)",
                 "Buscar destino / Navegar"
             }, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) {
                         new TB(Main.this, dlg())
-                            .setTitle("Tipo de vehículo")
+                            .setTitle("Tipo de vehículo 3D")
                             .setItems(Autopilot.BODY_NAMES, new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface d2, int idx) {
                                     prefs.edit().putString("ap_body", Autopilot.BODY_IDS[idx]).putBoolean("ap_user_car", false).apply();
@@ -7488,7 +8194,7 @@ public class Main extends Activity {
                             }).setNegativeButton("Cancelar", null).show();
                     } else if (w == 1) {
                         new TB(Main.this, dlg())
-                            .setTitle("Color del vehículo")
+                            .setTitle("Color del vehículo 3D")
                             .setItems(Autopilot.COLOR_NAMES, new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface d2, int idx) {
                                     prefs.edit().putString("ap_color", Autopilot.COLOR_IDS[idx]).putBoolean("ap_user_car", false).apply();
@@ -7496,14 +8202,23 @@ public class Main extends Activity {
                                 }
                             }).setNegativeButton("Cancelar", null).show();
                     } else if (w == 2) {
-                        if (!usingUser && CarPhoto.load(Main.this, LIGHT) == null) {
-                            photoMenu();
+                        if (!usingUser && !hasNavCar) {
+                            pickApNavCar();
                             return;
                         }
                         prefs.edit().putBoolean("ap_user_car", !usingUser).apply();
                         rebuild();
                     } else if (w == 3) {
-                        photoMenu();
+                        pickApNavCar();
+                    } else if (w == 4) {
+                        new TB(Main.this, dlg())
+                            .setTitle("Efecto de clima en navegación 3D")
+                            .setItems(Autopilot.WX_NAMES, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d2, int idx) {
+                                    prefs.edit().putString("ap_wx_fx", Autopilot.WX_IDS[idx]).apply();
+                                    renderAutopilotWx();
+                                }
+                            }).setNegativeButton("Cancelar", null).show();
                     } else {
                         if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
                     }
@@ -7511,6 +8226,70 @@ public class Main extends Activity {
             })
             .setNegativeButton("Cancelar", null)
             .show();
+    }
+
+    private File brandLogoFile() { return new File(getFilesDir(), "ap_brand_logo.png"); }
+
+    private Bitmap loadBrandLogo() {
+        File f = brandLogoFile();
+        if (!f.exists() || f.length() <= 0) return null;
+        try { return BitmapFactory.decodeFile(f.getAbsolutePath()); } catch (Throwable ignored) { return null; }
+    }
+
+    private void autopilotBrandMenu() {
+        final boolean has = brandLogoFile().exists();
+        String[] items = has
+            ? new String[]{"Elegir logo desde galería", "Buscar en memoria / USB", "Quitar logo de marca"}
+            : new String[]{"Elegir logo desde galería", "Buscar en memoria / USB"};
+        new TB(this, dlg())
+            .setTitle("Logo de la marca del vehículo")
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w == 0) {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                            i.setType("image/*");
+                            startActivityForResult(Intent.createChooser(i, "Elige el logo de la marca"), REQ_BRAND_LOGO);
+                        } catch (Throwable e) { browseImages(IMG_BRAND); }
+                    } else if (w == 1) {
+                        browseImages(IMG_BRAND);
+                    } else {
+                        brandLogoFile().delete();
+                        rebuild();
+                        toast("Logo de marca quitado");
+                    }
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void processBrandLogo(final CarPhoto.Opener opener) {
+        final ProgressDialogLite pd = new ProgressDialogLite("Guardando logo…");
+        new Thread(new Runnable() {
+            public void run() {
+                String err = null;
+                try {
+                    Bitmap src = Welcome.decodeCustomLogo(Main.this, opener);
+                    if (src == null) throw new Exception("imagen inválida");
+                    Bitmap out = CarPhoto.scaled(src, 360);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(brandLogoFile());
+                    try { out.compress(Bitmap.CompressFormat.PNG, 95, fos); } finally { fos.close(); }
+                } catch (Throwable e) {
+                    err = e.getMessage();
+                }
+                final String ferr = err;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        pd.dismiss();
+                        if (ferr != null) { toast("No se pudo guardar el logo: " + ferr); return; }
+                        rebuild();
+                        if (settingsView != null) showSettings(settingsCat);
+                        toast("Logo de marca actualizado");
+                    }
+                });
+            }
+        }).start();
     }
 
     // ───────────────────────── tema premium «Carbono» (2.33) ─────────────────────────
@@ -10002,6 +10781,7 @@ public class Main extends Activity {
             if (apGearBar != null) apGearBar.setState(ok && kmh >= 2f, turnD);
             if (apSteer != null) apSteer.setActive(ok);
             if (apLimit != null) apLimit.setLimit(lim, overLim);
+            if (apSpeedo != null) apSpeedo.setSpeed(disp, ok, useMph(), overLim);
             if (apPower != null && Float.isNaN(obdRpm())) {
                 float maxSp = useMph() ? 110f : 180f;
                 apPower.setValue(ok ? disp / maxSp : 0f, apRoad.getDecelFraction(), overLim);
@@ -11026,7 +11806,7 @@ public class Main extends Activity {
 
     // ── foto del vehículo ──
 
-    private static final int REQ_PHOTO = 41, REQ_PHOTO_LIGHT = 46;
+    private static final int REQ_PHOTO = 41, REQ_PHOTO_LIGHT = 46, REQ_BRAND_LOGO = 48, REQ_AP_NAV_CAR = 49;
 
     private void photoMenu() {
         final boolean hasDark = CarPhoto.exists(this, false);
@@ -11157,6 +11937,24 @@ public class Main extends Activity {
             }
             return;
         }
+        if (req == REQ_BRAND_LOGO) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                final Uri uri = data.getData();
+                processBrandLogo(new CarPhoto.Opener() {
+                    public InputStream open() throws Exception { return getContentResolver().openInputStream(uri); }
+                });
+            }
+            return;
+        }
+        if (req == REQ_AP_NAV_CAR) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                final Uri uri = data.getData();
+                processApNavCar(new CarPhoto.Opener() {
+                    public InputStream open() throws Exception { return getContentResolver().openInputStream(uri); }
+                });
+            }
+            return;
+        }
         if (req == REQ_WELCOME_AUDIO || req == REQ_WAKE_AUDIO) {
             if (res == RESULT_OK && data != null && data.getData() != null) {
                 final Uri uri = data.getData();
@@ -11178,14 +11976,14 @@ public class Main extends Activity {
         }, lightMode);
     }
 
-    private static final int IMG_CAR = 0, IMG_WAKE = 1, IMG_WELCOME = 2, IMG_CAR_LIGHT = 3;
+    private static final int IMG_CAR = 0, IMG_WAKE = 1, IMG_WELCOME = 2, IMG_CAR_LIGHT = 3, IMG_BRAND = 4, IMG_AP_NAV_CAR = 5;
 
     private void browseImages() {
         browseImages(IMG_CAR);
     }
 
     private void browseImages(final int target) {
-        long minBytes = (target == IMG_WAKE || target == IMG_WELCOME) ? 1024 : 15000;
+        long minBytes = (target == IMG_WAKE || target == IMG_WELCOME || target == IMG_BRAND || target == IMG_AP_NAV_CAR) ? 1024 : 15000;
         findImages(minBytes, "Buscando fotos…", new FilesCb() {
             public void on(final List<File> found) {
                 if (found.isEmpty()) {
@@ -11205,6 +12003,8 @@ public class Main extends Activity {
                             };
                             if (target == IMG_WAKE) processWakeSplash(opener);
                             else if (target == IMG_WELCOME) processWelcomeLogo(opener);
+                            else if (target == IMG_BRAND) processBrandLogo(opener);
+                            else if (target == IMG_AP_NAV_CAR) processApNavCar(opener);
                             else if (target == IMG_CAR_LIGHT) processPhoto(opener, true);
                             else processPhoto(opener, false);
                         }
@@ -13005,13 +13805,19 @@ public class Main extends Activity {
         if (!(Faro.ID.equals(pid) || Carbono.ID.equals(pid) || Cards.ID.equals(pid) || Cockpit.ID.equals(pid) || Autopilot.ID.equals(pid))) return;
         LinearLayout pn = section(body, "Ajustes de " + Prem.name(pid));
         if (Autopilot.ID.equals(pid)) {
-            int bi = Math.max(0, java.util.Arrays.asList(Autopilot.BODY_IDS).indexOf(Autopilot.body(prefs.getString("ap_body", "sedan"))));
+            int bi = Math.max(0, java.util.Arrays.asList(Autopilot.BODY_IDS).indexOf(Autopilot.body(prefs.getString("ap_body", "suv"))));
             choice(pn, "Tipo de vehículo", "Silueta 3D mostrada en la carretera (también manteniendo pulsado sobre el carro).", Autopilot.BODY_NAMES, bi, new IntCb() { public void on(int i) {
                 prefs.edit().putString("ap_body", Autopilot.BODY_IDS[i]).putBoolean("ap_user_car", false).apply(); rebuild(); showSettings(settingsCat);
             }});
-            int ci = Math.max(0, java.util.Arrays.asList(Autopilot.COLOR_IDS).indexOf(Autopilot.color(prefs.getString("ap_color", "silver"))));
+            int ci = Math.max(0, java.util.Arrays.asList(Autopilot.COLOR_IDS).indexOf(Autopilot.color(prefs.getString("ap_color", "white"))));
             choice(pn, "Color del vehículo", "Acabado metálico de la carrocería en el tablero Autopilot.", Autopilot.COLOR_NAMES, ci, new IntCb() { public void on(int i) {
                 prefs.edit().putString("ap_color", Autopilot.COLOR_IDS[i]).putBoolean("ap_user_car", false).apply(); rebuild(); showSettings(settingsCat);
+            }});
+            row(pn, "Logo de la marca (barra superior)", "Se muestra arriba en el centro (PNG transparente recomendado).", brandLogoFile().exists() ? "Configurado" : "Elegir",
+                new Runnable() { public void run() { autopilotBrandMenu(); } });
+            int wi = Math.max(0, java.util.Arrays.asList(Autopilot.WX_IDS).indexOf(prefs.getString("ap_wx_fx", "auto")));
+            choice(pn, "Efecto de clima en navegación 3D", "Automático usa el clima real en vivo (lluvia, sol, nubes, niebla, nieve, tormenta).", Autopilot.WX_NAMES, wi, new IntCb() { public void on(int i) {
+                prefs.edit().putString("ap_wx_fx", Autopilot.WX_IDS[i]).apply(); renderAutopilotWx(); showSettings(settingsCat);
             }});
             return;
         }
@@ -13753,28 +14559,28 @@ public class Main extends Activity {
                 prefs.getBoolean("boot_play", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("boot_play", i == 1).apply(); showSettings(settingsCat);
                 }});
-        // 2.38 (#80, #48): bienvenida con el logo y saludo por voz; al activarla la voz viene encendida y se muestra una vez
+        // Bienvenida única: al prender el radio y cuando se restituye la energía 12V ACC (compatible con Inicio Rápido)
         final boolean wOn = prefs.getBoolean("welcome_on", false);
-        toggle(hm, "Bienvenida al encender", "Efecto de luz sobre el logo (o tu imagen PNG a pantalla completa) y saludo al encender. Tócala para saltarla",
+        toggle(hm, "Bienvenida al encender", "Muestra tu imagen de bienvenida y su sonido al prender el radio y cuando vuelve la energía de 12V ACC (Inicio Rápido). Tócala para saltarla",
             wOn, new IntCb() { public void on(int i) {
-                SharedPreferences.Editor e = prefs.edit().putBoolean("welcome_on", i == 1);
+                SharedPreferences.Editor e = prefs.edit().putBoolean("welcome_on", i == 1).putBoolean("wake_splash_on", false);
                 if (i == 1) e.putBoolean("welcome_voice", true);
                 e.apply();
                 showSettings(settingsCat);
                 if (i == 1) showWelcome(-1);
             }});
         if (wOn) {
+            row(hm, "Imagen de bienvenida", "Se muestra al prender el radio y al reconectar los 12V de accesorios (ideal en PNG con fondo transparente)",
+                Welcome.hasCustomLogo(this) ? "Personalizada" : "Logo de StradaOS",
+                new Runnable() { public void run() { welcomeLogoMenu(); } });
+            row(hm, "Audio de bienvenida", "Archivo MP3 o WAV que se reproduce junto a la imagen de bienvenida",
+                SplashAudio.label(this, SplashAudio.WELCOME),
+                new Runnable() { public void run() { splashAudioMenu(SplashAudio.WELCOME); } });
             String note = Welcome.voiceNote;
-            toggle(hm, "Saludo por voz", note != null ? note : "Con la voz de la pantalla, sin internet. Si no hay voz para tu idioma, solo sale el texto",
+            toggle(hm, "Saludo por voz", note != null ? note : "Solo si no configuraste audio propio. Con la voz de la pantalla, sin internet",
                 prefs.getBoolean("welcome_voice", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("welcome_voice", i == 1).apply(); showSettings(settingsCat);
                 }});
-            row(hm, "Imagen de bienvenida", "Se muestra a pantalla completa sin texto, conservando los efectos de luz (ideal en PNG con fondo transparente)",
-                Welcome.hasCustomLogo(this) ? "Personalizada" : "Logo de StradaOS",
-                new Runnable() { public void run() { welcomeLogoMenu(); } });
-            row(hm, "Audio de bienvenida", "Archivo MP3 o WAV que se reproduce al mostrarse la pantalla de bienvenida",
-                SplashAudio.label(this, SplashAudio.WELCOME),
-                new Runnable() { public void run() { splashAudioMenu(SplashAudio.WELCOME); } });
             choice(hm, "Duración de la bienvenida", "Los efectos de luz se adaptan automáticamente a este tiempo",
                 SPLASH_SEC_LABELS, splashSecIdx("welcome_sec", 7), new IntCb() {
                     public void on(int i) {
@@ -13782,47 +14588,14 @@ public class Main extends Activity {
                         showSettings(settingsCat);
                     }
                 });
-            row(hm, "Ver la bienvenida", prefs.getString("user_name", "").trim().length() == 0
-                    ? "Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre" : null, null,
+            String lastEv = prefs.getString("acc_last_ev", "");
+            String subVer = lastEv.length() > 0 ? ("Última detección ACC/encendido: " + lastEv)
+                : (prefs.getString("user_name", "").trim().length() == 0
+                    ? "Para que te salude por tu nombre, escríbelo en Tu vehículo → Tu nombre" : null);
+            row(hm, "Ver la bienvenida", subVer, null,
                 new Runnable() { public void run() { showWelcome(-1); } });
-        }
-        final boolean wsHas = WakeSplash.exists(this);
-        final boolean wsOn = prefs.getBoolean("wake_splash_on", false) && wsHas;
-        final int wsSec = prefs.getInt("wake_splash_sec", 1);
-        toggle(hm, "Imagen al encender pantalla", "Muestra tu imagen PNG a pantalla completa con efectos de luz al iniciar y cada vez que se apaga y vuelve a encender la pantalla",
-            wsOn, new IntCb() { public void on(int i) {
-                if (i == 1) {
-                    if (!WakeSplash.exists(Main.this)) {
-                        pickWakeSplash();
-                    } else {
-                        prefs.edit().putBoolean("wake_splash_on", true).apply();
-                        showSettings(settingsCat);
-                        showWakeSplashNow();
-                    }
-                } else {
-                    prefs.edit().putBoolean("wake_splash_on", false).apply();
-                    hideWakeSplash(false);
-                    showSettings(settingsCat);
-                }
-            }});
-        if (wsOn || wsHas) {
-            row(hm, "Imagen de pantalla completa", "Se coloca al apagar la pantalla para verse primero al encender (ideal en PNG con fondo transparente)",
-                wsHas ? "Configurada" : "Sin imagen",
-                new Runnable() { public void run() { wakeSplashMenu(); } });
-            row(hm, "Audio al encender pantalla", "Archivo MP3 o WAV que se reproduce al mostrarse la imagen a pantalla completa",
-                SplashAudio.label(this, SplashAudio.WAKE),
-                new Runnable() { public void run() { splashAudioMenu(SplashAudio.WAKE); } });
-            choice(hm, "Duración al encender pantalla", "Los efectos de luz se adaptan automáticamente a este tiempo",
-                SPLASH_SEC_LABELS, splashSecIdx("wake_splash_sec", 1), new IntCb() {
-                    public void on(int i) {
-                        prefs.edit().putInt("wake_splash_sec", SPLASH_SECS[i]).apply();
-                        showSettings(settingsCat);
-                    }
-                });
-            if (wsHas) {
-                row(hm, "Probar imagen (" + wsSec + " s)", "Muestra la imagen a pantalla completa con los efectos de luz", null,
-                    new Runnable() { public void run() { showWakeSplashNow(); } });
-            }
+            row(hm, "Diagnosticar cable ACC", "Muestra en vivo qué señales envía tu radio al desconectar y reconectar el cable ACC", null,
+                new Runnable() { public void run() { showAccDiagDialog(); } });
         }
         // Salidas (issue #9): una pantalla Android 11 quedó atrapada en StradaOS tras elegirlo como launcher desde su
         // modo fábrica (toda app, incluso la ventana de desinstalar, se abría y volvía a StradaOS).
@@ -14082,27 +14855,98 @@ public class Main extends Activity {
     private static boolean welcomeBootDone;
 
     private boolean welcomeOn() {
-        return prefs.getBoolean("welcome_on", false) && prefs.getBoolean("setup_done", false);
+        return prefs != null && prefs.getBoolean("welcome_on", false);
     }
 
-    /** Al encender: como la app de encendido, solo en los primeros 4 minutos desde que arrancó el equipo. */
+    private final Runnable welcomeRemoveRun = new Runnable() {
+        public void run() { removeWelcome(); }
+    };
+
+    /** Migra automáticamente una imagen/audio previa de «Imagen al encender pantalla» hacia «Imagen de bienvenida». */
+    private void migrateWakeToWelcome() {
+        try {
+            if (!Welcome.hasCustomLogo(this) && WakeSplash.exists(this)) {
+                Bitmap b = WakeSplash.load(this);
+                if (b != null) Welcome.saveCustomLogo(this, b);
+            }
+            if (!SplashAudio.exists(this, SplashAudio.WELCOME) && SplashAudio.exists(this, SplashAudio.WAKE)) {
+                File srcF = SplashAudio.file(this, SplashAudio.WAKE);
+                if (srcF != null) {
+                    SplashAudio.save(this, SplashAudio.WELCOME, new java.io.FileInputStream(srcF),
+                        SplashAudio.label(this, SplashAudio.WAKE), null);
+                }
+            }
+            if (prefs.getBoolean("wake_splash_on", false)) {
+                prefs.edit().putBoolean("wake_splash_on", false).putBoolean("welcome_on", true).apply();
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** Guarda en prefs el tiempo acumulado de sueño del kernel y el último instante vivo (sobrevive si el MCU mata el proceso en Inicio Rápido). */
+    private void persistSleepSnapshot() {
+        if (prefs == null) return;
+        long el = SystemClock.elapsedRealtime();
+        long sl = el - SystemClock.uptimeMillis();
+        lastDeepSleepTotal = sl;
+        prefs.edit().putLong("last_sleep_total", sl).putLong("last_alive_elapsed", el).apply();
+    }
+
+    /** Al encender el radio (arranque en frío) o al volver 12V ACC en Inicio Rápido (incluso si el MCU mató el proceso al cortar ACC). */
     private void maybeWelcomeAtBoot() {
         if (welcomeBootDone) return;
         welcomeBootDone = true;
-        if (!welcomeOn() || SystemClock.elapsedRealtime() > 4 * 60000L) return;
-        long boot = System.currentTimeMillis() - SystemClock.elapsedRealtime();
-        if (Math.abs(boot - prefs.getLong("welcome_boot", 0)) < 120000) return;   // ya salió en este arranque
-        prefs.edit().putLong("welcome_boot", boot).apply();
-        showWelcome(-1);
+        long curEl = SystemClock.elapsedRealtime();
+        long curSleep = curEl - SystemClock.uptimeMillis();
+        long boot = System.currentTimeMillis() - curEl;
+
+        boolean accWasOff = prefs.getBoolean("acc_was_off", false);
+        boolean freshBoot = curEl <= 4 * 60000L && Math.abs(boot - prefs.getLong("welcome_boot", 0)) >= 120000L;
+        long savedSleep = prefs.getLong("last_sleep_total", -1L);
+        long savedAlive = prefs.getLong("last_alive_elapsed", -1L);
+        boolean sleptWhileDead = savedSleep >= 0L && (curSleep - savedSleep) >= 800L;
+        boolean deadGap = savedAlive > 0L && curEl > savedAlive && (curEl - savedAlive) >= 3000L;
+        boolean fromBootIntent = getIntent() != null && getIntent().getBooleanExtra("acc_wake", false);
+
+        lastDeepSleepTotal = curSleep;
+        String reason = null;
+        if (freshBoot) reason = "ArranqueFrío";
+        else if (fromBootIntent) reason = "QuickBoot";
+        else if (sleptWhileDead) reason = "SuspendRAM(" + ((curSleep - savedSleep) / 1000L) + "s)";
+        else if (accWasOff) reason = "AccOffGuardado";
+        else if (deadGap) reason = "ProcesoACC(" + ((curEl - savedAlive) / 1000L) + "s)";
+
+        SharedPreferences.Editor ed = prefs.edit()
+            .putLong("welcome_boot", boot)
+            .putLong("last_sleep_total", curSleep)
+            .putLong("last_alive_elapsed", curEl)
+            .putBoolean("acc_was_off", false);
+        if (reason != null) ed.putString("acc_last_ev", reason);
+        ed.apply();
+
+        if (reason == null || !welcomeOn()) return;
+        if (isScreenOff() || isDisplayOff()) {
+            accWaitingWake = true;
+            accPowerCut = true;
+            accWelcomePending = true;
+        } else {
+            lastAccWelcomeFiredAt = curEl;
+            h.removeCallbacks(accWelcomeRun);
+            h.postDelayed(accWelcomeRun, 180L);
+        }
     }
 
-    /** Muestra la bienvenida encima de todo (también de los Ajustes). freeze ≥ 0: quieta en ese instante (pruebas). */
+    /** Muestra la bienvenida encima de todo con bajo consumo (pausa 3D de fondo, audio asíncrono y watchdog). */
     private void showWelcome(long freeze) {
         removeWelcome();
+        hideWakeSplash(false);
+        if (apRoad != null) apRoad.onPause();
+        long dur = freeze >= 0 ? Welcome.DUR : welcomeDurMs();
         String g = greetingText();
-        final Welcome w = new Welcome(this, g, freeze >= 0 ? Welcome.DUR : welcomeDurMs());
+        final Welcome w = new Welcome(this, g, dur);
         w.freezeAt = freeze;
-        if (freeze < 0 && prefs.getBoolean("welcome_voice", true)) {
+        boolean hasCustomAudio = SplashAudio.exists(this, SplashAudio.WELCOME);
+        // Solo iniciar motor TTS si NO hay audio personalizado de bienvenida (evita choque de audio y picos de CPU en Oreo)
+        if (freeze < 0 && !hasCustomAudio && prefs.getBoolean("welcome_voice", true)) {
             try { if (welcomeVoice != null) welcomeVoice.shutdown(); } catch (Throwable ignored) { }
             final Welcome.Voice v = new Welcome.Voice(this, g + ".", I18n.loc);
             welcomeVoice = v;
@@ -14113,18 +14957,31 @@ public class Main extends Activity {
         welcome = w;
         try {
             addContentView(w, new ViewGroup.LayoutParams(-1, -1));
-            if (freeze < 0 && SplashAudio.exists(this, SplashAudio.WELCOME)) {
+            w.bringToFront();
+            if (freeze < 0 && hasCustomAudio) {
                 SplashAudio.play(this, SplashAudio.WELCOME);
             }
-        } catch (Throwable e) { welcome = null; }
+            if (freeze < 0) {
+                h.removeCallbacks(welcomeRemoveRun);
+                h.postDelayed(welcomeRemoveRun, dur + 2500L);
+            }
+        } catch (Throwable e) {
+            welcome = null;
+            if (resumed && apRoad != null && (centerPager == null || centerPager.page() == 0)) apRoad.onResume();
+        }
     }
 
     private void removeWelcome() {
+        h.removeCallbacks(welcomeRemoveRun);
         SplashAudio.stopIfSlot(SplashAudio.WELCOME);
         Welcome w = welcome;
         welcome = null;
-        if (w == null) return;
-        try { ((ViewGroup) w.getParent()).removeView(w); } catch (Throwable ignored) { }
+        if (w != null) {
+            try { ((ViewGroup) w.getParent()).removeView(w); } catch (Throwable ignored) { }
+        }
+        if (resumed && wakeSplashView == null && apRoad != null && (centerPager == null || centerPager.page() == 0)) {
+            apRoad.onResume();
+        }
     }
 
     private void maybeBootApp() {
@@ -14536,8 +15393,12 @@ public class Main extends Activity {
         wakeUnlockedAt = 0;
         View v = wakeSplashView;
         wakeSplashView = null;
-        if (v == null) return;
-        try { ((ViewGroup) v.getParent()).removeView(v); } catch (Throwable ignored) { }
+        if (v != null) {
+            try { ((ViewGroup) v.getParent()).removeView(v); } catch (Throwable ignored) { }
+        }
+        if (resumed && welcome == null && apRoad != null && (centerPager == null || centerPager.page() == 0)) {
+            apRoad.onResume();
+        }
     }
 
     private void hideWakeSplash(boolean animate) {
@@ -14558,13 +15419,14 @@ public class Main extends Activity {
         wakeSplashArmed = false;
         wakeUnlockedAt = 0;
         if (wakeSplashView != null) {
+            if (apRoad != null) apRoad.onPause();
             long dur = wakeSplashDurMs();
             wakeSplashView.bringToFront();
             wakeSplashView.start(dur);
             if (SplashAudio.exists(this, SplashAudio.WAKE)) {
                 SplashAudio.play(this, SplashAudio.WAKE);
             }
-            h.postDelayed(wakeSplashRemoveRun, dur + 1500L);
+            h.postDelayed(wakeSplashRemoveRun, dur + 1800L);
         }
     }
 
@@ -14572,14 +15434,26 @@ public class Main extends Activity {
         if (mountWakeSplash()) startWakeSplashAnimation();
     }
 
+    /** Solo dispara WakeSplash al arranque en frío real (si Bienvenida no está activa) y nunca al reabrir la app con ACC encendido. */
+    private static boolean wakeBootDone;
     private void maybeWakeSplashAtStart() {
-        if (!wakeSplashReady()) return;
-        if (!mountWakeSplash()) return;
+        if (wakeBootDone) return;
+        wakeBootDone = true;
+        if (welcomeOn() || !wakeSplashReady()) return;
+        long boot = System.currentTimeMillis() - SystemClock.elapsedRealtime();
+        boolean freshBoot = SystemClock.elapsedRealtime() <= 4 * 60000L
+            && Math.abs(boot - prefs.getLong("wake_boot", 0)) >= 120000;
+        boolean accWasOff = prefs.getBoolean("acc_was_off", false);
+        if (!freshBoot && !accWasOff) return;
+        prefs.edit().putLong("wake_boot", boot).putBoolean("acc_was_off", false).apply();
         if (isScreenOff() || isKeyguardLocked()) {
-            wakeSplashArmed = true;
-            wakeUnlockedAt = 0;
+            accWaitingWake = true;
+            accPowerCut = true;
+            accWelcomePending = true;
         } else {
-            startWakeSplashAnimation();
+            h.postDelayed(new Runnable() {
+                public void run() { if (!isFinishing() && !isScreenOff() && !welcomeOn() && wakeSplashReady()) showWakeSplashNow(); }
+            }, 180L);
         }
     }
 
@@ -14765,26 +15639,681 @@ public class Main extends Activity {
      * (el carro estuvo apagado) también cuenta como «encender», si StradaOS es lo que está a la vista.
      */
     private long screenOffAt;
+    private long lastDeepSleepTotal;
+    private long lastAccWelcomeFiredAt;
+    private int lastBatteryPlugged = -1;
+    private boolean accWaitingWake;
+    private boolean accPowerCut;
+    private boolean accWelcomePending;
+    private boolean displayWasOff;
+    private Object displayWakeListener;
+
+    private final Runnable accWelcomeRun = new Runnable() {
+        public void run() {
+            if (isFinishing()) return;
+            if (welcomeOn()) {
+                showWelcome(-1);
+            }
+            runBootApp(1500);
+        }
+    };
+
+    private boolean isDisplayOff() {
+        if (SDK < 20) return false;
+        try {
+            android.hardware.display.DisplayManager dm =
+                (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+            if (dm == null) return false;
+            android.view.Display d = dm.getDisplay(android.view.Display.DEFAULT_DISPLAY);
+            if (d == null) return false;
+            int st = d.getState();
+            return st == android.view.Display.STATE_OFF
+                || st == android.view.Display.STATE_DOZE
+                || st == android.view.Display.STATE_DOZE_SUSPEND;
+        } catch (Throwable ignored) { return false; }
+    }
+
+    private File accBacklightFile;
+    private File accBlPowerFile;
+    private int lastBacklightVal = -1;
+    private int lastBlPowerVal = -1;
+    private String accSysPropKey;
+    private String accSysPropLast;
+
+    private static final String[] ACC_SYS_PROPS = {
+        "sys.acc.status", "sys.acc.state", "sys.acc_status", "sys.acc_state",
+        "sys.car.acc", "sys.mcu.acc", "sys.mcu.sleep", "sys.sleep.state",
+        "sys.fyt.acc", "sys.fyt.acc_on", "sys.fyt.sleeping", "sys.fyt.sleep",
+        "sys.power.acc", "sys.qb.acc", "sys.xy.acc", "sys.ts.acc", "sys.tw.acc",
+        "sys.atc.acc", "sys.hct.acc", "sys.backlight", "sys.screen.state",
+        "persist.sys.acc", "persist.sys.acc.status", "persist.atc.acc",
+        "car.acc.status", "car.acc.state", "vendor.sys.acc", "vendor.car.acc"
+    };
+
+    private static String sysProp(String key) {
+        try {
+            Class<?> sp = Class.forName("android.os.SystemProperties");
+            Object v = sp.getMethod("get", String.class, String.class).invoke(null, key, "");
+            return v == null ? "" : v.toString().trim();
+        } catch (Throwable ignored) { return ""; }
+    }
+
+    private static int readSysInt(File f) {
+        if (f == null) return -1;
+        java.io.BufferedReader br = null;
+        try {
+            br = new java.io.BufferedReader(new java.io.FileReader(f));
+            String s = br.readLine();
+            if (s == null) return -1;
+            return Integer.parseInt(s.trim());
+        } catch (Throwable ignored) {
+            return -1;
+        } finally {
+            try { if (br != null) br.close(); } catch (Throwable ignored) { }
+        }
+    }
+
+    private void initAccHwMonitors() {
+        // 1) Buscar archivo sysfs de retroiluminación (backlight) legible en /sys/class/backlight y /sys/class/leds
+        accBacklightFile = null;
+        accBlPowerFile = null;
+        try {
+            File[] blDirs = new File("/sys/class/backlight").listFiles();
+            if (blDirs != null) {
+                for (File d : blDirs) {
+                    File b = new File(d, "brightness");
+                    if (b.canRead() && readSysInt(b) >= 0) {
+                        accBacklightFile = b;
+                        File bp = new File(d, "bl_power");
+                        if (bp.canRead() && readSysInt(bp) >= 0) accBlPowerFile = bp;
+                        break;
+                    }
+                }
+            }
+            if (accBacklightFile == null) {
+                String[] cands = {
+                    "/sys/class/leds/lcd-backlight/brightness",
+                    "/sys/class/leds/backlight/brightness",
+                    "/sys/class/backlight/backlight/brightness",
+                    "/sys/class/backlight/pwm-backlight/brightness",
+                    "/sys/class/backlight/rk28_bl/brightness"
+                };
+                for (String c : cands) {
+                    File f = new File(c);
+                    if (f.canRead() && readSysInt(f) >= 0) { accBacklightFile = f; break; }
+                }
+            }
+        } catch (Throwable ignored) { }
+        lastBacklightVal = readBacklightLevel();
+        lastBlPowerVal = readSysInt(accBlPowerFile);
+
+        // 2) Buscar propiedad del sistema ACC/sleep presente en esta radio
+        accSysPropKey = null;
+        accSysPropLast = null;
+        for (String k : ACC_SYS_PROPS) {
+            String v = sysProp(k);
+            if (v.length() > 0) {
+                accSysPropKey = k;
+                accSysPropLast = v;
+                break;
+            }
+        }
+        logAccEvent("Init(bl=" + lastBacklightVal + ",prop=" + (accSysPropKey != null ? (accSysPropKey + "=" + accSysPropLast) : "none") + ")");
+    }
+
+    private int readBacklightLevel() {
+        return readSysInt(accBacklightFile);
+    }
+
+    private void logAccEvent(String ev) {
+        if (prefs == null || ev == null) return;
+        try {
+            String ts = new java.text.SimpleDateFormat("HH:mm:ss", Locale.US).format(new java.util.Date());
+            String prev = prefs.getString("acc_diag_log", "");
+            String line = ts + " " + ev;
+            String joined = prev.length() > 0 ? (line + "\n" + prev) : line;
+            String[] parts = joined.split("\n");
+            if (parts.length > 18) {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < 18; i++) {
+                    if (i > 0) sb.append('\n');
+                    sb.append(parts[i]);
+                }
+                joined = sb.toString();
+            }
+            prefs.edit().putString("acc_diag_log", joined).apply();
+        } catch (Throwable ignored) { }
+    }
+
+    private static boolean isAccPropOff(String key, String val) {
+        String kl = key.toLowerCase(Locale.US);
+        String vl = val.toLowerCase(Locale.US);
+        if (kl.contains("sleep")) return "1".equals(vl) || "true".equals(vl) || "on".equals(vl);
+        return "0".equals(vl) || "false".equals(vl) || "off".equals(vl);
+    }
+
+    /** Polling ligero (1 Hz) de panel, retroiluminación hardware (sysfs) y propiedades ACC del MCU. */
+    private void pollAccDisplayState() {
+        boolean off = isScreenOff() || isDisplayOff();
+
+        // Backlight hardware: 0 = apagado por MCU, > 0 = encendido
+        int bl = readBacklightLevel();
+        if (bl >= 0) {
+            if (lastBacklightVal > 0 && bl == 0) {
+                lastBacklightVal = 0;
+                logAccEvent("Backlight->0");
+                onAccPowerOff(true, "BacklightOff");
+                return;
+            } else if (lastBacklightVal == 0 && bl > 0) {
+                lastBacklightVal = bl;
+                logAccEvent("Backlight->" + bl);
+                onAccPowerOn(true, true, "BacklightOn");
+                return;
+            }
+            lastBacklightVal = bl;
+            if (bl == 0) off = true;
+        }
+        int bp = readSysInt(accBlPowerFile);
+        if (bp >= 0) {
+            if (lastBlPowerVal == 0 && bp != 0) {
+                lastBlPowerVal = bp;
+                logAccEvent("BlPower->" + bp);
+                onAccPowerOff(true, "BlPowerOff");
+                return;
+            } else if (lastBlPowerVal > 0 && bp == 0) {
+                lastBlPowerVal = 0;
+                logAccEvent("BlPower->0");
+                onAccPowerOn(true, true, "BlPowerOn");
+                return;
+            }
+            lastBlPowerVal = bp;
+            if (bp != 0) off = true;
+        }
+
+        // Propiedad del sistema del MCU (si existe)
+        if (accSysPropKey != null) {
+            String cur = sysProp(accSysPropKey);
+            if (cur.length() > 0 && !cur.equals(accSysPropLast)) {
+                logAccEvent("Prop " + accSysPropKey + ":" + accSysPropLast + "->" + cur);
+                accSysPropLast = cur;
+                if (isAccPropOff(accSysPropKey, cur)) {
+                    onAccPowerOff(true, "PropOff:" + accSysPropKey);
+                    return;
+                } else {
+                    onAccPowerOn(true, true, "PropOn:" + accSysPropKey);
+                    return;
+                }
+            }
+        }
+
+        if (off && !accWaitingWake) {
+            onAccPowerOff(true, "PanelApagado");
+        } else if (!off && accWaitingWake) {
+            onAccPowerOn(true, true, "PanelEncendido");
+        }
+    }
+
+    /** Diálogo de diagnóstico en vivo para ver qué señales reales emite tu radio al cortar y volver 12V ACC. */
+    private void showAccDiagDialog() {
+        final StringBuilder sb = new StringBuilder();
+        sb.append("Equipo: ").append(android.os.Build.MANUFACTURER).append(" / ").append(android.os.Build.MODEL)
+            .append(" (").append(android.os.Build.DEVICE).append(" / ").append(android.os.Build.BOARD).append(")\n");
+        sb.append("Android: ").append(android.os.Build.VERSION.RELEASE).append(" (API ").append(SDK).append(")");
+        if (Fyt.detect(this)) sb.append(" · FYT ").append(Fyt.platform());
+        sb.append("\n");
+        sb.append("Bienvenida activa: ").append(welcomeOn() ? "SÍ" : "NO")
+            .append(" · Imagen: ").append(Welcome.hasCustomLogo(this) ? "Propia" : "Logo")
+            .append(" · Audio: ").append(SplashAudio.label(this, SplashAudio.WELCOME)).append("\n");
+        sb.append("ScreenOff: ").append(isScreenOff()).append(" · DisplayOff: ").append(isDisplayOff())
+            .append(" · Backlight: ").append(accBacklightFile != null ? (accBacklightFile.getAbsolutePath() + "=" + readBacklightLevel()) : "no accesible").append("\n");
+        sb.append("Prop ACC: ").append(accSysPropKey != null ? (accSysPropKey + "=" + sysProp(accSysPropKey)) : "ninguna estándar").append("\n");
+        sb.append("Última detección: ").append(prefs.getString("acc_last_ev", "ninguna")).append("\n\n");
+        sb.append("── Eventos recientes ──\n");
+        String log = prefs.getString("acc_diag_log", "");
+        sb.append(log.length() > 0 ? log : "(sin eventos aún)").append("\n\n");
+        sb.append("── Propiedades del sistema (ACC / MCU / Sleep) ──\n");
+        sb.append("Buscando…");
+
+        final TextView msg = tv(sb.toString(), 11.5f, TEXT, false);
+        msg.setSingleLine(false);
+        msg.setPadding((int) (16 * s), (int) (10 * s), (int) (16 * s), (int) (10 * s));
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(msg);
+
+        new TB(this, dlg())
+            .setTitle("Diagnóstico cable ACC / Inicio Rápido")
+            .setView(sv)
+            .setPositiveButton("Cerrar", null)
+            .setNeutralButton("Limpiar registro", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    prefs.edit().remove("acc_diag_log").remove("acc_last_ev").apply();
+                    toast("Registro ACC limpiado");
+                }
+            })
+            .show();
+
+        new Thread(new Runnable() {
+            public void run() {
+                final StringBuilder found = new StringBuilder();
+                Process pr = null;
+                try {
+                    pr = Runtime.getRuntime().exec("getprop");
+                    java.io.BufferedReader br = new java.io.BufferedReader(new java.io.InputStreamReader(pr.getInputStream()));
+                    String ln;
+                    int count = 0;
+                    while ((ln = br.readLine()) != null && count < 40) {
+                        String low = ln.toLowerCase(Locale.US);
+                        if (low.contains("acc") || low.contains("sleep") || low.contains("mcu")
+                                || low.contains("backlight") || low.contains("standby")
+                                || low.contains("quickboot") || low.contains("fastboot")
+                                || low.contains("fyt") || low.contains("syu") || low.contains("poweroff")) {
+                            if (!low.contains("accessibility") && !low.contains("account") && !low.contains("accept")) {
+                                found.append(ln).append('\n');
+                                count++;
+                            }
+                        }
+                    }
+                    br.close();
+                } catch (Throwable e) {
+                    found.append("No se pudo leer getprop: ").append(e.getMessage());
+                } finally {
+                    if (pr != null) try { pr.destroy(); } catch (Throwable ignored) { }
+                }
+                List<String> rActs = reglinkDiscoveredActions;
+                List<String> rSvcs = reglinkDiscoveredServices;
+                found.append("\n── Reglink acciones descubiertas (").append(rActs.size()).append(") ──\n");
+                if (rActs.isEmpty()) found.append("(ninguna)\n");
+                else {
+                    int lim = Math.min(rActs.size(), 30);
+                    for (int k = 0; k < lim; k++) found.append(rActs.get(k)).append('\n');
+                }
+                if (!rSvcs.isEmpty()) {
+                    found.append("\n── Reglink servicios (").append(rSvcs.size()).append(") ──\n");
+                    int lim = Math.min(rSvcs.size(), 15);
+                    for (int k = 0; k < lim; k++) found.append(rSvcs.get(k)).append('\n');
+                }
+                found.append("\n── Servicios activos del radio ──\n");
+                try {
+                    android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+                    List<android.app.ActivityManager.RunningServiceInfo> rs = am != null ? am.getRunningServices(120) : null;
+                    int sc = 0;
+                    if (rs != null) {
+                        for (android.app.ActivityManager.RunningServiceInfo r : rs) {
+                            String pn = r.service.getPackageName();
+                            if (pn.startsWith("com.google.") || pn.equals(getPackageName())
+                                    || pn.equals("com.android.systemui") || pn.equals("com.android.phone")
+                                    || pn.equals("com.android.bluetooth") || pn.startsWith("com.android.providers.")
+                                    || pn.startsWith("com.android.inputmethod")) continue;
+                            found.append(r.service.flattenToShortString()).append('\n');
+                            if (++sc >= 22) break;
+                        }
+                    }
+                    if (sc == 0) found.append("(ninguno)\n");
+                } catch (Throwable ignored) { }
+                found.append("\n── Apps de fabricante del radio ──\n");
+                try {
+                    List<android.content.pm.ApplicationInfo> apps = getPackageManager().getInstalledApplications(0);
+                    int pc = 0;
+                    for (android.content.pm.ApplicationInfo ai : apps) {
+                        String pn = ai.packageName;
+                        if (pn.startsWith("com.android.") || pn.startsWith("com.google.")
+                                || pn.equals("android") || pn.equals(getPackageName())
+                                || pn.startsWith("com.mediatek.ims") || pn.startsWith("com.mediatek.telephony")) continue;
+                        if ((ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0) {
+                            found.append(pn).append('\n');
+                            if (++pc >= 24) break;
+                        }
+                    }
+                    if (pc == 0) found.append("(ninguno)\n");
+                } catch (Throwable ignored) { }
+                final String extra = found.length() > 0 ? found.toString() : "(ninguna propiedad ACC encontrada)";
+                final String full = sb.toString().replace("Buscando…", extra);
+                runOnUiThread(new Runnable() {
+                    public void run() { msg.setText(full); }
+                });
+            }
+        }).start();
+    }
+
+    /**
+     * Detector a nivel de kernel de Inicio Rápido (Suspend-to-RAM):
+     * mientras el CPU duerme sin 12V ACC, elapsedRealtime() sigue avanzando y uptimeMillis() se congela.
+     * Al volver los 12V ACC y despertar el radio, la diferencia salta exactamente el tiempo que estuvo apagado,
+     * incluso si el MCU nunca envió ACTION_SCREEN_OFF ni broadcasts ACC a Android.
+     */
+    private void checkDeepSleepWake() {
+        long el = SystemClock.elapsedRealtime();
+        long sleepNow = el - SystemClock.uptimeMillis();
+        long ref = lastDeepSleepTotal > 0 ? lastDeepSleepTotal : prefs.getLong("last_sleep_total", sleepNow);
+        long delta = sleepNow - ref;
+        lastDeepSleepTotal = sleepNow;
+        if (delta >= 800L) {
+            logAccEvent("DeepSleep(+" + (delta / 1000L) + "s)");
+            try { prefs.edit().putString("acc_last_ev", "SuspendRAM(" + (delta / 1000L) + "s)").apply(); } catch (Throwable ignored) { }
+            accWaitingWake = true;
+            accPowerCut = true;
+            accWelcomePending = true;
+            triggerAccWelcomeIfPending(true);
+        }
+    }
+
+    private void registerDisplayWakeListener() {
+        if (SDK < 20) return;
+        try {
+            final android.hardware.display.DisplayManager dm =
+                (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+            if (dm == null) return;
+            android.hardware.display.DisplayManager.DisplayListener dl =
+                new android.hardware.display.DisplayManager.DisplayListener() {
+                    public void onDisplayAdded(int id) { }
+                    public void onDisplayRemoved(int id) { }
+                    public void onDisplayChanged(int id) {
+                        if (id != android.view.Display.DEFAULT_DISPLAY) return;
+                        try {
+                            android.view.Display d = dm.getDisplay(id);
+                            if (d == null) return;
+                            int st = d.getState();
+                            if (st == android.view.Display.STATE_OFF
+                                    || st == android.view.Display.STATE_DOZE
+                                    || st == android.view.Display.STATE_DOZE_SUSPEND) {
+                                displayWasOff = true;
+                                onAccPowerOff(true, "DisplayOff");
+                            } else if (st == android.view.Display.STATE_ON && displayWasOff) {
+                                displayWasOff = false;
+                                onAccPowerOn(true, true, "DisplayOn");
+                            }
+                        } catch (Throwable ignored) { }
+                    }
+                };
+            dm.registerDisplayListener(dl, h);
+            displayWakeListener = dl;
+        } catch (Throwable ignored) { }
+    }
+
+    private void unregisterDisplayWakeListener() {
+        if (SDK < 20 || displayWakeListener == null) return;
+        try {
+            android.hardware.display.DisplayManager dm =
+                (android.hardware.display.DisplayManager) getSystemService(DISPLAY_SERVICE);
+            if (dm != null) dm.unregisterDisplayListener((android.hardware.display.DisplayManager.DisplayListener) displayWakeListener);
+        } catch (Throwable ignored) { }
+        displayWakeListener = null;
+    }
+
+    private android.database.ContentObserver accSettingsObs;
+
+    private void registerSettingsAccObserver() {
+        try {
+            accSettingsObs = new android.database.ContentObserver(h) {
+                @Override public void onChange(boolean selfChange, Uri uri) {
+                    if (uri == null) return;
+                    String key = uri.getLastPathSegment();
+                    if (key == null) return;
+                    String kl = key.toLowerCase(Locale.US);
+                    // Ignorar cambios ruidosos de volumen/hora/brillo manuales que no sean ACC/sleep/pantalla
+                    String val = "";
+                    try {
+                        String u = uri.toString();
+                        if (u.contains("/global/")) val = Settings.Global.getString(getContentResolver(), key);
+                        else val = Settings.System.getString(getContentResolver(), key);
+                    } catch (Throwable ignored) { }
+                    if (val == null) val = "";
+                    logAccEvent("Set:" + key + "=" + val);
+                    if (kl.contains("acc") || kl.contains("sleep") || kl.contains("standby")
+                            || kl.contains("mcu") || kl.contains("poweroff") || kl.contains("screen_off")
+                            || kl.contains("backlight_off")) {
+                        if (isAccPropOff(key, val)) onAccPowerOff(true, "SetOff:" + key);
+                        else {
+                            accWaitingWake = true; accPowerCut = true;
+                            onAccPowerOn(true, true, "SetOn:" + key);
+                        }
+                    }
+                }
+            };
+            getContentResolver().registerContentObserver(Settings.System.CONTENT_URI, true, accSettingsObs);
+            getContentResolver().registerContentObserver(Settings.Global.CONTENT_URI, true, accSettingsObs);
+        } catch (Throwable ignored) { }
+    }
+
+    private void unregisterSettingsAccObserver() {
+        if (accSettingsObs == null) return;
+        try { getContentResolver().unregisterContentObserver(accSettingsObs); } catch (Throwable ignored) { }
+        accSettingsObs = null;
+    }
+
+    private BroadcastReceiver reglinkReceiver;
+    private volatile List<String> reglinkDiscoveredActions = new ArrayList<String>();
+    private volatile List<String> reglinkDiscoveredServices = new ArrayList<String>();
+
+    private void initReglinkAccDiscovery() {
+        ReglinkAcc.discoverAsync(this, new ReglinkAcc.Callback() {
+            public void onDiscovered(final List<String> actions, final List<String> services) {
+                reglinkDiscoveredActions = actions;
+                reglinkDiscoveredServices = services;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (isFinishing() || actions.isEmpty()) return;
+                        unregisterReglinkReceiver();
+                        IntentFilter f = new IntentFilter();
+                        for (String a : actions) f.addAction(a);
+                        reglinkReceiver = new BroadcastReceiver() {
+                            public void onReceive(Context c, Intent i) {
+                                handleReglinkBroadcast(i);
+                            }
+                        };
+                        try {
+                            registerReceiver(reglinkReceiver, f);
+                            logAccEvent("ReglinkRx(" + actions.size() + " acciones)");
+                        } catch (Throwable ignored) { }
+                    }
+                });
+            }
+        });
+    }
+
+    private void unregisterReglinkReceiver() {
+        if (reglinkReceiver == null) return;
+        try { unregisterReceiver(reglinkReceiver); } catch (Throwable ignored) { }
+        reglinkReceiver = null;
+    }
+
+    private void handleReglinkBroadcast(Intent i) {
+        if (i == null || i.getAction() == null) return;
+        String act = i.getAction();
+        String low = act.toLowerCase(Locale.US);
+        StringBuilder ex = new StringBuilder();
+        int stateGuess = -1; // 0 = OFF/SLEEP, 1 = ON/WAKE
+        try {
+            Bundle b = i.getExtras();
+            if (b != null) {
+                for (String k : b.keySet()) {
+                    Object v = b.get(k);
+                    if (ex.length() > 0) ex.append(',');
+                    ex.append(k).append('=').append(v);
+                    String kl = k.toLowerCase(Locale.US);
+                    String vl = v != null ? v.toString().toLowerCase(Locale.US) : "";
+                    if (kl.contains("acc") || kl.contains("state") || kl.contains("status")
+                            || kl.contains("power") || kl.contains("on") || kl.contains("sleep")
+                            || kl.contains("wake") || kl.contains("screen") || kl.contains("backlight")
+                            || kl.contains("val") || kl.contains("cmd") || kl.contains("event")) {
+                        boolean isSleepKey = kl.contains("sleep") || kl.contains("off") || kl.contains("suspend");
+                        if ("0".equals(vl) || "false".equals(vl) || "off".equals(vl) || "sleep".equals(vl) || "suspend".equals(vl) || "poweroff".equals(vl)) {
+                            stateGuess = isSleepKey ? 1 : 0;
+                        } else if ("1".equals(vl) || "true".equals(vl) || "on".equals(vl) || "wake".equals(vl) || "wakeup".equals(vl) || "resume".equals(vl) || "poweron".equals(vl)) {
+                            stateGuess = isSleepKey ? 0 : 1;
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+
+        String shortAct = act.length() > 36 ? act.substring(act.lastIndexOf('.') + 1) : act;
+        logAccEvent("RL:" + shortAct + (ex.length() > 0 ? ("[" + ex + "]") : ""));
+
+        boolean isOffAct = low.contains("acc_off") || low.endsWith(".acc.off") || low.contains("accoff")
+                || low.contains("sleep") || low.contains("suspend") || low.contains("standby")
+                || low.contains("power_off") || low.contains("poweroff") || low.contains("shutdown")
+                || low.contains("screen_off") || low.contains("screenoff") || low.contains("backlight_off");
+        boolean isOnAct = low.contains("acc_on") || low.endsWith(".acc.on") || low.contains("accon")
+                || low.contains("wake") || low.contains("resume")
+                || low.contains("power_on") || low.contains("poweron") || low.contains("quickboot")
+                || low.contains("screen_on") || low.contains("screenon") || low.contains("backlight_on");
+
+        if (isOffAct && !isOnAct) {
+            onAccPowerOff(true, "RL:" + shortAct);
+        } else if (isOnAct && !isOffAct) {
+            accWaitingWake = true;
+            accPowerCut = true;
+            onAccPowerOn(true, true, "RL:" + shortAct);
+        } else if (low.contains("acc") || low.contains("power") || low.contains("sleep")
+                || low.contains("wake") || low.contains("screen") || low.contains("backlight") || low.contains("mcu")) {
+            if (stateGuess == 0) {
+                onAccPowerOff(true, "RL:" + shortAct);
+            } else if (stateGuess == 1) {
+                accWaitingWake = true;
+                accPowerCut = true;
+                onAccPowerOn(true, true, "RL:" + shortAct);
+            }
+        }
+    }
+
+    private void onAccPowerOff(boolean explicitAcc, String tag) {
+        screenOffAt = SystemClock.elapsedRealtime();
+        accWaitingWake = true;
+        if (explicitAcc) accPowerCut = true;
+        accWelcomePending = false;
+        h.removeCallbacks(accWelcomeRun);
+        persistSleepSnapshot();
+        logAccEvent("ACC_OFF:" + tag);
+        try { prefs.edit().putBoolean("acc_was_off", true).putString("acc_last_ev", "OFF:" + tag).apply(); } catch (Throwable ignored) { }
+        removeWelcome();
+        hideWakeSplash(false);
+        SplashAudio.stop();
+        if (apRoad != null) apRoad.onPause();
+        // Precargar en segundo plano para mostrar al instante al volver los 12V ACC
+        Welcome.preloadAsync(this);
+    }
+
+    private void onAccPowerOn(boolean explicitAcc, boolean assumeScreenOn, String tag) {
+        logAccEvent("ACC_ON:" + tag + "(wait=" + accWaitingWake + ")");
+        if (!accWaitingWake) return;
+        long offMs = screenOffAt > 0 ? (SystemClock.elapsedRealtime() - screenOffAt) : 0L;
+        if (!explicitAcc && !accPowerCut && offMs < 300L) {
+            accWaitingWake = false;
+            screenOffAt = 0;
+            try { prefs.edit().putBoolean("acc_was_off", false).apply(); } catch (Throwable ignored) { }
+            return;
+        }
+        try { prefs.edit().putString("acc_last_ev", "ON:" + tag).apply(); } catch (Throwable ignored) { }
+        accWelcomePending = true;
+        triggerAccWelcomeIfPending(assumeScreenOn);
+    }
+
+    private void triggerAccWelcomeIfPending(boolean assumeScreenOn) {
+        if (!accWelcomePending) return;
+        if (!assumeScreenOn && (isScreenOff() || isDisplayOff())) return;
+        if (!resumed && !assumeScreenOn) return;
+        long now = SystemClock.elapsedRealtime();
+        accWelcomePending = false;
+        accWaitingWake = false;
+        accPowerCut = false;
+        screenOffAt = 0;
+        persistSleepSnapshot();
+        try { prefs.edit().putBoolean("acc_was_off", false).apply(); } catch (Throwable ignored) { }
+        // Antirrebote de 4 s por si varias capas (kernel + DisplayManager + SCREEN_ON + ACC_ON) avisan juntas
+        if (now - lastAccWelcomeFiredAt < 4000L) return;
+        lastAccWelcomeFiredAt = now;
+        h.removeCallbacks(accWelcomeRun);
+        // Pausa breve (180 ms) para que la pantalla y el HAL de audio de Android Oreo terminen de despertar sin trabarse
+        h.postDelayed(accWelcomeRun, 180L);
+    }
+
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
             String act = i != null ? i.getAction() : null;
-            if (Intent.ACTION_SCREEN_OFF.equals(act)) {
-                screenOffAt = SystemClock.elapsedRealtime();
-                armWakeSplashOnScreenOff();
+            if (act == null) return;
+            String low = act.toLowerCase(Locale.US);
+
+            if (android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION.equals(act)) {
+                int ws = i.getIntExtra(android.net.wifi.WifiManager.EXTRA_WIFI_STATE, -1);
+                if (ws == android.net.wifi.WifiManager.WIFI_STATE_DISABLED || ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
+                    logAccEvent("WiFi=" + (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED ? "ON" : "OFF"));
+                }
                 return;
             }
-            if (Intent.ACTION_USER_PRESENT.equals(act)) {
-                triggerWakeSplashIfArmed(true, true);
+            if (android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED.equals(act)) {
+                int bs = i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1);
+                if (bs == android.bluetooth.BluetoothAdapter.STATE_OFF || bs == android.bluetooth.BluetoothAdapter.STATE_ON) {
+                    logAccEvent("BT=" + (bs == android.bluetooth.BluetoothAdapter.STATE_ON ? "ON" : "OFF"));
+                }
+                return;
+            }
+            if ("android.media.STREAM_MUTE_CHANGED_ACTION".equals(act)) {
+                int st = i.getIntExtra("android.media.EXTRA_VOLUME_STREAM_TYPE", -1);
+                boolean muted = i.getBooleanExtra("android.media.EXTRA_STREAM_VOLUME_MUTED", false);
+                if (st == android.media.AudioManager.STREAM_MUSIC) logAccEvent("AudioMute=" + muted);
+                return;
+            }
+            if ("android.hardware.usb.action.USB_DEVICE_DETACHED".equals(act) || "android.hardware.usb.action.USB_DEVICE_ATTACHED".equals(act)) {
+                logAccEvent(act.endsWith("DETACHED") ? "USB=OFF" : "USB=ON");
+                return;
+            }
+            if (Intent.ACTION_BATTERY_CHANGED.equals(act)) {
+                int plugged = i.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, -1);
+                if (plugged >= 0) {
+                    if (lastBatteryPlugged > 0 && plugged == 0) onAccPowerOff(true, "BatteryUnplugged");
+                    else if (lastBatteryPlugged == 0 && plugged > 0) onAccPowerOn(true, false, "BatteryPlugged");
+                    lastBatteryPlugged = plugged;
+                }
+                return;
+            }
+            if (Intent.ACTION_SHUTDOWN.equals(act)) {
+                onAccPowerOff(true, "Shutdown");
+                return;
+            }
+            if ("android.intent.action.ACC_CHANGED".equals(act)) {
+                int st = i.getIntExtra("status", i.getIntExtra("state", i.getIntExtra("acc", -1)));
+                if (st == 0) onAccPowerOff(true, "AccChanged:0");
+                else if (st > 0) { accWaitingWake = true; accPowerCut = true; onAccPowerOn(true, true, "AccChanged:" + st); }
+                return;
+            }
+            if ("com.microntek.bootcheck".equals(act)) {
+                String cls = i.getStringExtra("class");
+                String cl = cls != null ? cls.toLowerCase(Locale.US) : "";
+                if (cl.contains("poweroff") || cl.contains("acc_off") || cl.contains("sleep")) onAccPowerOff(true, "MicrontekOff");
+                else if (cl.contains("poweron") || cl.contains("acc_on") || cl.contains("wake")) {
+                    accWaitingWake = true; accPowerCut = true;
+                    onAccPowerOn(true, true, "MicrontekOn");
+                }
+                return;
+            }
+            if (Intent.ACTION_POWER_DISCONNECTED.equals(act)
+                    || low.contains("acc_off") || low.endsWith(".acc.off")
+                    || low.contains("power_off") || low.contains("poweroff")
+                    || low.contains("mcu_sleep") || low.endsWith(".sleep")) {
+                onAccPowerOff(true, act);
+                return;
+            }
+            if (Intent.ACTION_POWER_CONNECTED.equals(act)
+                    || low.contains("acc_on") || low.endsWith(".acc.on")
+                    || low.contains("power_on") || low.contains("poweron")
+                    || low.contains("mcu_wakeup") || low.endsWith(".wakeup")) {
+                // Señales explícitas QB_POWERON / ACC_ON siempre disparan aunque el MCU haya congelado el CPU antes de entregar OFF
+                accWaitingWake = true;
+                accPowerCut = true;
+                onAccPowerOn(true, true, act);
+                return;
+            }
+            if (Intent.ACTION_SCREEN_OFF.equals(act)) {
+                onAccPowerOff(false, "ScreenOff");
                 return;
             }
             if (Intent.ACTION_SCREEN_ON.equals(act)) {
-                triggerWakeSplashIfArmed(true, false);
-                if (screenOffAt > 0 && SystemClock.elapsedRealtime() - screenOffAt > 5 * 60000L && hasWindowFocus()) {
-                    if (welcomeOn()) showWelcome(-1);
-                    if (wakeSplashView != null) wakeSplashView.bringToFront();
-                    runBootApp(1500);
-                }
-                screenOffAt = 0;
+                onAccPowerOn(false, true, "ScreenOn");
+                return;
+            }
+            if (Intent.ACTION_USER_PRESENT.equals(act)) {
+                triggerAccWelcomeIfPending(true);
             }
         }
     };
@@ -16592,6 +18121,7 @@ public class Main extends Activity {
                 parkiaPill.refresh();
                 parkiaPill.startTicker();
             }
+            renderAutopilotParkia();
             if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(C_VEHICLE);
         }
     };
@@ -16612,7 +18142,7 @@ public class Main extends Activity {
         if (!parkiaOn() || root.getWidth() <= 0 || uiS <= 0) return;
         float scale = uiS;
         String pillMode = prefs.getString("parkia_pill", "always");
-        if (!"off".equals(pillMode)) {
+        if (!"off".equals(pillMode) && !(premium && Prem.autopilot())) {
             parkiaPill = new ParkiaPanel.Pill(this, scale, "active".equals(pillMode),
                 new Runnable() { public void run() { openParkiaPanel(); } },
                 new ParkiaPanel.Pill.OnMoved() {

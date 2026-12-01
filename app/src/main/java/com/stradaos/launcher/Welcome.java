@@ -25,17 +25,25 @@ import java.util.HashMap;
 import java.util.Locale;
 
 /**
- * 2.38 (#80 de Audex-ia, saludo por voz #48): bienvenida al encender, unos 7 segundos.
+ * 2.38 (#80 de Audex-ia, saludo por voz #48): bienvenida al encender, unos 7
+ * segundos.
  *
- * Fondo negro; el logo oficial (assets/logo.png, tal cual) queda fijo en el centro, encima del nombre y separado de él.
- * Por detrás de todo pasa una luz suave, de un lado a otro y despacio: el logo, las letras de «StradaOS» y el saludo
- * se iluminan solo donde la luz queda detrás de ellos. La segunda pasada termina en el centro, la luz se abre y todo
- * queda iluminado por completo; luego se desvanece hacia el launcher. Si suena la voz, el final la espera (hasta unos
+ * Fondo negro; el logo oficial (assets/logo.png, tal cual) queda fijo en el
+ * centro, encima del nombre y separado de él.
+ * Por detrás de todo pasa una luz suave, de un lado a otro y despacio: el logo,
+ * las letras de «StradaOS» y el saludo
+ * se iluminan solo donde la luz queda detrás de ellos. La segunda pasada
+ * termina en el centro, la luz se abre y todo
+ * queda iluminado por completo; luego se desvanece hacia el launcher. Si suena
+ * la voz, el final la espera (hasta unos
  * segundos más) para que el nombre se diga entero.
  *
- * Se dibuja en código (sin video ni librerías) y solo con lo que el dibujo acelerado de Android 4.1 ya soporta: texto
- * y rectángulos con degradado y el mapa de bits del logo. Cada degradado tiene su propio objeto (en Android 4.x el
- * dibujo acelerado guarda una sola matriz por degradado y por cuadro). Tocar la pantalla o Atrás la salta.
+ * Se dibuja en código (sin video ni librerías) y solo con lo que el dibujo
+ * acelerado de Android 4.1 ya soporta: texto
+ * y rectángulos con degradado y el mapa de bits del logo. Cada degradado tiene
+ * su propio objeto (en Android 4.x el
+ * dibujo acelerado guarda una sola matriz por degradado y por cuadro). Tocar la
+ * pantalla o Atrás la salta.
  */
 final class Welcome extends View {
 
@@ -44,6 +52,9 @@ final class Welcome extends View {
     // tiempos (ms)
     private static final long FADE_IN = 700, P1A = 400, P1B = 3200, P2B = 5200, REV_A = 4900, REV_B = 6100,
             HOLD = 6900, OUT = 700, VOICE_MAX = 5000;
+
+    private static Bitmap cachedCustom;
+    private static long cachedCustomStamp = -1;
 
     static File customLogoFile(Context c) {
         return new File(c.getFilesDir(), CUSTOM_FILE);
@@ -54,31 +65,92 @@ final class Welcome extends View {
         return f.exists() && f.length() > 0;
     }
 
-    static boolean saveCustomLogo(Context c, Bitmap b) {
-        if (b == null) return false;
+
+    static synchronized boolean saveCustomLogo(Context c, Bitmap b) {
+        if (b == null)
+            return false;
         File f = customLogoFile(c);
         FileOutputStream os = null;
         try {
+            Bitmap opt = CarPhoto.scaled(b, 1024);
             os = new FileOutputStream(f);
-            boolean ok = b.compress(Bitmap.CompressFormat.PNG, 100, os);
+            boolean ok = opt.compress(Bitmap.CompressFormat.PNG, 95, os);
             os.flush();
             os.close();
             os = null;
-            if (!ok) { f.delete(); return false; }
+            if (!ok) {
+                f.delete();
+                return false;
+            }
+            cachedCustom = opt;
+            cachedCustomStamp = f.lastModified();
             return true;
         } catch (Throwable e) {
-            try { if (os != null) os.close(); } catch (Throwable ignored) { }
+            try {
+                if (os != null)
+                    os.close();
+            } catch (Throwable ignored) {
+            }
             return false;
         }
     }
 
-    static Bitmap loadCustomLogo(Context c) {
+
+    static synchronized Bitmap loadCustomLogo(Context c) {
         File f = customLogoFile(c);
-        if (!f.exists() || f.length() == 0) return null;
-        try { return BitmapFactory.decodeFile(f.getAbsolutePath()); } catch (Throwable e) { return null; }
+        if (!f.exists() || f.length() == 0) {
+            cachedCustom = null;
+            cachedCustomStamp = -1;
+            return null;
+        }
+        long st = f.lastModified();
+        if (cachedCustom != null && !cachedCustom.isRecycled() && st == cachedCustomStamp)
+            return cachedCustom;
+        try {
+            android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+            int maxSide = Math.max(640, Math.min(1024, Math.max(dm.widthPixels, dm.heightPixels)));
+            BitmapFactory.Options b = new BitmapFactory.Options();
+            b.inJustDecodeBounds = true;
+            BitmapFactory.decodeFile(f.getAbsolutePath(), b);
+            int sample = 1;
+            while (b.outWidth / sample > maxSide || b.outHeight / sample > maxSide)
+                sample *= 2;
+            BitmapFactory.Options d = new BitmapFactory.Options();
+            d.inSampleSize = sample;
+            d.inPreferredConfig = Bitmap.Config.ARGB_8888;
+            Bitmap bmp = BitmapFactory.decodeFile(f.getAbsolutePath(), d);
+            if (bmp != null) {
+                cachedCustom = bmp;
+                cachedCustomStamp = st;
+            }
+            return bmp;
+        } catch (Throwable e) {
+            return null;
+        }
     }
 
-    /** Decodifica la imagen de bienvenida en alta resolución (hasta 1920 px) conservando transparencia PNG y EXIF. */
+    /**
+     * Precarga la imagen de bienvenida en un hilo secundario para que al despertar
+     * de ACC no bloquee la UI.
+     */
+    static void preloadAsync(final Context c) {
+        if (c == null || !hasCustomLogo(c))
+            return;
+        final Context app = c.getApplicationContext();
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    loadCustomLogo(app);
+                } catch (Throwable ignored) {
+                }
+            }
+        }).start();
+    }
+
+    /**
+     * Decodifica la imagen de bienvenida en alta resolución (hasta 1920 px)
+     * conservando transparencia PNG y EXIF.
+     */
     static Bitmap decodeCustomLogo(Context c, CarPhoto.Opener o) throws Exception {
         android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
         int maxSide = Math.max(1280, Math.min(1920, Math.max(dm.widthPixels, dm.heightPixels)));
@@ -87,33 +159,47 @@ final class Welcome extends View {
         InputStream in = o.open();
         BitmapFactory.decodeStream(in, null, b);
         in.close();
-        if (b.outWidth <= 0 || b.outHeight <= 0) throw new Exception("No es una imagen válida");
+        if (b.outWidth <= 0 || b.outHeight <= 0)
+            throw new Exception("No es una imagen válida");
         int sample = 1;
-        while (b.outWidth / sample > maxSide * 2 || b.outHeight / sample > maxSide * 2) sample *= 2;
+        while (b.outWidth / sample > maxSide * 2 || b.outHeight / sample > maxSide * 2)
+            sample *= 2;
         BitmapFactory.Options d = new BitmapFactory.Options();
         d.inSampleSize = sample;
         d.inPreferredConfig = Bitmap.Config.ARGB_8888;
         in = o.open();
         Bitmap bmp = BitmapFactory.decodeStream(in, null, d);
         in.close();
-        if (bmp == null) throw new Exception("No es una imagen válida");
+        if (bmp == null)
+            throw new Exception("No es una imagen válida");
         int deg = 0;
-        try { in = o.open(); deg = CarPhoto.exifRotation(in); in.close(); } catch (Throwable ignored) { }
+        try {
+            in = o.open();
+            deg = CarPhoto.exifRotation(in);
+            in.close();
+        } catch (Throwable ignored) {
+        }
         if (deg != 0) {
             Matrix m = new Matrix();
             m.postRotate(deg);
             Bitmap r = Bitmap.createBitmap(bmp, 0, 0, bmp.getWidth(), bmp.getHeight(), m, true);
-            if (r != bmp) bmp.recycle();
+            if (r != bmp)
+                bmp.recycle();
             bmp = r;
         }
         Bitmap scaled = CarPhoto.scaled(bmp, maxSide);
-        if (scaled != bmp) bmp.recycle();
+        if (scaled != bmp)
+            bmp.recycle();
         return scaled.isMutable() && scaled.getConfig() == Bitmap.Config.ARGB_8888
-                ? scaled : scaled.copy(Bitmap.Config.ARGB_8888, true);
+                ? scaled
+                : scaled.copy(Bitmap.Config.ARGB_8888, true);
     }
 
-    static void deleteCustomLogo(Context c) {
+
+    static synchronized void deleteCustomLogo(Context c) {
         customLogoFile(c).delete();
+        cachedCustom = null;
+        cachedCustomStamp = -1;
     }
 
     /** Cuando empieza a iluminarse todo (cuando suena la voz). */
@@ -138,11 +224,12 @@ final class Welcome extends View {
             logoP = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private RadialGradient litG, gLitG, backG, glowG;
     private final Matrix mx = new Matrix();
+    private final android.graphics.RectF logoDst = new android.graphics.RectF();
 
     // medidas (px de la pantalla)
     private float W, H, u, ts, gs, by, gy, midY, gMidY, L, logoY, wordW, blockMid;
 
-    private static final float GR = 100f;   // radio base de los degradados (se escalan con la matriz)
+    private static final float GR = 100f; // radio base de los degradados (se escalan con la matriz)
 
     Welcome(Context c, String greet) {
         this(c, greet, DUR);
@@ -169,11 +256,15 @@ final class Welcome extends View {
                 InputStream in = c.getAssets().open("logo.png");
                 src = BitmapFactory.decodeStream(in);
                 in.close();
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) {
+            }
         }
         setClickable(true);
+        setFocusable(true);
+        if (android.os.Build.VERSION.SDK_INT >= 21) setElevation(1000f);
         Typeface bold = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD);
-        for (Paint p : new Paint[]{dimP, litP, fullP}) p.setTypeface(bold);
+        for (Paint p : new Paint[] { dimP, litP, fullP })
+            p.setTypeface(bold);
     }
 
     private static Paint text(int color) {
@@ -186,39 +277,40 @@ final class Welcome extends View {
     @Override
     protected void onSizeChanged(int w, int h, int ow, int oh) {
         super.onSizeChanged(w, h, ow, oh);
-        if (w <= 0 || h <= 0) return;
-        W = w; H = h;
+        if (w <= 0 || h <= 0)
+            return;
+        W = w;
+        H = h;
         u = Math.min(w / 1024f, h / 600f);
         ts = 124 * u;
         dimP.setTextSize(ts);
         wordW = dimP.measureText(word);
-        if (wordW > W * 0.8f) { ts *= W * 0.8f / wordW; dimP.setTextSize(ts); wordW = dimP.measureText(word); }
-        litP.setTextSize(ts); fullP.setTextSize(ts);
+        if (wordW > W * 0.8f) {
+            ts *= W * 0.8f / wordW;
+            dimP.setTextSize(ts);
+            wordW = dimP.measureText(word);
+        }
+        litP.setTextSize(ts);
+        fullP.setTextSize(ts);
         gs = 30 * u;
         gDimP.setTextSize(gs);
         float gw = gDimP.measureText(greet);
-        if (gw > W * 0.9f) gs *= W * 0.9f / gw;
-        gDimP.setTextSize(gs); gLitP.setTextSize(gs); gFullP.setTextSize(gs);
+        if (gw > W * 0.9f)
+            gs *= W * 0.9f / gw;
+        gDimP.setTextSize(gs);
+        gLitP.setTextSize(gs);
+        gFullP.setTextSize(gs);
         L = 96 * u;
-        if (src != null) {
-            if (customLogo) {
-                float k = Math.min(W / Math.max(1, src.getWidth()), H / Math.max(1, src.getHeight()));
-                int lw = Math.max(16, Math.round(src.getWidth() * k));
-                int lh = Math.max(16, Math.round(src.getHeight() * k));
-                try { logo = Bitmap.createScaledBitmap(src, lw, lh, true); } catch (Throwable e) { logo = src; }
-            } else {
-                int px = Math.max(16, Math.round(L));
-                try { logo = Bitmap.createScaledBitmap(src, px, px, true); } catch (Throwable e) { logo = src; }
-            }
-        }
+        logo = src;
         if (customLogo) {
             logoY = H / 2f;
             blockMid = H / 2f;
         } else {
-            // bloque centrado en la pantalla: logo, espacio, nombre y saludo (medidas desde la línea base del nombre)
+            // bloque centrado en la pantalla: logo, espacio, nombre y saludo (medidas desde
+            // la línea base del nombre)
             float gap = 38 * u;
-            float top = ts * 0.74f + gap + L;           // del renglón del nombre hacia arriba
-            float bottom = ts * 0.62f + gs * 0.3f;      // hacia abajo, hasta el pie del saludo
+            float top = ts * 0.74f + gap + L; // del renglón del nombre hacia arriba
+            float bottom = ts * 0.62f + gs * 0.3f; // hacia abajo, hasta el pie del saludo
             by = H / 2f + (top - bottom) / 2f;
             midY = by - ts * 0.36f;
             gy = by + ts * 0.62f;
@@ -226,35 +318,61 @@ final class Welcome extends View {
             logoY = by - ts * 0.74f - gap - L / 2f;
             blockMid = (logoY + gMidY) / 2f;
         }
-        // luz de las letras: blanca en el centro, un poco rosada en el borde (el rojo del logo) y transparente afuera
-        int[] lc = {0xFFFFFFFF, 0xFFFFDDD4, 0x00FE3211};
-        float[] lp = {0f, 0.5f, 1f};
+        if (src != null) {
+            if (customLogo) {
+                float k = Math.min(W / Math.max(1, src.getWidth()), H / Math.max(1, src.getHeight()));
+                float lw = Math.max(16f, src.getWidth() * k);
+                float lh = Math.max(16f, src.getHeight() * k);
+                logoDst.set((W - lw) * 0.5f, logoY - lh * 0.5f, (W + lw) * 0.5f, logoY + lh * 0.5f);
+            } else {
+                float half = Math.max(8f, L * 0.5f);
+                logoDst.set(W * 0.5f - half, logoY - half, W * 0.5f + half, logoY + half);
+            }
+        }
+        // luz de las letras: blanca en el centro, un poco rosada en el borde (el rojo
+        // del logo) y transparente afuera
+        int[] lc = { 0xFFFFFFFF, 0xFFFFDDD4, 0x00FE3211 };
+        float[] lp = { 0f, 0.5f, 1f };
         litG = new RadialGradient(0, 0, GR, lc, lp, Shader.TileMode.CLAMP);
         gLitG = new RadialGradient(0, 0, GR, lc, lp, Shader.TileMode.CLAMP);
         litP.setShader(litG);
         gLitP.setShader(gLitG);
         // la luz de atrás: blanca cálida en el centro que se vuelve roja y se apaga
-        // (solo 3 colores, como todos los degradados de aquí: con 4 el dibujo por software de Android 14 tumbaba el emulador)
-        backG = new RadialGradient(0, 0, GR, new int[]{0x3CFFF3EE, 0x18FE5A3C, 0x00FE3211},
-                new float[]{0f, 0.42f, 1f}, Shader.TileMode.CLAMP);
+        // (solo 3 colores, como todos los degradados de aquí: con 4 el dibujo por
+        // software de Android 14 tumbaba el emulador)
+        backG = new RadialGradient(0, 0, GR, new int[] { 0x3CFFF3EE, 0x18FE5A3C, 0x00FE3211 },
+                new float[] { 0f, 0.42f, 1f }, Shader.TileMode.CLAMP);
         backP.setShader(backG);
         // brillo rojo final detrás de todo el bloque
-        glowG = new RadialGradient(0, 0, GR, new int[]{0x46FE3211, 0x1AFE3211, 0x00FE3211}, new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
+        glowG = new RadialGradient(0, 0, GR, new int[] { 0x46FE3211, 0x1AFE3211, 0x00FE3211 },
+                new float[] { 0f, 0.55f, 1f }, Shader.TileMode.CLAMP);
         glowP.setShader(glowG);
     }
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (e.getAction() == MotionEvent.ACTION_UP) skip();
+        if (e.getAction() == MotionEvent.ACTION_UP)
+            skip();
         return true;
     }
 
-    /** Salta al final (se desvanece). Si aún no había empezado la voz, tampoco suena. */
+    /**
+     * Salta al final (se desvanece). Si aún no había empezado la voz, tampoco
+     * suena.
+     */
     void skip() {
         long now = SystemClock.uptimeMillis();
-        if (freezeAt >= 0) { freezeAt = -1; impacted = true; outA = holdDur; t0 = now - holdDur; invalidate(); return; }
+        if (freezeAt >= 0) {
+            freezeAt = -1;
+            impacted = true;
+            outA = holdDur;
+            t0 = now - holdDur;
+            invalidate();
+            return;
+        }
         long t = t0 < 0 ? 0 : now - t0;
-        if (t >= outA) return;
+        if (t >= outA)
+            return;
         impacted = true;
         outA = Math.max(t, revB);
         t0 = now - outA;
@@ -263,14 +381,23 @@ final class Welcome extends View {
 
     /** Milisegundos que le faltan (para no abrir otras cosas encima). */
     long remaining() {
-        if (ended) return 0;
+        if (ended)
+            return 0;
         long t = t0 < 0 ? 0 : SystemClock.uptimeMillis() - t0;
         return Math.max(0, outA + outDur - t);
     }
 
-    private static float clamp(float v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-    private static float easeInOut(float p) { return (float) (0.5 - 0.5 * Math.cos(Math.PI * p)); }
-    private static int a(float f) { return Math.max(0, Math.min(255, Math.round(255 * f))); }
+    private static float clamp(float v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    private static float easeInOut(float p) {
+        return (float) (0.5 - 0.5 * Math.cos(Math.PI * p));
+    }
+
+    private static int a(float f) {
+        return Math.max(0, Math.min(255, Math.round(255 * f)));
+    }
 
     /** Pone el degradado centrado en (x, y) con radios rx, ry. */
     private void place(Shader g, float x, float y, float rx, float ry) {
@@ -306,29 +433,29 @@ final class Welcome extends View {
 
         c.drawColor(Color.argb(a(ga), 0, 0, 0));
 
-        // 1) la luz detrás de todo; al final se abre y deja un brillo rojo detrás del bloque
+        // 1) la luz detrás de todo; al final se abre y deja un brillo rojo detrás del bloque (recortado a la pantalla para bajo consumo GPU)
         if (full < 1) {
             float rx = (customLogo ? Math.max(ts * 2.3f, W * 0.42f) : ts * 2.3f) * (1 + 1.2f * full);
             float ry = (customLogo ? Math.max(ts * 1.7f, H * 0.55f) : ts * 1.7f) * (1 + 0.8f * full);
             place(backG, lx, blockMid, rx, ry);
             backP.setAlpha(a(ga * dimA * (1 - full)));
-            c.drawRect(lx - rx, blockMid - ry, lx + rx, blockMid + ry, backP);
+            c.drawRect(Math.max(0, lx - rx), Math.max(0, blockMid - ry), Math.min(W, lx + rx), Math.min(H, blockMid + ry), backP);
         }
         if (full > 0) {
             float rx = customLogo ? W * 0.72f : Math.max(wordW * 0.85f, L * 2);
             float ry = customLogo ? H * 0.68f : ts * 1.9f;
             place(glowG, cx, blockMid, rx, ry);
             glowP.setAlpha(a(ga * full));
-            c.drawRect(cx - rx, blockMid - ry, cx + rx, blockMid + ry, glowP);
+            c.drawRect(Math.max(0, cx - rx), Math.max(0, blockMid - ry), Math.min(W, cx + rx), Math.min(H, blockMid + ry), glowP);
         }
 
         // 2) el logo (o imagen PNG a pantalla completa): apagado, se enciende cuando la luz pasa detrás, y entero al final
-        if (logo != null) {
+        if (logo != null && !logo.isRecycled()) {
             float span = customLogo ? Math.max(ts * 1.6f, W * 0.35f) : ts * 1.6f;
             float d = (lx - cx) / span;
             float lit = Math.max(full, (float) Math.exp(-d * d));
             logoP.setAlpha(a(ga * Math.max(dimA * 0.16f, lit)));
-            c.drawBitmap(logo, cx - logo.getWidth() / 2f, logoY - logo.getHeight() / 2f, logoP);
+            c.drawBitmap(logo, null, logoDst, logoP);
         }
 
         if (!customLogo) {
@@ -369,7 +496,7 @@ final class Welcome extends View {
             }
             return;
         }
-        postInvalidateOnAnimation();
+        postInvalidateDelayed(25);
     }
 
     // ───────────────────────── voz ─────────────────────────
@@ -378,9 +505,12 @@ final class Welcome extends View {
     static volatile String voiceNote;
 
     /**
-     * Saludo por voz con el motor de voz del sistema (sin internet). Arranca al empezar la bienvenida (el motor tarda
-     * en cargar en las radios lentas) y habla cuando se le pide, si ya está listo; si llega tarde, habla al estar listo
-     * dentro de unos segundos o no habla. Si no hay voz para el idioma, solo queda el texto.
+     * Saludo por voz con el motor de voz del sistema (sin internet). Arranca al
+     * empezar la bienvenida (el motor tarda
+     * en cargar en las radios lentas) y habla cuando se le pide, si ya está listo;
+     * si llega tarde, habla al estar listo
+     * dentro de unos segundos o no habla. Si no hay voz para el idioma, solo queda
+     * el texto.
      */
     static final class Voice implements TextToSpeech.OnInitListener {
         private final Handler h = new Handler(Looper.getMainLooper());
@@ -393,67 +523,124 @@ final class Welcome extends View {
         Voice(Context c, String text, Locale loc) {
             this.text = text;
             this.loc = loc;
-            try { tts = new TextToSpeech(c.getApplicationContext(), this); }
-            catch (Throwable e) { voiceNote = "No se encontró una voz en esta pantalla"; tts = null; }
-            h.postDelayed(new Runnable() { public void run() { shutdown(); } }, 30000);
+            try {
+                tts = new TextToSpeech(c.getApplicationContext(), this);
+            } catch (Throwable e) {
+                voiceNote = "No se encontró una voz en esta pantalla";
+                tts = null;
+            }
+            h.postDelayed(new Runnable() {
+                public void run() {
+                    shutdown();
+                }
+            }, 30000);
         }
 
         public void onInit(final int status) {
-            // en algunas versiones llega dentro del propio constructor (sin motor de voz): se atiende después
-            h.post(new Runnable() { public void run() { init(status); } });
+            // en algunas versiones llega dentro del propio constructor (sin motor de voz):
+            // se atiende después
+            h.post(new Runnable() {
+                public void run() {
+                    init(status);
+                }
+            });
         }
 
         private void init(int status) {
-            if (done || tts == null) return;
-            if (status != TextToSpeech.SUCCESS) { voiceNote = "No se encontró una voz en esta pantalla"; shutdown(); return; }
+            if (done || tts == null)
+                return;
+            if (status != TextToSpeech.SUCCESS) {
+                voiceNote = "No se encontró una voz en esta pantalla";
+                shutdown();
+                return;
+            }
             try {
                 Locale use = loc;
                 if (tts.isLanguageAvailable(use) < TextToSpeech.LANG_AVAILABLE) {
                     use = new Locale(loc.getLanguage());
-                    if (tts.isLanguageAvailable(use) < TextToSpeech.LANG_AVAILABLE) use = null;
+                    if (tts.isLanguageAvailable(use) < TextToSpeech.LANG_AVAILABLE)
+                        use = null;
                 }
-                if (use == null) { voiceNote = "No hay voz para este idioma en esta pantalla: solo se muestra el texto"; shutdown(); return; }
+                if (use == null) {
+                    voiceNote = "No hay voz para este idioma en esta pantalla: solo se muestra el texto";
+                    shutdown();
+                    return;
+                }
                 tts.setLanguage(use);
                 ready = true;
                 voiceNote = null;
-                if (want && SystemClock.uptimeMillis() - wantAt < 6000) say();
-            } catch (Throwable e) { voiceNote = "No se encontró una voz en esta pantalla"; shutdown(); }
+                if (want && SystemClock.uptimeMillis() - wantAt < 6000)
+                    say();
+            } catch (Throwable e) {
+                voiceNote = "No se encontró una voz en esta pantalla";
+                shutdown();
+            }
         }
 
         void speak() {
             want = true;
             wantAt = SystemClock.uptimeMillis();
-            if (ready) say();
+            if (ready)
+                say();
         }
 
         @SuppressWarnings("deprecation")
         private void say() {
-            if (done || tts == null) return;
+            if (done || tts == null)
+                return;
             try {
                 HashMap<String, String> p = new HashMap<String, String>();
                 p.put(TextToSpeech.Engine.KEY_PARAM_STREAM, String.valueOf(AudioManager.STREAM_MUSIC));
                 tts.speak(text, TextToSpeech.QUEUE_FLUSH, p);
-                // un silencio detrás: en algunas radios el sonido se corta al terminar y se comía el final del nombre
+                // un silencio detrás: en algunas radios el sonido se corta al terminar y se
+                // comía el final del nombre
                 tts.playSilence(900, TextToSpeech.QUEUE_ADD, p);
-            } catch (Throwable ignored) { }
+            } catch (Throwable ignored) {
+            }
             want = false;
             saidAt = SystemClock.uptimeMillis();
-            h.postDelayed(new Runnable() { public void run() { shutdown(); } }, 15000);
+            h.postDelayed(new Runnable() {
+                public void run() {
+                    shutdown();
+                }
+            }, 15000);
         }
 
-        /** Todavía va a hablar o está hablando. */
+        private long lastSpeakChk;
+        private boolean lastSpeakVal;
+
+        /**
+         * Todavía va a hablar o está hablando (cacheado 200 ms para no saturar Binder
+         * en onDraw).
+         */
         boolean busy() {
-            if (done || tts == null) return false;
+            if (done || tts == null)
+                return false;
             long now = SystemClock.uptimeMillis();
-            if (want) return now - wantAt < 6000;
-            if (saidAt > 0 && now - saidAt < 1500) return true;   // el motor tarda un momento en empezar
-            try { return tts.isSpeaking(); } catch (Throwable e) { return false; }
+            if (want)
+                return now - wantAt < 6000;
+            if (saidAt > 0 && now - saidAt < 1500)
+                return true; // el motor tarda un momento en empezar
+            if (now - lastSpeakChk < 200)
+                return lastSpeakVal;
+            lastSpeakChk = now;
+            try {
+                lastSpeakVal = tts.isSpeaking();
+            } catch (Throwable e) {
+                lastSpeakVal = false;
+            }
+            return lastSpeakVal;
         }
 
         void shutdown() {
-            if (done) return;
+            if (done)
+                return;
             done = true;
-            try { if (tts != null) tts.shutdown(); } catch (Throwable ignored) { }
+            try {
+                if (tts != null)
+                    tts.shutdown();
+            } catch (Throwable ignored) {
+            }
             tts = null;
         }
     }
