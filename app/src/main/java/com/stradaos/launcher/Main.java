@@ -7986,6 +7986,25 @@ public class Main extends Activity {
         cllp.leftMargin = (int) (6 * s);
         right.addView(cleanBtn, cllp);
         cleanBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cleanBackgroundApps(cleanBtn); } });
+        cleanBtn.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                if (!NotifArt.isReady()) {
+                    openAccessibility();
+                    return true;
+                }
+                toast("Inspeccionando ventana de Apps Recientes…");
+                NotifArt.diagnoseRecentsAsync(new NotifArt.DiagCallback() {
+                    public void onDiag(final String report) {
+                        new TB(Main.this, dlg())
+                            .setTitle("Diagnóstico Apps Recientes")
+                            .setMessage(report)
+                            .setPositiveButton("Cerrar", null)
+                            .show();
+                    }
+                });
+                return true;
+            }
+        });
 
         if (noDock) {
             // Botón de modo claro / oscuro justo al lado de Limpieza y Aplicaciones cuando el dock está oculto
@@ -8173,6 +8192,27 @@ public class Main extends Activity {
         if (btn != null) {
             try { btn.animate().cancel(); btn.animate().rotationBy(360f).setDuration(420).start(); } catch (Throwable ignored) { }
         }
+        if (NotifArt.isReady()) {
+            NotifArt.clearRecentsAsync(new NotifArt.CleanCallback() {
+                public void onFinished(final boolean clearedAll, final int cardsClosed) {
+                    runBackgroundRamClean(true, clearedAll, cardsClosed);
+                }
+            });
+            return;
+        }
+        runBackgroundRamClean(false, false, 0);
+        new TB(this, dlg())
+            .setTitle("Cerrar ventanas de Apps Recientes")
+            .setMessage("La memoria en segundo plano ya se limpió. Para que este botón también borre las ventanas abiertas en Apps Recientes, activa una sola vez «StradaOS · Limpieza y Android Auto» en Accesibilidad.")
+            .setPositiveButton("Activar ahora", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { openAccessibility(); }
+            })
+            .setNegativeButton("Ahora no", null)
+            .show();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void runBackgroundRamClean(final boolean usedRecents, final boolean clearedAll, final int cardsClosed) {
         new Thread(new Runnable() {
             public void run() {
                 int activeKilled = 0;
@@ -8276,10 +8316,19 @@ public class Main extends Activity {
                 final long fm = freeMb;
                 runOnUiThread(new Runnable() {
                     public void run() {
-                        if (gained >= 15 && fm > 0) toast("Sistema limpiado · +" + gained + " MB liberados · " + fm + " MB libres");
-                        else if (fk > 0 && fm > 0) toast("Sistema acelerado · " + fk + " apps cerradas · " + fm + " MB libres");
-                        else if (fm > 0) toast("Memoria optimizada · " + fm + " MB libres");
-                        else toast("Memoria optimizada");
+                        if (usedRecents && clearedAll) {
+                            if (gained >= 15 && fm > 0) toast("Apps recientes cerradas · +" + gained + " MB liberados · " + fm + " MB libres");
+                            else if (fm > 0) toast("Apps recientes cerradas · " + fm + " MB libres");
+                            else toast("Apps recientes cerradas");
+                        } else if (gained >= 15 && fm > 0) {
+                            toast("Sistema limpiado · +" + gained + " MB liberados · " + fm + " MB libres");
+                        } else if (fk > 0 && fm > 0) {
+                            toast("Sistema acelerado · " + fk + " apps cerradas · " + fm + " MB libres");
+                        } else if (fm > 0) {
+                            toast("Memoria optimizada · " + fm + " MB libres");
+                        } else {
+                            toast("Memoria optimizada");
+                        }
                     }
                 });
             }

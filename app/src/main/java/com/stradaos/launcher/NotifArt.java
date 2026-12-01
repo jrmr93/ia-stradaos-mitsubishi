@@ -1,18 +1,28 @@
 package com.stradaos.launcher;
 
 import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.GestureDescription;
 import android.app.Notification;
 import android.graphics.Bitmap;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Parcelable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.FrameLayout;
 import android.widget.RemoteViews;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Lee SOLO la notificación de Open Headunit (pista + carátula de Android Auto).
@@ -27,6 +37,13 @@ public class NotifArt extends AccessibilityService {
     static List<String> lastTexts = new ArrayList<String>();
     static long lastAt;
     static boolean running;
+    private static volatile NotifArt instance;
+    private static final AtomicBoolean CLEANING = new AtomicBoolean(false);
+    private static final Handler UI = new Handler(Looper.getMainLooper());
+
+    public interface CleanCallback { void onFinished(boolean clearedAll, int cardsClosed); }
+
+    static boolean isReady() { return running && instance != null; }
 
     /*
      * Pista leída de la notificación multimedia de Open Headunit: título, artista, «mm:ss / mm:ss» y el botón
@@ -59,12 +76,21 @@ public class NotifArt extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         running = true;
+        instance = this;
     }
 
     @Override
     public boolean onUnbind(android.content.Intent intent) {
         running = false;
+        if (instance == this) instance = null;
         return super.onUnbind(intent);
+    }
+
+    @Override
+    public void onDestroy() {
+        running = false;
+        if (instance == this) instance = null;
+        super.onDestroy();
     }
 
     @Override
@@ -221,4 +247,428 @@ public class NotifArt extends AccessibilityService {
 
     @Override
     public void onInterrupt() { }
+
+    // ───────────────────────── Limpieza real de ventanas en Apps Recientes ─────────────────────────
+
+    public interface DiagCallback { void onDiag(String report); }
+
+    /** Obtiene las raíces de todas las ventanas visibles que NO sean StradaOS (Recientes en SystemUI o Reglink). */
+    private static List<AccessibilityNodeInfo> collectRecentsRoots(NotifArt svc) {
+        ArrayList<AccessibilityNodeInfo> out = new ArrayList<AccessibilityNodeInfo>();
+        String myPkg = svc.getPackageName();
+        if (Build.VERSION.SDK_INT >= 21) {
+            try {
+                List<AccessibilityWindowInfo> wins = svc.getWindows();
+                if (wins != null) {
+                    for (AccessibilityWindowInfo w : wins) {
+                        if (w == null) continue;
+                        AccessibilityNodeInfo r = null;
+                        try { r = w.getRoot(); } catch (Throwable ignored) { }
+                        if (r == null) continue;
+                        CharSequence p = r.getPackageName();
+                        String ps = p != null ? p.toString() : "";
+                        if (ps.length() > 0 && !myPkg.equals(ps)) {
+                            out.add(r);
+                        } else {
+                            try { r.recycle(); } catch (Throwable ignored) { }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) { }
+        }
+        try {
+            AccessibilityNodeInfo act = svc.getRootInActiveWindow();
+            if (act != null) {
+                CharSequence p = act.getPackageName();
+                String ps = p != null ? p.toString() : "";
+                if (ps.length() > 0 && !myPkg.equals(ps)) {
+                    out.add(act);
+                } else {
+                    try { act.recycle(); } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable ignored) { }
+        return out;
+    }
+
+    private static void recycleAll(List<AccessibilityNodeInfo> list) {
+        for (AccessibilityNodeInfo n : list) {
+            try { if (n != null) n.recycle(); } catch (Throwable ignored) { }
+        }
+        list.clear();
+    }
+
+    /**
+     * Abre brevemente la vista de Apps Recientes del sistema, busca en TODAS las ventanas activas
+     * (incluyendo overlays de Reglink / SystemUI) el botón de «Borrar todo / Limpiar» o los botones
+     * de cierre ✕ / deslizamiento con gesto, y vuelve al inicio de StradaOS.
+     */
+    static boolean clearRecentsAsync(final CleanCallback cb) {
+        final NotifArt svc = instance;
+        if (!running || svc == null) return false;
+        if (!CLEANING.compareAndSet(false, true)) return true;
+
+        UI.post(new Runnable() {
+            public void run() {
+                try {
+                    if (Build.VERSION.SDK_INT < 16 || !svc.performGlobalAction(GLOBAL_ACTION_RECENTS)) {
+                        finishClean(svc, false, 0, cb);
+                        return;
+                    }
+                    final int[] step = {0};
+                    final int[] closed = {0};
+                    final int[] swipes = {0};
+                    final boolean[] scrolledUp = {false};
+
+                    final Runnable worker = new Runnable() {
+                        public void run() {
+                            if (!running || instance != svc || step[0]++ >= 16) {
+                                finishClean(svc, closed[0] > 0 || swipes[0] > 0, closed[0] + swipes[0], cb);
+                                return;
+                            }
+                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc);
+                            if (roots.isEmpty()) {
+                                if (step[0] <= 4 && closed[0] == 0 && swipes[0] == 0) {
+                                    UI.postDelayed(this, 240L);
+                                } else {
+                                    finishClean(svc, closed[0] > 0 || swipes[0] > 0, closed[0] + swipes[0], cb);
+                                }
+                                return;
+                            }
+
+                            try {
+                                // 1. Buscar botón de «Borrar todo / Limpiar / Basura / Escoba» en cualquier ventana de Recientes
+                                for (AccessibilityNodeInfo r : roots) {
+                                    AccessibilityNodeInfo clearAll = findClearAllButton(r);
+                                    if (clearAll != null) {
+                                        boolean ok = clickSelfOrParent(clearAll);
+                                        clearAll.recycle();
+                                        if (ok) {
+                                            UI.postDelayed(new Runnable() {
+                                                public void run() {
+                                                    finishClean(svc, true, Math.max(1, closed[0] + swipes[0]), cb);
+                                                }
+                                            }, 320L);
+                                            return;
+                                        }
+                                    }
+                                }
+
+                                // 2. Buscar botón ✕ de cierre individual o tarjeta descartable (ACTION_DISMISS)
+                                for (AccessibilityNodeInfo r : roots) {
+                                    AccessibilityNodeInfo dismissBtn = findDismissNode(r);
+                                    if (dismissBtn != null) {
+                                        boolean ok = false;
+                                        if ((dismissBtn.getActions() & AccessibilityNodeInfo.ACTION_DISMISS) != 0) {
+                                            ok = dismissBtn.performAction(AccessibilityNodeInfo.ACTION_DISMISS);
+                                        }
+                                        if (!ok) ok = clickSelfOrParent(dismissBtn);
+                                        dismissBtn.recycle();
+                                        if (ok) {
+                                            closed[0]++;
+                                            UI.postDelayed(this, 200L);
+                                            return;
+                                        }
+                                    }
+                                }
+
+                                // 3. Si es una tarjeta en un carrusel de Recientes sin botón ✕, deslizarla hacia arriba (API 24+)
+                                if (Build.VERSION.SDK_INT >= 24 && swipes[0] < 8) {
+                                    Rect cardRect = null;
+                                    for (AccessibilityNodeInfo r : roots) {
+                                        cardRect = findSwipeableTaskCard(r);
+                                        if (cardRect != null) break;
+                                    }
+                                    if (cardRect != null) {
+                                        swipes[0]++;
+                                        final Runnable self = this;
+                                        if (swipeCardUp(svc, cardRect, new Runnable() {
+                                            public void run() { UI.postDelayed(self, 220L); }
+                                        })) {
+                                            return;
+                                        }
+                                    }
+                                }
+
+                                // 4. En Android 8.1 AOSP «BORRAR TODO» suele estar arriba de la pila: subir 1 vez
+                                if (!scrolledUp[0]) {
+                                    scrolledUp[0] = true;
+                                    for (AccessibilityNodeInfo r : roots) {
+                                        AccessibilityNodeInfo scroller = findScrollable(r);
+                                        if (scroller != null) {
+                                            boolean moved = scroller.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD);
+                                            scroller.recycle();
+                                            if (moved) {
+                                                UI.postDelayed(this, 260L);
+                                                return;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                finishClean(svc, closed[0] > 0 || swipes[0] > 0, closed[0] + swipes[0], cb);
+                            } finally {
+                                recycleAll(roots);
+                            }
+                        }
+                    };
+                    UI.postDelayed(worker, 460L);
+                } catch (Throwable ignored) {
+                    finishClean(svc, false, 0, cb);
+                }
+            }
+        });
+        return true;
+    }
+
+    /** Diagnóstico: abre Recientes 550 ms, lista las ventanas y botones visibles y regresa a StradaOS. */
+    static boolean diagnoseRecentsAsync(final DiagCallback cb) {
+        final NotifArt svc = instance;
+        if (!running || svc == null) return false;
+        if (!CLEANING.compareAndSet(false, true)) return true;
+
+        UI.post(new Runnable() {
+            public void run() {
+                try {
+                    if (Build.VERSION.SDK_INT < 16 || !svc.performGlobalAction(GLOBAL_ACTION_RECENTS)) {
+                        CLEANING.set(false);
+                        if (cb != null) cb.onDiag("No se pudo abrir Apps Recientes (GLOBAL_ACTION_RECENTS).");
+                        return;
+                    }
+                    UI.postDelayed(new Runnable() {
+                        public void run() {
+                            StringBuilder sb = new StringBuilder();
+                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc);
+                            sb.append("Ventanas detectadas fuera de StradaOS: ").append(roots.size()).append('\n');
+                            for (int i = 0; i < roots.size(); i++) {
+                                AccessibilityNodeInfo r = roots.get(i);
+                                sb.append("\n[Ventana ").append(i + 1).append("] pkg=").append(r.getPackageName()).append('\n');
+                                int[] count = {0};
+                                dumpNodes(r, sb, count, 0);
+                            }
+                            recycleAll(roots);
+                            try { svc.performGlobalAction(GLOBAL_ACTION_HOME); } catch (Throwable ignored) { }
+                            CLEANING.set(false);
+                            final String out = sb.toString();
+                            if (cb != null) {
+                                UI.postDelayed(new Runnable() {
+                                    public void run() { cb.onDiag(out); }
+                                }, 180L);
+                            }
+                        }
+                    }, 600L);
+                } catch (Throwable e) {
+                    CLEANING.set(false);
+                    if (cb != null) cb.onDiag("Error diagnóstico: " + e.getMessage());
+                }
+            }
+        });
+        return true;
+    }
+
+    private static void dumpNodes(AccessibilityNodeInfo n, StringBuilder sb, int[] count, int depth) {
+        if (n == null || count[0] >= 45 || depth > 12) return;
+        String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
+        String txt = n.getText() != null ? n.getText().toString().trim() : "";
+        String desc = n.getContentDescription() != null ? n.getContentDescription().toString().trim() : "";
+        boolean interesting = n.isClickable() || txt.length() > 0 || desc.length() > 0 || id.length() > 0
+                || (n.getActions() & AccessibilityNodeInfo.ACTION_DISMISS) != 0;
+        if (interesting) {
+            Rect b = new Rect();
+            n.getBoundsInScreen(b);
+            String cls = n.getClassName() != null ? n.getClassName().toString() : "";
+            int dot = cls.lastIndexOf('.');
+            if (dot >= 0) cls = cls.substring(dot + 1);
+            sb.append("· ").append(cls);
+            if (n.isClickable()) sb.append("[CLICK]");
+            if ((n.getActions() & AccessibilityNodeInfo.ACTION_DISMISS) != 0) sb.append("[DISMISS]");
+            if (id.length() > 0) sb.append(" id=").append(id);
+            if (txt.length() > 0) sb.append(" txt=\"").append(txt).append('"');
+            if (desc.length() > 0) sb.append(" desc=\"").append(desc).append('"');
+            sb.append(" (").append(b.left).append(',').append(b.top).append('-').append(b.right).append(',').append(b.bottom).append(")\n");
+            count[0]++;
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c && count[0] < 45; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            dumpNodes(ch, sb, count, depth + 1);
+            ch.recycle();
+        }
+    }
+
+    private static boolean swipeCardUp(NotifArt svc, Rect r, final Runnable onDone) {
+        if (Build.VERSION.SDK_INT < 24) return false;
+        try {
+            float cx = r.exactCenterX();
+            float y0 = r.top + r.height() * 0.65f;
+            float y1 = Math.max(8f, r.top - r.height() * 0.55f);
+            Path path = new Path();
+            path.moveTo(cx, y0);
+            path.lineTo(cx, y1);
+            GestureDescription.StrokeDescription stroke = new GestureDescription.StrokeDescription(path, 0L, 190L);
+            GestureDescription gd = new GestureDescription.Builder().addStroke(stroke).build();
+            return svc.dispatchGesture(gd, new GestureResultCallback() {
+                @Override public void onCompleted(GestureDescription gestureDescription) { if (onDone != null) onDone.run(); }
+                @Override public void onCancelled(GestureDescription gestureDescription) { if (onDone != null) onDone.run(); }
+            }, null);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static Rect findSwipeableTaskCard(AccessibilityNodeInfo root) {
+        if (root == null) return null;
+        String pkg = lower(root.getPackageName());
+        if (!pkg.contains("systemui") && !pkg.contains("reglink") && !pkg.contains("launcher") && !pkg.contains("recents")) {
+            return null;
+        }
+        return findCardRec(root, 0);
+    }
+
+    private static Rect findCardRec(AccessibilityNodeInfo n, int depth) {
+        if (n == null || depth > 10) return null;
+        String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
+        Rect b = new Rect();
+        n.getBoundsInScreen(b);
+        boolean plausibleSize = b.width() >= 180 && b.height() >= 140 && b.top >= 40;
+        if (plausibleSize && (id.contains("task_view") || id.contains("task_thumbnail") || id.contains("recents_view_item")
+                || id.contains("recent_item") || id.contains("app_thumbnail"))) {
+            return b;
+        }
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            Rect res = findCardRec(ch, depth + 1);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static void finishClean(final NotifArt svc, final boolean clearedAll, final int cardsClosed, final CleanCallback cb) {
+        try {
+            if (Build.VERSION.SDK_INT >= 16 && svc != null) {
+                svc.performGlobalAction(GLOBAL_ACTION_HOME);
+            }
+        } catch (Throwable ignored) { }
+        CLEANING.set(false);
+        if (cb != null) {
+            UI.postDelayed(new Runnable() {
+                public void run() {
+                    cb.onFinished(clearedAll, cardsClosed);
+                }
+            }, 160L);
+        }
+    }
+
+    private static boolean clickSelfOrParent(AccessibilityNodeInfo n) {
+        AccessibilityNodeInfo cur = n;
+        int depth = 0;
+        while (cur != null && depth++ < 4) {
+            if (cur.isClickable() && cur.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
+                if (cur != n) cur.recycle();
+                return true;
+            }
+            AccessibilityNodeInfo parent = cur.getParent();
+            if (cur != n) cur.recycle();
+            cur = parent;
+        }
+        if (cur != null && cur != n) cur.recycle();
+        return n.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+    }
+
+    private static AccessibilityNodeInfo findClearAllButton(AccessibilityNodeInfo node) {
+        if (node == null) return null;
+        if (isClearAllNode(node)) return AccessibilityNodeInfo.obtain(node);
+        int count = node.getChildCount();
+        for (int i = 0; i < count; i++) {
+            AccessibilityNodeInfo ch = node.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findClearAllButton(ch);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static boolean isClearAllNode(AccessibilityNodeInfo n) {
+        String txt = lower(n.getText());
+        String desc = lower(n.getContentDescription());
+        String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
+
+        String[] exactOrContains = {
+            "borrar todo", "limpiar todo", "cerrar todo", "eliminar todo", "vaciar",
+            "clear all", "close all", "delete all", "clean all", "dismiss all", "kill all",
+            "清除全部", "全部清除", "一键清理", "清理", "清除"
+        };
+        for (String kw : exactOrContains) {
+            if (txt.contains(kw) || desc.contains(kw)) return true;
+        }
+        if (txt.equals("limpiar") || txt.equals("borrar") || txt.equals("clear") || txt.equals("clean")) return true;
+        if (id.contains("clear_all") || id.contains("clearall") || id.contains("clear_recents")
+                || id.contains("recents_clear") || id.contains("dismiss_all") || id.contains("delete_all")
+                || id.contains("clean_all") || id.contains("btn_clean") || id.contains("clear_btn")
+                || id.contains("recents_clean") || id.contains("kill_all") || id.contains("trash")
+                || id.contains("iv_clear") || id.contains("iv_clean") || id.contains("btn_clear")
+                || id.contains("clear_memory") || id.contains("clean_btn") || id.contains("rubbish")
+                || id.contains("broom") || id.contains("close_all") || id.contains("remove_all")
+                || id.endsWith(":id/button")) {
+            return true;
+        }
+        if (n.isClickable() && (desc.equals("clean") || desc.equals("clear") || desc.equals("limpiar") || desc.equals("borrar"))) return true;
+        return false;
+    }
+
+    private static AccessibilityNodeInfo findDismissNode(AccessibilityNodeInfo node) {
+        if (node == null) return null;
+        if (isDismissTaskNode(node)) return AccessibilityNodeInfo.obtain(node);
+        int count = node.getChildCount();
+        for (int i = 0; i < count; i++) {
+            AccessibilityNodeInfo ch = node.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findDismissNode(ch);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static boolean isDismissTaskNode(AccessibilityNodeInfo n) {
+        String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
+        String desc = lower(n.getContentDescription());
+        if (id.contains("dismiss_task") || id.contains("task_view_close") || id.contains("btn_close")
+                || id.contains("close_btn") || id.contains("delete_task") || id.contains("iv_close")
+                || id.contains("iv_delete") || id.contains("close_app") || id.contains("recents_close")) {
+            return true;
+        }
+        if (n.isClickable() && (desc.contains("descartar") || desc.contains("quitar")
+                || desc.contains("dismiss") || desc.contains("remove ") || desc.startsWith("cerrar ")
+                || desc.startsWith("close "))) {
+            return true;
+        }
+        if ((n.getActions() & AccessibilityNodeInfo.ACTION_DISMISS) != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    private static AccessibilityNodeInfo findScrollable(AccessibilityNodeInfo node) {
+        if (node == null) return null;
+        if (node.isScrollable()) return AccessibilityNodeInfo.obtain(node);
+        int count = node.getChildCount();
+        for (int i = 0; i < count; i++) {
+            AccessibilityNodeInfo ch = node.getChild(i);
+            if (ch == null) continue;
+            AccessibilityNodeInfo res = findScrollable(ch);
+            ch.recycle();
+            if (res != null) return res;
+        }
+        return null;
+    }
+
+    private static String lower(CharSequence cs) {
+        return cs == null ? "" : cs.toString().trim().toLowerCase(Locale.US);
+    }
 }
