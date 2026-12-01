@@ -30,7 +30,7 @@
         android:hardwareAccelerated="true" android:largeHeap="true"
         android:usesCleartextTraffic="true">
         <activity android:name="com.stradaos.launcher.Main" android:label="${appLabel}"
-            android:launchMode="singleTask" android:stateNotNeeded="true" android:clearTaskOnLaunch="true"
+            android:launchMode="singleTask" android:stateNotNeeded="true" android:alwaysRetainTaskState="true"
             android:excludeFromRecents="true" android:screenOrientation="unspecified"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize"
             android:windowSoftInputMode="adjustNothing">

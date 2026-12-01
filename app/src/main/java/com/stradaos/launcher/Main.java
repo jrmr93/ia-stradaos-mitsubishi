@@ -130,6 +130,14 @@ public class Main extends Activity {
     private Gauge carGauge, mapGauge;
     private View mapGaugeBox;   // velocímetro del mapa en una esquina de abajo: baja junto con el panel
     private ImageView wifiIc, btIc;
+    private TextView wifiSsidTv;
+    private android.net.wifi.WifiManager cachedWm;
+    private android.net.ConnectivityManager cachedCm;
+    private int lastWifiSt = -99, lastBtSt = -99;
+    private String lastWifiSsid;
+    private String lastApParkiaTxt;
+    private int lastApParkiaCol = -1, lastApParkiaBarW = -1;
+    private long lastBringHomeMs;
     /** Reproductor vertical (tarjeta alta, p. ej. con la barra lateral): carátula y botones más grandes. */
     private boolean tallPlayer;
     /** Escala de 1024x600 para Ajustes, el cajón y sus ventanas: con la barra lateral el inicio se agranda, pero
@@ -321,6 +329,7 @@ public class Main extends Activity {
             sf.addAction("com.reglink.action.KEY_HOME");
             sf.addAction("com.reglink.action.GO_HOME");
             sf.addAction(android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION);
+            sf.addAction(android.net.wifi.WifiManager.NETWORK_STATE_CHANGED_ACTION);
             sf.addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED);
             sf.addAction("android.media.STREAM_MUTE_CHANGED_ACTION");
             sf.addAction("android.hardware.usb.action.USB_DEVICE_DETACHED");
@@ -633,7 +642,7 @@ public class Main extends Activity {
             parkiaPill.startTicker();
         }
         if (parkiaPanel != null) parkiaPanel.onHostResume();
-        if (apRoad != null) apRoad.startTicker();
+        if (apRoad != null && (centerPager == null || centerPager.page() == 0)) apRoad.startTicker();
         verifyBoardSize();
         h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 350);
     }
@@ -879,15 +888,11 @@ public class Main extends Activity {
         } catch (Throwable e) { Guard.log("Cambio de tema del sistema: " + e); }
     }
 
-    /** Vuelve al inicio limpio del launcher (cierra ajustes, cajón, panel Parkia, video expandido y vuelve a página 0). */
+    /** Cierra paneles superpuestos sin perder la página, modo RPM ni el estado donde se quedó el usuario. */
     private void goLauncherHome() {
         closeDrawer();
         if (settingsView != null) closeSettings();
         if (parkiaPanel != null && parkiaPanel.isOpen()) parkiaPanel.close();
-        if (videoBig != null && videoCard != null) videoMode(videoCard, 0);
-        if (premium && Prem.autopilot() && centerPager != null && centerPager.page() != 0) {
-            centerPager.setPage(0);
-        }
     }
 
     @Override
@@ -897,7 +902,9 @@ public class Main extends Activity {
         boolean isAcc = i != null && i.getBooleanExtra("acc_wake", false);
         boolean isTest = i != null && i.getStringExtra("prueba") != null;
         if (!isVeh && !isTest) {
-            goLauncherHome();
+            // Al volver desde otra app con Menú/Home recordamos exactamente dónde se quedó;
+            // si ya estábamos dentro del launcher, solo cerramos cajón/ajustes/Parkia.
+            if (resumed) goLauncherHome();
         } else {
             closeDrawer();
         }
@@ -1517,11 +1524,11 @@ public class Main extends Activity {
                 if (mediaWatcher != null) mediaWatcher.start();
             }
             checkDeepSleepWake();
-            pollAccDisplayState();
-            if (usbTick % 2 == 0) persistSleepSnapshot();
+            if (usbTick % 2 == 0) pollAccDisplayState();
+            if (usbTick % 10 == 0) persistSleepSnapshot();
             updatePlayIcon();
-            updateStatusIcons();
-            renderAutopilotParkia();
+            if (usbTick % 3 == 0) updateStatusIcons();
+            if (ParkiaStore.isActive(Main.this)) renderAutopilotParkia();
             if (usbTick % 15 == 0) maybeSyncParkia(false);
             if (++themeTick % 30 == 0) {
                 int was = themeKey();
@@ -1726,6 +1733,7 @@ public class Main extends Activity {
         if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
         apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apNavCancelBtn = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
+        wifiSsidTv = null; lastWifiSt = -99; lastBtSt = -99; lastWifiSsid = null; lastApParkiaTxt = null; lastApParkiaCol = -1; lastApParkiaBarW = -1;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
         apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
         apStreetLimit = 0;
@@ -2033,17 +2041,63 @@ public class Main extends Activity {
         iv.setAlpha(state == 2 ? 1f : 0.45f);
     }
 
-    /** Arriba: Wi-Fi y Bluetooth (atenuado = encendido sin conexión; tachado = apagado). */
+    /** Arriba: Wi-Fi (+ nombre de red conectada) y Bluetooth (atenuado = encendido sin conexión; tachado = apagado). */
     private void updateStatusIcons() {
-        if (wifiIc != null) setStatusIcon(wifiIc, wifiState(), "wifi", "wifi_off", "wifi");
-        if (btIc != null) setStatusIcon(btIc, btState(), "bluetooth", "bluetooth_disabled", "bluetooth_connected");
+        int ws = wifiIc != null || wifiSsidTv != null ? wifiState() : -1;
+        String ssid = ws == 2 ? wifiSsid() : "";
+        if (wifiIc != null && ws != lastWifiSt) {
+            setStatusIcon(wifiIc, ws, "wifi", "wifi_off", "wifi");
+        }
+        if (wifiSsidTv != null && (ws != lastWifiSt || !ssid.equals(lastWifiSsid))) {
+            if (ws == 2 && ssid.length() > 0) {
+                wifiSsidTv.setText(ssid);
+                wifiSsidTv.setVisibility(View.VISIBLE);
+            } else {
+                wifiSsidTv.setVisibility(View.GONE);
+            }
+        }
+        lastWifiSt = ws;
+        lastWifiSsid = ssid;
+
+        if (btIc != null) {
+            int bs = btState();
+            if (bs != lastBtSt) {
+                setStatusIcon(btIc, bs, "bluetooth", "bluetooth_disabled", "bluetooth_connected");
+                lastBtSt = bs;
+            }
+        }
     }
 
-    private final Runnable statusRefresh = new Runnable() { public void run() { updateStatusIcons(); } };
+    private final Runnable statusRefresh = new Runnable() { public void run() { lastWifiSt = -99; lastBtSt = -99; updateStatusIcons(); } };
 
     private android.net.wifi.WifiManager wifiMgr() {
-        try { return (android.net.wifi.WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE); }
+        if (cachedWm != null) return cachedWm;
+        try { cachedWm = (android.net.wifi.WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE); return cachedWm; }
         catch (Throwable e) { return null; }
+    }
+
+    private android.net.ConnectivityManager connMgr() {
+        if (cachedCm != null) return cachedCm;
+        try { cachedCm = (android.net.ConnectivityManager) getApplicationContext().getSystemService(CONNECTIVITY_SERVICE); return cachedCm; }
+        catch (Throwable e) { return null; }
+    }
+
+    /** Nombre limpio de la red Wi-Fi conectada (SSID), o cadena vacía si no está disponible. */
+    private String wifiSsid() {
+        try {
+            android.net.wifi.WifiManager wm = wifiMgr();
+            if (wm == null || !wm.isWifiEnabled()) return "";
+            android.net.wifi.WifiInfo wi = wm.getConnectionInfo();
+            if (wi == null) return "";
+            String s0 = wi.getSSID();
+            if (s0 == null) return "";
+            s0 = s0.trim();
+            if (s0.length() >= 2 && s0.charAt(0) == '"' && s0.charAt(s0.length() - 1) == '"') {
+                s0 = s0.substring(1, s0.length() - 1).trim();
+            }
+            if (s0.length() == 0 || "<unknown ssid>".equalsIgnoreCase(s0) || "0x".equalsIgnoreCase(s0)) return "";
+            return s0;
+        } catch (Throwable e) { return ""; }
     }
 
     /** -1 sin Wi-Fi, 0 apagado, 1 encendido sin conexión, 2 conectado. */
@@ -2052,7 +2106,7 @@ public class Main extends Activity {
             android.net.wifi.WifiManager wm = wifiMgr();
             if (wm == null) return -1;
             if (!wm.isWifiEnabled()) return 0;
-            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            android.net.ConnectivityManager cm = connMgr();
             android.net.NetworkInfo ni = cm != null ? cm.getNetworkInfo(android.net.ConnectivityManager.TYPE_WIFI) : null;
             return ni != null && ni.isConnected() ? 2 : 1;
         } catch (Throwable e) { return -1; }
@@ -7408,7 +7462,7 @@ public class Main extends Activity {
         cdRailX = "right".equals(d) ? W0 - cdRailW : 0;
         float x0 = "left".equals(d) ? cdRailW + m : m;
         float x1 = "right".equals(d) ? W0 - cdRailW - m : W0 - m;
-        apTopH = 40;
+        apTopH = 44;
         cbTopH = apTopH;
         boolean bottomDock = "bottom".equals(d);
         premPillH = bottomDock ? (vertical ? 68 : 56) : 0;
@@ -7754,7 +7808,8 @@ public class Main extends Activity {
             public void onPage(int p) {
                 prefs.edit().putInt("ap_stage_page", p).apply();
                 if (apRoad != null) {
-                    if (p == 0) apRoad.onResume(); else apRoad.onPause();
+                    if (p == 0) { apRoad.onResume(); apRoad.startTicker(); }
+                    else { apRoad.stopTicker(); apRoad.onPause(); }
                 }
                 if (p == 1 && liveMap != null) liveMap.follow();
                 if (p == 2) renderAutopilotCarPage();
@@ -7959,30 +8014,56 @@ public class Main extends Activity {
         greetTv = tv(greetingText(), 12.5f, TEXT, true);
         greetTv.setSingleLine(true);
         greetTv.setEllipsize(TextUtils.TruncateAt.END);
-        greetTv.setMaxWidth((int) (145 * s));
+        greetTv.setMaxWidth((int) (116 * s));
         greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("user_name", "Tu nombre", "").run(); } });
         LinearLayout.LayoutParams grlp = new LinearLayout.LayoutParams(-2, -2);
-        grlp.rightMargin = (int) (10 * s);
+        grlp.rightMargin = (int) (7 * s);
         right.addView(greetTv, grlp);
 
         addCarData(right);
-        wifiIc = null; btIc = null;
+        wifiIc = null; wifiSsidTv = null; btIc = null;
         if (prefs.getBoolean("status_icons", true)) {
-            wifiIc = statusIcon(right, "wifi", new Runnable() { public void run() { toggleWifi(); } },
-                new Runnable() { public void run() { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); } });
-            btIc = statusIcon(right, "bluetooth", new Runnable() { public void run() { toggleBt(); } },
-                new Runnable() { public void run() {
-                    if (clwBt) openSlot(1);
-                    else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
-                } });
+            // Wi-Fi más grande + nombre de red conectada (SSID)
+            LinearLayout wfBox = new LinearLayout(this);
+            wfBox.setOrientation(LinearLayout.HORIZONTAL);
+            wfBox.setGravity(Gravity.CENTER_VERTICAL);
+            wfBox.setPadding((int) (5 * s), 0, (int) (5 * s), 0);
+            wifiIc = icon("wifi", 23);
+            wifiIc.setTag("wifi");
+            wfBox.addView(wifiIc, new LinearLayout.LayoutParams((int) (23 * s), (int) (23 * s)));
+            wifiSsidTv = tv("", 11f, MUTED, true);
+            wifiSsidTv.setSingleLine(true);
+            wifiSsidTv.setEllipsize(TextUtils.TruncateAt.END);
+            wifiSsidTv.setMaxWidth((int) (88 * s));
+            wifiSsidTv.setPadding((int) (4 * s), 0, 0, 0);
+            wifiSsidTv.setVisibility(View.GONE);
+            wfBox.addView(wifiSsidTv);
+            wfBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleWifi(); } });
+            wfBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { openSettingsPage(Settings.ACTION_WIFI_SETTINGS, new Runnable() { public void run() { openSystemSettings(); } }); return true; } });
+            right.addView(wfBox, new LinearLayout.LayoutParams(-2, (int) (36 * s)));
+
+            // Bluetooth más grande
+            FrameLayout btBox = new FrameLayout(this);
+            btIc = icon("bluetooth", 23);
+            btIc.setTag("bluetooth");
+            FrameLayout.LayoutParams blp2 = new FrameLayout.LayoutParams((int) (23 * s), (int) (23 * s));
+            blp2.gravity = Gravity.CENTER;
+            btBox.addView(btIc, blp2);
+            btBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleBt(); } });
+            btBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
+                if (clwBt) openSlot(1);
+                else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
+                return true;
+            } });
+            right.addView(btBox, new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s)));
         }
 
-        // Botón de limpieza (cierra apps en segundo plano para acelerar el sistema) junto al botón de tema claro/oscuro
-        final FrameLayout cleanBtn = circleIcon("cleaning_services", 32, 16, 0);
-        GradientDrawable cld = round(Autopilot.tile(LIGHT), 16);
+        // Botón de limpieza (cierra apps recientes y libera RAM) junto al botón de tema claro/oscuro
+        final FrameLayout cleanBtn = circleIcon("cleaning_services", 36, 20, 0);
+        GradientDrawable cld = round(Autopilot.tile(LIGHT), 18);
         cld.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
         cleanBtn.setBackground(cld);
-        LinearLayout.LayoutParams cllp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+        LinearLayout.LayoutParams cllp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
         cllp.leftMargin = (int) (6 * s);
         right.addView(cleanBtn, cllp);
         cleanBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cleanBackgroundApps(cleanBtn); } });
@@ -8008,27 +8089,27 @@ public class Main extends Activity {
 
         if (noDock) {
             // Botón de modo claro / oscuro justo al lado de Limpieza y Aplicaciones cuando el dock está oculto
-            FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 32, 16, 0);
-            GradientDrawable td = round(Autopilot.tile(LIGHT), 16);
+            FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 36, 20, 0);
+            GradientDrawable td = round(Autopilot.tile(LIGHT), 18);
             td.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
             themeBtn.setBackground(td);
-            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+            LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
             tlp.leftMargin = (int) (6 * s);
             right.addView(themeBtn, tlp);
             themeBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleDarkLightMode(); } });
             themeBtn.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { dockThemeBtnMenu(); return true; } });
 
-            FrameLayout apps = faroIconBtn(Faro.I_APPS, 32, 16, Autopilot.tile(LIGHT));
-            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+            FrameLayout apps = faroIconBtn(Faro.I_APPS, 36, 20, Autopilot.tile(LIGHT));
+            LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
             alp.leftMargin = (int) (6 * s);
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
-        FrameLayout gear = circleIcon("settings", 32, 17, 0);
-        GradientDrawable gd = round(Autopilot.tile(LIGHT), 16);
+        FrameLayout gear = circleIcon("settings", 36, 21, 0);
+        GradientDrawable gd = round(Autopilot.tile(LIGHT), 18);
         gd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
         gear.setBackground(gd);
-        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
         glp.leftMargin = (int) (6 * s);
         right.addView(gear, glp);
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
@@ -8696,16 +8777,23 @@ public class Main extends Activity {
         boolean debt = ParkiaStore.isDebt(bal);
         boolean low = ParkiaStore.isLowBalance(bal, rateAmt, rateMin);
 
+        String nextTxt;
         if (active) {
             long sec = ParkiaStore.elapsedSeconds(this);
             double cost = ParkiaStore.accumulatedCost(this);
-            apParkiaTv.setText(ParkiaStore.formatClock(sec) + " · " + ParkiaStore.money(cost));
+            nextTxt = ParkiaStore.formatClock(sec) + " · " + ParkiaStore.money(cost);
         } else {
-            apParkiaTv.setText(ParkiaStore.signedMoney(bal));
+            nextTxt = ParkiaStore.signedMoney(bal);
         }
         final int col = debt ? ParkiaPanel.DANGER : (active || low) ? ParkiaPanel.AMBER : ParkiaPanel.GREEN;
-        apParkiaTv.setTextColor(debt ? ParkiaPanel.DANGER : TEXT);
-        if (apParkiaIc != null) apParkiaIc.setColorFilter(active ? ParkiaPanel.AMBER : ParkiaPanel.BLUE);
+        if (!nextTxt.equals(lastApParkiaTxt)) {
+            apParkiaTv.setText(nextTxt);
+            lastApParkiaTxt = nextTxt;
+        }
+        if (col != lastApParkiaCol) {
+            apParkiaTv.setTextColor(debt ? ParkiaPanel.DANGER : TEXT);
+            if (apParkiaIc != null) apParkiaIc.setColorFilter(active ? ParkiaPanel.AMBER : ParkiaPanel.BLUE);
+        }
 
         final float frac;
         if (debt) frac = 1f;
@@ -8717,17 +8805,41 @@ public class Main extends Activity {
             frac = (float) Math.max(0.08, Math.min(1.0, bal / ref));
         }
         if (apParkiaBarBg != null && apParkiaBar != null) {
-            apParkiaBarBg.post(new Runnable() {
-                public void run() {
-                    if (apParkiaBarBg == null || apParkiaBar == null) return;
-                    int bw = apParkiaBarBg.getWidth();
-                    if (bw <= 0) return;
+            int bwNow = apParkiaBarBg.getWidth();
+            if (bwNow > 0) {
+                int targetW = Math.max((int) (4 * s), Math.round(bwNow * frac));
+                if (targetW != lastApParkiaBarW) {
                     ViewGroup.LayoutParams lp = apParkiaBar.getLayoutParams();
-                    lp.width = Math.max((int) (4 * s), Math.round(bw * frac));
+                    lp.width = targetW;
                     apParkiaBar.setLayoutParams(lp);
+                    lastApParkiaBarW = targetW;
+                }
+                if (col != lastApParkiaCol) {
                     apParkiaBar.setBackground(round(col, 2));
                 }
-            });
+                lastApParkiaCol = col;
+            } else {
+                apParkiaBarBg.post(new Runnable() {
+                    public void run() {
+                        if (apParkiaBarBg == null || apParkiaBar == null) return;
+                        int bw = apParkiaBarBg.getWidth();
+                        if (bw <= 0) return;
+                        int targetW = Math.max((int) (4 * s), Math.round(bw * frac));
+                        if (targetW != lastApParkiaBarW) {
+                            ViewGroup.LayoutParams lp = apParkiaBar.getLayoutParams();
+                            lp.width = targetW;
+                            apParkiaBar.setLayoutParams(lp);
+                            lastApParkiaBarW = targetW;
+                        }
+                        if (col != lastApParkiaCol) {
+                            apParkiaBar.setBackground(round(col, 2));
+                            lastApParkiaCol = col;
+                        }
+                    }
+                });
+            }
+        } else {
+            lastApParkiaCol = col;
         }
     }
 
@@ -11651,8 +11763,10 @@ public class Main extends Activity {
             }
         }
         String d = I18n.sdf(ckClock || (vertical && !(premium && !mapOnly)) ? "EEE d MMM" : I18n.datePattern()).format(now);
-        dateTv.setText(d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1));
-        greetTv.setText(greetingText());
+        String dCap = d.substring(0, 1).toUpperCase(I18n.loc) + d.substring(1);
+        if (!dCap.contentEquals(dateTv.getText())) dateTv.setText(dCap);
+        String gr = greetingText();
+        if (!gr.contentEquals(greetTv.getText())) greetTv.setText(gr);
     }
 
     /** «Buenos días/Buenas tardes/Buenas noches, <nombre>» en el idioma del launcher (inicio y bienvenida). */
@@ -12501,7 +12615,7 @@ public class Main extends Activity {
     private final Runnable progressTick = new Runnable() {
         public void run() {
             updateProgress();
-            h.postDelayed(this, 1000);
+            h.postDelayed(this, Boolean.TRUE.equals(playingState) ? 1000 : 4000);
         }
     };
 
@@ -17398,13 +17512,37 @@ public class Main extends Activity {
     }
 
     private void bringHomeToFront() {
-        goLauncherHome();
-        if (!resumed) {
-            try {
-                startActivity(new Intent(Main.this, Main.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
-            } catch (Throwable ignored) { }
+        long now = SystemClock.elapsedRealtime();
+        if (now - lastBringHomeMs < 600L) return;
+        lastBringHomeMs = now;
+        if (resumed) {
+            // Ya estamos en StradaOS: solo cerrar superposiciones manteniendo la página actual
+            goLauncherHome();
+            return;
         }
+        // Al volver desde otra app: dar 260 ms para que Android traiga la instancia única existente sin doble lanzamiento.
+        // Si Android/Reglink no la trajo (p. ej. otro launcher por defecto), mover la tarea actual al frente sin recrearla.
+        h.postDelayed(new Runnable() {
+            public void run() {
+                if (resumed || isFinishing()) return;
+                boolean moved = false;
+                try {
+                    android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+                    if (am != null) {
+                        am.moveTaskToFront(getTaskId(), 0);
+                        moved = true;
+                    }
+                } catch (Throwable ignored) { }
+                if (!moved) {
+                    try {
+                        startActivity(new Intent(Main.this, Main.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                                | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                                | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
+                    } catch (Throwable ignored) { }
+                }
+            }
+        }, 260L);
     }
 
     private void onAccPowerOff(boolean explicitAcc, String tag) {
@@ -17480,9 +17618,20 @@ public class Main extends Activity {
                 int ws = i.getIntExtra(android.net.wifi.WifiManager.EXTRA_WIFI_STATE, -1);
                 if (ws == android.net.wifi.WifiManager.WIFI_STATE_DISABLED || ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
                     logAccEvent("WiFi=" + (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED ? "ON" : "OFF"));
+                    lastWifiSt = -99;
+                    updateStatusIcons();
                     if (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
-                        h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 3000);
+                        h.postDelayed(new Runnable() { public void run() { updateStatusIcons(); maybeSyncParkia(false); } }, 2500);
                     }
+                }
+                return;
+            }
+            if (android.net.wifi.WifiManager.NETWORK_STATE_CHANGED_ACTION.equals(act)) {
+                lastWifiSt = -99;
+                updateStatusIcons();
+                android.net.NetworkInfo ni = i.getParcelableExtra(android.net.wifi.WifiManager.EXTRA_NETWORK_INFO);
+                if (ni != null && ni.isConnected()) {
+                    h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); } }, 1200);
                 }
                 return;
             }
@@ -17490,6 +17639,8 @@ public class Main extends Activity {
                 int bs = i.getIntExtra(android.bluetooth.BluetoothAdapter.EXTRA_STATE, -1);
                 if (bs == android.bluetooth.BluetoothAdapter.STATE_OFF || bs == android.bluetooth.BluetoothAdapter.STATE_ON) {
                     logAccEvent("BT=" + (bs == android.bluetooth.BluetoothAdapter.STATE_ON ? "ON" : "OFF"));
+                    lastBtSt = -99;
+                    updateStatusIcons();
                 }
                 return;
             }
