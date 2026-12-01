@@ -650,6 +650,10 @@ final class ParkiaStore {
         return prefs(c).getLong(K_UPDATED_AT, 0L);
     }
 
+    static synchronized long getResetAt(Context c) {
+        return prefs(c).getLong(K_RESET_AT, 0L);
+    }
+
     static synchronized long touchSync(Context c) {
         SharedPreferences p = prefs(c);
         long prev = p.getLong(K_UPDATED_AT, 0L);

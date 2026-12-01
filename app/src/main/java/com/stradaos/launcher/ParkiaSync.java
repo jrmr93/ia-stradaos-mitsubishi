@@ -8,6 +8,8 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Log;
 
+import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.FileReader;
@@ -18,6 +20,7 @@ import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
 import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
 import java.net.InterfaceAddress;
 import java.net.NetworkInterface;
 import java.net.URL;
@@ -35,27 +38,38 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Cliente de sincronización local Wi-Fi entre StradaOS y la app móvil ia-parkia.
- * Compatible automáticamente con los 3 modos:
- *  1) Hotspot del celular (puerta de enlace DHCP: 192.168.43.1 / 192.168.137.1 / etc.)
+ * Cliente de sincronización local Wi-Fi en tiempo real entre StradaOS y ia-parkia.
+ * Compatible automáticamente con:
+ *  1) Hotspot del celular (puerta de enlace DHCP)
  *  2) Wi-Fi de Android Auto inalámbrico creado por el radio (tabla ARP /proc/net/arp + interfaces ap0/p2p/wlan)
- *  3) Wi-Fi local compartido (broadcast UDP en puerto 8766 por todas las interfaces activas)
- * Realiza un POST JSON bidireccional a http://<ip>:8765/parkia/sync y aplica el merge.
+ *  3) Wi-Fi local compartido (broadcast UDP :8766 por todas las interfaces activas)
+ *
+ * Velocidad en tiempo real:
+ *  - Escucha avisos UDP instantáneos en :8767 ("PARKIA_CHANGED_V1") enviados por ia-parkia (< 150 ms).
+ *  - Verificación ligera GET /parkia/ver (25 bytes) cada 4 s como respaldo si se pierde un UDP.
+ *  - Empuje inmediato (pushNow) en cada cambio local desde StradaOS (< 100 ms).
  */
 final class ParkiaSync {
     private static final String TAG = "ParkiaSync";
     static final int HTTP_PORT = 8765;
     static final int UDP_PORT = 8766;
+    static final int UDP_NOTIFY_PORT = 8767;
     private static final String AUTH_TOKEN = "strada-parkia-v1";
     private static final String UDP_QUERY = "PARKIA_DISCOVER_V1";
     private static final String UDP_PREFIX = "PARKIA_HERE_V1:";
+    private static final String UDP_CHANGED = "PARKIA_CHANGED_V1";
 
-    private static final long AUTO_COOLDOWN_MS = 4000L;
+    private static final long AUTO_COOLDOWN_MS = 700L;
+    private static final long DISCOVERY_RETRY_MS = 7500L;
     private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final AtomicBoolean IN_FLIGHT = new AtomicBoolean(false);
+    private static final AtomicBoolean PUSH_LISTENER_STARTED = new AtomicBoolean(false);
     private static volatile long lastAttemptMs = 0L;
+    private static volatile long lastFullDiscoveryMs = 0L;
     static volatile long lastPullElapsedMs = 0L;
+    private static volatile Context pushCtx;
+    private static volatile Listener pushListener;
 
     interface Listener {
         void onResult(boolean ok, boolean changed, String message);
@@ -64,16 +78,137 @@ final class ParkiaSync {
     private ParkiaSync() {
     }
 
+    /** Inicia un hilo liviano (0% CPU en reposo) que recibe avisos UDP inmediatos de cambios en ia-parkia. */
+    static void startPushListener(Context ctx, Listener listener) {
+        if (ctx != null) pushCtx = ctx.getApplicationContext();
+        if (listener != null) pushListener = listener;
+        if (!PUSH_LISTENER_STARTED.compareAndSet(false, true)) return;
+
+        Thread t = new Thread(new Runnable() {
+            public void run() {
+                byte[] buf = new byte[128];
+                while (PUSH_LISTENER_STARTED.get()) {
+                    DatagramSocket ds = null;
+                    try {
+                        ds = new DatagramSocket(null);
+                        ds.setReuseAddress(true);
+                        ds.setBroadcast(true);
+                        ds.bind(new InetSocketAddress(UDP_NOTIFY_PORT));
+                        while (PUSH_LISTENER_STARTED.get() && !ds.isClosed()) {
+                            DatagramPacket pkt = new DatagramPacket(buf, buf.length);
+                            ds.receive(pkt);
+                            String msg = new String(pkt.getData(), pkt.getOffset(), pkt.getLength(), "UTF-8").trim();
+                            if (UDP_CHANGED.equals(msg)) {
+                                Context app = pushCtx;
+                                Listener cb = pushListener;
+                                String senderIp = pkt.getAddress() != null ? pkt.getAddress().getHostAddress() : "";
+                                if (app != null) {
+                                    syncWithHint(app, senderIp, cb);
+                                }
+                            }
+                        }
+                    } catch (Throwable ignored) {
+                        try { Thread.sleep(2500L); } catch (InterruptedException ie) { break; }
+                    } finally {
+                        if (ds != null) {
+                            try { ds.close(); } catch (Throwable ignored) { }
+                        }
+                    }
+                }
+            }
+        }, "ParkiaSyncPush");
+        t.setDaemon(true);
+        t.start();
+    }
+
     static void pushNow(final Context ctx, final Listener listener) {
-        if (SystemClock.elapsedRealtime() - lastPullElapsedMs < 1500L) return;
-        syncInternal(ctx, false, true, listener);
+        if (SystemClock.elapsedRealtime() - lastPullElapsedMs < 1200L) return;
+        syncInternal(ctx, false, true, null, listener);
     }
 
     static void syncAsync(final Context ctx, final boolean manual, final Listener listener) {
-        syncInternal(ctx, manual, manual, listener);
+        syncInternal(ctx, manual, manual, null, listener);
     }
 
-    private static void syncInternal(final Context ctx, final boolean manual, final boolean bypassCooldown, final Listener listener) {
+    private static void syncWithHint(final Context ctx, final String hintIp, final Listener listener) {
+        syncInternal(ctx, false, true, isValidLocalIp(hintIp) ? hintIp : null, listener);
+    }
+
+    /**
+     * Verificación ultrarrápida (cada ~4 s): consulta GET /parkia/ver (~25 bytes, < 5 ms) en la IP conocida.
+     * Solo hace POST /parkia/sync si cambió la versión remota o si venció el intervalo de descubrimiento.
+     */
+    static void quickCheckAsync(final Context ctx, final Listener listener) {
+        if (ctx == null) return;
+        final Context app = ctx.getApplicationContext();
+        if (!IN_FLIGHT.compareAndSet(false, true)) return;
+
+        EXEC.execute(new Runnable() {
+            public void run() {
+                boolean ok = false;
+                boolean changed = false;
+                String msg = "";
+                try {
+                    String cached = ParkiaStore.lastSyncIp(app);
+                    long localU = ParkiaStore.getUpdatedAt(app);
+                    long localR = ParkiaStore.getResetAt(app);
+                    boolean needFull = false;
+
+                    if (isValidLocalIp(cached)) {
+                        long[] ver = fetchRemoteVersion(cached, HTTP_PORT, 380);
+                        if (ver != null) {
+                            if (ver[0] == localU && ver[1] == localR) {
+                                // Ya está 100% al día — cero tráfico extra
+                                ok = true;
+                                return;
+                            }
+                            // Cambió algo en el teléfono o en el radio: sincronizar al instante
+                            String resp = postSync(cached, HTTP_PORT, ParkiaStore.exportSyncJson(app), 900);
+                            if (resp != null) {
+                                changed = ParkiaStore.mergeSyncJson(app, resp);
+                                if (changed) lastPullElapsedMs = SystemClock.elapsedRealtime();
+                                ParkiaStore.recordSynced(app, cached);
+                                ok = true;
+                                msg = "Parkia sincronizado (" + cached + ")";
+                                return;
+                            }
+                        } else {
+                            needFull = true;
+                        }
+                    } else {
+                        needFull = true;
+                    }
+
+                    long now = SystemClock.elapsedRealtime();
+                    if (needFull && (now - lastFullDiscoveryMs) >= DISCOVERY_RETRY_MS) {
+                        lastFullDiscoveryMs = now;
+                        String[] res = runFullSyncLocked(app, false, null);
+                        if (res != null) {
+                            ok = true;
+                            changed = "1".equals(res[0]);
+                            msg = res[1];
+                        }
+                    }
+                } catch (Throwable ignored) {
+                } finally {
+                    IN_FLIGHT.set(false);
+                }
+
+                if (changed && listener != null) {
+                    final boolean fOk = ok;
+                    final String fMsg = msg;
+                    MAIN.post(new Runnable() {
+                        public void run() {
+                            listener.onResult(fOk, true, fMsg);
+                        }
+                    });
+                }
+            }
+        });
+    }
+
+    private static void syncInternal(final Context ctx, final boolean manual, final boolean bypassCooldown,
+                                     final String hintIp, final Listener listener) {
         if (ctx == null) return;
         final Context app = ctx.getApplicationContext();
         long now = SystemClock.elapsedRealtime();
@@ -98,49 +233,12 @@ final class ParkiaSync {
                 boolean changed = false;
                 String msg = "No se encontró ia-parkia en Wi-Fi / Android Auto";
                 try {
-                    String payload = ParkiaStore.exportSyncJson(app);
-                    Set<String> localIps = gatherLocalIpv4s();
-                    List<String> candidates = gatherCandidates(app, localIps);
-                    String syncedIp = null;
-                    String responseJson = null;
-
-                    // 1. Probar puerta de enlace del Hotspot, pares ARP de Android Auto y caché
-                    int timeout = manual ? 1200 : 800;
-                    for (String ip : candidates) {
-                        String resp = postSync(ip, HTTP_PORT, payload, timeout);
-                        if (resp != null) {
-                            syncedIp = ip;
-                            responseJson = resp;
-                            break;
-                        }
-                    }
-
-                    // 2. Fallback: descubrimiento UDP por todas las interfaces activas (Wi-Fi, ap0, p2p, casa)
-                    if (responseJson == null) {
-                        String[] discovered = discoverViaUdp(app, localIps);
-                        if (discovered != null) {
-                            String dIp = discovered[0];
-                            int dPort = HTTP_PORT;
-                            try {
-                                dPort = Integer.parseInt(discovered[1]);
-                            } catch (Throwable ignored) {
-                            }
-                            String resp = postSync(dIp, dPort, payload, 1600);
-                            if (resp != null) {
-                                syncedIp = dIp;
-                                responseJson = resp;
-                            }
-                        }
-                    }
-
-                    if (responseJson != null) {
-                        changed = ParkiaStore.mergeSyncJson(app, responseJson);
-                        if (changed) lastPullElapsedMs = SystemClock.elapsedRealtime();
-                        ParkiaStore.recordSynced(app, syncedIp);
+                    lastFullDiscoveryMs = SystemClock.elapsedRealtime();
+                    String[] res = runFullSyncLocked(app, manual, hintIp);
+                    if (res != null) {
                         ok = true;
-                        msg = changed
-                                ? "Parkia sincronizado y actualizado (" + syncedIp + ")"
-                                : "Parkia ya está al día (" + syncedIp + ")";
+                        changed = "1".equals(res[0]);
+                        msg = res[1];
                     }
                 } catch (Throwable t) {
                     Log.w(TAG, "Sync error: " + t.getMessage());
@@ -161,6 +259,49 @@ final class ParkiaSync {
                 }
             }
         });
+    }
+
+    private static String[] runFullSyncLocked(Context app, boolean manual, String hintIp) {
+        String payload = ParkiaStore.exportSyncJson(app);
+        Set<String> localIps = gatherLocalIpv4s();
+        List<String> candidates = gatherCandidates(app, localIps, hintIp);
+        String syncedIp = null;
+        String responseJson = null;
+
+        int timeout = manual ? 950 : 480;
+        for (String ip : candidates) {
+            String resp = postSync(ip, HTTP_PORT, payload, timeout);
+            if (resp != null) {
+                syncedIp = ip;
+                responseJson = resp;
+                break;
+            }
+        }
+
+        if (responseJson == null) {
+            String[] discovered = discoverViaUdp(app, localIps, manual ? 1200 : 750);
+            if (discovered != null) {
+                String dIp = discovered[0];
+                int dPort = HTTP_PORT;
+                try { dPort = Integer.parseInt(discovered[1]); } catch (Throwable ignored) { }
+                String resp = postSync(dIp, dPort, payload, 1200);
+                if (resp != null) {
+                    syncedIp = dIp;
+                    responseJson = resp;
+                }
+            }
+        }
+
+        if (responseJson != null) {
+            boolean changed = ParkiaStore.mergeSyncJson(app, responseJson);
+            if (changed) lastPullElapsedMs = SystemClock.elapsedRealtime();
+            ParkiaStore.recordSynced(app, syncedIp);
+            String msg = changed
+                    ? "Parkia sincronizado y actualizado (" + syncedIp + ")"
+                    : "Parkia ya está al día (" + syncedIp + ")";
+            return new String[] { changed ? "1" : "0", msg };
+        }
+        return null;
     }
 
     static String statusShort(Context c) {
@@ -191,16 +332,18 @@ final class ParkiaSync {
         return set;
     }
 
-    private static List<String> gatherCandidates(Context ctx, Set<String> localIps) {
+    private static List<String> gatherCandidates(Context ctx, Set<String> localIps, String hintIp) {
         LinkedHashSet<String> ips = new LinkedHashSet<String>();
 
-        // 1. Última IP válida guardada en caché (acierto inmediato si sigue en la misma red)
+        if (isValidLocalIp(hintIp) && !localIps.contains(hintIp)) {
+            ips.add(hintIp);
+        }
+
         String cached = ParkiaStore.lastSyncIp(ctx);
         if (isValidLocalIp(cached) && !localIps.contains(cached)) {
             ips.add(cached);
         }
 
-        // 2. Puerta de enlace DHCP del Hotspot del celular (192.168.43.1, 192.168.137.1, etc.)
         try {
             WifiManager wm = (WifiManager) ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             if (wm != null && wm.isWifiEnabled()) {
@@ -215,24 +358,22 @@ final class ParkiaSync {
         } catch (Throwable ignored) {
         }
 
-        // 3. Pares conectados directamente al radio en /proc/net/arp (Wi-Fi de Android Auto: ap0, p2p-wlan0-*, wlan0)
         List<String> arpPeers = readArpPeers(localIps);
         for (String peer : arpPeers) {
             ips.add(peer);
-            if (ips.size() >= 10) break;
+            if (ips.size() >= 8) break;
         }
 
         return new ArrayList<String>(ips);
     }
 
-    /** Lee la tabla ARP del kernel para descubrir la IP del teléfono conectado al AP / Wi-Fi Direct de Android Auto. */
     private static List<String> readArpPeers(Set<String> localIps) {
         ArrayList<String> priority = new ArrayList<String>();
         ArrayList<String> others = new ArrayList<String>();
         BufferedReader br = null;
         try {
             br = new BufferedReader(new FileReader("/proc/net/arp"));
-            String line = br.readLine(); // cabecera
+            String line = br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] parts = line.trim().split("\\s+");
                 if (parts.length < 6) continue;
@@ -258,16 +399,15 @@ final class ParkiaSync {
         return priority;
     }
 
-    private static String[] discoverViaUdp(Context ctx, Set<String> localIps) {
+    private static String[] discoverViaUdp(Context ctx, Set<String> localIps, int timeoutMs) {
         DatagramSocket ds = null;
         try {
             ds = new DatagramSocket();
             ds.setBroadcast(true);
-            ds.setSoTimeout(1300);
+            ds.setSoTimeout(timeoutMs);
             byte[] q = UDP_QUERY.getBytes("UTF-8");
 
             LinkedHashSet<String> targets = new LinkedHashSet<String>();
-            // A) Broadcast de TODAS las interfaces de red activas (wlan0, ap0, p2p-wlan0-*, etc.)
             try {
                 Enumeration<NetworkInterface> ifaces = NetworkInterface.getNetworkInterfaces();
                 while (ifaces != null && ifaces.hasMoreElements()) {
@@ -287,7 +427,6 @@ final class ParkiaSync {
             } catch (Throwable ignored) {
             }
 
-            // B) Broadcast por máscara DHCP de Wi-Fi cliente
             try {
                 WifiManager wm = (WifiManager) ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
                 if (wm != null) {
@@ -311,7 +450,7 @@ final class ParkiaSync {
             }
 
             byte[] buf = new byte[256];
-            long deadline = SystemClock.elapsedRealtime() + 1300L;
+            long deadline = SystemClock.elapsedRealtime() + timeoutMs;
             while (SystemClock.elapsedRealtime() < deadline) {
                 DatagramPacket pkt = new DatagramPacket(buf, buf.length);
                 ds.receive(pkt);
@@ -327,13 +466,38 @@ final class ParkiaSync {
         } catch (Throwable ignored) {
         } finally {
             if (ds != null) {
-                try {
-                    ds.close();
-                } catch (Throwable ignored) {
-                }
+                try { ds.close(); } catch (Throwable ignored) { }
             }
         }
         return null;
+    }
+
+    private static long[] fetchRemoteVersion(String ip, int port, int timeoutMs) {
+        HttpURLConnection conn = null;
+        try {
+            URL url = new URL("http://" + ip + ":" + port + "/parkia/ver");
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(timeoutMs);
+            conn.setReadTimeout(700);
+            conn.setUseCaches(false);
+            conn.setRequestProperty("X-Parkia-Token", AUTH_TOKEN);
+            if (conn.getResponseCode() != 200) return null;
+            InputStream is = conn.getInputStream();
+            ByteArrayOutputStream baos = new ByteArrayOutputStream(128);
+            byte[] buf = new byte[256];
+            int n;
+            while ((n = is.read(buf)) > 0) baos.write(buf, 0, n);
+            is.close();
+            JSONObject o = new JSONObject(new String(baos.toByteArray(), "UTF-8"));
+            return new long[] { o.optLong("u", 0L), o.optLong("r", 0L) };
+        } catch (Throwable ignored) {
+            return null;
+        } finally {
+            if (conn != null) {
+                try { conn.disconnect(); } catch (Throwable ignored) { }
+            }
+        }
     }
 
     private static String postSync(String ip, int port, String jsonBody, int connectTimeoutMs) {
@@ -343,7 +507,7 @@ final class ParkiaSync {
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setConnectTimeout(connectTimeoutMs);
-            conn.setReadTimeout(3800);
+            conn.setReadTimeout(2500);
             conn.setDoInput(true);
             conn.setDoOutput(true);
             conn.setUseCaches(false);
@@ -373,10 +537,7 @@ final class ParkiaSync {
             return null;
         } finally {
             if (conn != null) {
-                try {
-                    conn.disconnect();
-                } catch (Throwable ignored) {
-                }
+                try { conn.disconnect(); } catch (Throwable ignored) { }
             }
         }
     }

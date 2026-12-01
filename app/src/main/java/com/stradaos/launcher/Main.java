@@ -628,7 +628,7 @@ public class Main extends Activity {
         if (mediaWatcher != null) mediaWatcher.start();
         guardUsb();
         maybeWeather();
-        h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 1500);
+        h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 350);
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
         updateClock();
         refreshStates();
@@ -1531,7 +1531,7 @@ public class Main extends Activity {
             updatePlayIcon();
             if (usbTick % 3 == 0) updateStatusIcons();
             if (ParkiaStore.isActive(Main.this)) renderAutopilotParkia();
-            if (usbTick % 15 == 0) maybeSyncParkia(false);
+            if (usbTick % 2 == 0) maybeQuickSyncParkia();
             if (++themeTick % 30 == 0) {
                 int was = themeKey();
                 applyTheme();
@@ -17602,7 +17602,7 @@ public class Main extends Activity {
                     lastWifiSt = -99;
                     updateStatusIcons();
                     if (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
-                        h.postDelayed(new Runnable() { public void run() { updateStatusIcons(); maybeSyncParkia(false); } }, 2500);
+                        h.postDelayed(new Runnable() { public void run() { updateStatusIcons(); maybeSyncParkia(false); } }, 1200);
                     }
                 }
                 return;
@@ -17612,14 +17612,14 @@ public class Main extends Activity {
                 updateStatusIcons();
                 android.net.NetworkInfo ni = i.getParcelableExtra(android.net.wifi.WifiManager.EXTRA_NETWORK_INFO);
                 if (ni != null && ni.isConnected()) {
-                    h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); } }, 1200);
+                    h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); } }, 500);
                 }
                 return;
             }
             if ("android.net.wifi.WIFI_AP_STATE_CHANGED".equals(act)
                     || "android.net.wifi.p2p.CONNECTION_STATE_CHANGE".equals(act)) {
-                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 2800);
-                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 7000);
+                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 1000);
+                h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 3500);
                 return;
             }
             if (android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED.equals(act)) {
@@ -19513,6 +19513,11 @@ public class Main extends Activity {
         else ParkiaSync.syncAsync(this, false, parkiaSyncCb);
     }
 
+    private void maybeQuickSyncParkia() {
+        if (!parkiaOn()) return;
+        ParkiaSync.quickCheckAsync(this, parkiaSyncCb);
+    }
+
     private final ParkiaPanel.Host parkiaHost = new ParkiaPanel.Host() {
         public void openSettings() {
             settingsSub = null;
@@ -19543,6 +19548,7 @@ public class Main extends Activity {
             parkiaPanel = null;
         }
         if (!parkiaOn() || root.getWidth() <= 0 || uiS <= 0) return;
+        ParkiaSync.startPushListener(this, parkiaSyncCb);
         float scale = uiS;
         String pillMode = prefs.getString("parkia_pill", "always");
         if (!"off".equals(pillMode) && !(premium && Prem.autopilot())) {
