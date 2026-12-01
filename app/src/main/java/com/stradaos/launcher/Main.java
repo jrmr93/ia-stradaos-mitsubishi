@@ -1725,7 +1725,7 @@ public class Main extends Activity {
         if (apRoad != null) { apRoad.stopTicker(); apRoad = null; }
         if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
-        apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
+        apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apNavCancelBtn = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
         apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
         apStreetLimit = 0;
@@ -3340,7 +3340,7 @@ public class Main extends Activity {
         // integrada, «Navegar hasta aquí» al punto tocado (también explorando); si no, el diagnóstico de siempre
         liveMap.setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) {
-                double[] p = "internal".equals(prefs.getString("nav_app", null)) && liveMap != null ? liveMap.pressedLatLon() : null;
+                double[] p = liveMap != null ? liveMap.pressedLatLon() : null;
                 if (p != null) askNavHere(p[0], p[1]);
                 else showMapDiag();
                 return true;
@@ -4067,7 +4067,12 @@ public class Main extends Activity {
         });
         AlertDialog d = new TB(this, dlg()).setTitle("Navegar hasta aquí").setView(where)
             .setPositiveButton("Navegar", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface di, int w) { startInternalNav(p); }
+                public void onClick(DialogInterface di, int w) {
+                    if (!"internal".equals(prefs.getString("nav_app", null))) {
+                        prefs.edit().putString("nav_app", "internal").apply();
+                    }
+                    startInternalNav(p);
+                }
             })
             .setNegativeButton("Cancelar", null)
             .create();
@@ -4132,16 +4137,19 @@ public class Main extends Activity {
                 }
             }
         }
-        if (navHud == null || mapTagBox == null) return;
+        if (apNavCancelBtn != null) {
+            apNavCancelBtn.setVisibility(r != null ? View.VISIBLE : View.GONE);
+        }
+        if (navHud == null) return;
         if (r == null) {
             navHud.setVisibility(View.GONE);
             if (navLaneBox != null) navLaneBox.setVisibility(View.GONE);
             if (speedSignTv != null) speedSignTv.setVisibility(View.GONE);
             if (camBadgeTv != null) camBadgeTv.setVisibility(View.GONE);
-            mapTagBox.setVisibility(View.VISIBLE);
+            if (mapTagBox != null) mapTagBox.setVisibility(View.VISIBLE);
             return;
         }
-        mapTagBox.setVisibility(View.GONE);
+        if (mapTagBox != null) mapTagBox.setVisibility(View.GONE);
         navHud.setVisibility(View.VISIBLE);
         if (navTurnIc != null) navTurnIc.setIcon(st != null ? st.icon : 0);
         if (navEtaTv != null) {
@@ -7372,7 +7380,7 @@ public class Main extends Activity {
     private View ap3dFade, apMapModeDot, apMapModeDot2, apCarFade;
     private View[] apMapBtns;
     private float apCarBaseW;
-    private TextView apMapModeTv, apMapModeTv2;
+    private TextView apMapModeTv, apMapModeTv2, apNavCancelBtn;
     private boolean apRpmMode;
     private float apRpmMorph;
     private android.animation.ValueAnimator apRpmAnim;
@@ -7582,6 +7590,19 @@ public class Main extends Activity {
         mpLp.leftMargin = (int) (8 * s); mpLp.bottomMargin = (int) (10 * s);
         page3d.addView(apMapModePill, mpLp);
 
+        // Botón rojo para cancelar la ruta activa desde la navegación 3D Copilot
+        apNavCancelBtn = tv("✕ Cancelar ruta", 11.5f, Color.WHITE, true);
+        apNavCancelBtn.setGravity(Gravity.CENTER);
+        apNavCancelBtn.setBackground(round(0xFFD92B2B, 14));
+        apNavCancelBtn.setPadding((int) (12 * s), (int) (5 * s), (int) (12 * s), (int) (5 * s));
+        apNavCancelBtn.setVisibility(Nav.active != null ? View.VISIBLE : View.GONE);
+        apNavCancelBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { stopInternalNav(); }
+        });
+        FrameLayout.LayoutParams ncLp = new FrameLayout.LayoutParams(-2, (int) (28 * s), Gravity.RIGHT | Gravity.BOTTOM);
+        ncLp.rightMargin = (int) (18 * s); ncLp.bottomMargin = (int) (10 * s);
+        page3d.addView(apNavCancelBtn, ncLp);
+
         centerPager.addPage(page3d);
 
         // Página 1: Mapa tradicional de StradaOS con difuminado blanco/cerámico hacia el velocímetro
@@ -7600,7 +7621,12 @@ public class Main extends Activity {
         liveMap.setVisibility(View.VISIBLE);
         liveMap.setOnLongClickListener(new View.OnLongClickListener() {
             public boolean onLongClick(View v) {
-                pickFor("nav_app", "Navegación");
+                double[] pt = liveMap != null ? liveMap.pressedLatLon() : null;
+                if (pt != null) {
+                    askNavHere(pt[0], pt[1]);
+                } else {
+                    toast("Esperando ubicación del mapa…");
+                }
                 return true;
             }
         });
@@ -7647,6 +7673,64 @@ public class Main extends Activity {
         FrameLayout.LayoutParams mpLp2 = new FrameLayout.LayoutParams(-2, (int) (23 * s), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         mpLp2.bottomMargin = (int) (18 * s);
         pageMap.addView(apMapModePill2, mpLp2);
+
+        // Banner giro a giro de la navegación integrada de StradaOS (visible cuando hay ruta activa)
+        LinearLayout apHud = new LinearLayout(this);
+        apHud.setOrientation(LinearLayout.HORIZONTAL);
+        apHud.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable ahBg = round(Autopilot.pill(LIGHT), 16);
+        ahBg.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        apHud.setBackground(ahBg);
+        apHud.setPadding((int) (10 * s), (int) (6 * s), (int) (8 * s), (int) (6 * s));
+        apHud.setVisibility(View.GONE);
+        FrameLayout apTurnBox = new FrameLayout(this);
+        apTurnBox.setBackground(round(RED, 10));
+        navTurnIc = new Nav.ManeuverView(this);
+        apTurnBox.addView(navTurnIc, new FrameLayout.LayoutParams(-1, -1));
+        apHud.addView(apTurnBox, new LinearLayout.LayoutParams((int) (38 * s), (int) (38 * s)));
+        LinearLayout apHudMid = new LinearLayout(this);
+        apHudMid.setOrientation(LinearLayout.VERTICAL);
+        apHudMid.setPadding((int) (8 * s), 0, (int) (6 * s), 0);
+        LinearLayout apHudTop = new LinearLayout(this);
+        apHudTop.setOrientation(LinearLayout.HORIZONTAL);
+        apHudTop.setGravity(Gravity.CENTER_VERTICAL);
+        navDistTv = tv("", 15.5f, TEXT, true);
+        apHudTop.addView(navDistTv, new LinearLayout.LayoutParams(0, -2, 1f));
+        navEtaTv = tv("", 11f, MUTED, false);
+        navEtaTv.setGravity(Gravity.RIGHT);
+        navEtaTv.setPadding((int) (6 * s), (int) (1 * s), (int) (2 * s), (int) (1 * s));
+        navEtaTv.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean clock = !prefs.getBoolean("nav_eta_clock", false);
+                prefs.edit().putBoolean("nav_eta_clock", clock).apply();
+                updateNavHud();
+                toast(clock ? "Mostrando hora de llegada" : "Mostrando tiempo restante");
+            }
+        });
+        apHudTop.addView(navEtaTv);
+        apHudMid.addView(apHudTop);
+        navStepTv = tv("", 11.5f, MUTED, false);
+        navStepTv.setSingleLine(true);
+        navStepTv.setEllipsize(TextUtils.TruncateAt.END);
+        apHudMid.addView(navStepTv);
+        apHud.addView(apHudMid, new LinearLayout.LayoutParams(0, -2, 1f));
+        TextView apStopBtn = tv("✕ Cancelar", 11.5f, Color.WHITE, true);
+        apStopBtn.setGravity(Gravity.CENTER);
+        apStopBtn.setBackground(round(0xFFD92B2B, 14));
+        apStopBtn.setPadding((int) (10 * s), (int) (4 * s), (int) (10 * s), (int) (4 * s));
+        apHud.addView(apStopBtn, new LinearLayout.LayoutParams(-2, (int) (30 * s)));
+        apStopBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { stopInternalNav(); }
+        });
+        apHud.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { openNavMenu(); }
+        });
+        navHud = apHud;
+        FrameLayout.LayoutParams hudLp = new FrameLayout.LayoutParams(-1, (int) (58 * s), Gravity.TOP);
+        hudLp.topMargin = (int) (10 * s);
+        hudLp.leftMargin = (int) (54 * s);
+        hudLp.rightMargin = (int) (22 * s);
+        pageMap.addView(apHud, hudLp);
 
         centerPager.addPage(pageMap);
 
@@ -7801,6 +7885,7 @@ public class Main extends Activity {
         renderAutopilotWx();
         renderAutopilotParkia();
         renderAutopilotMapMode();
+        updateNavHud();
         updateAutopilotBattery();
         showRpm();
         apRpmMode = prefs.getBoolean("ap_rpm_mode", false);
@@ -8054,34 +8139,116 @@ public class Main extends Activity {
     }
 
     /** Cierra apps en segundo plano no esenciales para liberar memoria y acelerar la radio Android Oreo. */
+    private void sendCleanAction(String action, String[] extraPkgs) {
+        try {
+            Intent imp = new Intent(action);
+            sendBroadcast(imp);
+        } catch (Throwable ignored) { }
+        try {
+            List<ResolveInfo> recs = getPackageManager().queryBroadcastReceivers(new Intent(action), 0);
+            if (recs != null) {
+                for (ResolveInfo ri : recs) {
+                    if (ri.activityInfo == null) continue;
+                    try {
+                        Intent ex = new Intent(action);
+                        ex.setComponent(new ComponentName(ri.activityInfo.packageName, ri.activityInfo.name));
+                        sendBroadcast(ex);
+                    } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable ignored) { }
+        if (extraPkgs != null) {
+            for (String ep : extraPkgs) {
+                try {
+                    Intent ex = new Intent(action);
+                    ex.setPackage(ep);
+                    sendBroadcast(ex);
+                } catch (Throwable ignored) { }
+            }
+        }
+    }
+
+    @SuppressWarnings("deprecation")
     private void cleanBackgroundApps(final View btn) {
         if (btn != null) {
             try { btn.animate().cancel(); btn.animate().rotationBy(360f).setDuration(420).start(); } catch (Throwable ignored) { }
         }
         new Thread(new Runnable() {
             public void run() {
-                int killed = 0;
+                int activeKilled = 0;
+                long beforeMb = 0;
                 long freeMb = 0;
                 try {
                     android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
                     android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
                     if (am != null) {
+                        am.getMemoryInfo(mi);
+                        beforeMb = mi.availMem / (1024L * 1024L);
+                    }
+
+                    // 1. Limpieza nativa del sistema del radio (Reglink cn.reglink.action.SYSTEM_CLEAN y equivalentes):
+                    //    cierra las tarjetas de apps abiertas (Recientes) además de liberar procesos en segundo plano.
+                    String[] reglinkPkgs = {"com.reglink.services", "com.reglink.apps.systembar", "com.reglink.launcher4"};
+                    sendCleanAction("cn.reglink.action.SYSTEM_CLEAN", reglinkPkgs);
+                    sendCleanAction("com.reglink.action.SYSTEM_CLEAN", reglinkPkgs);
+                    sendCleanAction("com.reglink.action.CLEAN_MEMORY", reglinkPkgs);
+                    sendCleanAction("com.syu.ms.action.CLEAN", null);
+                    sendCleanAction("com.xyauto.broadcast.CLEAN_MEMORY", null);
+                    sendCleanAction("com.ts.MainUI.CLEAN_MEM", null);
+                    sendCleanAction("com.android.systemui.recents.action.CLEAR_ALL", new String[]{"com.android.systemui"});
+
+                    // 2. Matar procesos en segundo plano (incluyendo tareas recientes y servicios activos)
+                    if (am != null) {
                         String myPkg = getPackageName();
                         String curMusicPkg = prefs.getString("music_app", null);
-                        java.util.HashSet<String> targets = new java.util.HashSet<String>();
-                        List<android.app.ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
-                        if (procs != null) {
-                            for (android.app.ActivityManager.RunningAppProcessInfo p : procs) {
-                                if (p.pkgList != null) for (String pk : p.pkgList) targets.add(pk);
+                        java.util.HashSet<String> activeTargets = new java.util.HashSet<String>();
+                        java.util.HashSet<String> allTargets = new java.util.HashSet<String>();
+
+                        try {
+                            List<android.app.ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
+                            if (procs != null) {
+                                for (android.app.ActivityManager.RunningAppProcessInfo p : procs) {
+                                    if (p.pkgList != null) for (String pk : p.pkgList) { activeTargets.add(pk); allTargets.add(pk); }
+                                }
                             }
-                        }
-                        List<android.content.pm.ApplicationInfo> apps = getPackageManager().getInstalledApplications(0);
-                        for (android.content.pm.ApplicationInfo ai : apps) {
-                            if ((ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0) {
-                                targets.add(ai.packageName);
+                        } catch (Throwable ignored) { }
+
+                        try {
+                            List<android.app.ActivityManager.RecentTaskInfo> recents = am.getRecentTasks(64, 0);
+                            if (recents != null) {
+                                for (android.app.ActivityManager.RecentTaskInfo rt : recents) {
+                                    if (rt.baseIntent != null && rt.baseIntent.getComponent() != null) {
+                                        String pk = rt.baseIntent.getComponent().getPackageName();
+                                        activeTargets.add(pk);
+                                        allTargets.add(pk);
+                                    }
+                                }
                             }
-                        }
-                        for (String pkg : targets) {
+                        } catch (Throwable ignored) { }
+
+                        try {
+                            List<android.app.ActivityManager.RunningServiceInfo> svcs = am.getRunningServices(120);
+                            if (svcs != null) {
+                                for (android.app.ActivityManager.RunningServiceInfo rs : svcs) {
+                                    if (rs.service != null) {
+                                        String pk = rs.service.getPackageName();
+                                        activeTargets.add(pk);
+                                        allTargets.add(pk);
+                                    }
+                                }
+                            }
+                        } catch (Throwable ignored) { }
+
+                        try {
+                            List<android.content.pm.ApplicationInfo> apps = getPackageManager().getInstalledApplications(0);
+                            for (android.content.pm.ApplicationInfo ai : apps) {
+                                if ((ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0) {
+                                    allTargets.add(ai.packageName);
+                                }
+                            }
+                        } catch (Throwable ignored) { }
+
+                        for (String pkg : allTargets) {
                             if (pkg == null || pkg.equals(myPkg) || pkg.equals(curMusicPkg)) continue;
                             String pl = pkg.toLowerCase(Locale.US);
                             if (pl.equals("android") || pl.startsWith("com.android.systemui")
@@ -8094,20 +8261,23 @@ public class Main extends Activity {
                                     || pl.startsWith("com.hcn.") || pl.startsWith("com.clw.")) continue;
                             try {
                                 am.killBackgroundProcesses(pkg);
-                                killed++;
+                                if (activeTargets.contains(pkg)) activeKilled++;
                             } catch (Throwable ignored) { }
                         }
+
                         System.gc();
-                        try { Thread.sleep(220); } catch (Throwable ignored) { }
+                        try { Thread.sleep(420); } catch (Throwable ignored) { }
                         am.getMemoryInfo(mi);
                         freeMb = mi.availMem / (1024L * 1024L);
                     }
                 } catch (Throwable ignored) { }
-                final int fk = killed;
+                final int fk = activeKilled;
+                final long gained = Math.max(0L, freeMb - beforeMb);
                 final long fm = freeMb;
                 runOnUiThread(new Runnable() {
                     public void run() {
-                        if (fk > 0 && fm > 0) toast("Sistema acelerado · " + fk + " apps cerradas · " + fm + " MB libres");
+                        if (gained >= 15 && fm > 0) toast("Sistema limpiado · +" + gained + " MB liberados · " + fm + " MB libres");
+                        else if (fk > 0 && fm > 0) toast("Sistema acelerado · " + fk + " apps cerradas · " + fm + " MB libres");
                         else if (fm > 0) toast("Memoria optimizada · " + fm + " MB libres");
                         else toast("Memoria optimizada");
                     }
@@ -8836,6 +9006,21 @@ public class Main extends Activity {
             apMapModePill.setVisibility(View.VISIBLE);
             apMapModePill.setAlpha(1f);
         }
+        if (apNavCancelBtn != null) {
+            FrameLayout.LayoutParams ncLp = (FrameLayout.LayoutParams) apNavCancelBtn.getLayoutParams();
+            if (ncLp != null) {
+                if (on && !vertical) {
+                    ncLp.gravity = Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM;
+                    ncLp.rightMargin = 0;
+                    ncLp.bottomMargin = (int) (48 * s);
+                } else {
+                    ncLp.gravity = Gravity.RIGHT | Gravity.BOTTOM;
+                    ncLp.rightMargin = (int) (18 * s);
+                    ncLp.bottomMargin = (int) (10 * s);
+                }
+                apNavCancelBtn.setLayoutParams(ncLp);
+            }
+        }
         if (apMapModePill2 != null) {
             FrameLayout.LayoutParams mpLp2 = (FrameLayout.LayoutParams) apMapModePill2.getLayoutParams();
             if (mpLp2 != null) {
@@ -8858,6 +9043,16 @@ public class Main extends Activity {
                     mlp.leftMargin = btnLeft;
                     mb.setLayoutParams(mlp);
                 }
+            }
+        }
+        if (navHud != null && navHud.getLayoutParams() instanceof FrameLayout.LayoutParams) {
+            FrameLayout.LayoutParams hlp = (FrameLayout.LayoutParams) navHud.getLayoutParams();
+            int hl = Math.round(((on && !vertical) ? (gW + 50f) : 54f) * s);
+            int hr = Math.round(((on && !vertical) ? (gW + 8f) : 22f) * s);
+            if (hlp.leftMargin != hl || hlp.rightMargin != hr) {
+                hlp.leftMargin = hl;
+                hlp.rightMargin = hr;
+                navHud.setLayoutParams(hlp);
             }
         }
         if (apCarInner != null) {
