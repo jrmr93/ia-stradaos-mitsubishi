@@ -1725,7 +1725,7 @@ public class Main extends Activity {
         if (apRoad != null) { apRoad.stopTicker(); apRoad = null; }
         if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
-        apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apCarInner = null; apCarFade = null; apMapBtns = null;
+        apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
         apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
         apStreetLimit = 0;
@@ -3240,20 +3240,32 @@ public class Main extends Activity {
                 root.addView(videoBig, new FrameLayout.LayoutParams(-1, -1));
             } else {
                 videoBig.setBackgroundColor(premium ? Prem.base(LIGHT) : BG);
-                if (premium && Prem.autopilot()) {
-                    place(board, videoBig, apBodyX, apBodyY, apBodyW, apBodyH);
-                } else if (premium && Prem.cockpit()) {
-                    place(board, videoBig, ckBodyX, ckBodyY, ckBodyW, ckBodyH);
-                } else if (premium && Prem.cards()) {
-                    place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
-                } else if (premium && Prem.carb()) {
-                    // Carbono: tarjeta del vehículo + mapa (debajo de su barra de arriba y sin tapar la barra de apps)
-                    place(board, videoBig, cbVX, cbVY, mapX + mapW - cbVX, mapY + mapH - cbVY);
+                boolean apRpmOverVideo = premium && Prem.autopilot() && apRpmMode && apSpeedo != null && apSpeedo.getParent() == board;
+                if (apRpmOverVideo) {
+                    FrameLayout.LayoutParams vlp = new FrameLayout.LayoutParams((int) (apBodyW * s), (int) (apBodyH * s));
+                    vlp.gravity = Gravity.TOP | Gravity.LEFT;
+                    vlp.leftMargin = (int) (apBodyX * s);
+                    vlp.topMargin = (int) (apBodyY * s);
+                    int idx = board.indexOfChild(apSpeedo);
+                    if (idx >= 0) board.addView(videoBig, idx, vlp);
+                    else board.addView(videoBig, vlp);
+                    if (SDK >= 21) videoBig.setElevation(4f * s);
                 } else {
-                    float top = 62, bottom = dockTop - (noDock ? 16 : 12);
-                    place(board, videoBig, 12, top, premW() - 24, bottom - top);
+                    if (premium && Prem.autopilot()) {
+                        place(board, videoBig, apBodyX, apBodyY, apBodyW, apBodyH);
+                    } else if (premium && Prem.cockpit()) {
+                        place(board, videoBig, ckBodyX, ckBodyY, ckBodyW, ckBodyH);
+                    } else if (premium && Prem.cards()) {
+                        place(board, videoBig, cdBodyX, cdBodyY, cdBodyW, cdBodyH);
+                    } else if (premium && Prem.carb()) {
+                        // Carbono: tarjeta del vehículo + mapa (debajo de su barra de arriba y sin tapar la barra de apps)
+                        place(board, videoBig, cbVX, cbVY, mapX + mapW - cbVX, mapY + mapH - cbVY);
+                    } else {
+                        float top = 62, bottom = dockTop - (noDock ? 16 : 12);
+                        place(board, videoBig, 12, top, premW() - 24, bottom - top);
+                    }
+                    if (SDK >= 21) videoBig.setElevation(40 * s);   // encima de las tarjetas con sombra de los temas
                 }
-                if (SDK >= 21) videoBig.setElevation(40 * s);   // encima de las tarjetas con sombra de los temas
             }
         }
         videoBigMode = videoBig != null ? mode : 0;
@@ -7355,12 +7367,12 @@ public class Main extends Activity {
     private Autopilot.PowerBar apPower;
     private Autopilot.ArcSpeedo apSpeedo;
     private Autopilot.ArcRpm apRpm;
-    private LinearLayout apStatusRow, apMapModePill;
+    private LinearLayout apStatusRow, ap3dHeader, apMapModePill, apMapModePill2;
     private FrameLayout apMiniBox, apCarInner;
-    private View ap3dFade, apMapModeDot, apCarFade;
+    private View ap3dFade, apMapModeDot, apMapModeDot2, apCarFade;
     private View[] apMapBtns;
     private float apCarBaseW;
-    private TextView apMapModeTv;
+    private TextView apMapModeTv, apMapModeTv2;
     private boolean apRpmMode;
     private float apRpmMorph;
     private android.animation.ValueAnimator apRpmAnim;
@@ -7496,26 +7508,27 @@ public class Main extends Activity {
             page3d.addView(ap3dFade, fLp);
         }
 
-        // Reloj grande + fecha actual + clima con ciudad centrados dinámicamente (se centran solos al abrir modo RPM)
+        // Reloj grande + fecha actual + clima con ciudad en contenedor centrado dinámicamente (exacto entre RPM y Velocímetro)
         float clkFont = Math.max(34, Math.min(54, lh * 0.132f));
         float clkY = Math.max(4, lh * 0.035f);
+        ap3dHeader = new LinearLayout(this);
+        ap3dHeader.setOrientation(LinearLayout.VERTICAL);
+        ap3dHeader.setGravity(Gravity.CENTER_HORIZONTAL);
+
         timeTv = tv("00:00", clkFont, TEXT, false);
         timeTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         timeTv.setGravity(Gravity.CENTER);
         timeTv.setIncludeFontPadding(false);
-        FrameLayout.LayoutParams clkLp = new FrameLayout.LayoutParams(-1, (int) (clkFont * 1.15f * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        clkLp.topMargin = (int) (clkY * s);
-        clkLp.leftMargin = (int) (18 * s); clkLp.rightMargin = (int) (18 * s);
-        page3d.addView(timeTv, clkLp);
+        ap3dHeader.addView(timeTv, new LinearLayout.LayoutParams(-1, (int) (clkFont * 1.12f * s)));
 
         // Fecha actual centrada justo debajo de la hora
         dateTv = tv("", 12.5f, MUTED, true);
         dateTv.setGravity(Gravity.CENTER);
-        float dateY = clkY + clkFont * 1.10f;
-        FrameLayout.LayoutParams dtLp = new FrameLayout.LayoutParams(-1, (int) (19 * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        dtLp.topMargin = (int) (dateY * s);
-        dtLp.leftMargin = (int) (16 * s); dtLp.rightMargin = (int) (16 * s);
-        page3d.addView(dateTv, dtLp);
+        dateTv.setSingleLine(true);
+        dateTv.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams dtLp = new LinearLayout.LayoutParams(-1, (int) (19 * s));
+        dtLp.topMargin = (int) (1 * s);
+        ap3dHeader.addView(dateTv, dtLp);
 
         // Clima + ciudad centrado justo debajo de la fecha
         LinearLayout wxRow = new LinearLayout(this);
@@ -7523,13 +7536,20 @@ public class Main extends Activity {
         apWxIc = new Faro.Icon(this, Faro.I_CLOUD, MUTED);
         wxRow.addView(apWxIc, new LinearLayout.LayoutParams((int) (17 * s), (int) (17 * s)));
         apWxTv = tv("--°", 12.5f, MUTED, true);
+        apWxTv.setSingleLine(true);
+        apWxTv.setEllipsize(TextUtils.TruncateAt.END);
         apWxTv.setPadding((int) (6 * s), 0, 0, 0);
         wxRow.addView(apWxTv);
         wxRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        FrameLayout.LayoutParams wxLp = new FrameLayout.LayoutParams(-1, (int) (22 * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
-        wxLp.topMargin = (int) ((dateY + 20) * s);
-        wxLp.leftMargin = (int) (12 * s); wxLp.rightMargin = (int) (12 * s);
-        page3d.addView(wxRow, wxLp);
+        LinearLayout.LayoutParams wxLp = new LinearLayout.LayoutParams(-1, (int) (22 * s));
+        wxLp.topMargin = (int) (1 * s);
+        ap3dHeader.addView(wxRow, wxLp);
+
+        FrameLayout.LayoutParams hdrLp = new FrameLayout.LayoutParams(-1, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        hdrLp.topMargin = (int) (clkY * s);
+        hdrLp.leftMargin = (int) (12 * s);
+        hdrLp.rightMargin = (int) (12 * s);
+        page3d.addView(ap3dHeader, hdrLp);
 
         // Botón circular ADAS / Volante en el borde izquierdo (mantener presionado abre opciones incluyendo conmutar mapa)
         float badgeSz = Math.min(38, lh * 0.115f);
@@ -7607,6 +7627,27 @@ public class Main extends Activity {
         place(pageMap, mOut, 10, lh - 48, 36, 36);
         mOut.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(-1); } });
         apMapBtns = new View[]{mNav, mLoc, mIn, mOut};
+
+        // Indicador visible del tipo de mapa también en la página de navegación/mapa tradicional
+        apMapModePill2 = new LinearLayout(this);
+        apMapModePill2.setOrientation(LinearLayout.HORIZONTAL);
+        apMapModePill2.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable mmd2 = round(Autopilot.pill(LIGHT), 12);
+        mmd2.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        apMapModePill2.setBackground(mmd2);
+        apMapModePill2.setPadding((int) (8 * s), (int) (3 * s), (int) (9 * s), (int) (3 * s));
+        apMapModeDot2 = new View(this);
+        apMapModeDot2.setBackground(round(0xFF10B981, 4));
+        apMapModePill2.addView(apMapModeDot2, new LinearLayout.LayoutParams((int) (7 * s), (int) (7 * s)));
+        apMapModeTv2 = tv("En vivo", 10.5f, TEXT, true);
+        apMapModeTv2.setPadding((int) (6 * s), 0, 0, 0);
+        apMapModePill2.addView(apMapModeTv2);
+        apMapModePill2.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleAutopilotMapSource(); } });
+        apMapModePill2.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotCarMenu(); return true; } });
+        FrameLayout.LayoutParams mpLp2 = new FrameLayout.LayoutParams(-2, (int) (23 * s), Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+        mpLp2.bottomMargin = (int) (18 * s);
+        pageMap.addView(apMapModePill2, mpLp2);
+
         centerPager.addPage(pageMap);
 
         // Página 2: Foto del vehículo general rodeada con información del auto (kilometraje estimado y cambio de aceite)
@@ -7752,8 +7793,7 @@ public class Main extends Activity {
 
         apLimit = new Autopilot.LimitSign(this, s);
         apLimit.setVisibility(View.INVISIBLE);
-        float limSz = Math.min(38, spH * 0.16f);
-        place(board, apLimit, rx + 10, ry + 10, limSz, limSz);
+        positionAutopilotLimit(rx, ry, rw, spH);
 
         if ("bottom".equals(cdDock)) buildCardsDockRow();
         updateClock();
@@ -7794,11 +7834,12 @@ public class Main extends Activity {
             cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
             cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
         }
-        place(board, proj, x, y, w * 0.42f, apTopH);
+        float bwLogo = Math.min(120, w * 0.14f);
+        float brandX = x + (w - bwLogo) * 0.50f;
+        place(board, proj, x, y, Math.max(80, brandX - x - 6), apTopH);
 
-        // Centro superior: logo de marca del vehículo (elegido desde galería; sin marchas ni direccionales)
+        // Centro superior: logo de marca del vehículo perfectamente centrado
         apGearBar = null;
-        float bwLogo = Math.min(126, w * 0.16f);
         FrameLayout brandBox = new FrameLayout(this);
         Bitmap brandBmp = loadBrandLogo();
         if (brandBmp != null) {
@@ -7806,6 +7847,7 @@ public class Main extends Activity {
             bv.setImageBitmap(brandBmp);
             bv.setScaleType(ImageView.ScaleType.FIT_CENTER);
             FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(-1, -1);
+            blp.gravity = Gravity.CENTER;
             int padV = (int) (2 * s);
             blp.topMargin = padV; blp.bottomMargin = padV;
             brandBox.addView(bv, blp);
@@ -7822,7 +7864,7 @@ public class Main extends Activity {
         }
         brandBox.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { autopilotBrandMenu(); } });
         brandBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotBrandMenu(); return true; } });
-        place(board, brandBox, x + (w - bwLogo) * 0.48f, y, bwLogo, apTopH);
+        place(board, brandBox, brandX, y, bwLogo, apTopH);
 
         // Derecha superior: Saludo según hora + OBD + Wi-Fi + BT + Limpieza RAM + Claro/Oscuro + Apps + Ajustes
         LinearLayout right = new LinearLayout(this);
@@ -7832,7 +7874,7 @@ public class Main extends Activity {
         greetTv = tv(greetingText(), 12.5f, TEXT, true);
         greetTv.setSingleLine(true);
         greetTv.setEllipsize(TextUtils.TruncateAt.END);
-        greetTv.setMaxWidth((int) (185 * s));
+        greetTv.setMaxWidth((int) (145 * s));
         greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("user_name", "Tu nombre", "").run(); } });
         LinearLayout.LayoutParams grlp = new LinearLayout.LayoutParams(-2, -2);
         grlp.rightMargin = (int) (10 * s);
@@ -7887,7 +7929,8 @@ public class Main extends Activity {
         right.addView(gear, glp);
         gear.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openSettings(); } });
         premTopRow = right;
-        place(board, right, x + w * 0.50f, y, w * 0.50f, apTopH);
+        float rightX = brandX + bwLogo + 6;
+        place(board, right, rightX, y, Math.max(120, xr - rightX), apTopH);
     }
 
     /** Minireproductor estilo referencia: carátula cuadrada redondeada a la izquierda, título arriba y barra ⏮ ⏸ ⏭ debajo. */
@@ -8596,16 +8639,36 @@ public class Main extends Activity {
     }
 
     private void renderAutopilotMapMode() {
-        if (apMapModeTv == null) return;
         boolean preferOnline = prefs.getBoolean("map_prefer_online", false);
         boolean offlineActive = !preferOnline && LiveMapView.fileMap != null;
-        if (offlineActive) {
-            apMapModeTv.setText(I18n.t("Sin conexión (.map)"));
-            if (apMapModeDot != null) apMapModeDot.setBackground(round(0xFF10B981, 4));
+        String lbl = offlineActive ? I18n.t("Sin conexión (.map)") : I18n.t("En vivo (internet)");
+        int dotCol = offlineActive ? 0xFF10B981 : 0xFF1A73E8;
+        if (apMapModeTv != null) apMapModeTv.setText(lbl);
+        if (apMapModeDot != null) apMapModeDot.setBackground(round(dotCol, 4));
+        if (apMapModeTv2 != null) apMapModeTv2.setText(lbl);
+        if (apMapModeDot2 != null) apMapModeDot2.setBackground(round(dotCol, 4));
+    }
+
+    /** Posiciona la señal de límite de velocidad ligeramente más grande y centrada justo encima de la velocidad actual. */
+    private void positionAutopilotLimit(float spX, float spY, float spW, float spH2) {
+        if (apLimit == null) return;
+        float limSz = Math.max(46f, Math.min(58f, spH2 * 0.21f));
+        float estSpSz = Math.max(64f, Math.min(142f, Math.min(spH2 * 0.50f, spW * 0.40f)));
+        float cx = spX + spW * 0.41f;
+        float digitsTop = spY + spH2 * 0.53f - estSpSz * 0.76f;
+        float limX = cx - limSz * 0.5f;
+        float limY = Math.max(spY + 6f, digitsTop - limSz - 8f);
+        FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) apLimit.getLayoutParams();
+        if (lp == null) {
+            place(board, apLimit, limX, limY, limSz, limSz);
         } else {
-            apMapModeTv.setText(I18n.t("En vivo (internet)"));
-            if (apMapModeDot != null) apMapModeDot.setBackground(round(0xFF1A73E8, 4));
+            lp.leftMargin = Math.round(limX * s);
+            lp.topMargin = Math.round(limY * s);
+            lp.width = Math.round(limSz * s);
+            lp.height = Math.round(limSz * s);
+            apLimit.setLayoutParams(lp);
         }
+        if (SDK >= 21) apLimit.setElevation(14f * s);
     }
 
     /** Gesto táctil en el velocímetro (deslizar a la izquierda → abre modo Dual Cockpit RPM) y en RPM (deslizar a la derecha → vuelve). */
@@ -8694,6 +8757,16 @@ public class Main extends Activity {
             apSpeedo.setTranslationX(0f);
             apSpeedo.setAlpha(1f);
         }
+        positionAutopilotLimit(spX, spY, spW, spH2);
+        if (apLimit != null) {
+            apLimit.animate().cancel();
+            if (animate) {
+                apLimit.setTranslationX((on ? -22f : 22f) * s);
+                apLimit.animate().translationX(0f).setDuration(dur).setInterpolator(interp).start();
+            } else {
+                apLimit.setTranslationX(0f);
+            }
+        }
 
         // 3. Medidor de RPM (OBD2) en el lado izquierdo — animación 100% GPU
         if (apRpm != null) {
@@ -8742,6 +8815,16 @@ public class Main extends Activity {
                 else apSteer.setAlpha(1f);
             }
         }
+        if (ap3dHeader != null) {
+            FrameLayout.LayoutParams hdrLp = (FrameLayout.LayoutParams) ap3dHeader.getLayoutParams();
+            if (hdrLp != null) {
+                int sidePad = (on && !vertical) ? Math.round((gW + 4f) * s) : (int) (12 * s);
+                hdrLp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                hdrLp.leftMargin = sidePad;
+                hdrLp.rightMargin = sidePad;
+                ap3dHeader.setLayoutParams(hdrLp);
+            }
+        }
         if (apMapModePill != null) {
             FrameLayout.LayoutParams mpLp = (FrameLayout.LayoutParams) apMapModePill.getLayoutParams();
             if (mpLp != null) {
@@ -8752,6 +8835,16 @@ public class Main extends Activity {
             }
             apMapModePill.setVisibility(View.VISIBLE);
             apMapModePill.setAlpha(1f);
+        }
+        if (apMapModePill2 != null) {
+            FrameLayout.LayoutParams mpLp2 = (FrameLayout.LayoutParams) apMapModePill2.getLayoutParams();
+            if (mpLp2 != null) {
+                mpLp2.gravity = Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM;
+                mpLp2.bottomMargin = (int) (18 * s);
+                apMapModePill2.setLayoutParams(mpLp2);
+            }
+            apMapModePill2.setVisibility(View.VISIBLE);
+            apMapModePill2.setAlpha(1f);
         }
         if (liveMap != null && premBg != null) {
             liveMap.setFade(on ? 0 : (vertical ? 2 : 1), on ? 0f : (vertical ? 58 : 76) * s);
@@ -8799,6 +8892,17 @@ public class Main extends Activity {
                     vlp.rightMargin = sideM;
                     videoCard.setLayoutParams(vlp);
                 }
+            }
+        }
+        if (videoBig != null && videoBigMode == 1 && videoBig.getParent() == board) {
+            if (on) {
+                if (SDK >= 21) videoBig.setElevation(4f * s);
+                if (apSpeedo != null) apSpeedo.bringToFront();
+                if (apRpm != null) apRpm.bringToFront();
+                if (apLimit != null) apLimit.bringToFront();
+            } else {
+                if (SDK >= 21) videoBig.setElevation(40f * s);
+                videoBig.bringToFront();
             }
         }
         for (final View sv : new View[]{apStatusRow, apMiniBox}) {
