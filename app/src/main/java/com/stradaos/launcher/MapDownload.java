@@ -301,7 +301,8 @@ public class MapDownload {
                     }
                     tmp.delete();
                     p.edit().remove("map_dl_path").remove("map_dl_name").remove("map_dl_dest").remove("map_dl_etag").remove("map_dl_total")
-                            .putString("map_file", dest.getAbsolutePath()).apply();
+                            .putString("map_file", dest.getAbsolutePath())
+                            .putBoolean("map_prefer_online", false).apply();
                 }
             } catch (Throwable e) {
                 err = e instanceof java.io.IOException && e.getMessage() != null ? e.getMessage() : e.toString();

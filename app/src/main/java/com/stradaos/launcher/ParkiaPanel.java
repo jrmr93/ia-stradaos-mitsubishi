@@ -164,6 +164,32 @@ class ParkiaPanel extends FrameLayout {
         titles.addView(subTitleTv);
         head.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
 
+        final TextView syncBtn = pill("Sinc.", 13, BLUE_SOFT_DARK, BLUE, 0);
+        syncBtn.setOnClickListener(new OnClickListener() {
+            public void onClick(View v) {
+                syncBtn.setEnabled(false);
+                syncBtn.setText("Sinc...");
+                ParkiaSync.syncAsync(getContext(), true, new ParkiaSync.Listener() {
+                    public void onResult(boolean ok, boolean changed, String message) {
+                        syncBtn.setEnabled(true);
+                        syncBtn.setText("Sinc.");
+                        if (changed) {
+                            rebuildBody();
+                            startTicker();
+                            if (ParkiaPanel.this.host != null)
+                                ParkiaPanel.this.host.onChanged();
+                        } else if (ok && open) {
+                            rebuildBody();
+                        }
+                        Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+        });
+        LinearLayout.LayoutParams syLp = new LinearLayout.LayoutParams(-2, px(38));
+        syLp.leftMargin = px(8);
+        head.addView(syncBtn, syLp);
+
         TextView tariffBtn = pill("Tarifa", 13, Main.BTN, Main.TEXT, 0);
         tariffBtn.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
@@ -222,6 +248,28 @@ class ParkiaPanel extends FrameLayout {
         sheet.setTranslationX(px(sheetW + 30));
         sheet.animate().translationX(0).setDuration(240).setInterpolator(new DecelerateInterpolator()).start();
         startTicker();
+        ParkiaSync.syncAsync(getContext(), false, new ParkiaSync.Listener() {
+            public void onResult(boolean ok, boolean changed, String message) {
+                if (changed && open) {
+                    rebuildBody();
+                    startTicker();
+                } else if (ok && open) {
+                    updateSubTitle(getContext(), ParkiaStore.isActive(getContext()),
+                            ParkiaStore.startTimestamp(getContext()),
+                            ParkiaStore.rateAmount(getContext()),
+                            ParkiaStore.rateMinutes(getContext()));
+                }
+                if (changed && ParkiaPanel.this.host != null)
+                    ParkiaPanel.this.host.onChanged();
+            }
+        });
+    }
+
+    void refreshFromSync() {
+        if (open) {
+            rebuildBody();
+            startTicker();
+        }
     }
 
     void close() {
@@ -310,6 +358,13 @@ class ParkiaPanel extends FrameLayout {
             host.onChanged();
     }
 
+    private void updateSubTitle(Context c, boolean active, long startTs, double rateAmt, int rateMin) {
+        String sync = ParkiaSync.statusShort(c);
+        subTitleTv.setText("Tarifa: $" + ParkiaStore.money(rateAmt) + " USD / " + rateMin + " min  ·  "
+                + (active ? "Sesión activa desde " + timeFmt.format(new Date(startTs)) : "Bahía libre")
+                + (sync.length() > 0 ? "  ·  " + sync : ""));
+    }
+
     private void rebuildBody() {
         Context c = getContext();
         bodyHost.removeAllViews();
@@ -335,8 +390,7 @@ class ParkiaPanel extends FrameLayout {
         }
 
         int edge = Main.LIGHT ? 0x1C000000 : 0x22FFFFFF;
-        subTitleTv.setText("Tarifa: $" + ParkiaStore.money(rateAmt) + " USD / " + rateMin + " min  ·  "
-                + (active ? "Sesión activa desde " + timeFmt.format(new Date(startTs)) : "Bahía libre"));
+        updateSubTitle(c, active, startTs, rateAmt, rateMin);
 
         View walletCard = buildWalletCard(bal, rateAmt, rateMin, active, recharges.size(), edge);
         View bayCard = buildBayCard(active, startTs, initBal, elapsed, cost, rateAmt, rateMin, edge);

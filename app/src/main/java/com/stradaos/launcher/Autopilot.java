@@ -431,9 +431,20 @@ final class Autopilot {
         private final PathMeasure tmpMeasure = new PathMeasure();
         private final float[] tmpPos = new float[2];
         private final float[] tmpTan = new float[2];
-        private Shader normalShader, normalHaloShader;
+        private Shader normalShader, normalHaloShader, overlayBgShader;
+        private final Paint overlayBgP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private float overlayAlpha;
         private float railLen, lenHoriz, lenCorner, lenVert;
         private float cachedW, cachedH;
+
+        /** Mezcla de fondo translúcido (0 = modo normal, 1 = superpuesto sobre el mapa 3D en modo Cockpit/RPM). */
+        void setOverlayBlend(float a) {
+            float cl = Math.max(0f, Math.min(1f, a));
+            if (Math.abs(cl - overlayAlpha) > 0.005f) {
+                overlayAlpha = cl;
+                invalidate();
+            }
+        }
 
         private final Runnable tick = new Runnable() {
             public void run() {
@@ -525,6 +536,11 @@ final class Autopilot {
                 light ? new int[]{0x382D3440, 0x40217BF4, 0x4000B8A9}
                     : new int[]{0x4456B8FF, 0x442FE6A0, 0x44E5F45A},
                 new float[]{0f, 0.58f, 1f}, Shader.TileMode.CLAMP);
+            int bgC = base(light) & 0x00FFFFFF;
+            overlayBgShader = new LinearGradient(0f, 0f, w, 0f,
+                new int[]{bgC, bgC | (light ? 0x99000000 : 0xA8000000), bgC | (light ? 0xE6000000 : 0xEC000000)},
+                new float[]{0f, 0.36f, 1f}, Shader.TileMode.CLAMP);
+            overlayBgP.setShader(overlayBgShader);
         }
 
         private void buildGeometry(float w, float h) {
@@ -623,6 +639,12 @@ final class Autopilot {
             float w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
 
+            // Viñeta atmosférica suave al superponerse sobre la navegación 3D en modo RPM Dual Cockpit
+            if (overlayAlpha > 0.01f && overlayBgShader != null) {
+                overlayBgP.setAlpha(Math.round(255f * overlayAlpha));
+                c.drawRect(0f, 0f, w, h, overlayBgP);
+            }
+
             // 1. Fondo sutil de las 5 líneas concéntricas
             waveP.setStrokeWidth(1.05f * k);
             for (int i = 0; i < wavePaths.length; i++) {
@@ -719,6 +741,327 @@ final class Autopilot {
 
             unitTxtP.setTextSize(Math.max(13f * k, Math.min(19f * k, h * 0.068f)));
             c.drawText(useMph ? "mph" : "km/h", centerX, spY + speedSz * 0.27f, unitTxtP);
+        }
+    }
+
+    // ───────────────────────── Cuentarrevoluciones curvo en «L» invertida (espejo simétrico de ArcSpeedo para OBD2) ─────────────────────────
+
+    static final class ArcRpm extends View {
+        private static final float MAX_RPM = 8000f;
+        private final float k;
+        private final boolean light;
+        private float tgtRpm, dispRpm;
+        private boolean hasRpm, obdLive, animating;
+        private long lastMs;
+
+        private final Paint frameP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint waveP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint activeHaloP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint activeP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint waveActiveP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint tickMarkP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint tickTxtP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint rpmTxtP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint unitTxtP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint tipP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint overlayBgP = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint redlineP = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        private final Path outerPath = new Path();
+        private final Path railPath = new Path();
+        private final Path activePath = new Path();
+        private final Path waveActivePath = new Path();
+        private final Path redlinePath = new Path();
+        private final Path[] wavePaths = new Path[5];
+        private final PathMeasure[] waveMeasures = new PathMeasure[5];
+        private final float[] waveLens = new float[5];
+        private final PathMeasure railMeasure = new PathMeasure();
+        private final Path tmpCorner = new Path();
+        private final PathMeasure tmpMeasure = new PathMeasure();
+        private final float[] tmpPos = new float[2];
+        private final float[] tmpTan = new float[2];
+        private Shader overlayBgShader;
+        private float overlayAlpha = 1f;
+        private float railLen, lenHoriz, lenCorner, lenVert;
+
+        private final Runnable tick = new Runnable() {
+            public void run() {
+                long now = SystemClock.uptimeMillis();
+                float dt = lastMs > 0 ? Math.min(0.08f, Math.max(0.005f, (now - lastMs) / 1000f)) : 0.016f;
+                lastMs = now;
+                dispRpm += (tgtRpm - dispRpm) * Math.min(1f, dt * 11f);
+                boolean more = Math.abs(tgtRpm - dispRpm) > 12f;
+                if (!more) { dispRpm = tgtRpm; animating = false; }
+                invalidate();
+                if (more) {
+                    if (Build.VERSION.SDK_INT >= 16) postOnAnimation(this);
+                    else postDelayed(this, 16);
+                }
+            }
+        };
+
+        ArcRpm(Context c, float scale, boolean light) {
+            super(c);
+            this.k = scale > 0 ? scale : 1f;
+            this.light = light;
+            for (int i = 0; i < wavePaths.length; i++) {
+                wavePaths[i] = new Path();
+                waveMeasures[i] = new PathMeasure();
+            }
+            for (Paint p : new Paint[]{frameP, waveP, activeHaloP, activeP, waveActiveP, redlineP}) {
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeJoin(Paint.Join.ROUND);
+            }
+            frameP.setColor(light ? 0x9268707D : 0x7298A4B8);
+            redlineP.setColor(0x88E61E25);
+
+            tickTxtP.setTextAlign(Paint.Align.CENTER);
+            tickTxtP.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD_ITALIC));
+
+            rpmTxtP.setTextAlign(Paint.Align.CENTER);
+            rpmTxtP.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD_ITALIC));
+
+            unitTxtP.setTextAlign(Paint.Align.CENTER);
+            unitTxtP.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.NORMAL));
+            unitTxtP.setColor(light ? 0xFF6B7280 : 0xFF949DAD);
+        }
+
+        void setOverlayBlend(float a) {
+            float cl = Math.max(0f, Math.min(1f, a));
+            if (Math.abs(cl - overlayAlpha) > 0.005f) {
+                overlayAlpha = cl;
+                invalidate();
+            }
+        }
+
+        void setRpm(float rpmVal, boolean live) {
+            boolean ok = !Float.isNaN(rpmVal) && rpmVal >= 0f;
+            float v = ok ? Math.min(MAX_RPM, Math.max(0f, rpmVal)) : 0f;
+            boolean changed = hasRpm != ok || obdLive != live || Math.abs(v - tgtRpm) > 15f;
+            hasRpm = ok;
+            obdLive = live;
+            tgtRpm = v;
+            if (!changed) return;
+            if (Math.abs(tgtRpm - dispRpm) > 15f) {
+                if (!animating) {
+                    animating = true;
+                    lastMs = SystemClock.uptimeMillis();
+                    if (Build.VERSION.SDK_INT >= 16) postOnAnimation(tick);
+                    else postDelayed(tick, 16);
+                }
+            } else {
+                dispRpm = tgtRpm;
+                invalidate();
+            }
+        }
+
+        @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+            super.onSizeChanged(w, h, ow, oh);
+            if (w <= 0 || h <= 0) return;
+            buildGeometry(w, h);
+            int bgC = base(light) & 0x00FFFFFF;
+            overlayBgShader = new LinearGradient(0f, 0f, w, 0f,
+                new int[]{bgC | (light ? 0xE6000000 : 0xEC000000), bgC | (light ? 0x99000000 : 0xA8000000), bgC},
+                new float[]{0f, 0.64f, 1f}, Shader.TileMode.CLAMP);
+            overlayBgP.setShader(overlayBgShader);
+        }
+
+        private void buildGeometry(float w, float h) {
+            float padL = Math.max(8f * k, w * 0.035f);
+            float padT = Math.max(10f * k, h * 0.05f);
+            float padB = Math.max(8f * k, h * 0.045f);
+            float rightX = w * 0.88f;
+            float leftX = padL;
+            float topY = padT;
+            float botY = h - padB;
+            float cr = Math.min(w * 0.22f, h * 0.21f);
+            float tr = Math.min(18f * k, w * 0.08f);
+
+            // Marco exterior curvo en «L» espejada hacia la izquierda
+            outerPath.reset();
+            outerPath.moveTo(rightX, botY);
+            outerPath.lineTo(leftX + cr, botY);
+            outerPath.quadTo(leftX, botY, leftX, botY - cr);
+            outerPath.lineTo(leftX, topY + tr);
+            outerPath.quadTo(leftX, topY, leftX + tr * 1.4f, topY);
+            outerPath.lineTo(leftX + w * 0.24f, topY);
+
+            // Riel activo calibrado 1:1:
+            //   1) Horizontal abajo: 0 → 2000 RPM (0..2)
+            //   2) Curva inferior-izquierda: 2000 → 3000 RPM (2..3)
+            //   3) Vertical izquierda: 3000 → 8000 RPM (3..8)
+            float off0 = 2.5f * k;
+            float startX0 = rightX - w * 0.14f;
+            float endX2 = leftX + cr;
+            float startY3 = botY - cr;
+            float endY8 = topY + Math.max(tr + 14f * k, h * 0.13f);
+
+            railPath.reset();
+            railPath.moveTo(startX0, botY - off0);
+            railPath.lineTo(endX2, botY - off0);
+            railPath.quadTo(leftX + off0, botY - off0, leftX + off0, startY3);
+            railPath.lineTo(leftX + off0, endY8);
+            railMeasure.setPath(railPath, false);
+            railLen = railMeasure.getLength();
+
+            lenHoriz = Math.max(1f, startX0 - endX2);
+            tmpCorner.reset();
+            tmpCorner.moveTo(endX2, botY - off0);
+            tmpCorner.quadTo(leftX + off0, botY - off0, leftX + off0, startY3);
+            tmpMeasure.setPath(tmpCorner, false);
+            lenCorner = Math.max(1f, tmpMeasure.getLength());
+            lenVert = Math.max(1f, railLen - lenHoriz - lenCorner);
+
+            // Zona roja sutil (6500 → 8000 RPM) en el tramo superior izquierdo
+            redlinePath.reset();
+            if (railLen > 1f) {
+                railMeasure.getSegment(rpmToDist(6500f), railLen, redlinePath, true);
+            }
+
+            // 5 líneas concéntricas interiores espejadas (se pintan progresivamente con más RPM)
+            float step = Math.max(4.5f * k, Math.min(w, h) * 0.024f);
+            for (int i = 0; i < wavePaths.length; i++) {
+                float d = (i + 1) * step;
+                float rIn = Math.max(8f * k, cr - d * 0.85f);
+                Path wp = wavePaths[i];
+                wp.reset();
+                float startX = startX0 - i * 5f * k;
+                float endY = endY8 + i * 10f * k;
+                wp.moveTo(startX, botY - d);
+                wp.lineTo(leftX + d + rIn, botY - d);
+                wp.quadTo(leftX + d, botY - d, leftX + d, botY - d - rIn);
+                wp.lineTo(leftX + d, Math.min(botY - d - rIn, endY));
+                waveMeasures[i].setPath(wp, false);
+                waveLens[i] = waveMeasures[i].getLength();
+            }
+        }
+
+        private float rpmToDist(float rpm) {
+            float v = Math.max(0f, Math.min(MAX_RPM, rpm));
+            if (v <= 2000f) return (v / 2000f) * lenHoriz;
+            if (v <= 3000f) return lenHoriz + ((v - 2000f) / 1000f) * lenCorner;
+            return lenHoriz + lenCorner + ((v - 3000f) / 5000f) * lenVert;
+        }
+
+        private int rpmColor(float frac) {
+            float f = Math.max(0f, Math.min(1f, frac));
+            int blue0 = light ? 0xFF1A73E8 : 0xFF2B8CFF;
+            int blue1 = light ? 0xFF0099FF : 0xFF38BDF8;
+            int amber = light ? 0xFFF5820B : 0xFFFFA51F;
+            int orangeRed = 0xFFFF4D1C;
+            int red = 0xFFE61E25;
+            if (f < 0.28f) return blendColor(blue0, blue1, f / 0.28f);
+            if (f < 0.56f) return blendColor(blue1, amber, (f - 0.28f) / 0.28f);
+            if (f < 0.78f) return blendColor(amber, orangeRed, (f - 0.56f) / 0.22f);
+            return blendColor(orangeRed, red, (f - 0.78f) / 0.22f);
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight();
+            if (w <= 0 || h <= 0) return;
+
+            // Viñeta atmosférica translúcida hacia el borde izquierdo
+            if (overlayAlpha > 0.01f && overlayBgShader != null) {
+                overlayBgP.setAlpha(Math.round(255f * overlayAlpha));
+                c.drawRect(0f, 0f, w, h, overlayBgP);
+            }
+
+            // 1. Fondo de las 5 líneas concéntricas
+            waveP.setStrokeWidth(1.05f * k);
+            for (int i = 0; i < wavePaths.length; i++) {
+                int alpha = Math.round((light ? 44 : 36) * (1f - i * 0.16f));
+                waveP.setColor((light ? 0x006B7280 : 0x0098A4B8) | (alpha << 24));
+                c.drawPath(wavePaths[i], waveP);
+            }
+
+            frameP.setStrokeWidth(1.65f * k);
+            c.drawPath(outerPath, frameP);
+
+            redlineP.setStrokeWidth(2.2f * k);
+            c.drawPath(redlinePath, redlineP);
+
+            float activeDist = hasRpm ? rpmToDist(dispRpm) : 0f;
+            float rpmFrac = hasRpm ? Math.min(1f, Math.max(0f, dispRpm / MAX_RPM)) : 0f;
+            float railFrac = railLen > 1f ? Math.min(1f, activeDist / railLen) : 0f;
+            int dynCol = rpmColor(rpmFrac);
+
+            // 2. Líneas interiores progresivas (azul a baja RPM -> naranja -> rojo en zona alta)
+            if (hasRpm && dispRpm > 50f) {
+                float stepRpm = MAX_RPM / 6f;
+                for (int i = 0; i < wavePaths.length; i++) {
+                    float thresh = stepRpm * (i + 1);
+                    if (dispRpm <= thresh || waveLens[i] <= 1f) continue;
+                    float appear = Math.min(1f, (dispRpm - thresh) / (stepRpm * 0.85f));
+                    float segLen = waveLens[i] * Math.min(1f, railFrac * (0.98f - i * 0.04f)) * appear;
+                    if (segLen > 1f) {
+                        waveActivePath.reset();
+                        waveMeasures[i].getSegment(0f, segLen, waveActivePath, true);
+                        int wCol = blendColor(rpmColor(Math.max(0f, rpmFrac - (i + 1) * 0.05f)), dynCol, 0.72f);
+                        waveActiveP.setColor(wCol);
+                        waveActiveP.setStrokeWidth((2.4f - i * 0.24f) * k);
+                        waveActiveP.setAlpha(Math.round((220 - i * 24) * appear));
+                        c.drawPath(waveActivePath, waveActiveP);
+                    }
+                }
+            }
+
+            // 3. Línea principal de RPM + halo + punta luminosa
+            if (activeDist > 1f && railLen > 1f) {
+                activePath.reset();
+                railMeasure.getSegment(0f, Math.min(railLen, activeDist), activePath, true);
+                activeHaloP.setColor((dynCol & 0x00FFFFFF) | 0x4C000000);
+                activeP.setColor(dynCol);
+                activeHaloP.setStrokeWidth(9.2f * k);
+                c.drawPath(activePath, activeHaloP);
+                activeP.setStrokeWidth(3.9f * k);
+                c.drawPath(activePath, activeP);
+
+                railMeasure.getPosTan(Math.min(railLen, activeDist), tmpPos, null);
+                tipP.setStyle(Paint.Style.FILL);
+                tipP.setColor(dynCol);
+                c.drawCircle(tmpPos[0], tmpPos[1], 4.4f * k, tipP);
+            }
+
+            // Escala calibrada 1:1 (x1000 RPM): 0·1·2 abajo | 3·4·5·6·7·8 vertical izquierda
+            int[] ticks = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+            float tickSz = Math.max(10.5f * k, Math.min(14f * k, h * 0.046f));
+            tickTxtP.setTextSize(tickSz);
+            Paint.FontMetrics tfm = tickTxtP.getFontMetrics();
+            float tBaseOff = -(tfm.ascent + tfm.descent) * 0.5f;
+            float tickIn = 6.5f * k;
+            float lblOff = Math.max(20f * k, Math.min(w, h) * 0.095f);
+            int activeCol = light ? 0xFF1A1E26 : 0xFFFFFFFF;
+            int mutedCol = light ? 0xFF666D7A : 0xFF7B8598;
+            tickMarkP.setStyle(Paint.Style.STROKE);
+            tickMarkP.setStrokeCap(Paint.Cap.ROUND);
+            tickMarkP.setStrokeWidth(1.6f * k);
+            for (int i = 0; i < ticks.length; i++) {
+                float rpmVal = ticks[i] * 1000f;
+                float d = Math.min(railLen, rpmToDist(rpmVal));
+                railMeasure.getPosTan(d, tmpPos, tmpTan);
+                // Normal hacia el interior del arco espejado (-tanY, +tanX)
+                float nx = -tmpTan[1], ny = tmpTan[0];
+                boolean reached = hasRpm && dispRpm >= rpmVal - 40f && (ticks[i] > 0 || dispRpm < 100f);
+                boolean isRedZone = ticks[i] >= 7;
+                tickMarkP.setColor(reached ? dynCol : (isRedZone ? 0xB0E61E25 : (light ? 0x606B7280 : 0x5598A4B8)));
+                c.drawLine(tmpPos[0], tmpPos[1], tmpPos[0] + nx * tickIn, tmpPos[1] + ny * tickIn, tickMarkP);
+                tickTxtP.setColor(isRedZone ? (reached ? 0xFFE61E25 : 0xB8E61E25) : (reached ? activeCol : mutedCol));
+                c.drawText(String.valueOf(ticks[i]), tmpPos[0] + nx * lblOff, tmpPos[1] + ny * lblOff + tBaseOff, tickTxtP);
+            }
+
+            // Lectura digital central de RPM (OBD2)
+            String rpmStr = hasRpm ? String.valueOf(Math.round(dispRpm)) : (obdLive ? "0" : "--");
+            float centerX = w * 0.60f;
+            float maxNumW = rpmStr.length() >= 4 ? w * 0.44f : w * 0.46f;
+            float numSz = Math.max(38f * k, Math.min(82f * k, Math.min(h * 0.29f, maxNumW * (rpmStr.length() >= 4 ? 0.56f : 0.78f))));
+            rpmTxtP.setTextSize(numSz);
+            rpmTxtP.setColor(hasRpm && dispRpm >= 6500f ? 0xFFE61E25 : (light ? 0xFF1C2028 : 0xFFF4F6FA));
+            float spY = h * 0.52f;
+            c.drawText(rpmStr, centerX, spY, rpmTxtP);
+
+            unitTxtP.setTextSize(Math.max(11.5f * k, Math.min(16f * k, h * 0.056f)));
+            c.drawText(hasRpm || obdLive ? "RPM · x1000" : "RPM · OBD2", centerX, spY + numSz * 0.34f, unitTxtP);
         }
     }
 
@@ -860,7 +1203,22 @@ final class Autopilot {
         private boolean hasSmoothSnap;
 
         private volatile ArrayList<OfflineMap.RoadPoly> cachedRoads;
-        private volatile boolean roadsFromOnline, roadsFromDisk, querying;
+        private volatile boolean roadsFromOnline, roadsFromDisk, querying, forceOnline;
+
+        /** Conmuta entre mapa sin conexión (.map) y mapa en vivo con internet (OSM), recargando las vías al instante. */
+        void setForceOnline(boolean online) {
+            if (forceOnline == online) return;
+            forceOnline = online;
+            cachedRoads = null;
+            queryLat = Double.NaN;
+            queryLon = Double.NaN;
+            roadsFromOnline = false;
+            roadsFromDisk = false;
+            if (hasFix && !Double.isNaN(dispLat) && !Double.isNaN(dispLon)) {
+                maybeQueryRoads(dispLat, dispLon);
+            }
+            if (glView != null) glView.requestRenderFrame();
+        }
         private double queryLat = Double.NaN, queryLon = Double.NaN;
         private volatile long lastOnlineErrMs;
 
@@ -1513,7 +1871,7 @@ final class Autopilot {
         }
 
         private void maybeQueryRoads(final double lat, final double lon) {
-            final OfflineMap om = LiveMapView.fileMap;
+            final OfflineMap om = forceOnline ? null : LiveMapView.fileMap;
             if (om != null) {
                 if (querying) return;
                 if (!Double.isNaN(queryLat) && !roadsFromOnline && haversineM(queryLat, queryLon, lat, lon) < 85.0) return;

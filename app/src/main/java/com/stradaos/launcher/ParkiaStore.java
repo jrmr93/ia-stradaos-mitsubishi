@@ -8,7 +8,11 @@ import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 
@@ -33,7 +37,14 @@ final class ParkiaStore {
     private static final String K_RATE_MIN = "rate_minutes";
     private static final String K_HISTORY = "history";
     private static final String K_RECHARGES = "recharges";
+    private static final String K_UPDATED_AT = "sync_updated_at";
+    private static final String K_RESET_AT = "sync_reset_at";
+    private static final String K_DEL_HIST = "sync_del_hist";
+    private static final String K_DEL_RECH = "sync_del_rech";
+    private static final String K_LAST_SYNC = "sync_last_at";
+    private static final String K_LAST_IP = "sync_last_ip";
     private static final int MAX_RECORDS = 300;
+    private static final int MAX_TOMBSTONES = 150;
 
     static final double DEFAULT_RATE_AMOUNT = 0.10;
     static final int DEFAULT_RATE_MINUTES = 30;
@@ -110,6 +121,7 @@ final class ParkiaStore {
         putDouble(e, K_RATE_AMT, amount);
         e.putInt(K_RATE_MIN, Math.max(1, minutes));
         e.apply();
+        touchSync(c);
     }
 
     // ───────────────────────── cálculos de bloques, saldo y tiempo
@@ -261,6 +273,8 @@ final class ParkiaStore {
         putDouble(e, K_INIT_BAL, bal);
         putDouble(e, K_BALANCE, bal - rate);
         e.apply();
+        unmarkDeletedHistory(c, now);
+        touchSync(c);
         return true;
     }
 
@@ -283,6 +297,8 @@ final class ParkiaStore {
         putDouble(e, K_INIT_BAL, initialBalance);
         putDouble(e, K_BALANCE, initialBalance - cost);
         e.apply();
+        unmarkDeletedHistory(c, validStart);
+        touchSync(c);
         return true;
     }
 
@@ -303,6 +319,8 @@ final class ParkiaStore {
         putDouble(e, K_INIT_BAL, validInit);
         putDouble(e, K_BALANCE, validInit - cost);
         e.apply();
+        unmarkDeletedHistory(c, validStart);
+        touchSync(c);
     }
 
 
@@ -330,6 +348,8 @@ final class ParkiaStore {
         putDouble(e, K_INIT_BAL, 0.0);
         putDouble(e, K_BALANCE, remaining);
         e.apply();
+        unmarkDeletedHistory(c, start);
+        touchSync(c);
         return rec;
     }
 
@@ -338,7 +358,7 @@ final class ParkiaStore {
             return;
         if (isActive(c))
             stopSession(c, "Finalizado para reanudar sesión anterior");
-        deleteRecord(c, item.id);
+        deleteRecordInternal(c, item.id, false);
         double rate = rateAmount(c);
         double effInit = item.initialBalance > 0.0 ? item.initialBalance : Math.max(item.costCharged, rate);
         long now = System.currentTimeMillis();
@@ -352,6 +372,8 @@ final class ParkiaStore {
         putDouble(e, K_INIT_BAL, effInit);
         putDouble(e, K_BALANCE, effInit - cost);
         e.apply();
+        unmarkDeletedHistory(c, start);
+        touchSync(c);
     }
 
     // ───────────────────────── monedero y recargas ─────────────────────────
@@ -377,6 +399,8 @@ final class ParkiaStore {
             putDouble(e, K_BALANCE, getDouble(p, K_BALANCE, 0.0) + amount);
         }
         e.apply();
+        unmarkDeletedRecharge(c, now, amount);
+        touchSync(c);
     }
 
     static void updateRecharge(Context c, long id, double newAmount, String newNote) {
@@ -384,11 +408,15 @@ final class ParkiaStore {
             return;
         List<Recharge> list = loadRecharges(c);
         double diff = 0.0;
+        long recTs = 0L;
+        double oldAmt = 0.0;
         boolean found = false;
         for (int i = 0; i < list.size(); i++) {
             Recharge r = list.get(i);
             if (r.id == id) {
                 diff = newAmount - r.amount;
+                recTs = r.timestamp;
+                oldAmt = r.amount;
                 list.set(i, new Recharge(r.id, newAmount, r.timestamp,
                         newNote != null && newNote.trim().length() > 0 ? newNote.trim() : "Recarga manual"));
                 found = true;
@@ -399,15 +427,22 @@ final class ParkiaStore {
             return;
         saveRecharges(c, list);
         applyBalanceDelta(c, diff);
+        if (!rechargeKey(recTs, oldAmt).equals(rechargeKey(recTs, newAmount))) {
+            recordDeletedRecharge(c, recTs, oldAmt, false);
+        }
+        unmarkDeletedRecharge(c, recTs, newAmount);
+        touchSync(c);
     }
 
     static void deleteRecharge(Context c, long id) {
         List<Recharge> list = loadRecharges(c);
         double removed = 0.0;
+        long removedTs = 0L;
         boolean found = false;
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).id == id) {
                 removed = list.get(i).amount;
+                removedTs = list.get(i).timestamp;
                 list.remove(i);
                 found = true;
                 break;
@@ -417,6 +452,7 @@ final class ParkiaStore {
             return;
         saveRecharges(c, list);
         applyBalanceDelta(c, -removed);
+        recordDeletedRecharge(c, removedTs, removed, true);
     }
 
     private static void applyBalanceDelta(Context c, double delta) {
@@ -439,6 +475,7 @@ final class ParkiaStore {
         putDouble(e, K_BALANCE, 0.0);
         putDouble(e, K_INIT_BAL, 0.0);
         e.apply();
+        touchSync(c);
     }
 
     static void clearAll(Context c) {
@@ -450,6 +487,7 @@ final class ParkiaStore {
         e.putString(K_HISTORY, "[]");
         e.putString(K_RECHARGES, "[]");
         e.apply();
+        markResetSync(c);
     }
 
     // ───────────────────────── historial de sesiones y recargas
@@ -479,14 +517,23 @@ final class ParkiaStore {
     }
 
     static void deleteRecord(Context c, long id) {
+        deleteRecordInternal(c, id, true);
+    }
+
+    private static void deleteRecordInternal(Context c, long id, boolean recordTombstone) {
         List<Record> list = loadHistory(c);
+        long removedStart = 0L;
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).id == id) {
+                removedStart = list.get(i).startTimestamp;
                 list.remove(i);
                 break;
             }
         }
         saveHistory(c, list);
+        if (recordTombstone && removedStart > 0L) {
+            recordDeletedHistory(c, removedStart);
+        }
     }
 
     private static void saveHistory(Context c, List<Record> list) {
@@ -595,5 +642,405 @@ final class ParkiaStore {
             sb.append(m).append("m ");
         sb.append(sec).append("s");
         return sb.toString().trim();
+    }
+
+    // ───────────────────────── sincronización local (ia-parkia) ─────────────────────────
+
+    static synchronized long getUpdatedAt(Context c) {
+        return prefs(c).getLong(K_UPDATED_AT, 0L);
+    }
+
+    static synchronized long touchSync(Context c) {
+        SharedPreferences p = prefs(c);
+        long prev = p.getLong(K_UPDATED_AT, 0L);
+        long now = System.currentTimeMillis();
+        long next = now > prev ? now : prev + 1L;
+        p.edit().putLong(K_UPDATED_AT, next).apply();
+        return next;
+    }
+
+    static synchronized void markResetSync(Context c) {
+        long next = touchSync(c);
+        prefs(c).edit()
+                .putLong(K_RESET_AT, next)
+                .putString(K_DEL_HIST, "[]")
+                .putString(K_DEL_RECH, "[]")
+                .apply();
+    }
+
+    static String rechargeKey(long timestamp, double amount) {
+        return timestamp + ":" + money(amount);
+    }
+
+    static synchronized LinkedHashSet<Long> loadDeletedHistory(Context c) {
+        LinkedHashSet<Long> set = new LinkedHashSet<Long>();
+        try {
+            JSONArray arr = new JSONArray(prefs(c).getString(K_DEL_HIST, "[]"));
+            for (int i = 0; i < arr.length(); i++) {
+                long v = arr.optLong(i, 0L);
+                if (v > 0L) set.add(v);
+            }
+        } catch (Throwable ignored) {
+        }
+        return set;
+    }
+
+    static synchronized void saveDeletedHistory(Context c, LinkedHashSet<Long> set) {
+        ArrayList<Long> list = new ArrayList<Long>(set);
+        int start = Math.max(0, list.size() - MAX_TOMBSTONES);
+        JSONArray arr = new JSONArray();
+        for (int i = start; i < list.size(); i++) {
+            long v = list.get(i);
+            if (v > 0L) arr.put(v);
+        }
+        prefs(c).edit().putString(K_DEL_HIST, arr.toString()).apply();
+    }
+
+    static synchronized void recordDeletedHistory(Context c, long startTs) {
+        if (startTs <= 0L) return;
+        LinkedHashSet<Long> set = loadDeletedHistory(c);
+        set.remove(startTs);
+        set.add(startTs);
+        saveDeletedHistory(c, set);
+        touchSync(c);
+    }
+
+    static synchronized void unmarkDeletedHistory(Context c, long startTs) {
+        if (startTs <= 0L) return;
+        LinkedHashSet<Long> set = loadDeletedHistory(c);
+        if (set.remove(startTs)) saveDeletedHistory(c, set);
+    }
+
+    static synchronized LinkedHashSet<String> loadDeletedRecharges(Context c) {
+        LinkedHashSet<String> set = new LinkedHashSet<String>();
+        try {
+            JSONArray arr = new JSONArray(prefs(c).getString(K_DEL_RECH, "[]"));
+            for (int i = 0; i < arr.length(); i++) {
+                String s = arr.optString(i, "");
+                if (s.length() > 0) set.add(s);
+            }
+        } catch (Throwable ignored) {
+        }
+        return set;
+    }
+
+    static synchronized void saveDeletedRecharges(Context c, LinkedHashSet<String> set) {
+        ArrayList<String> list = new ArrayList<String>(set);
+        int start = Math.max(0, list.size() - MAX_TOMBSTONES);
+        JSONArray arr = new JSONArray();
+        for (int i = start; i < list.size(); i++) {
+            String s = list.get(i);
+            if (s != null && s.length() > 0) arr.put(s);
+        }
+        prefs(c).edit().putString(K_DEL_RECH, arr.toString()).apply();
+    }
+
+    static synchronized void recordDeletedRecharge(Context c, long ts, double amt, boolean touch) {
+        if (ts <= 0L) return;
+        String key = rechargeKey(ts, amt);
+        LinkedHashSet<String> set = loadDeletedRecharges(c);
+        set.remove(key);
+        set.add(key);
+        saveDeletedRecharges(c, set);
+        if (touch) touchSync(c);
+    }
+
+    static synchronized void unmarkDeletedRecharge(Context c, long ts, double amt) {
+        if (ts <= 0L) return;
+        String key = rechargeKey(ts, amt);
+        LinkedHashSet<String> set = loadDeletedRecharges(c);
+        if (set.remove(key)) saveDeletedRecharges(c, set);
+    }
+
+    static synchronized void recordSynced(Context c, String ip) {
+        SharedPreferences.Editor e = prefs(c).edit().putLong(K_LAST_SYNC, System.currentTimeMillis());
+        if (ip != null && ip.length() > 0) e.putString(K_LAST_IP, ip);
+        e.apply();
+    }
+
+    static synchronized long lastSyncAt(Context c) {
+        return prefs(c).getLong(K_LAST_SYNC, 0L);
+    }
+
+    static synchronized String lastSyncIp(Context c) {
+        return prefs(c).getString(K_LAST_IP, "");
+    }
+
+    static synchronized String exportSyncJson(Context c) {
+        boolean active = isActive(c);
+        long startTs = active ? startTimestamp(c) : 0L;
+        double rateAmt = rateAmount(c);
+        int rateMin = rateMinutes(c);
+        double initBal = active ? sessionInitialBalance(c) : 0.0;
+        double bal = balance(c);
+        List<Record> history = loadHistory(c);
+        List<Recharge> recharges = loadRecharges(c);
+
+        long updatedAt = getUpdatedAt(c);
+        if (updatedAt == 0L) {
+            boolean hasData = active || Math.abs(bal) > 0.0001 || !history.isEmpty() || !recharges.isEmpty();
+            if (hasData) {
+                long inferred = Math.max(1L, startTs);
+                for (Record r : history) inferred = Math.max(inferred, r.endTimestamp);
+                for (Recharge r : recharges) inferred = Math.max(inferred, r.timestamp);
+                updatedAt = inferred;
+                prefs(c).edit().putLong(K_UPDATED_AT, updatedAt).apply();
+            }
+        }
+        long resetAt = prefs(c).getLong(K_RESET_AT, 0L);
+
+        JSONObject root = new JSONObject();
+        try {
+            root.put("v", 1);
+            root.put("updatedAt", updatedAt);
+            root.put("resetAt", resetAt);
+            root.put("active", active);
+            root.put("startTs", startTs);
+            root.put("balance", bal);
+            root.put("initBal", initBal);
+            root.put("rateAmt", rateAmt);
+            root.put("rateMin", rateMin);
+
+            JSONArray hArr = new JSONArray();
+            int hLim = Math.min(200, history.size());
+            for (int i = 0; i < hLim; i++) {
+                Record h = history.get(i);
+                JSONObject o = new JSONObject();
+                o.put("s", h.startTimestamp);
+                o.put("e", h.endTimestamp);
+                o.put("d", h.durationSeconds);
+                o.put("c", h.costCharged);
+                o.put("r", h.reasonEnded);
+                o.put("b", h.initialBalance);
+                hArr.put(o);
+            }
+            root.put("history", hArr);
+
+            JSONArray rArr = new JSONArray();
+            int rLim = Math.min(200, recharges.size());
+            for (int i = 0; i < rLim; i++) {
+                Recharge r = recharges.get(i);
+                JSONObject o = new JSONObject();
+                o.put("t", r.timestamp);
+                o.put("a", r.amount);
+                o.put("n", r.note);
+                rArr.put(o);
+            }
+            root.put("recharges", rArr);
+
+            JSONArray dhArr = new JSONArray();
+            for (Long ts : loadDeletedHistory(c)) dhArr.put(ts.longValue());
+            root.put("delHist", dhArr);
+
+            JSONArray drArr = new JSONArray();
+            for (String k : loadDeletedRecharges(c)) drArr.put(k);
+            root.put("delRech", drArr);
+        } catch (Throwable ignored) {
+        }
+        return root.toString();
+    }
+
+    static synchronized boolean mergeSyncJson(Context c, String json) {
+        if (json == null || json.trim().length() == 0) return false;
+        JSONObject remote;
+        try {
+            remote = new JSONObject(json);
+        } catch (Throwable t) {
+            return false;
+        }
+
+        long now = System.currentTimeMillis();
+        boolean localActive = isActive(c);
+        long localStartTs = localActive ? startTimestamp(c) : 0L;
+        double localRateAmt = rateAmount(c);
+        int localRateMin = rateMinutes(c);
+        double localInitBal = localActive ? sessionInitialBalance(c) : 0.0;
+        double localBal = balance(c);
+        List<Record> localHist = loadHistory(c);
+        List<Recharge> localRech = loadRecharges(c);
+        long localUpdatedAt = getUpdatedAt(c);
+        long localResetAt = prefs(c).getLong(K_RESET_AT, 0L);
+
+        long remoteUpdatedAt = remote.optLong("updatedAt", 0L);
+        long remoteResetAt = remote.optLong("resetAt", 0L);
+        long effectiveResetAt = Math.max(localResetAt, remoteResetAt);
+
+        LinkedHashSet<Long> mergedDelHist = loadDeletedHistory(c);
+        JSONArray rdh = remote.optJSONArray("delHist");
+        if (rdh != null) {
+            for (int i = 0; i < rdh.length(); i++) {
+                long v = rdh.optLong(i, 0L);
+                if (v > 0L) mergedDelHist.add(v);
+            }
+        }
+
+        LinkedHashSet<String> mergedDelRech = loadDeletedRecharges(c);
+        JSONArray rdr = remote.optJSONArray("delRech");
+        if (rdr != null) {
+            for (int i = 0; i < rdr.length(); i++) {
+                String s = rdr.optString(i, "");
+                if (s.length() > 0) mergedDelRech.add(s);
+            }
+        }
+
+        // Server responds with the merged canonical state; accept when remoteUpdatedAt >= localUpdatedAt
+        boolean remoteWins = remoteUpdatedAt > localUpdatedAt
+                || (remoteUpdatedAt == localUpdatedAt && remoteUpdatedAt > 0L);
+        long finalUpdatedAt = Math.max(localUpdatedAt, remoteUpdatedAt);
+
+        boolean finalActive = localActive;
+        long finalStartTs = localStartTs;
+        double finalRateAmt = localRateAmt;
+        int finalRateMin = localRateMin;
+        double finalInitBal = localInitBal;
+        double finalBal = localBal;
+
+        if (remoteWins) {
+            finalActive = remote.optBoolean("active", false);
+            finalStartTs = finalActive ? remote.optLong("startTs", 0L) : 0L;
+            double ra = remote.optDouble("rateAmt", localRateAmt);
+            finalRateAmt = ra > 0.0 ? ra : localRateAmt;
+            finalRateMin = Math.max(1, remote.optInt("rateMin", localRateMin));
+            if (finalActive && finalStartTs > 0L) {
+                finalInitBal = remote.optDouble("initBal", remote.optDouble("balance", 0.0));
+                long elapsed = Math.max(0L, (now - finalStartTs) / 1000L);
+                double cost = calculateBlocks(elapsed, finalRateMin) * finalRateAmt;
+                finalBal = finalInitBal - cost;
+            } else {
+                finalActive = false;
+                finalStartTs = 0L;
+                finalInitBal = 0.0;
+                finalBal = remote.optDouble("balance", localBal);
+            }
+        }
+
+        LinkedHashMap<Long, Record> histMap = new LinkedHashMap<Long, Record>();
+        for (Record h : localHist) {
+            if (h.startTimestamp <= 0L) continue;
+            if (effectiveResetAt > 0L && h.endTimestamp <= effectiveResetAt && h.startTimestamp <= effectiveResetAt) continue;
+            if (mergedDelHist.contains(h.startTimestamp)) continue;
+            if (finalActive && h.startTimestamp == finalStartTs) continue;
+            histMap.put(h.startTimestamp, h);
+        }
+        JSONArray rhArr = remote.optJSONArray("history");
+        if (rhArr != null) {
+            for (int i = 0; i < rhArr.length(); i++) {
+                JSONObject o = rhArr.optJSONObject(i);
+                if (o == null) continue;
+                long s = o.optLong("s", 0L);
+                long e = o.optLong("e", 0L);
+                if (s <= 0L) continue;
+                if (effectiveResetAt > 0L && e <= effectiveResetAt && s <= effectiveResetAt) continue;
+                if (mergedDelHist.contains(s)) continue;
+                if (finalActive && s == finalStartTs) continue;
+                Record existing = histMap.get(s);
+                if (existing == null || e > existing.endTimestamp) {
+                    long dur = Math.max(1L, o.optLong("d", Math.max(1L, (e - s) / 1000L)));
+                    histMap.put(s, new Record(
+                            e > 0L ? e : s,
+                            s,
+                            e >= s ? e : s,
+                            dur,
+                            o.optDouble("c", 0.0),
+                            o.optString("r", "Finalizado por usuario"),
+                            o.optDouble("b", existing != null ? existing.initialBalance : 0.0)
+                    ));
+                }
+            }
+        }
+        ArrayList<Record> mergedHist = new ArrayList<Record>(histMap.values());
+        Collections.sort(mergedHist, new Comparator<Record>() {
+            public int compare(Record a, Record b) {
+                return Long.compare(b.endTimestamp, a.endTimestamp);
+            }
+        });
+        while (mergedHist.size() > MAX_RECORDS) mergedHist.remove(mergedHist.size() - 1);
+
+        LinkedHashMap<String, Recharge> rechMap = new LinkedHashMap<String, Recharge>();
+        for (Recharge r : localRech) {
+            if (r.timestamp <= 0L || r.amount <= 0.0) continue;
+            if (effectiveResetAt > 0L && r.timestamp <= effectiveResetAt) continue;
+            String key = rechargeKey(r.timestamp, r.amount);
+            if (mergedDelRech.contains(key)) continue;
+            rechMap.put(key, r);
+        }
+        JSONArray rrArr = remote.optJSONArray("recharges");
+        if (rrArr != null) {
+            for (int i = 0; i < rrArr.length(); i++) {
+                JSONObject o = rrArr.optJSONObject(i);
+                if (o == null) continue;
+                long t = o.optLong("t", 0L);
+                double a = o.optDouble("a", 0.0);
+                if (t <= 0L || a <= 0.0) continue;
+                if (effectiveResetAt > 0L && t <= effectiveResetAt) continue;
+                String key = rechargeKey(t, a);
+                if (mergedDelRech.contains(key)) continue;
+                if (!rechMap.containsKey(key)) {
+                    rechMap.put(key, new Recharge(t, a, t, o.optString("n", "").trim()));
+                }
+            }
+        }
+        ArrayList<Recharge> mergedRech = new ArrayList<Recharge>(rechMap.values());
+        Collections.sort(mergedRech, new Comparator<Recharge>() {
+            public int compare(Recharge a, Recharge b) {
+                return Long.compare(b.timestamp, a.timestamp);
+            }
+        });
+        while (mergedRech.size() > MAX_RECORDS) mergedRech.remove(mergedRech.size() - 1);
+
+        boolean cfgChanged = localActive != finalActive
+                || localStartTs != finalStartTs
+                || Math.abs(localBal - finalBal) > 0.0001
+                || Math.abs(localInitBal - finalInitBal) > 0.0001
+                || Math.abs(localRateAmt - finalRateAmt) > 0.0001
+                || localRateMin != finalRateMin;
+        boolean histChanged = !historyEquivalent(localHist, mergedHist);
+        boolean rechChanged = !rechargesEquivalent(localRech, mergedRech);
+
+        if (cfgChanged) {
+            SharedPreferences.Editor ed = prefs(c).edit();
+            ed.putBoolean(K_ACTIVE, finalActive);
+            ed.putLong(K_START, finalStartTs);
+            putDouble(ed, K_INIT_BAL, finalInitBal);
+            putDouble(ed, K_BALANCE, finalBal);
+            putDouble(ed, K_RATE_AMT, finalRateAmt);
+            ed.putInt(K_RATE_MIN, finalRateMin);
+            ed.apply();
+        }
+        if (histChanged) saveHistory(c, mergedHist);
+        if (rechChanged) saveRecharges(c, mergedRech);
+
+        SharedPreferences.Editor meta = prefs(c).edit();
+        if (finalUpdatedAt > localUpdatedAt) meta.putLong(K_UPDATED_AT, finalUpdatedAt);
+        if (effectiveResetAt > localResetAt) meta.putLong(K_RESET_AT, effectiveResetAt);
+        meta.apply();
+        saveDeletedHistory(c, mergedDelHist);
+        saveDeletedRecharges(c, mergedDelRech);
+
+        return cfgChanged || histChanged || rechChanged;
+    }
+
+    private static boolean historyEquivalent(List<Record> a, List<Record> b) {
+        if (a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++) {
+            Record x = a.get(i), y = b.get(i);
+            if (x.startTimestamp != y.startTimestamp
+                    || x.endTimestamp != y.endTimestamp
+                    || x.durationSeconds != y.durationSeconds
+                    || Math.abs(x.costCharged - y.costCharged) > 0.0001
+                    || !x.reasonEnded.equals(y.reasonEnded)) return false;
+        }
+        return true;
+    }
+
+    private static boolean rechargesEquivalent(List<Recharge> a, List<Recharge> b) {
+        if (a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++) {
+            Recharge x = a.get(i), y = b.get(i);
+            if (x.timestamp != y.timestamp
+                    || Math.abs(x.amount - y.amount) > 0.0001
+                    || !x.note.equals(y.note)) return false;
+        }
+        return true;
     }
 }

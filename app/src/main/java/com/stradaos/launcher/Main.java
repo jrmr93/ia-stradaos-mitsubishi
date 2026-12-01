@@ -222,11 +222,8 @@ public class Main extends Activity {
             protected void onSizeChanged(int w, int hh, int ow, int oh) {
                 super.onSizeChanged(w, hh, ow, oh);
                 if (w > 0 && hh > 0 && (w != builtW || hh != builtH)) {
-                    builtW = w;
-                    builtH = hh;
                     sizeStorm(w, hh);
-                    final int fw = w, fh = hh;
-                    post(new Runnable() { public void run() { build(fw, fh); } });
+                    scheduleBuild();
                 }
             }
         };
@@ -620,6 +617,7 @@ public class Main extends Activity {
         if (mediaWatcher != null) mediaWatcher.start();
         guardUsb();
         maybeWeather();
+        h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 1500);
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
         updateClock();
         refreshStates();
@@ -636,6 +634,8 @@ public class Main extends Activity {
         }
         if (parkiaPanel != null) parkiaPanel.onHostResume();
         if (apRoad != null) apRoad.startTicker();
+        verifyBoardSize();
+        h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 350);
     }
 
     // ───────────────────────── pantalla en reposo (2.22, #27 / #28) ─────────────────────────
@@ -860,6 +860,7 @@ public class Main extends Activity {
             checkDeepSleepWake();
             triggerAccWelcomeIfPending(false);
             triggerWakeSplashIfArmed(false, false);
+            verifyBoardSize();
         }
     }
 
@@ -868,10 +869,13 @@ public class Main extends Activity {
     public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
         try {
-            if (prefs == null || root == null || !themeUses("system")) return;
-            int was = themeKey();
-            applyTheme();
-            if (was != themeKey()) { applyAccent(); rebuild(); }
+            if (prefs == null || root == null) return;
+            if (themeUses("system")) {
+                int was = themeKey();
+                applyTheme();
+                if (was != themeKey()) { applyAccent(); rebuild(); return; }
+            }
+            h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 180);
         } catch (Throwable e) { Guard.log("Cambio de tema del sistema: " + e); }
     }
 
@@ -1518,6 +1522,7 @@ public class Main extends Activity {
             updatePlayIcon();
             updateStatusIcons();
             renderAutopilotParkia();
+            if (usbTick % 15 == 0) maybeSyncParkia(false);
             if (++themeTick % 30 == 0) {
                 int was = themeKey();
                 applyTheme();
@@ -1541,15 +1546,58 @@ public class Main extends Activity {
 
     // ───────────────────────── construcción de la UI ─────────────────────────
 
+    private final Runnable pendingBuildRun = new Runnable() {
+        public void run() {
+            if (root == null || isFinishing()) return;
+            int cw = root.getWidth(), ch = root.getHeight();
+            if (cw <= 0 || ch <= 0) return;
+            if (cw == builtW && ch == builtH && board != null && board.getParent() == root) {
+                int sim = getPackageName().endsWith(".debug") ? prefs.getInt("sim_screen", 0) : 0;
+                if (sim != 0 || board.getWidth() <= 0 || cw <= ch || board.getWidth() >= (int) (cw * 0.85f)) return;
+            }
+            build(cw, ch);
+        }
+    };
+
+    private void scheduleBuild() {
+        if (root == null) return;
+        root.removeCallbacks(pendingBuildRun);
+        root.post(pendingBuildRun);
+    }
+
+    private void verifyBoardSize() {
+        if (root == null || isFinishing()) return;
+        int cw = root.getWidth(), ch = root.getHeight();
+        if (cw <= 0 || ch <= 0) return;
+        int sim = getPackageName().endsWith(".debug") ? prefs.getInt("sim_screen", 0) : 0;
+        boolean sizeDrift = (cw != builtW || ch != builtH);
+        boolean narrowStrip = (sim == 0 && board != null && board.getWidth() > 0 && cw > ch && board.getWidth() < (int) (cw * 0.85f));
+        if (sizeDrift || narrowStrip) {
+            scheduleBuild();
+        }
+    }
+
     private void build(int W, int H) {
+        if (W <= 0 || H <= 0) return;
+        builtW = W;
+        builtH = H;
         build0(W, H);
         attachVehicle();
         attachParkia();
+        // Si durante el arranque la ventana reportó medidas transitorias (p. ej. retrato en pantalla horizontal), revalidar al estabilizarse
+        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+        if (dm != null && dm.widthPixels > dm.heightPixels * 1.15f && W < H) {
+            h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 280);
+            h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 800);
+        }
     }
 
     private void build0(int W, int H) {
         root.removeAllViews();
         idleView = null; idleClock = idleDate = idleSpeedTv = null; idleGauge = null;
+        if (!prefs.getBoolean("sim_reset_242", false)) {
+            prefs.edit().putBoolean("sim_reset_242", true).putInt("sim_screen", 0).apply();
+        }
         // versión de prueba: simular otra pantalla (p. ej. una ancha de 1920x720 en una tablet)
         int sim = getPackageName().endsWith(".debug") ? prefs.getInt("sim_screen", 0) : 0;
         if (sim > 0) {
@@ -1675,9 +1723,11 @@ public class Main extends Activity {
         ckMapUi = null; ckMaintBox = null; ckWxIc = null; ckWxTv = null; ckCityTv = null;
         if (ckAnim != null) { ckAnim.cancel(); ckAnim = null; }
         if (apRoad != null) { apRoad.stopTicker(); apRoad = null; }
+        if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
+        apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apCarInner = null; apCarFade = null; apMapBtns = null;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
-        apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null;
+        apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
         apStreetLimit = 0;
         if (liveMap != null) liveMap.clearHoleFocus();
         if (premium) buildPremium();
@@ -7304,6 +7354,17 @@ public class Main extends Activity {
     private Autopilot.LimitSign apLimit;
     private Autopilot.PowerBar apPower;
     private Autopilot.ArcSpeedo apSpeedo;
+    private Autopilot.ArcRpm apRpm;
+    private LinearLayout apStatusRow, apMapModePill;
+    private FrameLayout apMiniBox, apCarInner;
+    private View ap3dFade, apMapModeDot, apCarFade;
+    private View[] apMapBtns;
+    private float apCarBaseW;
+    private TextView apMapModeTv;
+    private boolean apRpmMode;
+    private float apRpmMorph;
+    private android.animation.ValueAnimator apRpmAnim;
+    private float apLx, apLy, apLw, apLh, apRx, apRy, apRw, apRh, apSpH, apStripH, apPlH;
     private Faro.Icon apWxIc;
     private TextView apWxTv, apTripTv, apBattTv, apParkiaTv;
     private View apOilBarBg, apOilBar, apParkiaBarBg, apParkiaBar;
@@ -7311,6 +7372,7 @@ public class Main extends Activity {
     private TextView apCarOdoTv, apCarOdoSubTv, apCarOilLeftTv, apCarOilNextTv, apCarOilDetailTv, apCarOilPctTv;
     private View apCarOilBarBg, apCarOilBar;
     private ImageView apCarOilIc;
+    private LinearLayout apCarMaintList;
     private int apStreetLimit;
     private float apTopH, apFootH, apBodyX, apBodyY, apBodyW, apBodyH;
 
@@ -7380,12 +7442,14 @@ public class Main extends Activity {
             lw = bw; lh = bh * 0.52f; lx = bx; ly = by;
             rw = bw; rh = bh - lh - 6; rx = bx; ry = by + lh + 6;
         }
+        apLx = lx; apLy = ly; apLw = lw; apLh = lh;
+        apRx = rx; apRy = ry; apRw = rw; apRh = rh;
 
-        // ── MITAD IZQUIERDA DESLIZABLE: Página 0 = Escena 3D Autopilot · Página 1 = Mapa tradicional de StradaOS ──
+        // ── MITAD IZQUIERDA DESLIZABLE: Página 0 = Escena 3D Autopilot · Página 1 = Mapa · Página 2 = Vehículo · Página 3 = Video ──
         centerPager = new CenterPager(this, s);
         place(board, centerPager, lx, ly, lw, lh);
 
-        // Página 0: Escena 3D OpenGL + reloj grande arriba + botones circulares laterales
+        // Página 0: Escena 3D OpenGL + reloj/fecha/clima centrados dinámicamente + botón volante + indicador de tipo de mapa
         FrameLayout page3d = new FrameLayout(this);
         Bitmap carPhoto = loadApNavCar();
         boolean carCut = false;
@@ -7402,7 +7466,8 @@ public class Main extends Activity {
                     showSpeed();
                 }
             });
-        place(page3d, apRoad, 0, 0, lw, lh);
+        apRoad.setForceOnline(prefs.getBoolean("map_prefer_online", false));
+        page3d.addView(apRoad, new FrameLayout.LayoutParams(-1, -1));
         apRoad.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
@@ -7415,43 +7480,58 @@ public class Main extends Activity {
             }
         });
 
-        // Reloj grande y limpio flotando sobre el horizonte de la vía + información del clima justo debajo
-        float clkFont = Math.max(36, Math.min(56, lh * 0.140f));
-        float clkY = Math.max(6, lh * 0.06f);
+        // Transparencia suave solo en el borde final del mapa 3D hacia el velocímetro (se desvanece en modo RPM Dual Cockpit)
+        int apBaseCol = Autopilot.base(LIGHT);
+        int apBaseT = apBaseCol & 0x00FFFFFF;
+        ap3dFade = new View(this);
+        if (!vertical) {
+            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
+            FrameLayout.LayoutParams fLp = new FrameLayout.LayoutParams((int) (76 * s), -1, Gravity.RIGHT);
+            page3d.addView(ap3dFade, fLp);
+        } else {
+            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
+            FrameLayout.LayoutParams fLp = new FrameLayout.LayoutParams(-1, (int) (58 * s), Gravity.BOTTOM);
+            page3d.addView(ap3dFade, fLp);
+        }
+
+        // Reloj grande + fecha actual + clima con ciudad centrados dinámicamente (se centran solos al abrir modo RPM)
+        float clkFont = Math.max(34, Math.min(54, lh * 0.132f));
+        float clkY = Math.max(4, lh * 0.035f);
         timeTv = tv("00:00", clkFont, TEXT, false);
         timeTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         timeTv.setGravity(Gravity.CENTER);
         timeTv.setIncludeFontPadding(false);
-        place(page3d, timeTv, 24, clkY, lw - 48, clkFont * 1.20f);
+        FrameLayout.LayoutParams clkLp = new FrameLayout.LayoutParams(-1, (int) (clkFont * 1.15f * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        clkLp.topMargin = (int) (clkY * s);
+        clkLp.leftMargin = (int) (18 * s); clkLp.rightMargin = (int) (18 * s);
+        page3d.addView(timeTv, clkLp);
 
-        // Transparencia suave solo en el borde final del mapa 3D hacia el velocímetro
-        int apBaseCol = Autopilot.base(LIGHT);
-        int apBaseT = apBaseCol & 0x00FFFFFF;
-        View ap3dFade = new View(this);
-        if (!vertical) {
-            float fw3d = 76;
-            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
-            place(page3d, ap3dFade, lw - fw3d, 0, fw3d, lh);
-        } else {
-            float fh3d = 58;
-            ap3dFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{apBaseT, apBaseT | 0x55000000, apBaseCol}));
-            place(page3d, ap3dFade, 0, lh - fh3d, lw, fh3d);
-        }
+        // Fecha actual centrada justo debajo de la hora
+        dateTv = tv("", 12.5f, MUTED, true);
+        dateTv.setGravity(Gravity.CENTER);
+        float dateY = clkY + clkFont * 1.10f;
+        FrameLayout.LayoutParams dtLp = new FrameLayout.LayoutParams(-1, (int) (19 * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        dtLp.topMargin = (int) (dateY * s);
+        dtLp.leftMargin = (int) (16 * s); dtLp.rightMargin = (int) (16 * s);
+        page3d.addView(dateTv, dtLp);
 
-        // Clima + ciudad centrado justo debajo del reloj (ícono + temperatura + condición + ciudad)
+        // Clima + ciudad centrado justo debajo de la fecha
         LinearLayout wxRow = new LinearLayout(this);
         wxRow.setGravity(Gravity.CENTER);
         apWxIc = new Faro.Icon(this, Faro.I_CLOUD, MUTED);
-        wxRow.addView(apWxIc, new LinearLayout.LayoutParams((int) (18 * s), (int) (18 * s)));
-        apWxTv = tv("--°", 13f, MUTED, true);
+        wxRow.addView(apWxIc, new LinearLayout.LayoutParams((int) (17 * s), (int) (17 * s)));
+        apWxTv = tv("--°", 12.5f, MUTED, true);
         apWxTv.setPadding((int) (6 * s), 0, 0, 0);
         wxRow.addView(apWxTv);
         wxRow.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { showWeatherDetail(); } });
-        place(page3d, wxRow, 12, clkY + clkFont * 1.15f + 2, lw - 24, 24);
+        FrameLayout.LayoutParams wxLp = new FrameLayout.LayoutParams(-1, (int) (22 * s), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        wxLp.topMargin = (int) ((dateY + 20) * s);
+        wxLp.leftMargin = (int) (12 * s); wxLp.rightMargin = (int) (12 * s);
+        page3d.addView(wxRow, wxLp);
 
-        // Botón circular ADAS / Navegación en el borde izquierdo
+        // Botón circular ADAS / Volante en el borde izquierdo (mantener presionado abre opciones incluyendo conmutar mapa)
         float badgeSz = Math.min(38, lh * 0.115f);
         apSteer = new Autopilot.SteerBadge(this, s, LIGHT);
         place(page3d, apSteer, 4, lh * 0.46f, badgeSz, badgeSz);
@@ -7461,6 +7541,27 @@ public class Main extends Activity {
         apSteer.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) {
             autopilotCarMenu(); return true;
         }});
+
+        // Indicador visible del tipo de mapa activo (Sin conexión .map vs En vivo con internet); tocar alterna al instante
+        apMapModePill = new LinearLayout(this);
+        apMapModePill.setOrientation(LinearLayout.HORIZONTAL);
+        apMapModePill.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable mmd = round(Autopilot.pill(LIGHT), 12);
+        mmd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        apMapModePill.setBackground(mmd);
+        apMapModePill.setPadding((int) (8 * s), (int) (3 * s), (int) (9 * s), (int) (3 * s));
+        apMapModeDot = new View(this);
+        apMapModeDot.setBackground(round(0xFF10B981, 4));
+        apMapModePill.addView(apMapModeDot, new LinearLayout.LayoutParams((int) (7 * s), (int) (7 * s)));
+        apMapModeTv = tv("En vivo", 10.5f, TEXT, true);
+        apMapModeTv.setPadding((int) (6 * s), 0, 0, 0);
+        apMapModePill.addView(apMapModeTv);
+        apMapModePill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { toggleAutopilotMapSource(); } });
+        apMapModePill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotCarMenu(); return true; } });
+        FrameLayout.LayoutParams mpLp = new FrameLayout.LayoutParams(-2, (int) (23 * s), Gravity.LEFT | Gravity.BOTTOM);
+        mpLp.leftMargin = (int) (8 * s); mpLp.bottomMargin = (int) (10 * s);
+        page3d.addView(apMapModePill, mpLp);
+
         centerPager.addPage(page3d);
 
         // Página 1: Mapa tradicional de StradaOS con difuminado blanco/cerámico hacia el velocímetro
@@ -7505,6 +7606,7 @@ public class Main extends Activity {
         FrameLayout mOut = faroIconBtn(Faro.I_MINUS, 36, 16, mBtnBg);
         place(pageMap, mOut, 10, lh - 48, 36, 36);
         mOut.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (liveMap != null) liveMap.zoomBy(-1); } });
+        apMapBtns = new View[]{mNav, mLoc, mIn, mOut};
         centerPager.addPage(pageMap);
 
         // Página 2: Foto del vehículo general rodeada con información del auto (kilometraje estimado y cambio de aceite)
@@ -7544,32 +7646,126 @@ public class Main extends Activity {
         if (lastL != null) apRoad.setPosition(lastL.getLatitude(), lastL.getLongitude(), lastL.hasBearing() ? lastL.getBearing() : Float.NaN, 0f);
         else if (!Double.isNaN(wLat) && !Double.isNaN(wLon)) apRoad.setPosition(wLat, wLon, Float.NaN, 0f);
 
-        // ── MITAD DERECHA (exacto a la referencia): Velocímetro curvo en «L» + Minireproductor debajo ──
+        // ── MITAD DERECHA: Velocímetro curvo en «L» + fila compacta Parkia/Aceite + Minireproductor debajo ──
         boolean showMini = showPlayer && rh >= 210;
-        float plH = showMini ? Math.max(66, Math.min(82, rh * 0.22f)) : 0;
-        float spH = showMini ? (rh - plH - 12) : rh;
+        float stripH = 30;
+        float plH = showMini ? Math.max(60, Math.min(72, rh * 0.195f)) : 0;
+        float spH = showMini ? (rh - plH - stripH - 12) : (rh - stripH - 6);
+        apSpH = spH; apStripH = stripH; apPlH = plH;
 
+        // Fila horizontal única y compacta entre velocímetro y reproductor: Parkia + Cambio de aceite (capa media)
+        LinearLayout statusRow = new LinearLayout(this);
+        apStatusRow = statusRow;
+        statusRow.setOrientation(LinearLayout.HORIZONTAL);
+        statusRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        apParkiaTv = null; apParkiaBarBg = null; apParkiaBar = null; apParkiaIc = null;
+        if (parkiaOn()) {
+            FrameLayout pkPill = new FrameLayout(this);
+            GradientDrawable pkd = round(Autopilot.pill(LIGHT), 10);
+            pkd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            pkPill.setBackground(pkd);
+
+            LinearLayout pkRow = new LinearLayout(this);
+            pkRow.setGravity(Gravity.CENTER);
+            pkRow.setPadding((int) (8 * s), 0, (int) (8 * s), (int) (4 * s));
+            apParkiaIc = icon("local_parking", 13);
+            apParkiaIc.setColorFilter(ParkiaPanel.BLUE);
+            pkRow.addView(apParkiaIc, new LinearLayout.LayoutParams((int) (13 * s), (int) (13 * s)));
+            apParkiaTv = tv("$0.00", 11.5f, TEXT, true);
+            apParkiaTv.setPadding((int) (5 * s), 0, 0, 0);
+            pkRow.addView(apParkiaTv);
+            pkPill.addView(pkRow, new FrameLayout.LayoutParams(-1, -1));
+
+            FrameLayout pkTrack = new FrameLayout(this);
+            pkTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
+            apParkiaBarBg = pkTrack;
+            apParkiaBar = new View(this);
+            apParkiaBar.setBackground(round(0xFF10B981, 2));
+            pkTrack.addView(apParkiaBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
+            FrameLayout.LayoutParams ptLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (2.5f * s)), Gravity.BOTTOM);
+            ptLp.leftMargin = (int) (8 * s); ptLp.rightMargin = (int) (8 * s); ptLp.bottomMargin = (int) (2.5f * s);
+            pkPill.addView(pkTrack, ptLp);
+
+            pkPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openParkiaPanel(); } });
+            pkPill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { quickToggleParkia(); return true; } });
+
+            LinearLayout.LayoutParams pklp = new LinearLayout.LayoutParams(0, -1, 1f);
+            pklp.rightMargin = (int) (6 * s);
+            statusRow.addView(pkPill, pklp);
+        }
+
+        FrameLayout oilPill = new FrameLayout(this);
+        GradientDrawable opd = round(Autopilot.pill(LIGHT), 10);
+        opd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        oilPill.setBackground(opd);
+
+        LinearLayout oilRow = new LinearLayout(this);
+        oilRow.setGravity(Gravity.CENTER);
+        oilRow.setPadding((int) (8 * s), 0, (int) (8 * s), (int) (4 * s));
+        apOilIc = icon("water_drop", 13);
+        apOilIc.setColorFilter(0xFF2DBE6C);
+        oilRow.addView(apOilIc, new LinearLayout.LayoutParams((int) (13 * s), (int) (13 * s)));
+        apTripTv = tv("0 km", 11.5f, TEXT, true);
+        apTripTv.setPadding((int) (5 * s), 0, 0, 0);
+        oilRow.addView(apTripTv);
+        apBattTv = tv("", 10.5f, MUTED, false);
+        apBattTv.setVisibility(View.GONE);
+        oilRow.addView(apBattTv);
+        oilPill.addView(oilRow, new FrameLayout.LayoutParams(-1, -1));
+
+        FrameLayout oilTrack = new FrameLayout(this);
+        oilTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
+        apOilBarBg = oilTrack;
+        apOilBar = new View(this);
+        apOilBar.setBackground(round(0xFF2DBE6C, 2));
+        oilTrack.addView(apOilBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
+        FrameLayout.LayoutParams otLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (2.5f * s)), Gravity.BOTTOM);
+        otLp.leftMargin = (int) (8 * s); otLp.rightMargin = (int) (8 * s); otLp.bottomMargin = (int) (2.5f * s);
+        oilPill.addView(oilTrack, otLp);
+
+        oilPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { badgeMenu(); } });
+        statusRow.addView(oilPill, new LinearLayout.LayoutParams(0, -1, 1f));
+        place(board, statusRow, rx + 6, ry + spH + 3, rw - 12, stripH);
+
+        apMiniBox = null;
+        if (showMini) {
+            buildAutopilotMiniPlayer(rx + 6, ry + spH + stripH + 8, rw - 12, plH);
+        } else {
+            trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+        }
+
+        // Capa superior fija: Velocímetro (derecha) + Cuentarrevoluciones espejo OBD2 (izquierda) + Señal de límite
+        // Al agregarse después de centerPager, siempre flotan encima sin necesidad de bringToFront() durante animaciones.
         apSpeedo = new Autopilot.ArcSpeedo(this, s, LIGHT, RED);
         place(board, apSpeedo, rx, ry, rw, spH);
+        attachAutopilotGaugeSwipe(apSpeedo, true);
 
-
+        float rpmW = !vertical ? (bw * 0.28f) : (bw * 0.46f);
+        float rpmH = !vertical ? bh : (bh * 0.44f);
+        apRpm = new Autopilot.ArcRpm(this, s, LIGHT);
+        apRpm.setVisibility(View.GONE);
+        apRpm.setAlpha(0f);
+        if (SDK >= 21) apRpm.setElevation(12f * s);
+        place(board, apRpm, bx, by, rpmW, rpmH);
+        attachAutopilotGaugeSwipe(apRpm, false);
 
         apLimit = new Autopilot.LimitSign(this, s);
         apLimit.setVisibility(View.INVISIBLE);
         float limSz = Math.min(38, spH * 0.16f);
         place(board, apLimit, rx + 10, ry + 10, limSz, limSz);
 
-        if (showMini) {
-            buildAutopilotMiniPlayer(rx + 6, ry + spH + 10, rw - 12, plH);
-        } else {
-            trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
-        }
-
         if ("bottom".equals(cdDock)) buildCardsDockRow();
+        updateClock();
         updateOilBadge();
         renderAutopilotWx();
         renderAutopilotParkia();
+        renderAutopilotMapMode();
         updateAutopilotBattery();
+        showRpm();
+        apRpmMode = prefs.getBoolean("ap_rpm_mode", false);
+        apRpmMorph = apRpmMode ? 1f : 0f;
+        if (apRpmMode) setAutopilotRpmMode(true, false);
     }
 
     private void buildAutopilotTop() {
@@ -7628,82 +7824,19 @@ public class Main extends Activity {
         brandBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotBrandMenu(); return true; } });
         place(board, brandBox, x + (w - bwLogo) * 0.48f, y, bwLogo, apTopH);
 
-        // Derecha superior: Parkia (gemelo de aceite) + Cambio de aceite (ícono + línea verde) + OBD + Wi-Fi + BT + Claro/Oscuro + Apps + Ajustes
+        // Derecha superior: Saludo según hora + OBD + Wi-Fi + BT + Limpieza RAM + Claro/Oscuro + Apps + Ajustes
         LinearLayout right = new LinearLayout(this);
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-        int pillH = (int) ((apTopH - 4) * s);
 
-        // 1. Píldora de Parkia (mismo estilo que cambio de aceite, colocada justo a su lado)
-        apParkiaTv = null; apParkiaBarBg = null; apParkiaBar = null; apParkiaIc = null;
-        if (parkiaOn()) {
-            FrameLayout pkPill = new FrameLayout(this);
-            GradientDrawable pkd = round(Autopilot.pill(LIGHT), 11);
-            pkd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
-            pkPill.setBackground(pkd);
-
-            LinearLayout pkRow = new LinearLayout(this);
-            pkRow.setGravity(Gravity.CENTER_VERTICAL);
-            pkRow.setPadding((int) (9 * s), 0, (int) (9 * s), (int) (4 * s));
-            apParkiaIc = icon("local_parking", 14);
-            apParkiaIc.setColorFilter(ParkiaPanel.BLUE);
-            pkRow.addView(apParkiaIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
-            apParkiaTv = tv("$0.00", 11.5f, TEXT, true);
-            apParkiaTv.setPadding((int) (5 * s), 0, 0, 0);
-            pkRow.addView(apParkiaTv);
-            pkPill.addView(pkRow, new FrameLayout.LayoutParams(-2, -1));
-
-            FrameLayout pkTrack = new FrameLayout(this);
-            pkTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
-            apParkiaBarBg = pkTrack;
-            apParkiaBar = new View(this);
-            apParkiaBar.setBackground(round(0xFF10B981, 2));
-            pkTrack.addView(apParkiaBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
-            FrameLayout.LayoutParams ptLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (3 * s)), Gravity.BOTTOM);
-            ptLp.leftMargin = (int) (7 * s); ptLp.rightMargin = (int) (7 * s); ptLp.bottomMargin = (int) (3 * s);
-            pkPill.addView(pkTrack, ptLp);
-
-            pkPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openParkiaPanel(); } });
-            pkPill.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { quickToggleParkia(); return true; } });
-
-            LinearLayout.LayoutParams pklp = new LinearLayout.LayoutParams(-2, pillH);
-            pklp.rightMargin = (int) (6 * s);
-            right.addView(pkPill, pklp);
-        }
-
-        // 2. Píldora de cambio de aceite (ícono de gota de aceite + km + línea verde de progreso abajo)
-        FrameLayout oilPill = new FrameLayout(this);
-        GradientDrawable pd = round(Autopilot.pill(LIGHT), 11);
-        pd.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
-        oilPill.setBackground(pd);
-
-        LinearLayout oilRow = new LinearLayout(this);
-        oilRow.setGravity(Gravity.CENTER_VERTICAL);
-        oilRow.setPadding((int) (9 * s), 0, (int) (9 * s), (int) (4 * s));
-        apOilIc = icon("water_drop", 14);
-        apOilIc.setColorFilter(0xFF2DBE6C);
-        oilRow.addView(apOilIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
-        apTripTv = tv("0 km", 11.5f, TEXT, true);
-        apTripTv.setPadding((int) (5 * s), 0, 0, 0);
-        oilRow.addView(apTripTv);
-        apBattTv = tv("", 11f, MUTED, false);
-        apBattTv.setVisibility(View.GONE);
-        oilRow.addView(apBattTv);
-        oilPill.addView(oilRow, new FrameLayout.LayoutParams(-2, -1));
-
-        FrameLayout oilTrack = new FrameLayout(this);
-        oilTrack.setBackground(round(LIGHT ? 0x1A000000 : 0x22FFFFFF, 2));
-        apOilBarBg = oilTrack;
-        apOilBar = new View(this);
-        apOilBar.setBackground(round(0xFF2DBE6C, 2));
-        oilTrack.addView(apOilBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
-        FrameLayout.LayoutParams otLp = new FrameLayout.LayoutParams(-1, Math.max(2, (int) (3 * s)), Gravity.BOTTOM);
-        otLp.leftMargin = (int) (7 * s); otLp.rightMargin = (int) (7 * s); otLp.bottomMargin = (int) (3 * s);
-        oilPill.addView(oilTrack, otLp);
-
-        oilPill.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { badgeMenu(); } });
-        LinearLayout.LayoutParams splp = new LinearLayout.LayoutParams(-2, pillH);
-        splp.rightMargin = (int) (6 * s);
-        right.addView(oilPill, splp);
+        // Saludo personalizado según la hora a la izquierda del icono Wi-Fi
+        greetTv = tv(greetingText(), 12.5f, TEXT, true);
+        greetTv.setSingleLine(true);
+        greetTv.setEllipsize(TextUtils.TruncateAt.END);
+        greetTv.setMaxWidth((int) (185 * s));
+        greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("user_name", "Tu nombre", "").run(); } });
+        LinearLayout.LayoutParams grlp = new LinearLayout.LayoutParams(-2, -2);
+        grlp.rightMargin = (int) (10 * s);
+        right.addView(greetTv, grlp);
 
         addCarData(right);
         wifiIc = null; btIc = null;
@@ -7716,8 +7849,19 @@ public class Main extends Activity {
                     else openSettingsPage(Settings.ACTION_BLUETOOTH_SETTINGS, new Runnable() { public void run() { openSlot(1); } });
                 } });
         }
+
+        // Botón de limpieza (cierra apps en segundo plano para acelerar el sistema) junto al botón de tema claro/oscuro
+        final FrameLayout cleanBtn = circleIcon("cleaning_services", 32, 16, 0);
+        GradientDrawable cld = round(Autopilot.tile(LIGHT), 16);
+        cld.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        cleanBtn.setBackground(cld);
+        LinearLayout.LayoutParams cllp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+        cllp.leftMargin = (int) (6 * s);
+        right.addView(cleanBtn, cllp);
+        cleanBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { cleanBackgroundApps(cleanBtn); } });
+
         if (noDock) {
-            // Botón de modo claro / oscuro justo al lado del botón de Aplicaciones cuando el dock está oculto
+            // Botón de modo claro / oscuro justo al lado de Limpieza y Aplicaciones cuando el dock está oculto
             FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 32, 16, 0);
             GradientDrawable td = round(Autopilot.tile(LIGHT), 16);
             td.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
@@ -7749,6 +7893,7 @@ public class Main extends Activity {
     /** Minireproductor estilo referencia: carátula cuadrada redondeada a la izquierda, título arriba y barra ⏮ ⏸ ⏭ debajo. */
     private void buildAutopilotMiniPlayer(float x, float y, float w, float hh) {
         FrameLayout card = new FrameLayout(this);
+        apMiniBox = card;
         place(board, card, x, y, w, hh);
 
         float artSz = Math.min(hh - 4, 68);
@@ -7865,116 +8010,110 @@ public class Main extends Activity {
         renderAutopilotCarPage();
     }
 
-    /** Página 2 del carrusel Autopilot: foto del vehículo rodeada de kilometraje estimado e información del cambio de aceite. */
+    /** Cierra apps en segundo plano no esenciales para liberar memoria y acelerar la radio Android Oreo. */
+    private void cleanBackgroundApps(final View btn) {
+        if (btn != null) {
+            try { btn.animate().cancel(); btn.animate().rotationBy(360f).setDuration(420).start(); } catch (Throwable ignored) { }
+        }
+        new Thread(new Runnable() {
+            public void run() {
+                int killed = 0;
+                long freeMb = 0;
+                try {
+                    android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+                    android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+                    if (am != null) {
+                        String myPkg = getPackageName();
+                        String curMusicPkg = prefs.getString("music_app", null);
+                        java.util.HashSet<String> targets = new java.util.HashSet<String>();
+                        List<android.app.ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
+                        if (procs != null) {
+                            for (android.app.ActivityManager.RunningAppProcessInfo p : procs) {
+                                if (p.pkgList != null) for (String pk : p.pkgList) targets.add(pk);
+                            }
+                        }
+                        List<android.content.pm.ApplicationInfo> apps = getPackageManager().getInstalledApplications(0);
+                        for (android.content.pm.ApplicationInfo ai : apps) {
+                            if ((ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0) {
+                                targets.add(ai.packageName);
+                            }
+                        }
+                        for (String pkg : targets) {
+                            if (pkg == null || pkg.equals(myPkg) || pkg.equals(curMusicPkg)) continue;
+                            String pl = pkg.toLowerCase(Locale.US);
+                            if (pl.equals("android") || pl.startsWith("com.android.systemui")
+                                    || pl.startsWith("com.android.phone") || pl.startsWith("com.android.bluetooth")
+                                    || pl.startsWith("com.android.providers.") || pl.startsWith("com.android.inputmethod")
+                                    || pl.startsWith("com.google.android.gms") || pl.startsWith("com.google.android.gsf")
+                                    || pl.startsWith("com.reglink.") || pl.startsWith("com.syu.")
+                                    || pl.startsWith("com.ts.") || pl.startsWith("com.tw.")
+                                    || pl.startsWith("com.xyauto.") || pl.startsWith("com.autochips.")
+                                    || pl.startsWith("com.hcn.") || pl.startsWith("com.clw.")) continue;
+                            try {
+                                am.killBackgroundProcesses(pkg);
+                                killed++;
+                            } catch (Throwable ignored) { }
+                        }
+                        System.gc();
+                        try { Thread.sleep(220); } catch (Throwable ignored) { }
+                        am.getMemoryInfo(mi);
+                        freeMb = mi.availMem / (1024L * 1024L);
+                    }
+                } catch (Throwable ignored) { }
+                final int fk = killed;
+                final long fm = freeMb;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (fk > 0 && fm > 0) toast("Sistema acelerado · " + fk + " apps cerradas · " + fm + " MB libres");
+                        else if (fm > 0) toast("Memoria optimizada · " + fm + " MB libres");
+                        else toast("Memoria optimizada");
+                    }
+                });
+            }
+        }).start();
+    }
+
+    /** Página 2 del carrusel Autopilot: nombre + placa, foto del vehículo, kilometraje, aceite y TODOS los recordatorios. */
     private FrameLayout buildAutopilotCarPage(float lw, float lh) {
+        FrameLayout outer = new FrameLayout(this);
         FrameLayout page = new FrameLayout(this);
-        float padL = 12, padR = vertical ? 12 : 24;
+        apCarInner = page;
+        apCarBaseW = lw;
+        place(outer, page, 0, 0, lw, lh);
+        float padL = 12, padR = vertical ? 12 : 26;
         float usableW = Math.max(160, lw - padL - padR);
 
-        // Encabezado con el nombre del vehículo
-        TextView title = tv(prefs.getString("car_name", "Mi vehículo"), 15.5f, TEXT, true);
-        title.setGravity(Gravity.CENTER);
-        title.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
-        place(page, title, padL, 6, usableW, 24);
+        // 1. Encabezado: Nombre del vehículo + Placa / matrícula configurada (car_tag)
+        LinearLayout headRow = new LinearLayout(this);
+        headRow.setOrientation(LinearLayout.HORIZONTAL);
+        headRow.setGravity(Gravity.CENTER);
+        TextView title = tv(prefs.getString("car_name", "Mi vehículo"), 15f, TEXT, true);
+        title.setSingleLine(true);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        title.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("car_name", "Nombre del vehículo", "Mi vehículo").run(); } });
+        headRow.addView(title);
 
-        // Dos tarjetas superiores flanqueando al vehículo: Kilometraje estimado (izquierda) y Cambio de aceite (derecha)
-        float topY = 34;
-        float cardH = Math.max(58, Math.min(72, lh * 0.17f));
+        String plate = prefs.getString("car_tag", "").trim();
+        TextView plateTv = tv(plate.length() > 0 ? plate.toUpperCase(Locale.US) : "+ Placa", 11.5f,
+            plate.length() > 0 ? (LIGHT ? 0xFF141820 : 0xFF12161E) : MUTED, true);
+        plateTv.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        GradientDrawable plateBg = round(plate.length() > 0 ? (LIGHT ? 0xFFFDFEFE : 0xFFEAECEF) : Autopilot.pill(LIGHT), 6);
+        plateBg.setStroke(Math.max(1, (int) (1.4f * s)), plate.length() > 0 ? (LIGHT ? 0xFF2B313D : 0xFF9AA3B2) : Autopilot.pillEdge(LIGHT));
+        plateTv.setBackground(plateBg);
+        plateTv.setPadding((int) (8 * s), (int) (2 * s), (int) (8 * s), (int) (2 * s));
+        plateTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("car_tag", "Placa o matrícula", "").run(); } });
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-2, -2);
+        plp.leftMargin = (int) (10 * s);
+        headRow.addView(plateTv, plp);
+        place(page, headRow, padL, 4, usableW, 28);
+
+        // 2. Zona media: Foto del vehículo a la izquierda + Tarjetas de Kilometraje y Cambio de aceite ordenadas a la derecha
+        float midY = 36;
+        float midH = Math.max(118, Math.min(168, lh * 0.37f));
         float gap = 10;
-        float halfW = (usableW - gap) * 0.5f;
+        float carW = usableW * 0.50f;
+        float infoW = usableW - carW - gap;
 
-        // Tarjeta 1: Kilometraje actual estimado (mismo cálculo GPS/OBD usado para el cambio de aceite)
-        LinearLayout odoCard = new LinearLayout(this);
-        odoCard.setOrientation(LinearLayout.VERTICAL);
-        odoCard.setGravity(Gravity.CENTER_VERTICAL);
-        GradientDrawable odBg = round(Autopilot.glass(LIGHT), 14);
-        odBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
-        odoCard.setBackground(odBg);
-        odoCard.setPadding((int) (11 * s), (int) (6 * s), (int) (11 * s), (int) (6 * s));
-
-        LinearLayout odoHead = new LinearLayout(this);
-        odoHead.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView odoIc = icon("speed", 14);
-        odoIc.setColorFilter(0xFF1A73E8);
-        odoHead.addView(odoIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
-        TextView odoLbl = tv("Kilometraje", 10.5f, MUTED, true);
-        odoLbl.setPadding((int) (5 * s), 0, 0, 0);
-        odoHead.addView(odoLbl);
-        odoCard.addView(odoHead);
-
-        apCarOdoTv = tv("0 km", 16f, TEXT, true);
-        apCarOdoTv.setPadding(0, (int) (2 * s), 0, 0);
-        odoCard.addView(apCarOdoTv);
-
-        apCarOdoSubTv = tv("Estimado GPS", 9.5f, MUTED, false);
-        odoCard.addView(apCarOdoSubTv);
-        odoCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
-        place(page, odoCard, padL, topY, halfW, cardH);
-
-        // Tarjeta 2: Restante para cambio de aceite
-        LinearLayout oilCard = new LinearLayout(this);
-        oilCard.setOrientation(LinearLayout.VERTICAL);
-        oilCard.setGravity(Gravity.CENTER_VERTICAL);
-        GradientDrawable oiBg = round(Autopilot.glass(LIGHT), 14);
-        oiBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
-        oilCard.setBackground(oiBg);
-        oilCard.setPadding((int) (11 * s), (int) (6 * s), (int) (11 * s), (int) (6 * s));
-
-        LinearLayout oilHead = new LinearLayout(this);
-        oilHead.setGravity(Gravity.CENTER_VERTICAL);
-        apCarOilIc = icon("water_drop", 14);
-        apCarOilIc.setColorFilter(0xFF2DBE6C);
-        oilHead.addView(apCarOilIc, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
-        TextView oilLbl = tv("Cambio de aceite", 10.5f, MUTED, true);
-        oilLbl.setPadding((int) (5 * s), 0, 0, 0);
-        oilHead.addView(oilLbl);
-        oilCard.addView(oilHead);
-
-        apCarOilLeftTv = tv("Configurar", 16f, TEXT, true);
-        apCarOilLeftTv.setPadding(0, (int) (2 * s), 0, 0);
-        oilCard.addView(apCarOilLeftTv);
-
-        apCarOilNextTv = tv("Toca para ajustar", 9.5f, MUTED, false);
-        oilCard.addView(apCarOilNextTv);
-        oilCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
-        place(page, oilCard, padL + halfW + gap, topY, halfW, cardH);
-
-        // Tarjeta inferior: progreso completo del cambio de aceite
-        float botH = Math.max(54, Math.min(66, lh * 0.155f));
-        float botY = lh - botH - 14;
-
-        LinearLayout botCard = new LinearLayout(this);
-        botCard.setOrientation(LinearLayout.VERTICAL);
-        botCard.setGravity(Gravity.CENTER_VERTICAL);
-        GradientDrawable btBg = round(Autopilot.glass(LIGHT), 14);
-        btBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
-        botCard.setBackground(btBg);
-        botCard.setPadding((int) (12 * s), (int) (7 * s), (int) (12 * s), (int) (7 * s));
-
-        LinearLayout botTop = new LinearLayout(this);
-        botTop.setGravity(Gravity.CENTER_VERTICAL);
-        apCarOilDetailTv = tv("Cambio de aceite", 11f, TEXT, true);
-        botTop.addView(apCarOilDetailTv, new LinearLayout.LayoutParams(0, -2, 1f));
-        apCarOilPctTv = tv("", 11f, 0xFF2DBE6C, true);
-        apCarOilPctTv.setPadding((int) (8 * s), 0, 0, 0);
-        botTop.addView(apCarOilPctTv);
-        botCard.addView(botTop);
-
-        FrameLayout track = new FrameLayout(this);
-        track.setBackground(round(LIGHT ? 0x1A000000 : 0x24FFFFFF, 4));
-        apCarOilBarBg = track;
-        apCarOilBar = new View(this);
-        apCarOilBar.setBackground(round(0xFF2DBE6C, 4));
-        track.addView(apCarOilBar, new FrameLayout.LayoutParams((int) (20 * s), -1));
-        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, Math.max(4, (int) (6 * s)));
-        trLp.topMargin = (int) (8 * s);
-        botCard.addView(track, trLp);
-        botCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
-        place(page, botCard, padL, botY, usableW, botH);
-
-        // Centro: Foto general del vehículo (CarPhoto.load) rodeada por la información
-        float midY = topY + cardH + 6;
-        float midH = Math.max(80, botY - midY - 6);
         FrameLayout carHolder = new FrameLayout(this);
         Bitmap genCar = CarPhoto.load(this, LIGHT);
         if (genCar != null) {
@@ -7986,15 +8125,15 @@ public class Main extends Activity {
             LinearLayout emptyCar = new LinearLayout(this);
             emptyCar.setOrientation(LinearLayout.VERTICAL);
             emptyCar.setGravity(Gravity.CENTER);
-            GradientDrawable eb = round(Autopilot.pill(LIGHT), 18);
+            GradientDrawable eb = round(Autopilot.pill(LIGHT), 16);
             eb.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
             emptyCar.setBackground(eb);
-            emptyCar.setPadding((int) (18 * s), (int) (14 * s), (int) (18 * s), (int) (14 * s));
-            ImageView ci = icon("directions_car", 34);
+            emptyCar.setPadding((int) (14 * s), (int) (10 * s), (int) (14 * s), (int) (10 * s));
+            ImageView ci = icon("directions_car", 28);
             ci.setColorFilter(MUTED);
-            emptyCar.addView(ci, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
-            TextView ct = tv("Toca para elegir la foto de tu vehículo", 12f, MUTED, true);
-            ct.setPadding(0, (int) (6 * s), 0, 0);
+            emptyCar.addView(ci, new LinearLayout.LayoutParams((int) (28 * s), (int) (28 * s)));
+            TextView ct = tv("Toca para foto", 11f, MUTED, true);
+            ct.setPadding(0, (int) (4 * s), 0, 0);
             emptyCar.addView(ct);
             FrameLayout.LayoutParams elp = new FrameLayout.LayoutParams(-2, -2);
             elp.gravity = Gravity.CENTER;
@@ -8002,24 +8141,122 @@ public class Main extends Activity {
         }
         carHolder.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { photoMenu(); } });
         carHolder.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { photoMenu(); return true; } });
-        place(page, carHolder, padL, midY, usableW, midH);
+        place(page, carHolder, padL, midY, carW, midH);
+
+        float cardGap = 7;
+        float eachH = (midH - cardGap) * 0.5f;
+
+        // Tarjeta A: Kilometraje actual estimado (+ voltaje si hay OBD/FYT)
+        LinearLayout odoCard = new LinearLayout(this);
+        odoCard.setOrientation(LinearLayout.VERTICAL);
+        odoCard.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable odBg = round(Autopilot.glass(LIGHT), 13);
+        odBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        odoCard.setBackground(odBg);
+        odoCard.setPadding((int) (10 * s), (int) (5 * s), (int) (10 * s), (int) (5 * s));
+
+        LinearLayout odoHead = new LinearLayout(this);
+        odoHead.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView odoIc = icon("speed", 13);
+        odoIc.setColorFilter(0xFF1A73E8);
+        odoHead.addView(odoIc, new LinearLayout.LayoutParams((int) (13 * s), (int) (13 * s)));
+        TextView odoLbl = tv("Kilometraje", 10f, MUTED, true);
+        odoLbl.setPadding((int) (5 * s), 0, 0, 0);
+        odoHead.addView(odoLbl);
+        odoCard.addView(odoHead);
+
+        apCarOdoTv = tv("0 km", 15f, TEXT, true);
+        apCarOdoTv.setPadding(0, (int) (1 * s), 0, 0);
+        odoCard.addView(apCarOdoTv);
+
+        apCarOdoSubTv = tv("Estimado GPS", 9.5f, MUTED, false);
+        odoCard.addView(apCarOdoSubTv);
+        odoCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
+        place(page, odoCard, padL + carW + gap, midY, infoW, eachH);
+
+        // Tarjeta B: Cambio de aceite con barra verde integrada
+        LinearLayout oilCard = new LinearLayout(this);
+        oilCard.setOrientation(LinearLayout.VERTICAL);
+        oilCard.setGravity(Gravity.CENTER_VERTICAL);
+        GradientDrawable oiBg = round(Autopilot.glass(LIGHT), 13);
+        oiBg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        oilCard.setBackground(oiBg);
+        oilCard.setPadding((int) (10 * s), (int) (5 * s), (int) (10 * s), (int) (5 * s));
+
+        LinearLayout oilHead = new LinearLayout(this);
+        oilHead.setGravity(Gravity.CENTER_VERTICAL);
+        apCarOilIc = icon("water_drop", 13);
+        apCarOilIc.setColorFilter(0xFF2DBE6C);
+        oilHead.addView(apCarOilIc, new LinearLayout.LayoutParams((int) (13 * s), (int) (13 * s)));
+        TextView oilLbl = tv("Aceite", 10f, MUTED, true);
+        oilLbl.setPadding((int) (5 * s), 0, 0, 0);
+        oilHead.addView(oilLbl, new LinearLayout.LayoutParams(0, -2, 1f));
+        apCarOilPctTv = tv("", 9.5f, 0xFF2DBE6C, true);
+        oilHead.addView(apCarOilPctTv);
+        oilCard.addView(oilHead);
+
+        apCarOilLeftTv = tv("Configurar", 14.5f, TEXT, true);
+        oilCard.addView(apCarOilLeftTv);
+
+        apCarOilNextTv = tv("Toca para ajustar", 9.5f, MUTED, false);
+        oilCard.addView(apCarOilNextTv);
+
+        FrameLayout track = new FrameLayout(this);
+        track.setBackground(round(LIGHT ? 0x1A000000 : 0x24FFFFFF, 3));
+        apCarOilBarBg = track;
+        apCarOilBar = new View(this);
+        apCarOilBar.setBackground(round(0xFF2DBE6C, 3));
+        track.addView(apCarOilBar, new FrameLayout.LayoutParams((int) (16 * s), -1));
+        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, Math.max(3, (int) (4 * s)));
+        trLp.topMargin = (int) (3 * s);
+        oilCard.addView(track, trLp);
+        oilCard.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { oilMenu(); } });
+        place(page, oilCard, padL + carW + gap, midY + eachH + cardGap, infoW, eachH);
+
+        // 3. Zona inferior ordenada: TODOS los recordatorios y mantenimientos del vehículo + botón "+ Agregar"
+        float remHeadY = midY + midH + 8;
+        LinearLayout remHead = new LinearLayout(this);
+        remHead.setOrientation(LinearLayout.HORIZONTAL);
+        remHead.setGravity(Gravity.CENTER_VERTICAL);
+        TextView remTitle = tv("Recordatorios y mantenimientos", 11.5f, MUTED, true);
+        remHead.addView(remTitle, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        TextView addBtn = tv("+ Agregar", 10.5f, 0xFF1A73E8, true);
+        GradientDrawable abBg = round(Autopilot.pill(LIGHT), 10);
+        abBg.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        addBtn.setBackground(abBg);
+        addBtn.setPadding((int) (9 * s), (int) (3 * s), (int) (9 * s), (int) (3 * s));
+        addBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addTask(); } });
+        remHead.addView(addBtn);
+        place(page, remHead, padL, remHeadY, usableW, 24);
+
+        float listY = remHeadY + 26;
+        float listH = Math.max(60, lh - listY - 10);
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.setVerticalScrollBarEnabled(false);
+        apCarMaintList = new LinearLayout(this);
+        apCarMaintList.setOrientation(LinearLayout.VERTICAL);
+        sv.addView(apCarMaintList, new FrameLayout.LayoutParams(-1, -2));
+        place(page, sv, padL, listY, usableW, listH);
+
+        apCarOilDetailTv = null;
 
         // Transparencia suave en el borde final hacia el velocímetro
         int apBaseCol = Autopilot.base(LIGHT);
         int apBaseT = apBaseCol & 0x00FFFFFF;
-        View apCarFade = new View(this);
+        apCarFade = new View(this);
         if (!vertical) {
-            float fwC = 54;
+            float fwC = 50;
             apCarFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{apBaseT, apBaseT | 0x44000000, apBaseCol}));
             place(page, apCarFade, lw - fwC, 0, fwC, lh);
         } else {
-            float fhC = 44;
+            float fhC = 40;
             apCarFade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{apBaseT, apBaseT | 0x44000000, apBaseCol}));
             place(page, apCarFade, 0, lh - fhC, lw, fhC);
         }
-        return page;
+        return outer;
     }
 
     private void renderAutopilotCarPage() {
@@ -8027,14 +8264,18 @@ public class Main extends Activity {
         float odo = odoKm();
         boolean fromObd = odoFromCar();
         apCarOdoTv.setText((fromObd ? "" : "≈ ") + fmtDist(odo));
-        if (apCarOdoSubTv != null) apCarOdoSubTv.setText(fromObd ? I18n.t("Escáner OBD") : I18n.t("Estimado GPS · Toca"));
+        if (apCarOdoSubTv != null) {
+            String sub = fromObd ? I18n.t("Escáner OBD") : I18n.t("Estimado GPS");
+            if (Obd.VOLT.has()) sub += " · " + String.format(Locale.US, "%.1f V", Obd.VOLT.value);
+            else if (fyt != null && fyt.hasVolt()) sub += " · " + String.format(Locale.US, "%.1f V", fyt.voltDeci / 10f);
+            apCarOdoSubTv.setText(sub);
+        }
 
         final float barFrac;
         final int barCol;
         if (oilOn()) {
             float left = oilNextKm() - odo;
             float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
-            float lastKm = prefs.getFloat("oil_last_km", 0);
             float used = Math.max(0f, Math.min(1f, 1f - left / iv));
             int pctLeft = Math.max(0, Math.min(100, Math.round((1f - used) * 100f)));
             boolean overdue = Math.round(toUnit(left)) <= 0;
@@ -8047,9 +8288,8 @@ public class Main extends Activity {
                 apCarOilLeftTv.setTextColor(overdue || warn ? RED : TEXT);
             }
             if (apCarOilNextTv != null) apCarOilNextTv.setText(I18n.t("Próximo: ") + fmtDist(oilNextKm()));
-            if (apCarOilDetailTv != null) apCarOilDetailTv.setText(I18n.t("Último: ") + fmtDist(lastKm) + " · " + I18n.t("Cada ") + fmtDist(iv));
             if (apCarOilPctTv != null) {
-                apCarOilPctTv.setText(overdue ? I18n.t("¡Cambiar!") : (pctLeft + "% " + I18n.t("restante")));
+                apCarOilPctTv.setText(overdue ? "0%" : (pctLeft + "%"));
                 apCarOilPctTv.setTextColor(barCol);
             }
         } else {
@@ -8060,7 +8300,6 @@ public class Main extends Activity {
                 apCarOilLeftTv.setTextColor(MUTED);
             }
             if (apCarOilNextTv != null) apCarOilNextTv.setText(I18n.t("Toca para iniciar"));
-            if (apCarOilDetailTv != null) apCarOilDetailTv.setText(I18n.t("Toca aquí para configurar cambio de aceite"));
             if (apCarOilPctTv != null) apCarOilPctTv.setText("");
         }
         if (apCarOilIc != null) apCarOilIc.setColorFilter(barCol);
@@ -8071,12 +8310,119 @@ public class Main extends Activity {
                     int bw = apCarOilBarBg.getWidth();
                     if (bw <= 0) return;
                     ViewGroup.LayoutParams lp = apCarOilBar.getLayoutParams();
-                    lp.width = Math.max((int) (6 * s), Math.round(bw * barFrac));
+                    lp.width = Math.max((int) (5 * s), Math.round(bw * barFrac));
                     apCarOilBar.setLayoutParams(lp);
-                    apCarOilBar.setBackground(round(barCol, 4));
+                    apCarOilBar.setBackground(round(barCol, 3));
                 }
             });
         }
+
+        // Poblar lista ordenada con TODOS los recordatorios y mantenimientos configurados
+        if (apCarMaintList != null) {
+            apCarMaintList.removeAllViews();
+            List<org.json.JSONObject> tasks = maint();
+
+            if (oilOn()) {
+                float left = oilNextKm() - odo;
+                float iv = Math.max(1, prefs.getFloat("oil_interval_km", 5000));
+                float lastKm = prefs.getFloat("oil_last_km", 0);
+                double remFrac = Math.max(0.0, Math.min(1.0, left / iv));
+                String rightTxt = Math.round(toUnit(left)) <= 0 ? I18n.t("¡Cambiar!") : fmtDist(left);
+                String subTxt = I18n.t("Último: ") + fmtDist(lastKm) + " · " + I18n.t("Cada ") + fmtDist(iv);
+                addApMaintRow(apCarMaintList, "water_drop", I18n.t("Cambio de aceite"), subTxt, rightTxt, remFrac,
+                    new Runnable() { public void run() { oilMenu(); } });
+            }
+
+            for (int i = 0; i < tasks.size(); i++) {
+                final int idx = i;
+                org.json.JSONObject o = tasks.get(i);
+                addApMaintRow(apCarMaintList, taskIcon(o), taskName(o), taskEvery(o), taskLeftText(o), taskFrac(o),
+                    new Runnable() { public void run() { taskMenu(idx); } });
+            }
+
+            if (tasks.isEmpty()) {
+                LinearLayout hint = new LinearLayout(this);
+                hint.setGravity(Gravity.CENTER_VERTICAL);
+                GradientDrawable hb = round(Autopilot.glass(LIGHT), 12);
+                hb.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+                hint.setBackground(hb);
+                hint.setPadding((int) (10 * s), (int) (8 * s), (int) (10 * s), (int) (8 * s));
+                ImageView hi = icon("build", 14);
+                hi.setColorFilter(MUTED);
+                hint.addView(hi, new LinearLayout.LayoutParams((int) (14 * s), (int) (14 * s)));
+                TextView ht = tv("Toca «+ Agregar» para añadir filtros, frenos, SOAT, correa…", 10.5f, MUTED, false);
+                ht.setPadding((int) (8 * s), 0, 0, 0);
+                hint.addView(ht);
+                hint.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { addTask(); } });
+                LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
+                hlp.bottomMargin = (int) (6 * s);
+                apCarMaintList.addView(hint, hlp);
+            }
+        }
+    }
+
+    private void addApMaintRow(LinearLayout parent, String icName, String title, String sub, String rightTxt,
+                               double remFrac, final Runnable onTap) {
+        final float used = (float) Math.max(0.05, Math.min(1.0, 1.0 - Math.max(0.0, Math.min(1.0, remFrac))));
+        final int col = remFrac <= 0.0 ? RED : (remFrac <= 0.20 ? 0xFFF59E0B : 0xFF2DBE6C);
+
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable bg = round(Autopilot.glass(LIGHT), 12);
+        bg.setStroke(Math.max(1, (int) s), Autopilot.glassEdge(LIGHT));
+        card.setBackground(bg);
+        card.setPadding((int) (10 * s), (int) (6 * s), (int) (10 * s), (int) (6 * s));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        ImageView ic = icon(icName != null && icName.length() > 0 ? icName : "build", 15);
+        ic.setColorFilter(col);
+        top.addView(ic, new LinearLayout.LayoutParams((int) (15 * s), (int) (15 * s)));
+
+        LinearLayout mid = new LinearLayout(this);
+        mid.setOrientation(LinearLayout.VERTICAL);
+        mid.setPadding((int) (8 * s), 0, (int) (6 * s), 0);
+        TextView tt = tv(title, 11.5f, TEXT, true);
+        tt.setSingleLine(true);
+        tt.setEllipsize(TextUtils.TruncateAt.END);
+        mid.addView(tt);
+        if (sub != null && sub.length() > 0) {
+            TextView st = tv(sub, 9.5f, MUTED, false);
+            st.setSingleLine(true);
+            st.setEllipsize(TextUtils.TruncateAt.END);
+            mid.addView(st);
+        }
+        top.addView(mid, new LinearLayout.LayoutParams(0, -2, 1f));
+
+        TextView rt = tv(rightTxt, 11f, col, true);
+        rt.setSingleLine(true);
+        top.addView(rt);
+        card.addView(top);
+
+        final FrameLayout tr = new FrameLayout(this);
+        tr.setBackground(round(LIGHT ? 0x16000000 : 0x22FFFFFF, 2));
+        final View bar = new View(this);
+        bar.setBackground(round(col, 2));
+        tr.addView(bar, new FrameLayout.LayoutParams((int) (12 * s), -1));
+        LinearLayout.LayoutParams trLp = new LinearLayout.LayoutParams(-1, Math.max(2, (int) (3 * s)));
+        trLp.topMargin = (int) (4 * s);
+        card.addView(tr, trLp);
+        tr.post(new Runnable() {
+            public void run() {
+                int bw = tr.getWidth();
+                if (bw <= 0) return;
+                ViewGroup.LayoutParams lp = bar.getLayoutParams();
+                lp.width = Math.max((int) (4 * s), Math.round(bw * used));
+                bar.setLayoutParams(lp);
+            }
+        });
+
+        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (onTap != null) onTap.run(); } });
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
+        clp.bottomMargin = (int) (6 * s);
+        parent.addView(card, clp);
     }
 
     private void renderAutopilotParkia() {
@@ -8220,21 +8566,279 @@ public class Main extends Activity {
         }).start();
     }
 
+    /** Conmuta entre el archivo .map sin conexión guardado y el mapa en vivo con internet (sin borrar map_file). */
+    private void toggleAutopilotMapSource() {
+        boolean preferOnline = prefs.getBoolean("map_prefer_online", false);
+        String savedMap = prefs.getString("map_file", "");
+        boolean usingOfflineNow = !preferOnline && savedMap.length() > 0;
+        if (usingOfflineNow) {
+            prefs.edit().putBoolean("map_prefer_online", true).apply();
+            LiveMapView.loadFile(this);
+            if (apRoad != null) apRoad.setForceOnline(true);
+            if (liveMap != null) liveMap.invalidate();
+            renderAutopilotMapMode();
+            updateMapTag();
+            toast("Mapa cambiado a: En vivo (internet)");
+        } else {
+            if (savedMap.length() == 0) {
+                toast("No hay archivo .map guardado · Elige tu mapa sin conexión");
+                pickMapFile();
+                return;
+            }
+            prefs.edit().putBoolean("map_prefer_online", false).apply();
+            LiveMapView.loadFile(this);
+            if (apRoad != null) apRoad.setForceOnline(false);
+            if (liveMap != null) liveMap.invalidate();
+            renderAutopilotMapMode();
+            updateMapTag();
+            toast("Mapa cambiado a: Sin conexión (.map)");
+        }
+    }
+
+    private void renderAutopilotMapMode() {
+        if (apMapModeTv == null) return;
+        boolean preferOnline = prefs.getBoolean("map_prefer_online", false);
+        boolean offlineActive = !preferOnline && LiveMapView.fileMap != null;
+        if (offlineActive) {
+            apMapModeTv.setText(I18n.t("Sin conexión (.map)"));
+            if (apMapModeDot != null) apMapModeDot.setBackground(round(0xFF10B981, 4));
+        } else {
+            apMapModeTv.setText(I18n.t("En vivo (internet)"));
+            if (apMapModeDot != null) apMapModeDot.setBackground(round(0xFF1A73E8, 4));
+        }
+    }
+
+    /** Gesto táctil en el velocímetro (deslizar a la izquierda → abre modo Dual Cockpit RPM) y en RPM (deslizar a la derecha → vuelve). */
+    private void attachAutopilotGaugeSwipe(final View v, final boolean isSpeedo) {
+        v.setClickable(true);
+        v.setOnTouchListener(new View.OnTouchListener() {
+            float dx0, dy0;
+            boolean swiped;
+            public boolean onTouch(View vw, MotionEvent ev) {
+                int a = ev.getActionMasked();
+                if (a == MotionEvent.ACTION_DOWN) {
+                    dx0 = ev.getRawX(); dy0 = ev.getRawY(); swiped = false;
+                    return true;
+                }
+                if (a == MotionEvent.ACTION_MOVE && !swiped) {
+                    float dx = ev.getRawX() - dx0;
+                    float dy = ev.getRawY() - dy0;
+                    float thresh = 40f * s;
+                    if (Math.abs(dx) > thresh && Math.abs(dx) > Math.abs(dy) * 1.15f) {
+                        swiped = true;
+                        if (isSpeedo && dx < 0 && !apRpmMode) {
+                            setAutopilotRpmMode(true, true);
+                        } else if (dx > 0 && apRpmMode) {
+                            setAutopilotRpmMode(false, true);
+                        }
+                    }
+                    return true;
+                }
+                if (a == MotionEvent.ACTION_UP && !swiped && !isSpeedo) {
+                    float dx = Math.abs(ev.getRawX() - dx0), dy = Math.abs(ev.getRawY() - dy0);
+                    if (dx < 18f * s && dy < 18f * s && (!obdOn() || Obd.status != Obd.LIVE)) {
+                        toast("Conecta tu escáner OBD2 en Ajustes → Tu vehículo para ver las RPM en vivo");
+                        openVehiclePanel();
+                    }
+                }
+                return true;
+            }
+        });
+    }
+
+    /**
+     * Activa/desactiva el modo Dual Cockpit (RPM izquierda + Mapa 3D centro + Velocímetro derecha).
+     * Usa un ÚNICO ajuste de layout (sin redimensionar GLSurfaceView por cuadro) + animaciones GPU puras
+     * para evitar colapsos de SurfaceView en Android Oreo.
+     */
+    private void setAutopilotRpmMode(final boolean on, boolean animate) {
+        apRpmMode = on;
+        apRpmMorph = on ? 1f : 0f;
+        prefs.edit().putBoolean("ap_rpm_mode", on).apply();
+        if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
+        if (centerPager == null || apSpeedo == null) return;
+
+        float bx = apBodyX, by = apBodyY, bw = apBodyW, bh = apBodyH;
+        float gW = !vertical ? (bw * 0.28f) : (bw * 0.46f);
+        float gH = !vertical ? bh : (bh * 0.44f);
+        long dur = animate ? 280L : 0L;
+        android.view.animation.DecelerateInterpolator interp = new android.view.animation.DecelerateInterpolator(2f);
+
+        // 1. Único ajuste limpio de tamaño de centerPager (mapa 3D centrado al 100% en modo RPM, 53% en normal)
+        FrameLayout.LayoutParams cpLp = (FrameLayout.LayoutParams) centerPager.getLayoutParams();
+        cpLp.leftMargin = Math.round(bx * s);
+        cpLp.topMargin = Math.round(by * s);
+        cpLp.width = Math.round((on ? bw : apLw) * s);
+        cpLp.height = Math.round((on ? bh : apLh) * s);
+        centerPager.setLayoutParams(cpLp);
+
+        // 2. Único ajuste limpio del velocímetro (superpuesto a la derecha en modo RPM, panel normal si off)
+        float spX = on ? (bx + bw - gW) : apRx;
+        float spY = on ? (!vertical ? by : (by + bh - gH)) : apRy;
+        float spW = on ? gW : apRw;
+        float spH2 = on ? gH : apSpH;
+        FrameLayout.LayoutParams spLp = (FrameLayout.LayoutParams) apSpeedo.getLayoutParams();
+        spLp.leftMargin = Math.round(spX * s);
+        spLp.topMargin = Math.round(spY * s);
+        spLp.width = Math.round(spW * s);
+        spLp.height = Math.round(spH2 * s);
+        apSpeedo.setLayoutParams(spLp);
+        apSpeedo.setOverlayBlend(on ? 1f : 0f);
+        if (SDK >= 21) apSpeedo.setElevation((on ? 12f : 0f) * s);
+        apSpeedo.animate().cancel();
+        if (animate) {
+            apSpeedo.setTranslationX((on ? -22f : 22f) * s);
+            apSpeedo.setAlpha(0.75f);
+            apSpeedo.animate().translationX(0f).alpha(1f).setDuration(dur).setInterpolator(interp).start();
+        } else {
+            apSpeedo.setTranslationX(0f);
+            apSpeedo.setAlpha(1f);
+        }
+
+        // 3. Medidor de RPM (OBD2) en el lado izquierdo — animación 100% GPU
+        if (apRpm != null) {
+            apRpm.animate().cancel();
+            if (on) {
+                apRpm.setOverlayBlend(1f);
+                apRpm.setVisibility(View.VISIBLE);
+                if (animate) {
+                    apRpm.setAlpha(0f);
+                    apRpm.setTranslationX(-gW * 0.45f * s);
+                    apRpm.setScaleX(0.94f);
+                    apRpm.setScaleY(0.94f);
+                    apRpm.animate().alpha(1f).translationX(0f).scaleX(1f).scaleY(1f)
+                        .setDuration(dur).setInterpolator(interp).start();
+                } else {
+                    apRpm.setAlpha(1f);
+                    apRpm.setTranslationX(0f);
+                    apRpm.setScaleX(1f);
+                    apRpm.setScaleY(1f);
+                }
+            } else {
+                if (animate && apRpm.getVisibility() == View.VISIBLE) {
+                    apRpm.animate().alpha(0f).translationX(-gW * 0.45f * s).setDuration(220L)
+                        .withEndAction(new Runnable() { public void run() { if (apRpm != null && !apRpmMode) apRpm.setVisibility(View.GONE); } }).start();
+                } else {
+                    apRpm.setAlpha(0f);
+                    apRpm.setVisibility(View.GONE);
+                }
+            }
+        }
+
+        // 4. Ajustar las 4 páginas del carrusel central (3D, Mapa, Vehículo/Recordatorios y Videos) al espacio entre RPM y Velocímetro
+        if (ap3dFade != null) {
+            ap3dFade.animate().cancel();
+            if (animate) ap3dFade.animate().alpha(on ? 0f : 1f).setDuration(dur).start();
+            else ap3dFade.setAlpha(on ? 0f : 1f);
+        }
+        if (apSteer != null) {
+            apSteer.animate().cancel();
+            if (on) {
+                if (animate) apSteer.animate().alpha(0f).setDuration(180L).withEndAction(new Runnable() { public void run() { if (apRpmMode && apSteer != null) apSteer.setVisibility(View.INVISIBLE); } }).start();
+                else { apSteer.setAlpha(0f); apSteer.setVisibility(View.INVISIBLE); }
+            } else {
+                apSteer.setVisibility(View.VISIBLE);
+                if (animate) apSteer.animate().alpha(1f).setDuration(dur).start();
+                else apSteer.setAlpha(1f);
+            }
+        }
+        if (apMapModePill != null) {
+            FrameLayout.LayoutParams mpLp = (FrameLayout.LayoutParams) apMapModePill.getLayoutParams();
+            if (mpLp != null) {
+                mpLp.gravity = (on && !vertical) ? (Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM) : (Gravity.LEFT | Gravity.BOTTOM);
+                mpLp.leftMargin = (on && !vertical) ? 0 : (int) (8 * s);
+                mpLp.bottomMargin = (int) (18 * s);
+                apMapModePill.setLayoutParams(mpLp);
+            }
+            apMapModePill.setVisibility(View.VISIBLE);
+            apMapModePill.setAlpha(1f);
+        }
+        if (liveMap != null && premBg != null) {
+            liveMap.setFade(on ? 0 : (vertical ? 2 : 1), on ? 0f : (vertical ? 58 : 76) * s);
+        }
+        if (apMapBtns != null) {
+            int btnLeft = Math.round(((on && !vertical) ? (gW + 8f) : 10f) * s);
+            for (View mb : apMapBtns) {
+                if (mb == null) continue;
+                FrameLayout.LayoutParams mlp = (FrameLayout.LayoutParams) mb.getLayoutParams();
+                if (mlp != null && mlp.leftMargin != btnLeft) {
+                    mlp.leftMargin = btnLeft;
+                    mb.setLayoutParams(mlp);
+                }
+            }
+        }
+        if (apCarInner != null) {
+            FrameLayout.LayoutParams clp = (FrameLayout.LayoutParams) apCarInner.getLayoutParams();
+            if (clp != null) {
+                if (on && !vertical && apCarBaseW > 1f) {
+                    float centerW = Math.max(160f, bw - 2f * gW - 6f);
+                    float sc = Math.min(1f, centerW / apCarBaseW);
+                    clp.leftMargin = Math.round(((bw - apCarBaseW) * 0.5f) * s);
+                    apCarInner.setLayoutParams(clp);
+                    apCarInner.setPivotX(apCarBaseW * 0.5f * s);
+                    apCarInner.setPivotY(bh * 0.5f * s);
+                    apCarInner.setScaleX(sc);
+                    apCarInner.setScaleY(sc);
+                } else {
+                    clp.leftMargin = 0;
+                    apCarInner.setLayoutParams(clp);
+                    apCarInner.setScaleX(1f);
+                    apCarInner.setScaleY(1f);
+                }
+            }
+        }
+        if (apCarFade != null) {
+            apCarFade.setAlpha(on ? 0f : 1f);
+        }
+        if (videoCard != null && videoBig == null) {
+            FrameLayout.LayoutParams vlp = (FrameLayout.LayoutParams) videoCard.getLayoutParams();
+            if (vlp != null) {
+                int sideM = (on && !vertical) ? Math.round((gW + 4f) * s) : 0;
+                if (vlp.leftMargin != sideM || vlp.rightMargin != sideM) {
+                    vlp.leftMargin = sideM;
+                    vlp.rightMargin = sideM;
+                    videoCard.setLayoutParams(vlp);
+                }
+            }
+        }
+        for (final View sv : new View[]{apStatusRow, apMiniBox}) {
+            if (sv == null) continue;
+            sv.animate().cancel();
+            if (on) {
+                if (animate) sv.animate().alpha(0f).translationY(18f * s).setDuration(180L).withEndAction(new Runnable() { public void run() { if (apRpmMode) sv.setVisibility(View.GONE); } }).start();
+                else { sv.setAlpha(0f); sv.setTranslationY(0f); sv.setVisibility(View.GONE); }
+            } else {
+                sv.setVisibility(View.VISIBLE);
+                if (animate) {
+                    sv.setAlpha(0f); sv.setTranslationY(14f * s);
+                    sv.animate().alpha(1f).translationY(0f).setDuration(dur).setInterpolator(interp).start();
+                } else {
+                    sv.setAlpha(1f); sv.setTranslationY(0f);
+                }
+            }
+        }
+    }
+
     private void autopilotCarMenu() {
         final boolean hasNavCar = apNavCarFile().exists();
         final boolean usingUser = prefs.getBoolean("ap_user_car", false) && hasNavCar;
+        final boolean usingOffline = !prefs.getBoolean("map_prefer_online", false) && LiveMapView.fileMap != null;
         new TB(this, dlg())
             .setTitle("Vehículo y carretera Autopilot")
             .setItems(new String[]{
+                usingOffline ? "Mapa: Sin conexión (.map) → cambiar a En vivo" : "Mapa: En vivo (internet) → cambiar a Sin conexión (.map)",
                 "Tipo de vehículo 3D (Sedán, SUV, Hatchback, Pickup, Deportivo)",
                 "Color del vehículo 3D",
                 usingUser ? "Usar modelo 3D del tema" : "Usar imagen propia en navegación 3D",
                 "Configurar imagen de navegación 3D (independiente)",
                 "Efecto de clima en 3D (Auto / Sol / Lluvia / Tormenta…)",
+                apRpmMode ? "Salir del modo RPM (Dual Cockpit)" : "Mostrar medidor RPM OBD2 (Dual Cockpit)",
                 "Buscar destino / Navegar"
             }, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) {
+                        toggleAutopilotMapSource();
+                    } else if (w == 1) {
                         new TB(Main.this, dlg())
                             .setTitle("Tipo de vehículo 3D")
                             .setItems(Autopilot.BODY_NAMES, new DialogInterface.OnClickListener() {
@@ -8243,7 +8847,7 @@ public class Main extends Activity {
                                     rebuild();
                                 }
                             }).setNegativeButton("Cancelar", null).show();
-                    } else if (w == 1) {
+                    } else if (w == 2) {
                         new TB(Main.this, dlg())
                             .setTitle("Color del vehículo 3D")
                             .setItems(Autopilot.COLOR_NAMES, new DialogInterface.OnClickListener() {
@@ -8252,16 +8856,16 @@ public class Main extends Activity {
                                     rebuild();
                                 }
                             }).setNegativeButton("Cancelar", null).show();
-                    } else if (w == 2) {
+                    } else if (w == 3) {
                         if (!usingUser && !hasNavCar) {
                             pickApNavCar();
                             return;
                         }
                         prefs.edit().putBoolean("ap_user_car", !usingUser).apply();
                         rebuild();
-                    } else if (w == 3) {
-                        pickApNavCar();
                     } else if (w == 4) {
+                        pickApNavCar();
+                    } else if (w == 5) {
                         new TB(Main.this, dlg())
                             .setTitle("Efecto de clima en navegación 3D")
                             .setItems(Autopilot.WX_NAMES, new DialogInterface.OnClickListener() {
@@ -8270,6 +8874,8 @@ public class Main extends Activity {
                                     renderAutopilotWx();
                                 }
                             }).setNegativeButton("Cancelar", null).show();
+                    } else if (w == 6) {
+                        setAutopilotRpmMode(!apRpmMode, true);
                     } else {
                         if ("internal".equals(prefs.getString("nav_app", null))) openNavSearch(); else openNavApp();
                     }
@@ -10783,6 +11389,12 @@ public class Main extends Activity {
         return Obd.RPM.value;
     }
 
+    private float autopilotObdRpm() {
+        if (!obdOn() || Obd.status != Obd.LIVE || !Obd.RPM.has()) return Float.NaN;
+        if (SystemClock.elapsedRealtime() - Obd.RPM.at > 3000) return Float.NaN;
+        return Obd.RPM.value;
+    }
+
     private void showRpm() {
         float r = obdRpm();
         if (carGauge != null) carGauge.setRpm(r);
@@ -10791,6 +11403,7 @@ public class Main extends Activity {
         if (ckGauge != null) ckGauge.setRpm(r);
         if (carbRpm != null) carbRpm.set(r);
         if (apPower != null && !Float.isNaN(r)) apPower.setValue(r / 7000f, r >= 5500f);
+        if (apRpm != null) apRpm.setRpm(autopilotObdRpm(), obdOn() && Obd.status == Obd.LIVE);
     }
 
     private void showSpeed() {
@@ -11665,8 +12278,14 @@ public class Main extends Activity {
             "cn.manstep.phonemirrorBox.nomap", "com.suding.speedplay", "com.tlink.carplay", "com.syu.carlink", "com.carlinkit.autokit"};
 
     private void rebuild() {
-        builtW = 0;
-        if (root.getWidth() > 0) build(root.getWidth(), root.getHeight());
+        if (root == null) return;
+        root.removeCallbacks(pendingBuildRun);
+        int cw = root.getWidth(), ch = root.getHeight();
+        if (cw > 0 && ch > 0) {
+            builtW = 0;
+            builtH = 0;
+            build(cw, ch);
+        }
     }
 
     private void applyAccent() {
@@ -12003,6 +12622,12 @@ public class Main extends Activity {
                 processApNavCar(new CarPhoto.Opener() {
                     public InputStream open() throws Exception { return getContentResolver().openInputStream(uri); }
                 });
+            }
+            return;
+        }
+        if (req == REQ_MAP_OPEN) {
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                importMapFromUri(data.getData());
             }
             return;
         }
@@ -14116,12 +14741,19 @@ public class Main extends Activity {
         LinearLayout off = section(body, "Mapa sin conexión");
         LiveMapView.loadFile(this);
         String mf = prefs.getString("map_file", "");
+        boolean prefOnlineMap = prefs.getBoolean("map_prefer_online", false);
+        boolean savedMapOk = mf.length() > 0 && (LiveMapView.fileMap != null || (prefOnlineMap && new File(mf).exists()));
         row(off, "Archivo del mapa", "Un archivo .map (p. ej. colombia.map) en la memoria de la pantalla o en una USB: el mapa se ve sin internet",
-            mf.length() == 0 ? "Ninguno" : LiveMapView.fileMap != null ? new File(mf).getName() : "Error",
+            mf.length() == 0 ? "Ninguno" : savedMapOk ? new File(mf).getName() : "Error",
             new Runnable() { public void run() { pickMapFile(); } });
         if (mf.length() > 0) {
-            row(off, LiveMapView.fileMap != null ? LiveMapView.fileMap.describe() : I18n.t("No se pudo abrir: " + LiveMapView.fileErr),
-                "Toca para dejar de usarlo o borrarlo", null, new Runnable() { public void run() { mapFileOptions(); } });
+            String stDesc = LiveMapView.fileMap != null
+                ? LiveMapView.fileMap.describe()
+                : (prefOnlineMap && new File(mf).exists())
+                    ? I18n.t("Guardado (en modo En vivo · toca para activar sin conexión)")
+                    : I18n.t("No se pudo abrir: " + LiveMapView.fileErr);
+            row(off, stDesc,
+                "Toca para activar, dejar de usarlo o borrarlo", null, new Runnable() { public void run() { mapFileOptions(); } });
         }
         row(off, "Descargar un mapa", "Elige tu país: se descarga gratis de OpenStreetMap (mapsforge) y se usa sin internet", null,
             new Runnable() { public void run() {
@@ -14271,22 +14903,41 @@ public class Main extends Activity {
         final File f = new File(prefs.getString("map_file", ""));
         File dir = MapDownload.folder(this);
         boolean ours = f.getParentFile() != null && f.getParentFile().equals(dir);
+        boolean pausedByOnline = prefs.getBoolean("map_prefer_online", false) && f.exists();
         android.app.AlertDialog.Builder b = new TB(this, dlg()).setTitle(f.getName())
-            .setMessage(ours ? "Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio." : "Puedes dejar de usar este mapa (el archivo no se borra).")
-            .setPositiveButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+            .setMessage(pausedByOnline
+                ? "Este mapa está guardado pero actualmente estás usando el mapa en vivo con internet."
+                : (ours ? "Este mapa lo descargó StradaOS. Puedes dejar de usarlo o borrarlo para liberar espacio." : "Puedes dejar de usar este mapa (el archivo no se borra)."));
+        if (pausedByOnline) {
+            b.setPositiveButton("Usar sin conexión", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                prefs.edit().putBoolean("map_prefer_online", false).apply();
+                LiveMapView.loadFile(Main.this);
+                if (apRoad != null) apRoad.setForceOnline(false);
+                toast("Mapa sin conexión activado: " + f.getName());
+                rebuild(); showSettings(settingsCat);
+            }});
+            b.setNeutralButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
                 prefs.edit().remove("map_file").apply();
                 LiveMapView.loadFile(Main.this);
                 toast("Mapa sin conexión quitado");
                 rebuild(); showSettings(settingsCat);
-            }})
-            .setNegativeButton("Cancelar", null);
-        if (ours) b.setNeutralButton("Borrar el archivo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-            prefs.edit().remove("map_file").apply();
-            LiveMapView.loadFile(Main.this);
-            f.delete();
-            toast("Mapa borrado");
-            rebuild(); showSettings(settingsCat);
-        }});
+            }});
+        } else {
+            b.setPositiveButton("Dejar de usarlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                prefs.edit().remove("map_file").apply();
+                LiveMapView.loadFile(Main.this);
+                toast("Mapa sin conexión quitado");
+                rebuild(); showSettings(settingsCat);
+            }});
+            if (ours) b.setNeutralButton("Borrar el archivo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
+                prefs.edit().remove("map_file").apply();
+                LiveMapView.loadFile(Main.this);
+                f.delete();
+                toast("Mapa borrado");
+                rebuild(); showSettings(settingsCat);
+            }});
+        }
+        b.setNegativeButton("Cancelar", null);
         b.show();
     }
 
@@ -14311,7 +14962,7 @@ public class Main extends Activity {
             .setPositiveButton("OK", null).show();
     }
 
-    private static final int REQ_STORAGE = 79, REQ_STORAGE_W = 80, REQ_VIDEO = 85;
+    private static final int REQ_STORAGE = 79, REQ_STORAGE_W = 80, REQ_VIDEO = 85, REQ_MAP_OPEN = 88;
 
     private void pickVideo(final VideoCard v) { pickVideo(v, null); }
 
@@ -14418,38 +15069,130 @@ public class Main extends Activity {
         if (isFinishing()) return;
         if (found.isEmpty()) {
             new TB(this, dlg()).setTitle("No se encontró ningún mapa")
-                .setMessage("No hay archivos .map en la memoria de la pantalla ni en las USB conectadas. Toca «Cómo conseguirlo» para ver de dónde bajarlo.")
-                .setPositiveButton("Cómo conseguirlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { mapHowTo(); } })
+                .setMessage("No se encontraron archivos .map en el escaneo rápido. Puedes buscarlo manualmente con el selector de archivos o ver cómo descargarlo.")
+                .setPositiveButton("Buscar archivo .map…", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { openMapDocumentPicker(); } })
+                .setNeutralButton("Cómo conseguirlo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { mapHowTo(); } })
                 .setNegativeButton("Cerrar", null).show();
             return;
         }
-        String[] items = new String[found.size()];
-        for (int i = 0; i < items.length; i++) {
+        String[] items = new String[found.size() + 1];
+        for (int i = 0; i < found.size(); i++) {
             File f = found.get(i);
-            items[i] = f.getName() + "  ·  " + (f.length() / (1024 * 1024)) + " MB\n" + f.getParent();
+            long mb = f.length() / (1024 * 1024);
+            String sz = mb > 0 ? (mb + " MB") : ((f.length() / 1024) + " KB");
+            items[i] = f.getName() + "  ·  " + sz + "\n" + f.getParent();
         }
+        items[found.size()] = "Importar otro archivo .map (selector de archivos)…";
         new TB(this, dlg()).setTitle("Elige el mapa")
             .setItems(items, new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                File f = found.get(w);
-                prefs.edit().putString("map_file", f.getAbsolutePath()).apply();
-                LiveMapView.loadFile(Main.this);
-                if (LiveMapView.fileMap == null) {
-                    prefs.edit().remove("map_file").apply();
-                    new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo")
-                        .setMessage(LiveMapView.fileErr + "\n\n" + I18n.t("Debe ser un mapa de mapsforge (.map) copiado completo."))
-                        .setPositiveButton("OK", null).show();
+                if (w == found.size()) {
+                    openMapDocumentPicker();
                     return;
                 }
-                toast("Mapa sin conexión listo: " + f.getName());
-                rebuild();
-                if (settingsView != null) showSettings(settingsCat);
+                File f = found.get(w);
+                applyImportedMapFile(f);
             }})
             .setNegativeButton("Cancelar", null).show();
     }
 
-    /** Archivos .map de más de 1 MB en la memoria interna, tarjetas y USB (hasta 4 carpetas de profundidad). */
+    private void applyImportedMapFile(File f) {
+        prefs.edit()
+            .putString("map_file", f.getAbsolutePath())
+            .putBoolean("map_prefer_online", false)
+            .apply();
+        LiveMapView.loadFile(Main.this);
+        if (LiveMapView.fileMap == null) {
+            prefs.edit().remove("map_file").apply();
+            new TB(Main.this, dlg()).setTitle("No se pudo usar este archivo")
+                .setMessage((LiveMapView.fileErr != null ? LiveMapView.fileErr : "Archivo no compatible") + "\n\n" + I18n.t("Debe ser un mapa de mapsforge (.map) copiado completo."))
+                .setPositiveButton("OK", null).show();
+            return;
+        }
+        if (apRoad != null) apRoad.setForceOnline(false);
+        toast("Mapa sin conexión listo: " + f.getName());
+        rebuild();
+        if (settingsView != null) showSettings(settingsCat);
+    }
+
+    private void openMapDocumentPicker() {
+        try {
+            Intent i = new Intent(SDK >= 19 ? "android.intent.action.OPEN_DOCUMENT" : Intent.ACTION_GET_CONTENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(Intent.createChooser(i, "Elige un archivo .map"), REQ_MAP_OPEN);
+        } catch (Throwable e) {
+            toast("No hay selector de archivos disponible en este equipo");
+        }
+    }
+
+    private void importMapFromUri(final Uri uri) {
+        final ProgressDialogLite pd = new ProgressDialogLite("Importando mapa .map…");
+        new Thread(new Runnable() {
+            public void run() {
+                File outFile = null;
+                String err = null;
+                try {
+                    String name = queryDisplayName(uri);
+                    if (name == null || name.trim().length() == 0) name = "mapa_importado.map";
+                    name = name.replaceAll("[^a-zA-Z0-9._-]", "_");
+                    if (!name.toLowerCase(java.util.Locale.US).endsWith(".map")) name = name + ".map";
+                    File dir = MapDownload.folder(Main.this);
+                    if (!dir.exists()) dir.mkdirs();
+                    File tmp = new File(dir, name + ".importing");
+                    InputStream in = getContentResolver().openInputStream(uri);
+                    if (in == null) throw new java.io.IOException("No se pudo leer el archivo seleccionado");
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(tmp);
+                    try {
+                        byte[] buf = new byte[64 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
+                    } finally {
+                        try { in.close(); } catch (Throwable ignored) { }
+                        try { fos.close(); } catch (Throwable ignored) { }
+                    }
+                    // Validar cabecera mapsforge antes de reemplazar
+                    OfflineMap test = OfflineMap.open(tmp);
+                    test.close();
+                    File dest = new File(dir, name);
+                    if (dest.exists()) dest.delete();
+                    if (!tmp.renameTo(dest)) {
+                        tmp.delete();
+                        throw new java.io.IOException("No se pudo guardar el archivo en la memoria");
+                    }
+                    outFile = dest;
+                } catch (Throwable e) {
+                    err = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                }
+                final File fOut = outFile;
+                final String fErr = err;
+                h.post(new Runnable() {
+                    public void run() {
+                        pd.dismiss();
+                        if (isFinishing()) return;
+                        if (fErr != null || fOut == null) {
+                            new TB(Main.this, dlg()).setTitle("No se pudo importar el mapa")
+                                .setMessage((fErr != null ? fErr : "Error desconocido") + "\n\n" + I18n.t("Debe ser un mapa de mapsforge (.map) válido."))
+                                .setPositiveButton("OK", null).show();
+                            return;
+                        }
+                        applyImportedMapFile(fOut);
+                    }
+                });
+            }
+        }, "StradaImportMap").start();
+    }
+
+    /** Archivos .map en la memoria interna, carpeta de StradaOS, tarjetas y USB (hasta 6 carpetas de profundidad). */
     private java.util.List<File> findMapFiles() {
         java.util.LinkedHashSet<String> roots = new java.util.LinkedHashSet<String>();
+        try {
+            File appMapDir = MapDownload.folder(this);
+            if (appMapDir != null) roots.add(appMapDir.getAbsolutePath());
+        } catch (Throwable ignored) { }
+        try {
+            File extFiles = getExternalFilesDir(null);
+            if (extFiles != null) roots.add(extFiles.getAbsolutePath());
+        } catch (Throwable ignored) { }
         roots.add(android.os.Environment.getExternalStorageDirectory().getAbsolutePath());
         String sec = System.getenv("SECONDARY_STORAGE");
         if (sec != null) for (String r : sec.split(":")) if (r.length() > 0) roots.add(r);
@@ -14457,7 +15200,7 @@ public class Main extends Activity {
         roots.add("/mnt");
         java.util.ArrayList<File> out = new java.util.ArrayList<File>();
         java.util.HashSet<String> seen = new java.util.HashSet<String>();
-        int[] budget = {4000};
+        int[] budget = {10000};
         for (String r : roots) scanMaps(new File(r), 0, out, seen, budget);
         java.util.Collections.sort(out, new java.util.Comparator<File>() {
             public int compare(File a, File b) { return a.getName().compareToIgnoreCase(b.getName()); }
@@ -14466,7 +15209,7 @@ public class Main extends Activity {
     }
 
     private void scanMaps(File d, int depth, java.util.List<File> out, java.util.Set<String> seen, int[] budget) {
-        if (depth > 4 || budget[0]-- <= 0) return;
+        if (depth > 6 || budget[0]-- <= 0) return;
         String canon;
         try { canon = d.getCanonicalPath(); } catch (Throwable e) { return; }
         if (!seen.add(canon)) return;
@@ -14479,7 +15222,7 @@ public class Main extends Activity {
             if (f.isDirectory()) {
                 if (n.equals("Android") || n.equals("obb") || n.equals("asec") || n.equals("secure") || n.equals("runtime")) continue;
                 scanMaps(f, depth + 1, out, seen, budget);
-            } else if (n.toLowerCase(java.util.Locale.US).endsWith(".map") && f.length() > 1024 * 1024) {
+            } else if (n.toLowerCase(java.util.Locale.US).endsWith(".map") && f.length() > 16 * 1024) {
                 String c;
                 try { c = f.getCanonicalPath(); } catch (Throwable e) { c = f.getAbsolutePath(); }
                 if (seen.add(c)) out.add(f);
@@ -16389,6 +17132,9 @@ public class Main extends Activity {
                 int ws = i.getIntExtra(android.net.wifi.WifiManager.EXTRA_WIFI_STATE, -1);
                 if (ws == android.net.wifi.WifiManager.WIFI_STATE_DISABLED || ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
                     logAccEvent("WiFi=" + (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED ? "ON" : "OFF"));
+                    if (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
+                        h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 3000);
+                    }
                 }
                 return;
             }
@@ -18262,6 +19008,25 @@ public class Main extends Activity {
         return prefs != null && prefs.getBoolean("parkia_on", true);
     }
 
+    private final ParkiaSync.Listener parkiaSyncCb = new ParkiaSync.Listener() {
+        public void onResult(boolean ok, boolean changed, String message) {
+            if (!changed) return;
+            if (parkiaPill != null) {
+                parkiaPill.refresh();
+                parkiaPill.startTicker();
+            }
+            if (parkiaPanel != null) parkiaPanel.refreshFromSync();
+            renderAutopilotParkia();
+            if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(C_VEHICLE);
+        }
+    };
+
+    private void maybeSyncParkia(boolean pushNow) {
+        if (!parkiaOn()) return;
+        if (pushNow) ParkiaSync.pushNow(this, parkiaSyncCb);
+        else ParkiaSync.syncAsync(this, false, parkiaSyncCb);
+    }
+
     private final ParkiaPanel.Host parkiaHost = new ParkiaPanel.Host() {
         public void openSettings() {
             settingsSub = null;
@@ -18274,6 +19039,7 @@ public class Main extends Activity {
             }
             renderAutopilotParkia();
             if (settingsView != null && settingsCat == C_VEHICLE && settingsSub == null) showSettings(C_VEHICLE);
+            maybeSyncParkia(true);
         }
     };
 

@@ -72,9 +72,10 @@ public class LiveMapView extends View {
     static OfflineMap fileMap;
     static String fileErr;
 
-    /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file». */
+    /** Abre (o cierra) el mapa sin conexión según el ajuste «map_file» (y «map_prefer_online» para conmutar rápido). */
     static void loadFile(Context c) {
-        String p = c.getSharedPreferences("launcher", 0).getString("map_file", "");
+        android.content.SharedPreferences sp = c.getSharedPreferences("launcher", 0);
+        String p = sp.getBoolean("map_prefer_online", false) ? "" : sp.getString("map_file", "");
         if (p.length() == 0) {
             if (fileMap != null) { fileMap.close(); mem.evictAll(); }
             fileMap = null; fileErr = null;
