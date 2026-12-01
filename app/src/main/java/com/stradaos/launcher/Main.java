@@ -7974,6 +7974,16 @@ public class Main extends Activity {
             cp.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openCarPlay(); } });
             cp.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { pickFor("carplay", "CarPlay"); return true; } });
         }
+        // Saludo personalizado según la hora situado a la derecha del botón CarPlay
+        greetTv = tv(greetingText(), 12.5f, TEXT, true);
+        greetTv.setSingleLine(true);
+        greetTv.setEllipsize(TextUtils.TruncateAt.END);
+        greetTv.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
+        greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("user_name", "Tu nombre", "").run(); } });
+        LinearLayout.LayoutParams grlp = new LinearLayout.LayoutParams(0, -2, 1f);
+        grlp.leftMargin = (int) (10 * s);
+        proj.addView(greetTv, grlp);
+
         float bwLogo = Math.min(120, w * 0.14f);
         float brandX = x + (w - bwLogo) * 0.50f;
         place(board, proj, x, y, Math.max(80, brandX - x - 6), apTopH);
@@ -8006,19 +8016,9 @@ public class Main extends Activity {
         brandBox.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { autopilotBrandMenu(); return true; } });
         place(board, brandBox, brandX, y, bwLogo, apTopH);
 
-        // Derecha superior: Saludo según hora + OBD + Wi-Fi + BT + Limpieza RAM + Claro/Oscuro + Apps + Ajustes
+        // Derecha superior: OBD + Wi-Fi (con nombre de red) + BT + Limpieza RAM + Claro/Oscuro + Apps + Ajustes
         LinearLayout right = new LinearLayout(this);
         right.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
-
-        // Saludo personalizado según la hora a la izquierda del icono Wi-Fi
-        greetTv = tv(greetingText(), 12.5f, TEXT, true);
-        greetTv.setSingleLine(true);
-        greetTv.setEllipsize(TextUtils.TruncateAt.END);
-        greetTv.setMaxWidth((int) (116 * s));
-        greetTv.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { edit("user_name", "Tu nombre", "").run(); } });
-        LinearLayout.LayoutParams grlp = new LinearLayout.LayoutParams(-2, -2);
-        grlp.rightMargin = (int) (7 * s);
-        right.addView(greetTv, grlp);
 
         addCarData(right);
         wifiIc = null; wifiSsidTv = null; btIc = null;
@@ -8034,7 +8034,7 @@ public class Main extends Activity {
             wifiSsidTv = tv("", 11f, MUTED, true);
             wifiSsidTv.setSingleLine(true);
             wifiSsidTv.setEllipsize(TextUtils.TruncateAt.END);
-            wifiSsidTv.setMaxWidth((int) (88 * s));
+            wifiSsidTv.setMaxWidth((int) (132 * s));
             wifiSsidTv.setPadding((int) (4 * s), 0, 0, 0);
             wifiSsidTv.setVisibility(View.GONE);
             wfBox.addView(wifiSsidTv);
@@ -8401,6 +8401,8 @@ public class Main extends Activity {
                             if (gained >= 15 && fm > 0) toast("Apps recientes cerradas · +" + gained + " MB liberados · " + fm + " MB libres");
                             else if (fm > 0) toast("Apps recientes cerradas · " + fm + " MB libres");
                             else toast("Apps recientes cerradas");
+                        } else if (usedRecents && !clearedAll) {
+                            toast("RAM liberada (" + fm + " MB) · Si quedaron ventanas, mantén presionada la escoba");
                         } else if (gained >= 15 && fm > 0) {
                             toast("Sistema limpiado · +" + gained + " MB liberados · " + fm + " MB libres");
                         } else if (fk > 0 && fm > 0) {
@@ -17430,9 +17432,9 @@ public class Main extends Activity {
         String shortAct = act.lastIndexOf('.') >= 0 ? act.substring(act.lastIndexOf('.') + 1) : act;
         logAccEvent("RL:" + shortAct + (ex.length() > 0 ? ("[" + ex + "]") : ""));
 
-        // Botón táctil de la casita (Home) enviado por Reglink
-        if (low.endsWith(".home") || low.contains("key_home") || low.contains("go_home") || isHomeExtra) {
-            bringHomeToFront();
+        // Botón táctil de la casita (Home) enviado explícitamente por Reglink: solo cerrar overlays si ya estamos en StradaOS
+        if (low.endsWith(".home") || low.contains("key_home") || low.contains("go_home")) {
+            if (resumed) goLauncherHome();
             return;
         }
 
@@ -17513,36 +17515,13 @@ public class Main extends Activity {
 
     private void bringHomeToFront() {
         long now = SystemClock.elapsedRealtime();
-        if (now - lastBringHomeMs < 600L) return;
+        if (now - lastBringHomeMs < 500L) return;
         lastBringHomeMs = now;
+        // Solo cerrar overlays si StradaOS ya está al frente; cuando el usuario abre una app
+        // desde segundo plano o Recientes, NUNCA robar el foco trayendo el launcher al frente.
         if (resumed) {
-            // Ya estamos en StradaOS: solo cerrar superposiciones manteniendo la página actual
             goLauncherHome();
-            return;
         }
-        // Al volver desde otra app: dar 260 ms para que Android traiga la instancia única existente sin doble lanzamiento.
-        // Si Android/Reglink no la trajo (p. ej. otro launcher por defecto), mover la tarea actual al frente sin recrearla.
-        h.postDelayed(new Runnable() {
-            public void run() {
-                if (resumed || isFinishing()) return;
-                boolean moved = false;
-                try {
-                    android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
-                    if (am != null) {
-                        am.moveTaskToFront(getTaskId(), 0);
-                        moved = true;
-                    }
-                } catch (Throwable ignored) { }
-                if (!moved) {
-                    try {
-                        startActivity(new Intent(Main.this, Main.class)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                                | Intent.FLAG_ACTIVITY_SINGLE_TOP
-                                | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));
-                    } catch (Throwable ignored) { }
-                }
-            }
-        }, 260L);
     }
 
     private void onAccPowerOff(boolean explicitAcc, String tag) {
@@ -17606,7 +17585,7 @@ public class Main extends Activity {
 
             if (Intent.ACTION_CLOSE_SYSTEM_DIALOGS.equals(act)) {
                 String reason = i.getStringExtra("reason");
-                if ("homekey".equals(reason)) bringHomeToFront();
+                if ("homekey".equals(reason) && resumed) bringHomeToFront();
                 return;
             }
             if (act.startsWith("com.reglink.")) {

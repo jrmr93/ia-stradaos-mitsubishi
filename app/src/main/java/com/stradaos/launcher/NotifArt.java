@@ -252,23 +252,36 @@ public class NotifArt extends AccessibilityService {
 
     public interface DiagCallback { void onDiag(String report); }
 
-    /** Obtiene las raíces de todas las ventanas visibles que NO sean StradaOS (Recientes en SystemUI o Reglink). */
-    private static List<AccessibilityNodeInfo> collectRecentsRoots(NotifArt svc) {
-        ArrayList<AccessibilityNodeInfo> out = new ArrayList<AccessibilityNodeInfo>();
+    /**
+     * Obtiene las raíces de las ventanas REALES de Apps Recientes (ignorando StradaOS y barras delgadas
+     * como com.reglink.apps.systembar o la barra de estado, para no abortar antes de que abra Recientes).
+     */
+    private static List<AccessibilityNodeInfo> collectRecentsRoots(NotifArt svc, boolean includeSmallBars) {
+        ArrayList<AccessibilityNodeInfo> appWins = new ArrayList<AccessibilityNodeInfo>();
+        ArrayList<AccessibilityNodeInfo> otherWins = new ArrayList<AccessibilityNodeInfo>();
         String myPkg = svc.getPackageName();
+        android.util.DisplayMetrics dm = svc.getResources().getDisplayMetrics();
+        int minW = dm != null ? (int) (dm.widthPixels * 0.40f) : 260;
+        int minH = dm != null ? (int) (dm.heightPixels * 0.40f) : 200;
+
         if (Build.VERSION.SDK_INT >= 21) {
             try {
                 List<AccessibilityWindowInfo> wins = svc.getWindows();
                 if (wins != null) {
                     for (AccessibilityWindowInfo w : wins) {
                         if (w == null) continue;
+                        Rect wb = new Rect();
+                        try { w.getBoundsInScreen(wb); } catch (Throwable ignored) { }
+                        boolean isLarge = wb.width() >= minW && wb.height() >= minH;
+                        if (!includeSmallBars && !isLarge) continue;
                         AccessibilityNodeInfo r = null;
                         try { r = w.getRoot(); } catch (Throwable ignored) { }
                         if (r == null) continue;
                         CharSequence p = r.getPackageName();
                         String ps = p != null ? p.toString() : "";
                         if (ps.length() > 0 && !myPkg.equals(ps)) {
-                            out.add(r);
+                            if (w.getType() == AccessibilityWindowInfo.TYPE_APPLICATION) appWins.add(r);
+                            else otherWins.add(r);
                         } else {
                             try { r.recycle(); } catch (Throwable ignored) { }
                         }
@@ -281,14 +294,19 @@ public class NotifArt extends AccessibilityService {
             if (act != null) {
                 CharSequence p = act.getPackageName();
                 String ps = p != null ? p.toString() : "";
-                if (ps.length() > 0 && !myPkg.equals(ps)) {
-                    out.add(act);
+                Rect ab = new Rect();
+                try { act.getBoundsInScreen(ab); } catch (Throwable ignored) { }
+                boolean isLarge = (ab.width() == 0 && ab.height() == 0) || (ab.width() >= minW && ab.height() >= minH);
+                if (ps.length() > 0 && !myPkg.equals(ps) && (includeSmallBars || isLarge)) {
+                    appWins.add(act);
                 } else {
                     try { act.recycle(); } catch (Throwable ignored) { }
                 }
             }
         } catch (Throwable ignored) { }
-        return out;
+
+        appWins.addAll(otherWins);
+        return appWins;
     }
 
     private static void recycleAll(List<AccessibilityNodeInfo> list) {
@@ -299,9 +317,9 @@ public class NotifArt extends AccessibilityService {
     }
 
     /**
-     * Abre brevemente la vista de Apps Recientes del sistema, busca en TODAS las ventanas activas
-     * (incluyendo overlays de Reglink / SystemUI) el botón de «Borrar todo / Limpiar» o los botones
-     * de cierre ✕ / deslizamiento con gesto, y vuelve al inicio de StradaOS.
+     * Abre brevemente la vista de Apps Recientes del sistema, espera a que aparezca la ventana real de Recientes
+     * (ignorando barras fijas como com.reglink.apps.systembar), pulsa «Borrar todo / Limpiar» o cierra cada tarjeta
+     * (con ✕, ACTION_DISMISS o gesto inteligente según orientación vertical/horizontal) y regresa al inicio.
      */
     static boolean clearRecentsAsync(final CleanCallback cb) {
         final NotifArt svc = instance;
@@ -316,20 +334,22 @@ public class NotifArt extends AccessibilityService {
                         return;
                     }
                     final int[] step = {0};
+                    final int[] waitEmpty = {0};
                     final int[] closed = {0};
                     final int[] swipes = {0};
                     final boolean[] scrolledUp = {false};
 
                     final Runnable worker = new Runnable() {
                         public void run() {
-                            if (!running || instance != svc || step[0]++ >= 16) {
+                            if (!running || instance != svc || step[0]++ >= 18) {
                                 finishClean(svc, closed[0] > 0 || swipes[0] > 0, closed[0] + swipes[0], cb);
                                 return;
                             }
-                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc);
+                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc, false);
                             if (roots.isEmpty()) {
-                                if (step[0] <= 4 && closed[0] == 0 && swipes[0] == 0) {
-                                    UI.postDelayed(this, 240L);
+                                // Esperar hasta ~1.2 s a que termine la animación de apertura de Recientes
+                                if (waitEmpty[0]++ < 6 && closed[0] == 0 && swipes[0] == 0) {
+                                    UI.postDelayed(this, 200L);
                                 } else {
                                     finishClean(svc, closed[0] > 0 || swipes[0] > 0, closed[0] + swipes[0], cb);
                                 }
@@ -337,7 +357,7 @@ public class NotifArt extends AccessibilityService {
                             }
 
                             try {
-                                // 1. Buscar botón de «Borrar todo / Limpiar / Basura / Escoba» en cualquier ventana de Recientes
+                                // 1. Buscar botón de «Borrar todo / Limpiar / Basura / Escoba» visible
                                 for (AccessibilityNodeInfo r : roots) {
                                     AccessibilityNodeInfo clearAll = findClearAllButton(r);
                                     if (clearAll != null) {
@@ -348,7 +368,7 @@ public class NotifArt extends AccessibilityService {
                                                 public void run() {
                                                     finishClean(svc, true, Math.max(1, closed[0] + swipes[0]), cb);
                                                 }
-                                            }, 320L);
+                                            }, 360L);
                                             return;
                                         }
                                     }
@@ -366,31 +386,13 @@ public class NotifArt extends AccessibilityService {
                                         dismissBtn.recycle();
                                         if (ok) {
                                             closed[0]++;
-                                            UI.postDelayed(this, 200L);
+                                            UI.postDelayed(this, 220L);
                                             return;
                                         }
                                     }
                                 }
 
-                                // 3. Si es una tarjeta en un carrusel de Recientes sin botón ✕, deslizarla hacia arriba (API 24+)
-                                if (Build.VERSION.SDK_INT >= 24 && swipes[0] < 8) {
-                                    Rect cardRect = null;
-                                    for (AccessibilityNodeInfo r : roots) {
-                                        cardRect = findSwipeableTaskCard(r);
-                                        if (cardRect != null) break;
-                                    }
-                                    if (cardRect != null) {
-                                        swipes[0]++;
-                                        final Runnable self = this;
-                                        if (swipeCardUp(svc, cardRect, new Runnable() {
-                                            public void run() { UI.postDelayed(self, 220L); }
-                                        })) {
-                                            return;
-                                        }
-                                    }
-                                }
-
-                                // 4. En Android 8.1 AOSP «BORRAR TODO» suele estar arriba de la pila: subir 1 vez
+                                // 3. En Android 8.1 AOSP «BORRAR TODO» suele estar arriba de la pila: subir 1 vez antes de deslizar
                                 if (!scrolledUp[0]) {
                                     scrolledUp[0] = true;
                                     for (AccessibilityNodeInfo r : roots) {
@@ -399,9 +401,31 @@ public class NotifArt extends AccessibilityService {
                                             boolean moved = scroller.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD);
                                             scroller.recycle();
                                             if (moved) {
-                                                UI.postDelayed(this, 260L);
+                                                UI.postDelayed(this, 280L);
                                                 return;
                                             }
+                                        }
+                                    }
+                                }
+
+                                // 4. Si es una tarjeta de Recientes sin botón ✕, deslizarla con gesto (derecha en pila vertical AOSP 8.1, arriba en carrusel horizontal)
+                                if (Build.VERSION.SDK_INT >= 24 && swipes[0] < 8) {
+                                    Rect cardRect = null;
+                                    boolean verticalStack = true;
+                                    for (AccessibilityNodeInfo r : roots) {
+                                        cardRect = findSwipeableTaskCard(r);
+                                        if (cardRect != null) {
+                                            verticalStack = isVerticalRecentsStack(r);
+                                            break;
+                                        }
+                                    }
+                                    if (cardRect != null) {
+                                        swipes[0]++;
+                                        final Runnable self = this;
+                                        if (swipeCardDismiss(svc, cardRect, verticalStack, new Runnable() {
+                                            public void run() { UI.postDelayed(self, 260L); }
+                                        })) {
+                                            return;
                                         }
                                     }
                                 }
@@ -412,7 +436,7 @@ public class NotifArt extends AccessibilityService {
                             }
                         }
                     };
-                    UI.postDelayed(worker, 460L);
+                    UI.postDelayed(worker, 450L);
                 } catch (Throwable ignored) {
                     finishClean(svc, false, 0, cb);
                 }
@@ -421,7 +445,7 @@ public class NotifArt extends AccessibilityService {
         return true;
     }
 
-    /** Diagnóstico: abre Recientes 550 ms, lista las ventanas y botones visibles y regresa a StradaOS. */
+    /** Diagnóstico: abre Recientes 750 ms, lista las ventanas y botones visibles y regresa a StradaOS. */
     static boolean diagnoseRecentsAsync(final DiagCallback cb) {
         final NotifArt svc = instance;
         if (!running || svc == null) return false;
@@ -438,11 +462,14 @@ public class NotifArt extends AccessibilityService {
                     UI.postDelayed(new Runnable() {
                         public void run() {
                             StringBuilder sb = new StringBuilder();
-                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc);
+                            List<AccessibilityNodeInfo> roots = collectRecentsRoots(svc, true);
                             sb.append("Ventanas detectadas fuera de StradaOS: ").append(roots.size()).append('\n');
                             for (int i = 0; i < roots.size(); i++) {
                                 AccessibilityNodeInfo r = roots.get(i);
-                                sb.append("\n[Ventana ").append(i + 1).append("] pkg=").append(r.getPackageName()).append('\n');
+                                Rect rb = new Rect();
+                                try { r.getBoundsInScreen(rb); } catch (Throwable ignored) { }
+                                sb.append("\n[Ventana ").append(i + 1).append("] pkg=").append(r.getPackageName())
+                                        .append(" (").append(rb.width()).append('x').append(rb.height()).append(")\n");
                                 int[] count = {0};
                                 dumpNodes(r, sb, count, 0);
                             }
@@ -456,7 +483,7 @@ public class NotifArt extends AccessibilityService {
                                 }, 180L);
                             }
                         }
-                    }, 600L);
+                    }, 750L);
                 } catch (Throwable e) {
                     CLEANING.set(false);
                     if (cb != null) cb.onDiag("Error diagnóstico: " + e.getMessage());
@@ -497,15 +524,25 @@ public class NotifArt extends AccessibilityService {
         }
     }
 
-    private static boolean swipeCardUp(NotifArt svc, Rect r, final Runnable onDone) {
+    private static boolean swipeCardDismiss(NotifArt svc, Rect r, boolean verticalStack, final Runnable onDone) {
         if (Build.VERSION.SDK_INT < 24) return false;
         try {
-            float cx = r.exactCenterX();
-            float y0 = r.top + r.height() * 0.65f;
-            float y1 = Math.max(8f, r.top - r.height() * 0.55f);
             Path path = new Path();
-            path.moveTo(cx, y0);
-            path.lineTo(cx, y1);
+            if (verticalStack) {
+                // Pila vertical (AOSP Android 8.1 TaskStackView): deslizar tarjeta a la derecha para descartarla
+                float cy = r.exactCenterY();
+                float x0 = r.left + r.width() * 0.22f;
+                float x1 = Math.max(r.right + 120f, r.left + r.width() * 1.15f);
+                path.moveTo(x0, cy);
+                path.lineTo(x1, cy);
+            } else {
+                // Carrusel horizontal: deslizar tarjeta hacia arriba para cerrarla
+                float cx = r.exactCenterX();
+                float y0 = r.top + r.height() * 0.65f;
+                float y1 = Math.max(8f, r.top - r.height() * 0.55f);
+                path.moveTo(cx, y0);
+                path.lineTo(cx, y1);
+            }
             GestureDescription.StrokeDescription stroke = new GestureDescription.StrokeDescription(path, 0L, 190L);
             GestureDescription gd = new GestureDescription.Builder().addStroke(stroke).build();
             return svc.dispatchGesture(gd, new GestureResultCallback() {
@@ -515,6 +552,22 @@ public class NotifArt extends AccessibilityService {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    private static boolean isVerticalRecentsStack(AccessibilityNodeInfo n) {
+        if (n == null) return true;
+        String cls = lower(n.getClassName());
+        if (cls.contains("horizontalscrollview") || cls.contains("viewpager")) return false;
+        if (cls.contains("taskstackview")) return true;
+        int c = n.getChildCount();
+        for (int i = 0; i < c; i++) {
+            AccessibilityNodeInfo ch = n.getChild(i);
+            if (ch == null) continue;
+            boolean v = isVerticalRecentsStack(ch);
+            ch.recycle();
+            if (!v) return false;
+        }
+        return true;
     }
 
     private static Rect findSwipeableTaskCard(AccessibilityNodeInfo root) {
@@ -594,6 +647,7 @@ public class NotifArt extends AccessibilityService {
     }
 
     private static boolean isClearAllNode(AccessibilityNodeInfo n) {
+        if (!n.isVisibleToUser()) return false;
         String txt = lower(n.getText());
         String desc = lower(n.getContentDescription());
         String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
@@ -636,6 +690,7 @@ public class NotifArt extends AccessibilityService {
     }
 
     private static boolean isDismissTaskNode(AccessibilityNodeInfo n) {
+        if (!n.isVisibleToUser()) return false;
         String id = Build.VERSION.SDK_INT >= 18 ? lower(n.getViewIdResourceName()) : "";
         String desc = lower(n.getContentDescription());
         if (id.contains("dismiss_task") || id.contains("task_view_close") || id.contains("btn_close")
