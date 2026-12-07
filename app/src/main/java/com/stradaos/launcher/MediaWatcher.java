@@ -98,13 +98,41 @@ public class MediaWatcher {
         watchAll(list);
         MediaController best = null;
         if (list != null) {
-            for (MediaController m : list) if (playing(m)) { best = m; break; }
-            // nada suena: se mantiene la que se mostraba si sigue activa; si no, la primera de la lista
+            for (MediaController m : list) if (playing(m) && Projection.isProjection(m.getPackageName())) { best = m; break; }
+            if (best == null) for (MediaController m : list) if (playing(m)) { best = m; break; }
+            // nada suena: se mantiene la que se mostraba si sigue activa; si no, proyección o la primera de la lista
             if (best == null && current != null)
                 for (MediaController m : list) if (m.getSessionToken().equals(current.getSessionToken())) { best = m; break; }
+            if (best == null)
+                for (MediaController m : list) if (Projection.isProjection(m.getPackageName())) { best = m; break; }
             if (best == null && !list.isEmpty()) best = list.get(0);
         }
+        if (best == null) best = controllerFromProjectionToken();
         switchTo(best);
+    }
+
+    private MediaController controllerFromProjectionToken() {
+        try {
+            Object tok = Projection.mediaToken;
+            if (tok instanceof android.media.session.MediaSession.Token) {
+                return new MediaController(ctx, (android.media.session.MediaSession.Token) tok);
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    /** true si existe alguna sesión activa de una app de proyección (Android Auto / CarPlay / ZLink / HUR). */
+    public boolean hasProjectionSession() {
+        if (current != null && Projection.isProjection(current.getPackageName())) return true;
+        for (MediaController m : all) {
+            try { if (Projection.isProjection(m.getPackageName())) return true; } catch (Throwable ignored) { }
+        }
+        return Projection.mediaToken != null;
+    }
+
+    /** true si la sesión actual pertenece a una app de proyección (Android Auto / CarPlay). */
+    public boolean isCurrentProjection() {
+        return current != null && Projection.isProjection(current.getPackageName());
     }
 
     /** Para el diagnóstico: cada sesión multimedia activa (app, estado, canción). «*» = la que se muestra. */
@@ -157,10 +185,16 @@ public class MediaWatcher {
             t.clear = true;
             t.artSet = true;
         } else {
-            try {
-                t.source = String.valueOf(ctx.getPackageManager().getApplicationLabel(
-                        ctx.getPackageManager().getApplicationInfo(current.getPackageName(), 0)));
-            } catch (Throwable e) { t.source = current.getPackageName(); }
+            String pkg = current.getPackageName();
+            if (Projection.isProjection(pkg)) {
+                t.source = "Android Auto";
+                Projection.activePkg = pkg;
+            } else {
+                try {
+                    t.source = String.valueOf(ctx.getPackageManager().getApplicationLabel(
+                            ctx.getPackageManager().getApplicationInfo(pkg, 0)));
+                } catch (Throwable e) { t.source = pkg; }
+            }
             MediaMetadata m = current.getMetadata();
             if (m != null) {
                 t.title = m.getString(MediaMetadata.METADATA_KEY_TITLE);
@@ -173,8 +207,12 @@ public class MediaWatcher {
                 Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+                if (art == null) art = artFromUri(m);
+                if (art == null && Projection.isProjection(pkg) && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
+                    art = NotifArt.lastArt;
+                }
                 t.art = art;
-                t.artSet = true;
+                t.artSet = art != null || !Projection.isProjection(pkg);
             }
             PlaybackState st = current.getPlaybackState();
             if (st != null) {
@@ -190,17 +228,75 @@ public class MediaWatcher {
         listener.onTrack(t);
     }
 
+    private Bitmap artFromUri(MediaMetadata m) {
+        if (m == null) return null;
+        for (String key : new String[]{
+                MediaMetadata.METADATA_KEY_ALBUM_ART_URI,
+                MediaMetadata.METADATA_KEY_ART_URI,
+                MediaMetadata.METADATA_KEY_DISPLAY_ICON_URI
+        }) {
+            String u = null;
+            try { u = m.getString(key); } catch (Throwable ignored) { }
+            if (u == null || u.trim().length() == 0) continue;
+            if (!u.startsWith("content://") && !u.startsWith("file://")) continue;
+            java.io.InputStream in = null;
+            try {
+                in = ctx.getContentResolver().openInputStream(android.net.Uri.parse(u));
+                if (in != null) {
+                    Bitmap b = android.graphics.BitmapFactory.decodeStream(in);
+                    if (b != null && !b.isRecycled()) return b;
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                try { if (in != null) in.close(); } catch (Throwable ignored) { }
+            }
+        }
+        return null;
+    }
+
+    private boolean sendToController(MediaController c, int which) {
+        if (c == null) return false;
+        try {
+            MediaController.TransportControls tc = c.getTransportControls();
+            if (tc != null) {
+                if (which == 1) tc.skipToNext();
+                else if (which == -1) tc.skipToPrevious();
+                else {
+                    PlaybackState st = c.getPlaybackState();
+                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING) tc.pause(); else tc.play();
+                }
+                return true;
+            }
+        } catch (Throwable ignored) { }
+        try {
+            int code = which == 1 ? android.view.KeyEvent.KEYCODE_MEDIA_NEXT
+                    : which == -1 ? android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                    : android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+            long t = SystemClock.uptimeMillis();
+            boolean ok1 = c.dispatchMediaButtonEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0));
+            boolean ok2 = c.dispatchMediaButtonEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0));
+            return ok1 || ok2;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /** Envía el control directamente a la sesión multimedia de Android Auto / CarPlay si existe. */
+    public boolean commandProjection(int which) {
+        if (current != null && Projection.isProjection(current.getPackageName())) {
+            if (sendToController(current, which)) return true;
+        }
+        for (MediaController m : all) {
+            try {
+                if (Projection.isProjection(m.getPackageName()) && sendToController(m, which)) return true;
+            } catch (Throwable ignored) { }
+        }
+        MediaController fromTok = controllerFromProjectionToken();
+        return fromTok != null && sendToController(fromTok, which);
+    }
+
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */
     public boolean command(int which) {
-        MediaController c = current;
-        if (c == null) return false;
-        MediaController.TransportControls tc = c.getTransportControls();
-        if (which == 1) tc.skipToNext();
-        else if (which == -1) tc.skipToPrevious();
-        else {
-            PlaybackState st = c.getPlaybackState();
-            if (st != null && st.getState() == PlaybackState.STATE_PLAYING) tc.pause(); else tc.play();
-        }
-        return true;
+        return sendToController(current, which);
     }
 }

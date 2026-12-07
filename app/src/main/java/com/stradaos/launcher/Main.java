@@ -308,6 +308,8 @@ public class Main extends Activity {
         } catch (Throwable e) { hcn = null; }
         clwBt = BtBridge.available(this);
         prefs.registerOnSharedPreferenceChangeListener(backupWatch);
+        try { getSharedPreferences("parkia", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
+        try { getSharedPreferences("strada_splash_audio", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
         try {
             IntentFilter sf = new IntentFilter(Intent.ACTION_SCREEN_OFF);
             sf.addAction(Intent.ACTION_SCREEN_ON);
@@ -580,6 +582,8 @@ public class Main extends Activity {
         unregisterSettingsAccObserver();
         unregisterReglinkReceiver();
         try { prefs.unregisterOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
+        try { getSharedPreferences("parkia", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
+        try { getSharedPreferences("strada_splash_audio", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(backupWatch); } catch (Throwable ignored) { }
         try { unregisterReceiver(pkgReceiver); } catch (Exception ignored) { }
         try { unregisterReceiver(timeReceiver); } catch (Exception ignored) { }
         try { nowPlaying.stop(); } catch (Throwable ignored) { }
@@ -625,7 +629,9 @@ public class Main extends Activity {
             askedPerms = true;
             try { Modern.ensurePermissions(this, 77); } catch (Throwable ignored) { }
         }
+        registerProjectionPackages();
         if (mediaWatcher != null) mediaWatcher.start();
+        if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
         guardUsb();
         maybeWeather();
         h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 350);
@@ -4304,16 +4310,43 @@ public class Main extends Activity {
             } catch (Throwable ignored) { }
         }
         if (best != null) { feedMap(best); return; }
-        // #37: la pantalla no recuerda ninguna ubicación buena (o solo el 0,0): se usa la última que guardó StradaOS.
-        // Solo ubica el mapa; no pasa por la navegación para no recalcular con una posición vieja.
+        // #37: sin última ubicación del sistema, probar en cascada: last_lat/lon, memoria (wLat/wLon),
+        // sun_lat/lon, weather_cache.json y centro del archivo .map cargado.
+        double la = Double.NaN, lo = Double.NaN;
         Location sv = savedLoc();
-        if (sv == null) return;
-        if (Double.isNaN(wLat) || Double.isNaN(wLon)) { wLat = sv.getLatitude(); wLon = sv.getLongitude(); }
+        if (sv != null) { la = sv.getLatitude(); lo = sv.getLongitude(); }
+        if (Double.isNaN(la) && !Double.isNaN(wLat) && !Double.isNaN(wLon)) { la = wLat; lo = wLon; }
+        if (Double.isNaN(la) && prefs != null && prefs.contains("sun_lat") && prefs.contains("sun_lon")) {
+            float sl = prefs.getFloat("sun_lat", 0f), sn = prefs.getFloat("sun_lon", 0f);
+            if (Math.abs(sl) > 0.0001 || Math.abs(sn) > 0.0001) { la = sl; lo = sn; }
+        }
+        if (Double.isNaN(la)) {
+            try {
+                java.io.File wf = new java.io.File(getFilesDir(), Weather.CACHE);
+                if (wf.isFile() && wf.length() > 0 && wf.length() < 512 * 1024) {
+                    org.json.JSONObject wj = new org.json.JSONObject(new String(Backup.readAll(new java.io.FileInputStream(wf)), "UTF-8"));
+                    double wla = wj.optDouble("lat", Double.NaN), wlo = wj.optDouble("lon", Double.NaN);
+                    if (!Double.isNaN(wla) && !Double.isNaN(wlo) && (Math.abs(wla) > 0.0001 || Math.abs(wlo) > 0.0001)) {
+                        la = wla; lo = wlo;
+                    }
+                }
+            } catch (Throwable ignored) { }
+        }
+        if (Double.isNaN(la) && LiveMapView.fileMap != null) {
+            OfflineMap fm = LiveMapView.fileMap;
+            double mla = (fm.minLat + fm.maxLat) * 0.5, mlo = (fm.minLon + fm.maxLon) * 0.5;
+            if (Math.abs(mla) > 0.0001 || Math.abs(mlo) > 0.0001) { la = mla; lo = mlo; }
+        }
+        if (Double.isNaN(la) || Double.isNaN(lo)) return;
+        boolean hadLoc = !Double.isNaN(wLat);
+        if (!hadLoc || Double.isNaN(wLon)) { wLat = la; wLon = lo; }
         if (liveMap != null && !liveMap.hasFix()) {
-            liveMap.setPosition(sv.getLatitude(), sv.getLongitude(), Float.NaN, 0);
+            liveMap.setPosition(la, lo, Float.NaN, 0);
             liveMap.setVisibility(View.VISIBLE);
             updateMapTag();
         }
+        if (apRoad != null) apRoad.setPosition(la, lo, Float.NaN, 0f);
+        if (!hadLoc) maybeWeather();
     }
 
     /**
@@ -4347,8 +4380,11 @@ public class Main extends Activity {
 
     private void feedMap(Location l) {
         if (l != null && !validLoc(l)) return;
+        boolean firstLoc = false;
         if (l != null) {
+            firstLoc = Double.isNaN(wLat);
             wLat = l.getLatitude(); wLon = l.getLongitude();
+            if (prefs != null && !prefs.contains("last_lat")) saveLoc(l);
             if (Nav.active != null) {
                 Nav.onLocation(this, l, useMph(), new Runnable() {
                     public void run() {
@@ -4372,6 +4408,7 @@ public class Main extends Activity {
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
+        if (firstLoc || weatherNow == null) maybeWeather();
     }
 
     /** km/h o mph: lo elegido, o mph en EE. UU., Reino Unido, Liberia y Birmania. */
@@ -4542,6 +4579,7 @@ public class Main extends Activity {
         if (apNavCancelBtn != null) {
             apNavCancelBtn.setVisibility(r != null ? View.VISIBLE : View.GONE);
         }
+        if (apRoad != null) apRoad.refreshRoute();
         if (navHud == null) return;
         if (r == null) {
             navHud.setVisibility(View.GONE);
@@ -8157,7 +8195,7 @@ public class Main extends Activity {
                 prefs.edit().putInt("ap_stage_page", p).apply();
                 if (apRoad != null) {
                     if (p == 0) { apRoad.onResume(); apRoad.startTicker(); }
-                    else { apRoad.stopTicker(); apRoad.onPause(); }
+                    else { apRoad.onPause(); }
                 }
                 if (p == 1 && liveMap != null) liveMap.follow();
                 if (p == 2) renderAutopilotCarPage();
@@ -8530,8 +8568,57 @@ public class Main extends Activity {
         faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF3A4150 : 0xFF56B8FF);
         place(card, faroBar, tx + 2, barY - 4, tw - 4, 2.5f);
 
-        card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openMusicApp(); } });
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (curTitle == null && curArtist == null && notifHint && SDK >= 21) {
+                    askNotifAccess();
+                } else if ("aa".equals(curOrigin) || (curSource != null && curSource.startsWith("Android Auto")) || projectionActive()) {
+                    openAndroidAuto();
+                } else {
+                    openMusicApp();
+                }
+            }
+        });
+        card.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                showMiniPlayerDiag();
+                return true;
+            }
+        });
         renderTrack();
+    }
+
+    private void showMiniPlayerDiag() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Apps Android Auto detectadas: ").append(Projection.describe(Projection.configured));
+        if (Projection.activePkg != null) sb.append("\nPaquete activo: ").append(Projection.activePkg);
+        sb.append("\n\nAcceso a notificaciones: ").append(MediaListener.connected ? "ACTIVO ✓" : "APAGADO (requerido para carátula y controles)");
+        sb.append("\nAccesibilidad: ").append(NotifArt.running ? "ACTIVO ✓" : "apagado");
+        sb.append("\n\nSesiones multimedia: ").append(SDK >= 21 ? MediaWatcher.report() : "Android < 5");
+        sb.append("\n\nNotificaciones activas: ").append(SDK >= 21 ? MediaListener.debugActiveNotifs() : "Android < 5");
+        sb.append("\n\nÚltimo Bluetooth AVRCP: ").append(NowPlaying.avrcpLast);
+        sb.append("\nÚltima notificación leída: ").append(NotifArt.lastAt == 0 ? "ninguna"
+                : ("«" + NotifArt.lastTitle + "» — " + NotifArt.lastArtist
+                    + " · carátula=" + (NotifArt.lastArt != null ? "sí" : "no")
+                    + " · botones=" + (NotifArt.hasActions() ? "sí" : "no")));
+        TB b = new TB(this, dlg()).raw().wide()
+                .setTitle("Diagnóstico Música / Android Auto")
+                .setMessage(sb.toString())
+                .setNegativeButton("Cerrar", null);
+        if (SDK >= 21 && !MediaListener.connected) {
+            b.setPositiveButton("Activar acceso notif.", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) { askNotifAccess(); }
+            });
+        } else {
+            b.setPositiveButton("Refrescar", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+                    if (mediaWatcher != null) mediaWatcher.start();
+                    renderTrack();
+                }
+            });
+        }
+        b.show();
     }
 
     private void renderAutopilotWx() {
@@ -11804,6 +11891,7 @@ public class Main extends Activity {
         Nav.active = routes.get(0);
         Nav.altRoutes = new ArrayList<Nav.Route>(routes.subList(1, routes.size()));
         if (liveMap != null) liveMap.invalidate();
+        if (apRoad != null) apRoad.refreshRoute();
 
         final boolean mph = useMph();
         BaseAdapter ad = new BaseAdapter() {
@@ -12291,15 +12379,102 @@ public class Main extends Activity {
             public void onClick(View v) {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
+                boolean aaMode = "aa".equals(curOrigin)
+                        || (curSource != null && curSource.startsWith("Android Auto"))
+                        || projectionActive();
 
-                if (mediaWatcher != null && "ms".equals(curOrigin)) {
-                    try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
+                if (aaMode) {
+                    if (mediaWatcher != null) {
+                        try { done = mediaWatcher.commandProjection(which); } catch (Throwable ignored) { }
+                    }
+                    if (!done) {
+                        try { done = NotifArt.sendAction(which); } catch (Throwable ignored) { }
+                    }
+                    if (!done && mediaWatcher != null && mediaWatcher.hasSession()) {
+                        try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
+                    }
+                    if (!done && bt != null) {
+                        try {
+                            done = bt.command(which);
+                            if (done) h.postDelayed(new Runnable() { public void run() { if (bt != null) bt.refresh(); } }, 650);
+                        } catch (Throwable ignored) { }
+                    }
+                    if (!done) {
+                        sendProjectionVendorCmd(code, which);
+                        sendMediaKey(code);
+                    }
+                } else {
+                    if (mediaWatcher != null && "ms".equals(curOrigin)) {
+                        try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
+                    }
+                    if (!done && which == 0) done = startMusicApp();
+                    if (!done && !sendBtCommand(code)) {
+                        // Si la app Android Auto está en segundo plano aunque no reporte metadatos, enviar también sus controles
+                        sendProjectionVendorCmd(code, which);
+                        sendMediaKey(code);
+                    }
                 }
-                if (!done && which == 0) done = startMusicApp();
-                if (!done && !sendBtCommand(code)) sendMediaKey(code);
-                h.postDelayed(new Runnable() { public void run() { updatePlayIcon(); } }, 600);
+                h.postDelayed(new Runnable() {
+                    public void run() {
+                        if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+                        updatePlayIcon();
+                    }
+                }, 480);
             }
         };
+    }
+
+    /** Envía comandos estándar de control multimedia a ZLink/TLink/CarLink/Reglink y a la app Android Auto configurada. */
+    private void sendProjectionVendorCmd(int code, int which) {
+        try {
+            // ZLink / TLink / CarLink comando estándar externo (REQ_SPEC_FUNC_CMD: 85=Play/Pause, 87=Next, 88=Prev)
+            Intent zl = new Intent("com.zjinnova.zlink");
+            zl.putExtra("command", "REQ_SPEC_FUNC_CMD");
+            zl.putExtra("specFuncCode", which > 0 ? 87 : which < 0 ? 88 : 85);
+            sendBroadcast(zl);
+        } catch (Throwable ignored) { }
+        try {
+            String ap = Projection.activePkg;
+            if (ap != null && ap.length() > 0) sendMediaKeyToPackage(code, ap);
+            synchronized (Projection.configured) {
+                for (String p : Projection.configured) {
+                    if (p != null && p.length() > 0 && !p.equals(ap)) sendMediaKeyToPackage(code, p);
+                }
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    private void registerProjectionPackages() {
+        try {
+            if (prefs != null) {
+                Projection.addConfigured(prefs.getString("conn_app", null));
+                Projection.addConfigured(prefs.getString("aa", null));
+                Projection.addConfigured(prefs.getString("carplay", null));
+            }
+            PackageManager pm = getPackageManager();
+            for (ResolveInfo r : apps) {
+                if (r == null || r.activityInfo == null) continue;
+                String pkg = r.activityInfo.packageName;
+                String lbl = String.valueOf(r.loadLabel(pm)).toLowerCase(java.util.Locale.US);
+                if (lbl.contains("android auto") || lbl.contains("carplay") || lbl.contains("zlink")
+                        || lbl.contains("tlink") || lbl.contains("carlink") || lbl.contains("headunit")
+                        || lbl.contains("autokit") || lbl.contains("speedplay")) {
+                    Projection.addConfigured(pkg);
+                }
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    private void sendMediaKeyToPackage(int code, String pkg) {
+        try {
+            long t = SystemClock.uptimeMillis();
+            for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) {
+                Intent i = new Intent(Intent.ACTION_MEDIA_BUTTON);
+                i.setPackage(pkg);
+                i.putExtra(Intent.EXTRA_KEY_EVENT, new KeyEvent(t, t, a, code, 0));
+                sendBroadcast(i);
+            }
+        } catch (Throwable ignored) { }
     }
 
     /**
@@ -12508,13 +12683,28 @@ public class Main extends Activity {
     private boolean aaRunning() {
         if (aaSim) return true;
         long now = SystemClock.elapsedRealtime();
-        if (now - aaCheckedAt > 3000) {
+        if (now - aaCheckedAt > 2500) {
             aaCheckedAt = now;
-            boolean alive = processRunning(PKG_HUR);
-            if (alive) {
-                int usb = aaUsbState();
-                if (usb == 1) aaUsbSeen = true;
-                else if (usb == 0) alive = !aaUsbSeen && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 15000;
+            boolean alive = !Projection.media.isEmpty()
+                    || !Projection.any.isEmpty()
+                    || Projection.mediaToken != null
+                    || (mediaWatcher != null && mediaWatcher.hasProjectionSession())
+                    || (NotifArt.lastAt > 0 && now - NotifArt.lastAt < 30000);
+            if (!alive) {
+                synchronized (Projection.configured) {
+                    for (String pkg : Projection.configured) {
+                        if (pkg != null && !PKG_HUR.equals(pkg) && processRunning(pkg)) { alive = true; break; }
+                    }
+                }
+            }
+            if (!alive) {
+                boolean hur = processRunning(PKG_HUR);
+                if (hur) {
+                    int usb = aaUsbState();
+                    if (usb == 1) { aaUsbSeen = true; alive = true; }
+                    else if (usb == 0) alive = !aaUsbSeen && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 15000;
+                    else alive = true;
+                }
             }
             aaRunningCached = alive;
         }
@@ -12607,8 +12797,10 @@ public class Main extends Activity {
         String nt = NotifArt.lastTitle;
         boolean fresh = nt != null && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 15000;
         boolean match = curTitle != null && (sameTitle(nt, curTitle) || textsMatch(texts, curTitle));
+        boolean msIsProj = "ms".equals(curOrigin) && (mediaWatcher != null && mediaWatcher.isCurrentProjection());
+        boolean msIdle = "ms".equals(curOrigin) && Boolean.FALSE.equals(playingState);
         if (!match) {
-            if (!fresh || "rcc".equals(curOrigin) || "ms".equals(curOrigin) || !aaRunning()) return;
+            if (!fresh || "rcc".equals(curOrigin) || ("ms".equals(curOrigin) && !msIsProj && !msIdle) || !aaRunning()) return;
             BtBridge.log("Android Auto: " + nt);
             curOrigin = "aa";
             curTitle = nt;
@@ -12879,7 +13071,12 @@ public class Main extends Activity {
         } else {
             boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
-            trackTv.setText(curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : ""));
+            String displayTitle = curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : "");
+            if (artistTv != null && artistTv.getVisibility() == View.GONE && curArtist != null && curArtist.length() > 0
+                    && curTitle != null && !curTitle.contains(curArtist)) {
+                displayTitle = curTitle + " · " + curArtist;
+            }
+            trackTv.setText(displayTitle);
             if (artistTv != null) artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
             if (sourceTv != null) sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
             if (playerArt != null) playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
@@ -12898,7 +13095,7 @@ public class Main extends Activity {
      * Open Headunit o la app pueden mandar la suya un instante después, y esa siempre manda.
      */
     private Bitmap onlineCover() {
-        if (curTitle == null || curArtist == null || !prefs.getBoolean("cover_online", false)) return null;
+        if (curTitle == null || curArtist == null || !prefs.getBoolean("cover_online", true)) return null;
         if (curSource != null && curSource.toLowerCase(ES).contains("radio")) return null;   // nombre de la emisora, no una canción
         final String k = CoverFetch.key(curArtist, curTitle);
         if (k.equals(coverKey)) return coverArt;
@@ -16402,36 +16599,62 @@ public class Main extends Activity {
         String when = i.created > 0 ? I18n.sdf("d MMM yyyy, HH:mm").format(new Date(i.created)) : "—";
         String msg = I18n.t("Copia del") + " " + when + "  ·  StradaOS " + i.version
             + (i.device.length() > 0 ? "\n" + I18n.t("Pantalla:") + " " + i.device : "")
-            + "\n" + I18n.t("Ajustes guardados:") + " " + i.settings + (i.photo ? "  ·  " + I18n.t("con la foto del vehículo") : "")
-            + "\n\n" + I18n.t("Se reemplaza toda la configuración actual de StradaOS por la de la copia.");
+            + "\n" + I18n.t("Ajustes guardados:") + " " + i.settings
+            + (i.parkia ? "  ·  Parkia" : "")
+            + (i.files > 0 ? "  ·  " + I18n.t("Archivos:") + " " + i.files : "")
+            + (i.photo ? "  ·  " + I18n.t("con la foto del vehículo") : "")
+            + "\n\n" + I18n.t("Se reemplaza absolutamente toda la configuración, Parkia, logos, audios y archivos actuales de StradaOS por los de la copia.");
         new TB(this, dlg()).raw()
             .setTitle(I18n.t("¿Restaurar esta copia?"))
             .setMessage(msg)
             .setPositiveButton(I18n.t("Restaurar"), new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) {
-                String err = Backup.apply(Main.this, json);
-                if (err != null) {
-                    new TB(Main.this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
-                    return;
-                }
-                reloadAll();
-                toast("Copia restaurada");
+                toast("Restaurando copia completa…");
+                new Thread(new Runnable() { public void run() {
+                    final String err = Backup.apply(Main.this, json);
+                    h.post(new Runnable() { public void run() {
+                        if (isFinishing()) return;
+                        if (err != null) {
+                            new TB(Main.this, dlg()).setTitle("No se pudo restaurar").setMessage(err).setPositiveButton("OK", null).show();
+                            return;
+                        }
+                        reloadAll();
+                        toast("Copia restaurada por completo");
+                    }});
+                }}, "StradaRestore").start();
             }})
             .setNegativeButton(I18n.t("Cancelar"), null)
             .show();
     }
 
-    /** Después de restaurar: idioma, tema, color, odómetro y pantalla se vuelven a armar con lo restaurado. */
+    /** Después de restaurar: idioma, tema, color, mapas, rutas, Parkia, odómetro y pantalla se recargan por completo. */
     private void reloadAll() {
         I18n.init(this, prefs);
         LiveMapView.headingUp = prefs.getBoolean("map_heading", false);
         LiveMapView.carLow = prefs.getInt("map_car_pos", 0) == 1;
+        LiveMapView.loadFile(this);
+        Nav.stop(null);
+        Nav.restore(this);
+        if (parkiaPanel != null) parkiaPanel.closeNow();
+        lastApParkiaTxt = null;
+        lastWifiSt = -99; lastBtSt = -99; lastWifiSsid = null;
         applyThemeNow();
         applyAccent();
         try { lm.removeUpdates(odoListener); } catch (Throwable ignored) { }
         odoRunning = false;
         startOdo();
+        startGps();
+        Location rsv = savedLoc();
+        if (rsv != null) { wLat = rsv.getLatitude(); wLon = rsv.getLongitude(); }
+        weatherNow = null;
         weatherAt = 0;
         rebuild();
+        seedLastLocation();
+        if (apRoad != null) {
+            apRoad.setForceOnline(prefs.getBoolean("map_prefer_online", false));
+            apRoad.refreshRoute();
+        }
+        updateNavHud();
+        if (liveMap != null) liveMap.invalidate();
         maybeWeather();
     }
 
@@ -16446,7 +16669,7 @@ public class Main extends Activity {
     }};
     private final SharedPreferences.OnSharedPreferenceChangeListener backupWatch = new SharedPreferences.OnSharedPreferenceChangeListener() {
         public void onSharedPreferenceChanged(SharedPreferences sp, String key) {
-            if (key == null || Backup.skip(key) || !sp.getBoolean("backup_auto", false)) return;
+            if (key == null || Backup.isAutoIgnore(key) || prefs == null || !prefs.getBoolean("backup_auto", false)) return;
             long delay = "odo_gps_m".equals(key) ? 30 * 60000L : 8000L, due = SystemClock.uptimeMillis() + delay;
             if (backupDue != 0 && backupDue <= due) return;   // ya hay una programada para antes
             backupDue = due;
@@ -18516,6 +18739,7 @@ public class Main extends Activity {
         }
         final HashMap<ResolveInfo, String> labels = new HashMap<ResolveInfo, String>();
         for (ResolveInfo r : apps) labels.put(r, String.valueOf(r.loadLabel(pm)));
+        registerProjectionPackages();
         Collections.sort(apps, new Comparator<ResolveInfo>() {
             public int compare(ResolveInfo a, ResolveInfo b) {
                 return labels.get(a).compareToIgnoreCase(labels.get(b));

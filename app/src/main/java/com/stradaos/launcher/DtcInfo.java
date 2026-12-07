@@ -43,6 +43,10 @@ public class DtcInfo {
     private static JSONObject cache;
     private static final HashSet<String> asking = new HashSet<String>();
 
+    static synchronized void clearCache() {
+        cache = null;
+    }
+
     private static synchronized void load(Context c) {
         if (es != null) return;
         es = new HashMap<String, String[]>();

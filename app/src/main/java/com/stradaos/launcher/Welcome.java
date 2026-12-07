@@ -56,6 +56,11 @@ final class Welcome extends View {
     private static Bitmap cachedCustom;
     private static long cachedCustomStamp = -1;
 
+    static synchronized void clearCache() {
+        cachedCustom = null;
+        cachedCustomStamp = -1;
+    }
+
     static File customLogoFile(Context c) {
         return new File(c.getFilesDir(), CUSTOM_FILE);
     }

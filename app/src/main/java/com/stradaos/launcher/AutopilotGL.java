@@ -83,6 +83,10 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
         // posZ, u, v, hasCenter)
         int crossVertCount;
         final float[] crossVerts = new float[14000 * 6];
+
+        // Malla 3D de la ruta activa/calculada (rojo claro) sobre las calles a seguir (posX, posY, posZ, u, v)
+        int routeVertCount;
+        final float[] routeVerts = new float[4200 * 5];
     }
 
     private final FrameHost host;
@@ -103,29 +107,58 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
         setSurfaceTextureListener(this);
     }
 
+    private synchronized void ensureThreadLocked() {
+        if (thread == null && isAvailable()) {
+            SurfaceTexture st = getSurfaceTexture();
+            int w = getWidth(), h = getHeight();
+            if (st != null && w > 0 && h > 0) {
+                RenderThread t = new RenderThread(st, w, h, lightMode, bodyStyle, carColor, host);
+                t.setPaused(paused);
+                thread = t;
+                t.start();
+            }
+        }
+    }
+
     void requestRenderFrame() {
-        RenderThread t = thread;
+        RenderThread t;
+        synchronized (this) {
+            if (!paused) ensureThreadLocked();
+            t = thread;
+        }
         if (t != null)
             t.wake();
     }
 
     void onHostPause() {
-        paused = true;
-        RenderThread t = thread;
+        RenderThread t;
+        synchronized (this) {
+            paused = true;
+            t = thread;
+        }
         if (t != null)
             t.setPaused(true);
     }
 
     void onHostResume() {
-        paused = false;
-        RenderThread t = thread;
-        if (t != null)
+        RenderThread t;
+        synchronized (this) {
+            paused = false;
+            ensureThreadLocked();
+            t = thread;
+        }
+        if (t != null) {
             t.setPaused(false);
+            t.wake();
+        }
     }
 
     void releaseGL() {
-        RenderThread t = thread;
-        thread = null;
+        RenderThread t;
+        synchronized (this) {
+            t = thread;
+            thread = null;
+        }
         if (t != null)
             t.stopSafely();
     }
@@ -133,10 +166,12 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
     @Override
     public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) {
         releaseGL();
-        RenderThread t = new RenderThread(st, w, h, lightMode, bodyStyle, carColor, host);
-        t.setPaused(paused);
-        thread = t;
-        t.start();
+        synchronized (this) {
+            RenderThread t = new RenderThread(st, w, h, lightMode, bodyStyle, carColor, host);
+            t.setPaused(paused);
+            thread = t;
+            t.start();
+        }
     }
 
     @Override
@@ -179,7 +214,7 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
         private EGLSurface surf = EGL10.EGL_NO_SURFACE;
 
         // Programas GLSL
-        private int groundProg, streetProg, egoProg, carProg;
+        private int groundProg, streetProg, egoProg, routeProg, carProg;
 
         // Matrices 3D reutilizables
         private final float[] projM = new float[16];
@@ -200,6 +235,7 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
 
         private FloatBuffer crossBuf;
         private FloatBuffer egoBuf;
+        private FloatBuffer routeBuf;
         private final float[] egoVertsArr = new float[160 * 5]; // (x, y, z, u, v)
 
         private final SceneState st = new SceneState();
@@ -374,6 +410,7 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             groundProg = compileProgram(VS_GROUND, FS_GROUND);
             streetProg = compileProgram(VS_STREET, FS_STREET);
             egoProg = compileProgram(VS_EGO, FS_EGO);
+            routeProg = compileProgram(VS_ROUTE, FS_ROUTE);
             carProg = compileProgram(VS_CAR, FS_CAR);
             if (groundProg == 0 || streetProg == 0 || egoProg == 0 || carProg == 0)
                 return false;
@@ -387,9 +424,10 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             groundBuf = allocFloats(gVerts.length);
             groundBuf.put(gVerts).position(0);
 
-            // Buffers dinámicos para vías transversales y carril ADAS
+            // Buffers dinámicos para vías transversales, carril ADAS y ruta activa en rojo claro
             crossBuf = allocFloats(st.crossVerts.length);
             egoBuf = allocFloats(egoVertsArr.length);
+            routeBuf = allocFloats(st.routeVerts.length);
 
             // Construir mallas 3D del vehículo y ruedas una sola vez
             CarMesh3D mesh = CarMesh3D.build(bodyStyle);
@@ -454,6 +492,11 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             // peatonales 3D
             if (st.mainCount >= 2) {
                 drawEgoLane(bgR, bgG, bgB);
+            }
+
+            // 4b. Calles de la ruta activa/calculada resaltadas en rojo claro 3D (incluye giros e intersecciones)
+            if (st.routeVertCount >= 3) {
+                drawRouteRibbon(bgR, bgG, bgB);
             }
 
             // 5. Vehículo 3D esculpido + 4 ruedas animadas (giro + dirección)
@@ -597,6 +640,41 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             GLES20.glVertexAttribPointer(aUV, 2, GLES20.GL_FLOAT, false, stride, egoBuf);
 
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, vertCount);
+
+            GLES20.glDisableVertexAttribArray(aPos);
+            GLES20.glDisableVertexAttribArray(aUV);
+            GLES20.glDepthMask(true);
+        }
+
+        private void drawRouteRibbon(float bgR, float bgG, float bgB) {
+            if (routeProg == 0)
+                return;
+            int count = Math.min(st.routeVertCount, st.routeVerts.length / 5);
+            if (count < 3)
+                return;
+            routeBuf.position(0);
+            routeBuf.put(st.routeVerts, 0, count * 5);
+            routeBuf.position(0);
+
+            GLES20.glUseProgram(routeProg);
+            GLES20.glDepthMask(false);
+
+            int stride = 20;
+            int aPos = GLES20.glGetAttribLocation(routeProg, "aPos");
+            int aUV = GLES20.glGetAttribLocation(routeProg, "aUV");
+            GLES20.glUniformMatrix4fv(GLES20.glGetUniformLocation(routeProg, "uVP"), 1, false, vpM, 0);
+            GLES20.glUniform3f(GLES20.glGetUniformLocation(routeProg, "uFogColor"), bgR, bgG, bgB);
+            GLES20.glUniform1f(GLES20.glGetUniformLocation(routeProg, "uLightMode"), light ? 1f : 0f);
+            GLES20.glUniform1f(GLES20.glGetUniformLocation(routeProg, "uScroll"), st.scrollMeters);
+
+            GLES20.glEnableVertexAttribArray(aPos);
+            GLES20.glEnableVertexAttribArray(aUV);
+            routeBuf.position(0);
+            GLES20.glVertexAttribPointer(aPos, 3, GLES20.GL_FLOAT, false, stride, routeBuf);
+            routeBuf.position(3);
+            GLES20.glVertexAttribPointer(aUV, 2, GLES20.GL_FLOAT, false, stride, routeBuf);
+
+            GLES20.glDrawArrays(GLES20.GL_TRIANGLES, 0, count);
 
             GLES20.glDisableVertexAttribArray(aPos);
             GLES20.glDisableVertexAttribArray(aUV);
@@ -887,6 +965,46 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             "  float baseAlpha = inside * mix(0.48, 0.42, uLightMode);\n" +
             "  float alpha = clamp(max(baseAlpha, railMask * 0.95), 0.0, 1.0) * (1.0 - fog) * rearFade;\n" +
             "  gl_FragColor = vec4(mix(col, uFogColor, fog * 0.75), alpha);\n" +
+            "}\n";
+
+    // 3b. Corredor 3D de ruta activa/calculada en rojo claro luminoso sobre las calles a seguir
+    private static final String VS_ROUTE = "uniform mat4 uVP;\n" +
+            "attribute vec3 aPos;\n" +
+            "attribute vec2 aUV;\n" +
+            "varying vec2 vUV;\n" +
+            "varying float vDist;\n" +
+            "varying float vWorldZ;\n" +
+            "void main() {\n" +
+            "  vUV = aUV;\n" +
+            "  vDist = length(aPos.xz);\n" +
+            "  vWorldZ = aPos.z;\n" +
+            "  gl_Position = uVP * vec4(aPos, 1.0);\n" +
+            "}\n";
+
+    private static final String FS_ROUTE = "precision mediump float;\n" +
+            "uniform vec3 uFogColor;\n" +
+            "uniform float uLightMode;\n" +
+            "uniform float uScroll;\n" +
+            "varying vec2 vUV;\n" +
+            "varying float vDist;\n" +
+            "varying float vWorldZ;\n" +
+            "void main() {\n" +
+            "  float au = abs(vUV.x);\n" +
+            "  vec3 baseCol = mix(vec3(1.00, 0.43, 0.45), vec3(0.97, 0.36, 0.39), uLightMode);\n" +
+            "  float edgeBand = smoothstep(0.76, 0.90, au) * (1.0 - smoothstep(0.93, 1.00, au));\n" +
+            "  vec3 edgeCol = mix(vec3(1.00, 0.64, 0.66), vec3(0.94, 0.24, 0.28), uLightMode);\n" +
+            "  float chevPhase = fract((vUV.y + au * 2.2 - uScroll * 1.15) / 11.5);\n" +
+            "  float chev = smoothstep(0.08, 0.16, chevPhase) * (1.0 - smoothstep(0.24, 0.34, chevPhase));\n" +
+            "  chev *= (1.0 - smoothstep(0.30, 0.50, au));\n" +
+            "  vec3 chevCol = mix(vec3(1.00, 0.88, 0.89), vec3(1.00, 0.94, 0.95), uLightMode);\n" +
+            "  vec3 col = mix(baseCol, edgeCol, edgeBand * 0.88);\n" +
+            "  col = mix(col, chevCol, chev * 0.42);\n" +
+            "  float fog = clamp(1.0 - exp(-pow(vDist * 0.0142, 2.0)), 0.0, 1.0);\n" +
+            "  float rearFade = 1.0 - smoothstep(3.5, 9.5, vWorldZ);\n" +
+            "  float bodyMask = 1.0 - smoothstep(0.90, 1.0, au);\n" +
+            "  float fillAlpha = mix(0.62, 0.56, uLightMode);\n" +
+            "  float alpha = clamp(max(bodyMask * fillAlpha, edgeBand * 0.92), 0.0, 1.0) * (1.0 - fog * 0.96) * rearFade;\n" +
+            "  gl_FragColor = vec4(mix(col, uFogColor, fog * 0.72), alpha);\n" +
             "}\n";
 
     // 4. Vehículo 3D con iluminación metálica automotriz (Fresnel + doble especular

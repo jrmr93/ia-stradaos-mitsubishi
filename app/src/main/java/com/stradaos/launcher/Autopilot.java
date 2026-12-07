@@ -1233,6 +1233,10 @@ final class Autopilot {
         private final float[] sideZ = new float[128];
         private final float[] sideSmX = new float[256];
         private final float[] sideSmZ = new float[256];
+        private final float[] routeRawX = new float[200];
+        private final float[] routeRawZ = new float[200];
+        private final float[] routeSmX = new float[408];
+        private final float[] routeSmZ = new float[408];
 
         private int lastReportedLimit;
         private String lastReportedStreet = "";
@@ -1277,7 +1281,13 @@ final class Autopilot {
         }
         void onPause() { overlay.setPaused(true); glView.onHostPause(); }
         void onResume() { overlay.setPaused(false); glView.onHostResume(); glView.requestRenderFrame(); }
-        void startTicker() { overlay.setPaused(false); glView.requestRenderFrame(); }
+        void refreshRoute() {
+            if (Nav.active == null) {
+                synchronized (stateLock) { navTurnDir = 0; }
+            }
+            if (glView != null) glView.requestRenderFrame();
+        }
+        void startTicker() { overlay.setPaused(false); glView.onHostResume(); glView.requestRenderFrame(); }
         void stopTicker() { overlay.setPaused(true); glView.releaseGL(); }
 
         void setSpeed(float kmh, boolean ok) {
@@ -1498,6 +1508,7 @@ final class Autopilot {
             out.mainCount = SAMPLES;
             out.crosswalkCount = 0;
             out.crossVertCount = 0;
+            out.routeVertCount = 0;
 
             for (int i = 0; i < SAMPLES; i++) {
                 float u = i / (float) (SAMPLES - 1);
@@ -1514,16 +1525,8 @@ final class Autopilot {
             String mainRoadName = "";
             String srcTag = querying ? "Cargando…" : (fix ? "GPS" : "");
 
-            Nav.Route r = Nav.active;
-            if (fix && r != null && r.pts != null && r.pts.length >= 4) {
-                if (samplePolyline3D(r.pts, r.pts.length / 2, dLat, dLon, dBear, out)) {
-                    realGeom = true;
-                    srcTag = "Ruta";
-                    mainRoadName = r.destName != null ? r.destName : "";
-                }
-            }
-
-            if (!realGeom && fix && roads != null && !roads.isEmpty()) {
+            // 1) Emparejar la calle real del mapa (carriles, límite de velocidad e intersecciones)
+            if (fix && roads != null && !roads.isEmpty()) {
                 int bestIdx = findMatchingRoadIndex(roads, dLat, dLon, dBear);
                 if (bestIdx >= 0) {
                     OfflineMap.RoadPoly best = roads.get(bestIdx);
@@ -1546,6 +1549,22 @@ final class Autopilot {
                 }
             }
 
+            // 2) Si hay ruta calculada o activa (Nav.active), usarla de respaldo para la vía principal
+            //    y construir siempre el corredor 3D rojo claro siguiendo todas las calles/giros de la ruta
+            Nav.Route r = Nav.active;
+            if (r != null && r.pts != null && r.pts.length >= 4) {
+                double rLat = fix ? dLat : r.pts[0];
+                double rLon = fix ? dLon : r.pts[1];
+                float rBear = fix ? dBear : (float) bearingDeg(r.pts[0], r.pts[1], r.pts[2], r.pts[3]);
+                if (!realGeom && samplePolyline3D(r.pts, r.pts.length / 2, rLat, rLon, rBear, out)) {
+                    realGeom = true;
+                }
+                if (buildRouteMesh3D(r, rLat, rLon, rBear, out)) {
+                    srcTag = "Ruta";
+                    if (mainRoadName.length() == 0 && r.destName != null) mainRoadName = r.destName;
+                }
+            }
+
             if (!realGeom) {
                 float speedMs = Math.max(4.5f, dKmh / 3.6f);
                 float curv = Math.max(-0.013f, Math.min(0.013f, (float) Math.toRadians(yaw) / speedMs));
@@ -1563,6 +1582,191 @@ final class Autopilot {
             badgeHolder[0] = mainRoadName.length() > 0 ? mainRoadName : (srcTag.length() > 0 ? ("Vía · " + srcTag) : "");
             badgeHolder[1] = crossName;
             return realGeom;
+        }
+
+        /**
+         * Construye la malla 3D en rojo claro sobre las calles que sigue la ruta activa/calculada
+         * (incluye giros a izquierda/derecha, intersecciones y curvas hasta ~195 m adelante).
+         */
+        private boolean buildRouteMesh3D(Nav.Route r, double dLat, double dLon, float dBear, AutopilotGL.SceneState out) {
+            if (r == null || r.pts == null || r.pts.length < 4) return false;
+            double[] pts = r.pts;
+            int n = pts.length / 2;
+            double cosLat = Math.max(0.15, Math.cos(Math.toRadians(dLat)));
+            double rad = Math.toRadians(dBear);
+            double sinH = Math.sin(rad), cosH = Math.cos(rad);
+
+            // Buscar el segmento más cercano cerca de Nav.curPtIdx (y si está lejos, en toda la ruta)
+            int hint = Math.max(0, Math.min(n - 2, Nav.curPtIdx));
+            int winStart = Math.max(0, hint - 25);
+            int winEnd = Math.min(n - 2, hint + 120);
+            int bestSeg = -1;
+            double bestDist2 = 1e12, bestT = 0;
+
+            for (int pass = 0; pass < 2; pass++) {
+                int s0 = pass == 0 ? winStart : 0;
+                int s1 = pass == 0 ? winEnd : n - 2;
+                for (int i = s0; i <= s1; i++) {
+                    double e0 = (pts[i * 2 + 1] - dLon) * 111320.0 * cosLat;
+                    double n0 = (pts[i * 2] - dLat) * 111320.0;
+                    double e1 = (pts[(i + 1) * 2 + 1] - dLon) * 111320.0 * cosLat;
+                    double n1 = (pts[(i + 1) * 2] - dLat) * 111320.0;
+                    double dx = e1 - e0, dy = n1 - n0, len2 = dx * dx + dy * dy;
+                    double t = len2 > 1e-4 ? Math.max(0, Math.min(1, -(e0 * dx + n0 * dy) / len2)) : 0;
+                    double px = e0 + t * dx, py = n0 + t * dy, d2 = px * px + py * py;
+                    if (d2 < bestDist2) { bestDist2 = d2; bestSeg = i; bestT = t; }
+                }
+                if (bestSeg >= 0 && bestDist2 <= 180.0 * 180.0) break;
+            }
+            if (bestSeg < 0 || bestDist2 > 220.0 * 220.0) return false;
+
+            // Punto exacto proyectado sobre la ruta (pie de perpendicular)
+            double fLat = pts[bestSeg * 2] + bestT * (pts[(bestSeg + 1) * 2] - pts[bestSeg * 2]);
+            double fLon = pts[bestSeg * 2 + 1] + bestT * (pts[(bestSeg + 1) * 2 + 1] - pts[bestSeg * 2 + 1]);
+            double fe = (fLon - dLon) * 111320.0 * cosLat - snapOffE;
+            double fn = (fLat - dLat) * 111320.0 - snapOffN;
+            float footZ = (float) (fe * sinH + fn * cosH);
+            float footX = (float) (fe * cosH - fn * sinH);
+
+            int rawN = 0;
+            // Cola corta detrás del vehículo (~10 m hacia atrás sobre la ruta) para continuidad bajo el chasis
+            double b0e = (pts[bestSeg * 2 + 1] - dLon) * 111320.0 * cosLat - snapOffE;
+            double b0n = (pts[bestSeg * 2] - dLat) * 111320.0 - snapOffN;
+            float b0Z = (float) (b0e * sinH + b0n * cosH);
+            float b0X = (float) (b0e * cosH - b0n * sinH);
+            float bdx = b0X - footX, bdz = b0Z - footZ;
+            float bLen = (float) Math.sqrt(bdx * bdx + bdz * bdz);
+            if (bLen > 0.6f) {
+                float backDist = Math.min(10.0f, bLen);
+                routeRawX[rawN] = footX + (bdx / bLen) * backDist;
+                routeRawZ[rawN] = footZ + (bdz / bLen) * backDist;
+                rawN++;
+            } else if (bestSeg > 0) {
+                double pbe = (pts[(bestSeg - 1) * 2 + 1] - dLon) * 111320.0 * cosLat - snapOffE;
+                double pbn = (pts[(bestSeg - 1) * 2] - dLat) * 111320.0 - snapOffN;
+                float pbZ = (float) (pbe * sinH + pbn * cosH);
+                float pbX = (float) (pbe * cosH - pbn * sinH);
+                float pdx = pbX - footX, pdz = pbZ - footZ;
+                float pLen = (float) Math.sqrt(pdx * pdx + pdz * pdz);
+                if (pLen > 0.6f) {
+                    float backDist = Math.min(10.0f, pLen);
+                    routeRawX[rawN] = footX + (pdx / pLen) * backDist;
+                    routeRawZ[rawN] = footZ + (pdz / pLen) * backDist;
+                    rawN++;
+                }
+            }
+            routeRawX[rawN] = footX;
+            routeRawZ[rawN] = footZ;
+            rawN++;
+
+            // Caminar hacia adelante por la ruta hasta ~195 m subdividiendo tramos largos para niebla y giros limpios
+            float accDist = 0f;
+            float maxAhead = 195f;
+            float prevX = footX, prevZ = footZ;
+            for (int idx = bestSeg + 1; idx < n && rawN < routeRawX.length - 2 && accDist < maxAhead; idx++) {
+                double e = (pts[idx * 2 + 1] - dLon) * 111320.0 * cosLat - snapOffE;
+                double nn = (pts[idx * 2] - dLat) * 111320.0 - snapOffN;
+                float fz = (float) (e * sinH + nn * cosH);
+                float lx = (float) (e * cosH - nn * sinH);
+                float dx = lx - prevX, dz = fz - prevZ;
+                float segL = (float) Math.sqrt(dx * dx + dz * dz);
+                if (segL < 0.6f && idx < n - 1) continue;
+
+                boolean clipped = false;
+                if (accDist + segL > maxAhead && segL > 0.01f) {
+                    float frac = (maxAhead - accDist) / segL;
+                    lx = prevX + dx * frac;
+                    fz = prevZ + dz * frac;
+                    dx = lx - prevX; dz = fz - prevZ;
+                    segL = maxAhead - accDist;
+                    clipped = true;
+                }
+
+                int subs = Math.max(1, (int) Math.ceil(segL / 14.0f));
+                for (int s = 1; s <= subs && rawN < routeRawX.length; s++) {
+                    float t = s / (float) subs;
+                    routeRawX[rawN] = prevX + dx * t;
+                    routeRawZ[rawN] = prevZ + dz * t;
+                    rawN++;
+                }
+                accDist += segL;
+                prevX = lx;
+                prevZ = fz;
+                if (clipped) break;
+            }
+            if (rawN < 2) return false;
+
+            int sn = rawN >= 3 ? chaikinSmooth(routeRawX, routeRawZ, rawN, routeSmX, routeSmZ) : rawN;
+            float[] sx = rawN >= 3 ? routeSmX : routeRawX;
+            float[] sz = rawN >= 3 ? routeSmZ : routeRawZ;
+
+            float hw = out.currentLanes >= 3 ? 3.55f : 3.05f;
+            float[] verts = out.routeVerts;
+            int maxVerts = verts.length / 5 - 6;
+            int vCount = 0;
+
+            float accV = 0f;
+            float prevLx = 0, prevLz = 0, prevRx = 0, prevRz = 0, prevV = 0;
+            boolean hasPrev = false;
+
+            for (int i = 0; i < sn && vCount < maxVerts; i++) {
+                float wx = sx[i];
+                float wz = -sz[i]; // OpenGL: -Z hacia adelante
+                if (i > 0) {
+                    float dx = sx[i] - sx[i - 1], dz = sz[i] - sz[i - 1];
+                    accV += (float) Math.sqrt(dx * dx + dz * dz);
+                }
+
+                // Tangente con inglete acotado para giros limpios de 90° sin estrangulamientos
+                float tx, tz, miterScale = 1f;
+                if (i == 0) {
+                    tx = sx[1] - sx[0];
+                    tz = -(sz[1] - sz[0]);
+                    float l = (float) Math.sqrt(tx * tx + tz * tz);
+                    if (l < 1e-4f) continue;
+                    tx /= l; tz /= l;
+                } else if (i == sn - 1) {
+                    tx = sx[i] - sx[i - 1];
+                    tz = -(sz[i] - sz[i - 1]);
+                    float l = (float) Math.sqrt(tx * tx + tz * tz);
+                    if (l < 1e-4f) continue;
+                    tx /= l; tz /= l;
+                } else {
+                    float t0x = sx[i] - sx[i - 1], t0z = -(sz[i] - sz[i - 1]);
+                    float l0 = (float) Math.sqrt(t0x * t0x + t0z * t0z);
+                    float t1x = sx[i + 1] - sx[i], t1z = -(sz[i + 1] - sz[i]);
+                    float l1 = (float) Math.sqrt(t1x * t1x + t1z * t1z);
+                    if (l0 < 1e-4f && l1 < 1e-4f) continue;
+                    if (l0 >= 1e-4f) { t0x /= l0; t0z /= l0; } else { t0x = t1x / l1; t0z = t1z / l1; }
+                    if (l1 >= 1e-4f) { t1x /= l1; t1z /= l1; } else { t1x = t0x; t1z = t0z; }
+                    tx = t0x + t1x; tz = t0z + t1z;
+                    float lm = (float) Math.sqrt(tx * tx + tz * tz);
+                    if (lm < 0.05f) { tx = t1x; tz = t1z; }
+                    else { tx /= lm; tz /= lm; }
+                    float dot = Math.max(0.58f, t0x * tx + t0z * tz);
+                    miterScale = Math.min(1.42f, 1f / dot);
+                }
+
+                float nx = -tz, nz = tx; // normal a la derecha del sentido de avance
+                float hwEff = hw * miterScale;
+                float lx = wx - nx * hwEff, lz = wz - nz * hwEff;
+                float rx = wx + nx * hwEff, rz = wz + nz * hwEff;
+
+                if (hasPrev) {
+                    int base = vCount * 5;
+                    verts[base]      = prevLx; verts[base + 1]  = 0.036f; verts[base + 2]  = prevLz; verts[base + 3]  = -1f; verts[base + 4]  = prevV;
+                    verts[base + 5]  = prevRx; verts[base + 6]  = 0.036f; verts[base + 7]  = prevRz; verts[base + 8]  =  1f; verts[base + 9]  = prevV;
+                    verts[base + 10] = rx;     verts[base + 11] = 0.036f; verts[base + 12] = rz;     verts[base + 13] =  1f; verts[base + 14] = accV;
+                    verts[base + 15] = prevLx; verts[base + 16] = 0.036f; verts[base + 17] = prevLz; verts[base + 18] = -1f; verts[base + 19] = prevV;
+                    verts[base + 20] = rx;     verts[base + 21] = 0.036f; verts[base + 22] = rz;     verts[base + 23] =  1f; verts[base + 24] = accV;
+                    verts[base + 25] = lx;     verts[base + 26] = 0.036f; verts[base + 27] = lz;     verts[base + 28] = -1f; verts[base + 29] = accV;
+                    vCount += 6;
+                }
+                prevLx = lx; prevLz = lz; prevRx = rx; prevRz = rz; prevV = accV;
+                hasPrev = true;
+            }
+            out.routeVertCount = vCount;
+            return vCount >= 6;
         }
 
         private String buildCrossMeshes3D(ArrayList<OfflineMap.RoadPoly> roads, double dLat, double dLon, float dBear,

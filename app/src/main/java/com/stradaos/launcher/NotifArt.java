@@ -55,6 +55,35 @@ public class NotifArt extends AccessibilityService {
     static String lastTitle, lastArtist;
     static long lastPosMs = -1, lastDurMs = -1;
     static Boolean lastPlaying;
+    static volatile String lastPkg;
+    private static volatile android.app.PendingIntent lastPrevIntent, lastPlayPauseIntent, lastNextIntent;
+
+    private static final String[] PREV_KW = {"prev", "previous", "anterior", "atrás", "atras", "back", "rew", "rewind", "上一"};
+    private static final String[] NEXT_KW = {"next", "siguiente", "skip", "forward", "fwd", "adelante", "下一"};
+
+    /** Envía el botón real (PendingIntent) de la notificación de Android Auto: -1 anterior, 0 play/pausa, 1 siguiente. */
+    static boolean sendAction(int which) {
+        android.app.PendingIntent pi = which < 0 ? lastPrevIntent : which > 0 ? lastNextIntent : lastPlayPauseIntent;
+        if (pi == null) return false;
+        try {
+            pi.send();
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    static boolean hasActions() {
+        return lastPrevIntent != null || lastPlayPauseIntent != null || lastNextIntent != null;
+    }
+
+    static void clearProjection(String pkg) {
+        if (pkg == null || pkg.equals(lastPkg)) {
+            lastPrevIntent = null;
+            lastPlayPauseIntent = null;
+            lastNextIntent = null;
+        }
+    }
 
     private static final java.util.regex.Pattern PROGRESS =
             java.util.regex.Pattern.compile("^(\\d{1,3}):(\\d{2})(?:\\s*/\\s*(\\d{1,3}):(\\d{2}))?$");
@@ -99,30 +128,195 @@ public class NotifArt extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent e) {
         try {
             if (e.getEventType() != AccessibilityEvent.TYPE_NOTIFICATION_STATE_CHANGED) return;
-            if (!"com.andrerinas.headunitrevived".equals(String.valueOf(e.getPackageName()))) return;
+            String pkg = e.getPackageName() != null ? e.getPackageName().toString() : "";
             Parcelable p = e.getParcelableData();
             if (!(p instanceof Notification)) return;
             Notification n = (Notification) p;
+            boolean isProj = Projection.isProjection(pkg);
+            boolean hasMediaSess = false;
+            try {
+                if (Build.VERSION.SDK_INT >= 21 && n.extras != null) {
+                    hasMediaSess = n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION);
+                }
+            } catch (Throwable ignored) { }
+            if (!isProj && !hasMediaSess) return;
+            List<String> eventTexts = new ArrayList<String>();
+            for (CharSequence cs : e.getText()) if (cs != null && cs.length() > 0) eventTexts.add(cs.toString());
+            ingestNotification(this, pkg, n, eventTexts);
+        } catch (Throwable ignored) { }
+    }
+
+    /** Procesa una notificación multimedia de cualquier app de proyección o con MediaSession. */
+    static void ingestNotification(android.content.Context ctx, String pkg, Notification n) {
+        ingestNotification(ctx, pkg, n, null);
+    }
+
+    static void ingestNotification(android.content.Context ctx, String pkg, Notification n, List<String> eventTexts) {
+        if (ctx == null || n == null || pkg == null || pkg.length() == 0) return;
+        boolean isProj = Projection.isProjection(pkg);
+        boolean hasMediaSess = false;
+        try {
+            if (Build.VERSION.SDK_INT >= 21 && n.extras != null) {
+                hasMediaSess = n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION);
+            }
+        } catch (Throwable ignored) { }
+        if (!isProj && !hasMediaSess) return;
+        try {
             List<String> texts = new ArrayList<String>();
             Parsed pr = new Parsed();
-            for (CharSequence cs : e.getText()) if (cs != null && cs.length() > 0) texts.add(cs.toString());
-            collect(n.contentView, texts, pr);
-            try { collect(n.bigContentView, texts, pr); } catch (Throwable ignored) { }
+            if (eventTexts != null) texts.addAll(eventTexts);
+            collectStatic(ctx, n.contentView, texts, pr);
+            try { collectStatic(ctx, n.bigContentView, texts, pr); } catch (Throwable ignored) { }
             if (n.tickerText != null) texts.add(n.tickerText.toString());
             readExtras(n, pr);
-            // Open Headunit también avisa la navegación, el arranque, etc. Solo sirve la de música:
-            // trae carátula, el tiempo «mm:ss / mm:ss» o los botones anterior/pausa/siguiente.
-            String[] act = actionTitles(n);
+            Bitmap art = extractArt(ctx, n);
+            String[] act = extractActions(n);
+
             boolean progress = false;
             for (String t : texts) if (PROGRESS_FULL.matcher(t.trim()).matches()) progress = true;
             if (pr.sub != null && PROGRESS.matcher(pr.sub.trim()).matches()) progress = true;
-            if (n.largeIcon == null && !progress && act.length < 3 && pr.buttons.size() < 3) return;
+            // Descartar avisos que no son de música (ej. estado de conexión USB) salvo que traigan carátula, sesión o controles
+            if (art == null && !progress && !hasMediaSess && act.length < 2 && pr.buttons.size() < 2) return;
+
             parse(pr, texts, act);
-            lastArt = n.largeIcon;
+            if (art != null) lastArt = art;
             lastTexts = texts;
+            lastPkg = pkg;
+            if (isProj) Projection.activePkg = pkg;
             lastAt = android.os.SystemClock.elapsedRealtime();
-            if (listener != null) listener.onAaNotification(lastArt, texts);
+            if (listener != null) listener.onAaNotification(art != null ? art : lastArt, texts);
         } catch (Throwable ignored) { }
+    }
+
+    private static Bitmap extractArt(android.content.Context ctx, Notification n) {
+        if (n == null) return null;
+        try {
+            if (n.largeIcon != null && !n.largeIcon.isRecycled()) return n.largeIcon;
+        } catch (Throwable ignored) { }
+        try {
+            if (Build.VERSION.SDK_INT >= 23 && n.getLargeIcon() != null) {
+                Bitmap b = drawableToBitmap(n.getLargeIcon().loadDrawable(ctx));
+                if (b != null) return b;
+            }
+        } catch (Throwable ignored) { }
+        try {
+            android.os.Bundle ex = Build.VERSION.SDK_INT >= 19 ? n.extras : null;
+            if (ex != null) {
+                for (String key : new String[]{
+                        Notification.EXTRA_LARGE_ICON_BIG,
+                        Notification.EXTRA_LARGE_ICON,
+                        Notification.EXTRA_PICTURE
+                }) {
+                    Object o = ex.get(key);
+                    if (o instanceof Bitmap && !((Bitmap) o).isRecycled()) return (Bitmap) o;
+                    if (Build.VERSION.SDK_INT >= 23 && o instanceof android.graphics.drawable.Icon) {
+                        Bitmap b = drawableToBitmap(((android.graphics.drawable.Icon) o).loadDrawable(ctx));
+                        if (b != null) return b;
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+        return null;
+    }
+
+    private static Bitmap drawableToBitmap(android.graphics.drawable.Drawable d) {
+        if (d == null) return null;
+        if (d instanceof android.graphics.drawable.BitmapDrawable) {
+            Bitmap b = ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
+            if (b != null && !b.isRecycled()) return b;
+        }
+        int w = d.getIntrinsicWidth(), h = d.getIntrinsicHeight();
+        if (w <= 0 || h <= 0) { w = 192; h = 192; }
+        w = Math.min(w, 512); h = Math.min(h, 512);
+        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas cv = new android.graphics.Canvas(bmp);
+        d.setBounds(0, 0, w, h);
+        d.draw(cv);
+        return bmp;
+    }
+
+    private static boolean matchesAny(String s, String[] kws) {
+        for (String kw : kws) if (s.contains(kw)) return true;
+        return false;
+    }
+
+    /** Extrae títulos y PendingIntents de los botones de la notificación (Anterior / Pausa-Play / Siguiente). */
+    private static String[] extractActions(Notification n) {
+        try {
+            java.lang.reflect.Field f = Notification.class.getDeclaredField("actions");
+            f.setAccessible(true);
+            Object[] a = (Object[]) f.get(n);
+            if (a == null || a.length == 0) return new String[0];
+            String[] out = new String[a.length];
+            android.app.PendingIntent[] intents = new android.app.PendingIntent[a.length];
+            android.app.PendingIntent pPrev = null, pPlay = null, pNext = null;
+            for (int i = 0; i < a.length; i++) {
+                if (a[i] == null) continue;
+                try {
+                    java.lang.reflect.Field tf = a[i].getClass().getDeclaredField("title");
+                    tf.setAccessible(true);
+                    Object t = tf.get(a[i]);
+                    out[i] = t != null ? t.toString() : null;
+                } catch (Throwable ignored) { }
+                try {
+                    java.lang.reflect.Field pf = a[i].getClass().getDeclaredField("actionIntent");
+                    pf.setAccessible(true);
+                    Object pi = pf.get(a[i]);
+                    if (pi instanceof android.app.PendingIntent) intents[i] = (android.app.PendingIntent) pi;
+                } catch (Throwable ignored) { }
+                String low = out[i] != null ? out[i].trim().toLowerCase(Locale.ROOT) : "";
+                if (intents[i] != null && low.length() > 0) {
+                    if (pPrev == null && matchesAny(low, PREV_KW)) pPrev = intents[i];
+                    else if (pNext == null && matchesAny(low, NEXT_KW)) pNext = intents[i];
+                    else if (pPlay == null && labelState(low) != 0) pPlay = intents[i];
+                }
+            }
+            // Disposición estándar multimedia (3+ botones: Anterior, Play/Pausa, Siguiente)
+            if (a.length >= 3) {
+                if (pPrev == null) pPrev = intents[0];
+                if (pPlay == null) pPlay = intents[1];
+                if (pNext == null) pNext = intents[2];
+            } else if (a.length == 2) {
+                if (pPlay == null) pPlay = intents[0];
+                if (pNext == null) pNext = intents[1];
+            } else if (a.length == 1 && pPlay == null) {
+                pPlay = intents[0];
+            }
+            if (pPrev != null) lastPrevIntent = pPrev;
+            if (pPlay != null) lastPlayPauseIntent = pPlay;
+            if (pNext != null) lastNextIntent = pNext;
+            return out;
+        } catch (Throwable e) {
+            return new String[0];
+        }
+    }
+
+    private static void collectStatic(android.content.Context ctx, RemoteViews rv, List<String> out, Parsed pr) {
+        if (rv == null || ctx == null) return;
+        try {
+            FrameLayout parent = new FrameLayout(ctx);
+            View v = rv.apply(ctx, parent);
+            walkStatic(v, out, pr);
+        } catch (Throwable ignored) { }
+    }
+
+    private static void walkStatic(View v, List<String> out, Parsed pr) {
+        if (v instanceof TextView) {
+            CharSequence t = ((TextView) v).getText();
+            if (t != null && t.length() > 0) {
+                String s = t.toString();
+                out.add(s);
+                int id = v.getId();
+                if (v instanceof android.widget.Button) pr.buttons.add(s);
+                else if (id == android.R.id.title) { if (pr.title == null) pr.title = s; }
+                else if (id != 0 && id == sysId("time")) { /* hora del sistema */ }
+                else if (v.getClass().getName().contains("DateTimeView") || v instanceof android.widget.Chronometer) { }
+                else pr.others.add(s);
+            }
+        } else if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) walkStatic(g.getChildAt(i), out, pr);
+        }
     }
 
     private void collect(RemoteViews rv, List<String> out, Parsed pr) {

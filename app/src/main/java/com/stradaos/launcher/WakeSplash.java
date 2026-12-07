@@ -36,6 +36,12 @@ final class WakeSplash {
     private static String cachedName;
     private static long cachedStamp = -1;
 
+    static synchronized void clearCache() {
+        cached = null;
+        cachedName = null;
+        cachedStamp = -1;
+    }
+
     static File file(Context ctx) {
         return new File(ctx.getFilesDir(), FILE);
     }

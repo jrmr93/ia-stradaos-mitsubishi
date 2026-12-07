@@ -33,14 +33,35 @@ import java.util.Set;
  */
 public class Backup {
     static final String PREFIX = "StradaOS-backup", EXT = ".json", AUTO = "StradaOS-backup-auto.json";
-    static final int FORMAT = 1;
+    static final int FORMAT = 2;
+    private static final long MAX_SINGLE_FILE = 26L * 1024 * 1024;
+    private static final long MAX_BACKUP_BYTES = 96L * 1024 * 1024;
 
-    /** Datos que no se copian ni se restauran: son de este equipo o de este momento (descargas, cachés, pruebas). */
-    static final String[] SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen", "city_key", "city_name",
-        "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark", "ai_key", "lic_seed", "lic_test", "obd_speed_demo"};
+    /**
+     * Claves que solo se ignoran como disparador del observador de copia automática (para evitar bucles
+     * infinitos al guardar backup_last). En build() y apply() NO se excluye ninguna preferencia.
+     */
+    private static final String[] AUTO_IGNORE = {"backup_last", "upd_last", "opens", "first_use"};
 
+    /** Claves que el formato antiguo v1 excluía: al restaurar una copia v1 vieja, se conservan si no vienen en el archivo. */
+    private static final String[] LEGACY_V1_SKIP = {"map_dl_", "map_file", "map_provider", "upd_last", "sim_screen",
+        "city_key", "city_name", "opens", "donate_url", "backup_", "first_use", "enjoy_", "theme_last_dark",
+        "ai_key", "lic_seed", "lic_test", "obd_speed_demo"};
+
+    private static boolean isLegacyV1Skip(String k) {
+        if (k == null) return false;
+        for (String p : LEGACY_V1_SKIP) if (k.startsWith(p)) return true;
+        return false;
+    }
+
+    static boolean isAutoIgnore(String k) {
+        if (k == null) return true;
+        for (String p : AUTO_IGNORE) if (k.equals(p)) return true;
+        return false;
+    }
+
+    /** Compatibilidad: ya no se excluye ninguna clave en la copia ni en la restauración. */
     static boolean skip(String k) {
-        for (String p : SKIP) if (k.startsWith(p)) return true;
         return false;
     }
 
@@ -50,7 +71,10 @@ public class Backup {
         long created;
         String version, device;
         int settings;
+        int extraPrefs;
+        int files;
         boolean photo;
+        boolean parkia;
     }
 
     // ───────────────────────── crear ─────────────────────────
@@ -60,21 +84,41 @@ public class Backup {
     private static String photoLightCache;
     private static long photoLightStamp = -1;
 
-    /** El texto de la copia (JSON). */
-    static String build(Context c) throws Exception {
-        SharedPreferences p = c.getSharedPreferences("launcher", 0);
-        JSONObject root = new JSONObject();
-        root.put("app", "StradaOS");
-        root.put("format", FORMAT);
-        root.put("version", Updates.currentVersion(c));
-        root.put("created", System.currentTimeMillis());
-        root.put("device", (Build.MANUFACTURER + " " + Build.MODEL).trim());
-        root.put("api", Build.VERSION.SDK_INT);
+    private static synchronized void clearPhotoCache() {
+        photoCache = null;
+        photoStamp = -1;
+        photoLightCache = null;
+        photoLightStamp = -1;
+    }
+
+    /** Nombres de todos los archivos de SharedPreferences distintos de «launcher» (conocidos + descubiertos). */
+    private static List<String> extraPrefNames(Context c) {
+        java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<String>();
+        names.add("parkia");
+        names.add("strada_splash_audio");
+        try {
+            File spDir = new File(c.getApplicationInfo().dataDir, "shared_prefs");
+            File[] fs = spDir.listFiles();
+            if (fs != null) {
+                for (File f : fs) {
+                    String n = f.getName();
+                    if (!f.isFile() || !n.endsWith(".xml")) continue;
+                    String base = n.substring(0, n.length() - 4);
+                    if (base.length() == 0 || "launcher".equals(base)) continue;
+                    names.add(base);
+                }
+            }
+        } catch (Throwable ignored) { }
+        return new ArrayList<String>(names);
+    }
+
+    private static JSONObject encodePrefs(SharedPreferences p) throws Exception {
         JSONObject pr = new JSONObject();
+        if (p == null) return pr;
         for (Map.Entry<String, ?> e : p.getAll().entrySet()) {
             String k = e.getKey();
             Object v = e.getValue();
-            if (k == null || v == null || skip(k)) continue;
+            if (k == null || v == null) continue;
             JSONObject o = new JSONObject();
             if (v instanceof String) o.put("t", "s").put("v", v);
             else if (v instanceof Boolean) o.put("t", "b").put("v", ((Boolean) v).booleanValue());
@@ -91,10 +135,142 @@ public class Backup {
             } else continue;
             pr.put(k, o);
         }
-        root.put("prefs", pr);
-        // la foto del vehículo (oscuro y claro, PNG pequeños) va dentro del mismo archivo
+        return pr;
+    }
+
+    private static void decodePrefsInto(JSONObject pr, SharedPreferences.Editor e) throws Exception {
+        if (pr == null) return;
+        Iterator<String> it = pr.keys();
+        while (it.hasNext()) {
+            String k = it.next();
+            JSONObject o = pr.optJSONObject(k);
+            if (o == null) continue;
+            String t = o.optString("t");
+            if ("s".equals(t)) e.putString(k, o.getString("v"));
+            else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
+            else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
+            else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
+            else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
+            else if ("ss".equals(t)) {
+                JSONArray a = o.getJSONArray("v");
+                HashSet<String> set = new HashSet<String>();
+                for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
+                e.putStringSet(k, set);
+            }
+        }
+    }
+
+    /** Decide si un archivo relativo dentro de getFilesDir() pertenece a la sección general «files». */
+    private static boolean includeInFilesSection(String rel, File f) {
+        if (rel == null || rel.length() == 0) return false;
+        String low = rel.toLowerCase(java.util.Locale.US);
+        // car.png, car_light.png y app_icons/ ya viajan en sus campos dedicados (compatibilidad v1 sin duplicar tamaño)
+        if (low.equals(CarPhoto.FILE.toLowerCase(java.util.Locale.US))
+                || low.equals(CarPhoto.FILE_LIGHT.toLowerCase(java.util.Locale.US))
+                || low.startsWith(AppIcons.DIR.toLowerCase(java.util.Locale.US) + "/")) {
+            return false;
+        }
+        // Temporales en curso, instaladores descargados o mapas .map gigantes (>30 MB) que se enlazan por ruta
+        if (low.endsWith(".tmp") || low.endsWith(".part") || low.endsWith(".apk")) return false;
+        if (low.startsWith("mapas/") && low.endsWith(".map")) return false;
+        if (f != null && (f.length() <= 0 || f.length() > MAX_SINGLE_FILE)) return false;
+        return true;
+    }
+
+    private static void collectFilesRec(File baseDir, File cur, String prefix, JSONObject out) {
+        File[] fs = null;
+        try { fs = cur.listFiles(); } catch (Throwable ignored) { }
+        if (fs == null) return;
+        for (File f : fs) {
+            String name = f.getName();
+            if (name == null || name.length() == 0 || name.equals(".") || name.equals("..")) continue;
+            String rel = prefix.length() == 0 ? name : (prefix + "/" + name);
+            if (f.isDirectory()) {
+                if (rel.equalsIgnoreCase(AppIcons.DIR)) continue;
+                collectFilesRec(baseDir, f, rel, out);
+            } else if (f.isFile() && includeInFilesSection(rel, f)) {
+                try {
+                    byte[] bytes = readAll(new FileInputStream(f));
+                    out.put(rel, Base64.encodeToString(bytes, Base64.NO_WRAP));
+                } catch (Throwable ignored) { }
+            }
+        }
+    }
+
+    private static void deleteStaleFilesRec(File cur, String prefix, Set<String> keep) {
+        File[] fs = null;
+        try { fs = cur.listFiles(); } catch (Throwable ignored) { }
+        if (fs == null) return;
+        for (File f : fs) {
+            String name = f.getName();
+            if (name == null || name.length() == 0 || name.equals(".") || name.equals("..")) continue;
+            String rel = prefix.length() == 0 ? name : (prefix + "/" + name);
+            if (f.isDirectory()) {
+                if (rel.equalsIgnoreCase(AppIcons.DIR) || rel.equalsIgnoreCase("mapas")) continue;
+                deleteStaleFilesRec(f, rel, keep);
+                try {
+                    File[] rem = f.listFiles();
+                    if (rem != null && rem.length == 0) f.delete();
+                } catch (Throwable ignored) { }
+            } else if (f.isFile() && includeInFilesSection(rel, null)) {
+                if (!keep.contains(rel)) {
+                    try { f.delete(); } catch (Throwable ignored) { }
+                }
+            }
+        }
+    }
+
+    private static File safeChild(File baseDir, String rel) throws Exception {
+        if (rel == null || rel.length() == 0 || rel.startsWith("/") || rel.startsWith("\\") || rel.contains("..")) {
+            throw new IllegalArgumentException("ruta inválida: " + rel);
+        }
+        File target = new File(baseDir, rel);
+        String baseCanon = canon(baseDir);
+        String tgtCanon = canon(target);
+        if (!tgtCanon.equals(baseCanon) && !tgtCanon.startsWith(baseCanon + File.separator)) {
+            throw new IllegalArgumentException("ruta fuera del directorio: " + rel);
+        }
+        return target;
+    }
+
+    private static void writeBytes(File f, byte[] data) throws Exception {
+        File p = f.getParentFile();
+        if (p != null && !p.isDirectory()) p.mkdirs();
+        FileOutputStream os = new FileOutputStream(f);
+        try {
+            os.write(data);
+            os.flush();
+        } finally {
+            os.close();
+        }
+    }
+
+    /** El texto de la copia completa (JSON): guarda absolutamente todas las preferencias, Parkia, audios, logos y archivos. */
+    static String build(Context c) throws Exception {
+        SharedPreferences p = c.getSharedPreferences("launcher", 0);
+        JSONObject root = new JSONObject();
+        root.put("app", "StradaOS");
+        root.put("format", FORMAT);
+        root.put("version", Updates.currentVersion(c));
+        root.put("created", System.currentTimeMillis());
+        root.put("device", (Build.MANUFACTURER + " " + Build.MODEL).trim());
+        root.put("api", Build.VERSION.SDK_INT);
+
+        // 1) TODAS las preferencias de «launcher» sin excluir ninguna clave
+        root.put("prefs", encodePrefs(p));
+
+        // 2) TODAS las demás SharedPreferences (Parkia, SplashAudio y cualquier otra existente)
+        JSONObject extraPrefs = new JSONObject();
+        for (String name : extraPrefNames(c)) {
+            SharedPreferences sp = c.getSharedPreferences(name, 0);
+            JSONObject enc = encodePrefs(sp);
+            if (enc.length() > 0) extraPrefs.put(name, enc);
+        }
+        root.put("extra_prefs", extraPrefs);
+
+        // 3) Foto del vehículo (oscuro y claro)
         File photo = new File(c.getFilesDir(), CarPhoto.FILE);
-        if (photo.isFile() && photo.length() > 0 && photo.length() < 6L * 1024 * 1024) {
+        if (photo.isFile() && photo.length() > 0 && photo.length() <= MAX_SINGLE_FILE) {
             synchronized (Backup.class) {
                 if (photoCache == null || photoStamp != photo.lastModified()) {
                     photoCache = Base64.encodeToString(readAll(new FileInputStream(photo)), Base64.NO_WRAP);
@@ -104,7 +280,7 @@ public class Backup {
             }
         }
         File photoLight = new File(c.getFilesDir(), CarPhoto.FILE_LIGHT);
-        if (photoLight.isFile() && photoLight.length() > 0 && photoLight.length() < 6L * 1024 * 1024) {
+        if (photoLight.isFile() && photoLight.length() > 0 && photoLight.length() <= MAX_SINGLE_FILE) {
             synchronized (Backup.class) {
                 if (photoLightCache == null || photoLightStamp != photoLight.lastModified()) {
                     photoLightCache = Base64.encodeToString(readAll(new FileInputStream(photoLight)), Base64.NO_WRAP);
@@ -113,10 +289,41 @@ public class Backup {
                 root.put("photo_light", photoLightCache);
             }
         }
-        // íconos propios de las apps (PNG pequeños); siempre va, aunque esté vacío: al restaurar se reemplazan
+
+        // 4) Íconos personalizados de apps
         JSONObject ic = new JSONObject();
-        for (Map.Entry<String, byte[]> e : AppIcons.all(c).entrySet()) ic.put(e.getKey(), Base64.encodeToString(e.getValue(), Base64.NO_WRAP));
+        for (Map.Entry<String, byte[]> e : AppIcons.all(c).entrySet()) {
+            ic.put(e.getKey(), Base64.encodeToString(e.getValue(), Base64.NO_WRAP));
+        }
         root.put("icons", ic);
+
+        // 5) TODOS los demás archivos internos del usuario en getFilesDir()
+        //    (logo de marca, foto 3D copilot, bienvenida, wake splash, audios de arranque,
+        //     ruta activa nav_active.json, caché OBD IA, clima guardado, reportes internos, etc.)
+        JSONObject files = new JSONObject();
+        collectFilesRec(c.getFilesDir(), c.getFilesDir(), "", files);
+        root.put("files", files);
+
+        // 6) Reportes OBD guardados en getExternalFilesDir("obd") si es una carpeta distinta
+        JSONObject extObd = new JSONObject();
+        try {
+            File extDir = c.getExternalFilesDir("obd");
+            File intObd = new File(c.getFilesDir(), "obd");
+            if (extDir != null && extDir.isDirectory() && !canon(extDir).equals(canon(intObd))) {
+                File[] fs = extDir.listFiles();
+                if (fs != null) {
+                    for (File f : fs) {
+                        if (f.isFile() && f.length() > 0 && f.length() <= MAX_SINGLE_FILE) {
+                            try {
+                                extObd.put(f.getName(), Base64.encodeToString(readAll(new FileInputStream(f)), Base64.NO_WRAP));
+                            } catch (Throwable ignored) { }
+                        }
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
+        root.put("ext_obd", extObd);
+
         return root.toString();
     }
 
@@ -127,7 +334,7 @@ public class Backup {
             int n;
             while ((n = in.read(buf)) > 0) {
                 bo.write(buf, 0, n);
-                if (bo.size() > 24 * 1024 * 1024) throw new Exception("archivo demasiado grande");
+                if (bo.size() > MAX_BACKUP_BYTES) throw new Exception("archivo demasiado grande");
             }
             return bo.toByteArray();
         } finally {
@@ -342,6 +549,20 @@ public class Backup {
             i.device = root.optString("device", "");
             i.settings = pr.length();
             i.photo = root.optString("photo", "").length() > 0 || root.optString("photo_light", "").length() > 0;
+            JSONObject ep = root.optJSONObject("extra_prefs");
+            if (ep != null) {
+                i.extraPrefs = ep.length();
+                JSONObject pk = ep.optJSONObject("parkia");
+                i.parkia = pk != null && pk.length() > 0;
+            }
+            int fc = 0;
+            JSONObject fl = root.optJSONObject("files");
+            if (fl != null) fc += fl.length();
+            JSONObject ic = root.optJSONObject("icons");
+            if (ic != null) fc += ic.length();
+            JSONObject eo = root.optJSONObject("ext_obd");
+            if (eo != null) fc += eo.length();
+            i.files = fc;
             return i;
         } catch (Throwable e) { return null; }
     }
@@ -349,8 +570,8 @@ public class Backup {
     // ───────────────────────── restaurar ─────────────────────────
 
     /**
-     * Reemplaza la configuración por la de la copia. Devuelve null si salió bien, o el motivo (en español, se
-     * traduce al mostrarlo). No toca nada si el archivo no sirve.
+     * Reemplaza absolutamente toda la configuración y archivos por los de la copia. Devuelve null si salió bien,
+     * o el motivo (en español, se traduce al mostrarlo). No toca nada si el archivo está dañado.
      */
     static String apply(Context c, String json) {
         JSONObject root, pr;
@@ -359,54 +580,146 @@ public class Backup {
             pr = root.optJSONObject("prefs");
         } catch (Throwable e) { return "Este archivo no es una copia de seguridad de StradaOS"; }
         if (!"StradaOS".equals(root.optString("app")) || pr == null) return "Este archivo no es una copia de seguridad de StradaOS";
-        if (root.optInt("format", 1) > FORMAT) return "Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo";
+        int fmt = root.optInt("format", 1);
+        if (fmt > FORMAT) return "Esta copia se hizo con una versión más nueva de StradaOS. Actualiza StradaOS y vuelve a intentarlo";
         try {
-            SharedPreferences p = c.getSharedPreferences("launcher", 0);
-            SharedPreferences.Editor e = p.edit();
-            // se quita lo actual (menos lo propio de este equipo) y se pone lo de la copia
-            for (String k : p.getAll().keySet()) if (!skip(k)) e.remove(k);
-            Iterator<String> it = pr.keys();
-            while (it.hasNext()) {
-                String k = it.next();
-                if (skip(k)) continue;
-                JSONObject o = pr.optJSONObject(k);
-                if (o == null) continue;
-                String t = o.optString("t");
-                if ("s".equals(t)) e.putString(k, o.getString("v"));
-                else if ("b".equals(t)) e.putBoolean(k, o.getBoolean("v"));
-                else if ("i".equals(t)) e.putInt(k, o.getInt("v"));
-                else if ("l".equals(t)) e.putLong(k, o.getLong("v"));
-                else if ("f".equals(t)) e.putFloat(k, Float.parseFloat(o.getString("v")));
-                else if ("ss".equals(t)) {
-                    JSONArray a = o.getJSONArray("v");
-                    HashSet<String> set = new HashSet<String>();
-                    for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
-                    e.putStringSet(k, set);
-                }
-            }
-            e.putBoolean("setup_done", true);   // quien restaura ya configuró: no se repite el asistente
+            // 1) Decodificar y validar TODOS los binarios antes de escribir nada en disco
             String photo = root.optString("photo", "");
-            byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;   // antes de guardar: si está dañada, no se cambia nada
+            byte[] data = photo.length() > 0 ? Base64.decode(photo, Base64.DEFAULT) : null;
             String photoLight = root.optString("photo_light", "");
             byte[] dataLight = photoLight.length() > 0 ? Base64.decode(photoLight, Base64.DEFAULT) : null;
-            // íconos propios: las copias anteriores no los traen y entonces se quedan los de ahora
+
             JSONObject ic = root.optJSONObject("icons");
             Map<String, byte[]> icons = null;
             if (ic != null) {
                 icons = new LinkedHashMap<String, byte[]>();
                 Iterator<String> ik = ic.keys();
-                while (ik.hasNext()) { String n = ik.next(); icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT)); }
+                while (ik.hasNext()) {
+                    String n = ik.next();
+                    icons.put(n, Base64.decode(ic.getString(n), Base64.DEFAULT));
+                }
             }
+
+            JSONObject filesObj = root.optJSONObject("files");
+            Map<String, byte[]> filesMap = null;
+            if (filesObj != null) {
+                filesMap = new LinkedHashMap<String, byte[]>();
+                Iterator<String> fk = filesObj.keys();
+                while (fk.hasNext()) {
+                    String rel = fk.next();
+                    // Validar que la ruta sea segura antes de modificar el sistema
+                    safeChild(c.getFilesDir(), rel);
+                    filesMap.put(rel, Base64.decode(filesObj.getString(rel), Base64.DEFAULT));
+                }
+            }
+
+            JSONObject extObdObj = root.optJSONObject("ext_obd");
+            Map<String, byte[]> extObdMap = null;
+            if (extObdObj != null) {
+                extObdMap = new LinkedHashMap<String, byte[]>();
+                Iterator<String> ek = extObdObj.keys();
+                while (ek.hasNext()) {
+                    String fn = ek.next();
+                    if (fn == null || fn.length() == 0 || fn.contains("/") || fn.contains("\\") || fn.contains("..")) continue;
+                    extObdMap.put(fn, Base64.decode(extObdObj.getString(fn), Base64.DEFAULT));
+                }
+            }
+
+            // 2) Restaurar TODAS las preferencias de «launcher» sin excluir ninguna clave
+            //    (en copias v1 antiguas que omitían map_file/map_provider/city_*, se conservan si no vienen en la copia;
+            //     y si la copia no traía last_lat/last_lon, se conserva la última ubicación conocida del equipo)
+            SharedPreferences p = c.getSharedPreferences("launcher", 0);
+            boolean keepLoc = !pr.has("last_lat") && p.contains("last_lat") && p.contains("last_lon");
+            float oldLat = keepLoc ? p.getFloat("last_lat", 0f) : 0f;
+            float oldLon = keepLoc ? p.getFloat("last_lon", 0f) : 0f;
+            SharedPreferences.Editor e = p.edit();
+            if (fmt >= 2) {
+                e.clear();
+            } else {
+                for (String k : p.getAll().keySet()) {
+                    if (!isLegacyV1Skip(k) || pr.has(k)) e.remove(k);
+                }
+            }
+            decodePrefsInto(pr, e);
+            if (keepLoc) {
+                e.putFloat("last_lat", oldLat);
+                e.putFloat("last_lon", oldLon);
+            }
+            if (!pr.has("setup_done")) e.putBoolean("setup_done", true);
             if (!e.commit()) return "No se pudo guardar la configuración";
+
+            // 3) Restaurar TODAS las demás SharedPreferences (Parkia, SplashAudio y cualquier otra)
+            JSONObject extraPrefs = root.optJSONObject("extra_prefs");
+            if (extraPrefs != null || fmt >= 2) {
+                HashSet<String> allExtra = new HashSet<String>(extraPrefNames(c));
+                if (extraPrefs != null) {
+                    Iterator<String> epk = extraPrefs.keys();
+                    while (epk.hasNext()) allExtra.add(epk.next());
+                }
+                for (String spName : allExtra) {
+                    if (spName == null || spName.length() == 0 || "launcher".equals(spName)) continue;
+                    SharedPreferences sp = c.getSharedPreferences(spName, 0);
+                    SharedPreferences.Editor se = sp.edit();
+                    se.clear();
+                    JSONObject srcObj = extraPrefs != null ? extraPrefs.optJSONObject(spName) : null;
+                    if (srcObj != null) decodePrefsInto(srcObj, se);
+                    se.commit();
+                }
+            }
+
+            // 4) Restaurar fotos del vehículo (en copias v2, si no venía foto se elimina la previa)
+            File photoFile = new File(c.getFilesDir(), CarPhoto.FILE);
             if (data != null && data.length > 0) {
-                FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE));
-                try { os.write(data); } finally { os.close(); }
+                writeBytes(photoFile, data);
+            } else if (fmt >= 2 && photoFile.exists()) {
+                photoFile.delete();
             }
+            File photoLightFile = new File(c.getFilesDir(), CarPhoto.FILE_LIGHT);
             if (dataLight != null && dataLight.length > 0) {
-                FileOutputStream os = new FileOutputStream(new File(c.getFilesDir(), CarPhoto.FILE_LIGHT));
-                try { os.write(dataLight); } finally { os.close(); }
+                writeBytes(photoLightFile, dataLight);
+            } else if (fmt >= 2 && photoLightFile.exists()) {
+                photoLightFile.delete();
             }
+
+            // 5) Restaurar íconos propios de apps
             if (icons != null) AppIcons.replaceAll(c, icons);
+
+            // 6) Restaurar todos los archivos internos en getFilesDir() (y eliminar obsoletos en v2)
+            if (filesMap != null) {
+                deleteStaleFilesRec(c.getFilesDir(), "", filesMap.keySet());
+                for (Map.Entry<String, byte[]> fe : filesMap.entrySet()) {
+                    File dst = safeChild(c.getFilesDir(), fe.getKey());
+                    writeBytes(dst, fe.getValue());
+                }
+            }
+
+            // 7) Restaurar reportes OBD externos si existen en la copia
+            if (extObdMap != null) {
+                File extDir = c.getExternalFilesDir("obd");
+                if (extDir != null) {
+                    if (!extDir.isDirectory()) extDir.mkdirs();
+                    if (fmt >= 2) {
+                        File[] old = extDir.listFiles();
+                        if (old != null) {
+                            for (File of : old) {
+                                if (of.isFile() && !extObdMap.containsKey(of.getName())) {
+                                    try { of.delete(); } catch (Throwable ignored) { }
+                                }
+                            }
+                        }
+                    }
+                    for (Map.Entry<String, byte[]> oe : extObdMap.entrySet()) {
+                        writeBytes(new File(extDir, oe.getKey()), oe.getValue());
+                    }
+                }
+            }
+
+            // 8) Invalidar todos los cachés en memoria para que el sistema tome los datos restaurados al instante
+            clearPhotoCache();
+            WakeSplash.clearCache();
+            Welcome.clearCache();
+            DtcInfo.clearCache();
+            AppIcons.reload();
             return null;
         } catch (Throwable ex) {
             Guard.log("Restaurar copia: " + ex);

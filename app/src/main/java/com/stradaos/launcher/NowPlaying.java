@@ -59,6 +59,13 @@ public class NowPlaying {
         "com.ts.bt.music.info", "com.fyt.bt.music.id3",
         "com.autochips.bluetooth.MUSIC_INFO", "com.autochips.bt.music.id3",
         "com.nwd.action.ACTION_BT_MUSIC_ID3",
+        // Android Auto / CarPlay en radios chinas (ZLink, TLink, CarLink, Reglink, SpeedPlay, AutoKit)
+        "com.zjinnova.zlink", "com.zjinnova.zlink.action.OUT_MEDIA_INFO",
+        "com.zjinnova.zlink.action.MEDIA_INFO", "com.zjinnova.zlink.action.PLAY_STATUS",
+        "com.carlink.media.info", "com.carlink.action.MEDIA_INFO",
+        "com.suding.speedplay.media", "cn.manstep.phonemirrorBox.MEDIA_INFO",
+        "com.reglink.action.media_info", "com.reglink.action.bt_music_info",
+        "com.reglink.action.music_info", "com.reglink.action.carplay_media",
     };
 
     // ── Bluetooth de esta pantalla (Autochips AC8227 / apps Clinkway "com.clw") ──
@@ -109,18 +116,33 @@ public class NowPlaying {
                 if (handleVendor(a, x)) return;
                 if (AvrcpMeta.ACTION.equals(a) && android.os.Build.VERSION.SDK_INT >= 21 && handleAvrcp(x)) return;
                 Track t = new Track();
-                t.title = str(x, "track", "title", "song", "name", "com.maxmpz.audioplayer.TRACK", "id3_title", "music_title", "TITLE");
-                t.artist = str(x, "artist", "singer", "id3_artist", "music_artist", "ARTIST");
-                t.album = str(x, "album", "id3_album", "music_album", "ALBUM");
+                t.title = str(x, "track", "title", "song", "name", "com.maxmpz.audioplayer.TRACK", "id3_title", "music_title", "TITLE", "songName", "media_title");
+                t.artist = str(x, "artist", "singer", "id3_artist", "music_artist", "ARTIST", "artistName", "media_artist");
+                t.album = str(x, "album", "id3_album", "music_album", "ALBUM", "albumName", "media_album");
                 if (x.containsKey("playing")) t.playing = bool(x.get("playing"));
                 else if (x.containsKey("isPlaying")) t.playing = bool(x.get("isPlaying"));
+                else if (x.containsKey("is_playing")) t.playing = bool(x.get("is_playing"));
                 else if (x.containsKey("playstate")) t.playing = bool(x.get("playstate"));
-                t.durationMs = num(x, "duration", "length", "total_time", "DURATION");
-                t.positionMs = num(x, "position", "playbackPosition", "current_time", "POSITION");
+                else if (x.containsKey("play_state")) t.playing = bool(x.get("play_state"));
+                else if (x.containsKey("status")) t.playing = bool(x.get("status"));
+                t.durationMs = num(x, "duration", "length", "total_time", "DURATION", "totalTime");
+                t.positionMs = num(x, "position", "playbackPosition", "current_time", "POSITION", "curTime");
                 if (t.durationMs > 0 && t.durationMs < 36000) t.durationMs *= 1000; // venía en segundos
                 if (t.positionMs > 0 && t.durationMs > 0 && t.positionMs < 36000 && t.durationMs >= 36000 && t.positionMs * 1000 <= t.durationMs) t.positionMs *= 1000;
+                for (String ak : new String[]{"cover", "album_art", "art", "artwork", "image", "bitmap", "Media_Image", "albumArt"}) {
+                    Object img = x.get(ak);
+                    if (img instanceof Bitmap && !((Bitmap) img).isRecycled()) { t.art = (Bitmap) img; t.artSet = true; break; }
+                    if (img instanceof byte[]) {
+                        byte[] b = (byte[]) img;
+                        try { t.art = android.graphics.BitmapFactory.decodeByteArray(b, 0, b.length); if (t.art != null) { t.artSet = true; break; } } catch (Throwable ignored) { }
+                    }
+                    if (img instanceof String && ((String) img).length() > 1) {
+                        try { t.art = android.graphics.BitmapFactory.decodeFile((String) img); if (t.art != null) { t.artSet = true; break; } } catch (Throwable ignored) { }
+                    }
+                }
                 t.source = sourceFromAction(a);
-                if (t.title == null && t.artist == null && t.playing == null) return;
+                if ("Android Auto".equals(t.source)) t.origin = "aa";
+                if (t.title == null && t.artist == null && t.playing == null && !t.artSet) return;
                 emit(t);
             } catch (Throwable ignored) { }
         }
@@ -222,6 +244,7 @@ public class NowPlaying {
 
     private String sourceFromAction(String a) {
         String l = a.toLowerCase();
+        if (l.contains("zlink") || l.contains("carlink") || l.contains("speedplay") || l.contains("phonemirror") || l.contains("carplay")) return "Android Auto";
         if (l.contains("bluetooth") || l.contains(".bt") || l.contains("avrcp") || l.contains("a2dp")) return "Bluetooth";
         if (l.contains("spotify")) return "Spotify";
         if (l.contains("playerpro")) return "PlayerPro";

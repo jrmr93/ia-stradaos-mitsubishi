@@ -30,6 +30,13 @@ class AvrcpMeta {
             t.album = s(md.getString(MediaMetadata.METADATA_KEY_ALBUM));
             long d = md.getLong(MediaMetadata.METADATA_KEY_DURATION);
             if (d > 0) t.durationMs = d;
+            android.graphics.Bitmap art = md.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+            if (art == null) art = md.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            if (art == null) art = md.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+            if (art != null && !art.isRecycled()) {
+                t.art = art;
+                t.artSet = true;
+            }
             got |= META;
         }
         Object p = x.get(EXTRA_PLAYBACK);
