@@ -408,6 +408,8 @@ public class Main extends Activity {
         registerDisplayWakeListener();
         registerSettingsAccObserver();
         initReglinkAccDiscovery();
+        KeyLights.initAsync(this);
+        ReglinkMedia.initAsync(this);
         Welcome.preloadAsync(this);
         maybeWelcomeAtBoot();
         maybeBootApp();
@@ -418,6 +420,9 @@ public class Main extends Activity {
             IntentFilter bf = new IntentFilter("android.bluetooth.device.action.ACL_CONNECTED");
             bf.addAction("android.bluetooth.a2dp-sink.profile.action.CONNECTION_STATE_CHANGED");
             registerReceiver(btConnReceiver, bf);
+        } catch (Throwable ignored) { }
+        try {
+            registerReceiver(hurStateReceiver, new IntentFilter("com.andrerinas.headunitrevived.SESSION_STATE"));
         } catch (Throwable ignored) { }
     }
 
@@ -469,6 +474,34 @@ public class Main extends Activity {
     }
 
     /** Otras pantallas: al conectar el celular, abre un momento la app de música Bluetooth y vuelve. */
+    private volatile boolean hurSessionActive;
+    private final BroadcastReceiver hurStateReceiver = new BroadcastReceiver() {
+        public void onReceive(Context c, Intent i) {
+            if (i == null) return;
+            try {
+                boolean active = false;
+                android.os.Bundle ex = i.getExtras();
+                if (ex != null) {
+                    for (String k : new String[]{"connected", "active", "running", "state", "session_active", "is_connected"}) {
+                        if (!ex.containsKey(k)) continue;
+                        Object v = ex.get(k);
+                        if (v instanceof Boolean) { active = (Boolean) v; break; }
+                        if (v instanceof Number) { active = ((Number) v).intValue() > 0; break; }
+                        if (v instanceof String) {
+                            String sv = ((String) v).toLowerCase(Locale.US);
+                            active = sv.contains("connect") || sv.contains("start") || sv.contains("active") || sv.equals("1") || sv.equals("true");
+                            if (sv.contains("disconnect") || sv.contains("stop") || sv.contains("idle") || sv.equals("0") || sv.equals("false")) active = false;
+                            break;
+                        }
+                    }
+                }
+                hurSessionActive = active;
+                if (active) Projection.activePkg = PKG_HUR;
+                aaCheckedAt = 0;
+            } catch (Throwable ignored) { }
+        }
+    };
+
     private final BroadcastReceiver btConnReceiver = new BroadcastReceiver() {
         public void onReceive(Context c, Intent i) {
             String a = i.getAction();
@@ -566,6 +599,8 @@ public class Main extends Activity {
 
     @Override
     protected void onDestroy() {
+        stopSpeedRpmTest(false);
+        KeyLights.stopRainbow();
         if (apRoad != null) apRoad.stopTicker();
         if (parkiaPill != null) parkiaPill.stopTicker();
         if (parkiaPanel != null) parkiaPanel.closeNow();
@@ -591,6 +626,7 @@ public class Main extends Activity {
         try { unregisterReceiver(usbOffReceiver); } catch (Throwable ignored) { }
         try { bt.disconnect(); } catch (Throwable ignored) { }
         try { unregisterReceiver(btConnReceiver); } catch (Throwable ignored) { }
+        try { unregisterReceiver(hurStateReceiver); } catch (Throwable ignored) { }
         h.removeCallbacks(btTicker);
         h.removeCallbacks(aaWait);
         try { if (mediaWatcher != null) mediaWatcher.stop(); } catch (Throwable ignored) { }
@@ -619,7 +655,18 @@ public class Main extends Activity {
         checkDeepSleepWake();
         pollAccDisplayState();
         triggerAccWelcomeIfPending(false);
-        if (videoCard != null) videoCard.onResume();
+        if (welcome != null && welcome.isArmed() && !welcomeStarting && !isScreenOff() && !isDisplayOff()) {
+            if (accWaitingWake || accWelcomePending) {
+                accWelcomePending = true;
+                triggerAccWelcomeIfPending(true);
+            } else {
+                removeWelcome();
+            }
+        }
+        if (videoCard != null) {
+            if (isExternalAudioPlaying()) videoCard.pauseForExternalMedia();
+            else videoCard.onResume();
+        }
         if (apRoad != null && welcome == null && wakeSplashView == null && (centerPager == null || centerPager.page() == 0)) apRoad.onResume();
         Obd.addListener(obdWatch);
         try { odoFromObd(); } catch (Throwable ignored) { }   // lo recorrido con el escáner mientras StradaOS estaba detrás
@@ -632,10 +679,12 @@ public class Main extends Activity {
         registerProjectionPackages();
         if (mediaWatcher != null) mediaWatcher.start();
         if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+        NowPlaying.requestProjectionMediaInfo(this);
         guardUsb();
         maybeWeather();
         h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 350);
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
+        syncThemeIfChanged(false);
         updateClock();
         refreshStates();
         startGps();
@@ -650,7 +699,8 @@ public class Main extends Activity {
             parkiaPill.startTicker();
         }
         if (parkiaPanel != null) parkiaPanel.onHostResume();
-        if (apRoad != null && (centerPager == null || centerPager.page() == 0)) apRoad.startTicker();
+        if (apRoad != null && welcome == null && wakeSplashView == null && (centerPager == null || centerPager.page() == 0)) apRoad.startTicker();
+        KeyLights.syncRainbow(this, prefs, new Runnable() { public void run() { refreshKeyLightsBtn(); } });
         verifyBoardSize();
         h.postDelayed(new Runnable() { public void run() { verifyBoardSize(); } }, 350);
     }
@@ -836,7 +886,7 @@ public class Main extends Activity {
         logAccEvent("onPause(scrOff=" + isScreenOff() + ",dispOff=" + isDisplayOff() + ",bl=" + blP + ")");
         if (isScreenOff() || isDisplayOff() || blP == 0) onAccPowerOff(true, "PauseOff");
         super.onPause();
-        if (videoCard != null) videoCard.onPause();
+        if (videoCard != null && (isScreenOff() || isDisplayOff() || blP == 0)) videoCard.onPauseForBackground(false);
         Obd.removeListener(obdWatch);
         if (obdDlg != null) obdDlg.stopDiscovery();
         h.removeCallbacks(idleRun);
@@ -844,6 +894,8 @@ public class Main extends Activity {
         h.removeCallbacks(ticker);
         h.removeCallbacks(progressTick);
         if (parkiaPill != null) parkiaPill.stopTicker();
+        stopSpeedRpmTest(false);
+        KeyLights.stopRainbow();
         if (parkiaPanel != null) parkiaPanel.onHostPause();
         if (apRoad != null) apRoad.onPause();
     }
@@ -858,6 +910,10 @@ public class Main extends Activity {
             onAccPowerOff(true, "StopScreenOff");
         } else {
             String tp = topPackage();
+            if (videoCard != null) {
+                boolean extMedia = isMediaOrRadioPkg(tp);
+                videoCard.onPauseForBackground(extMedia);
+            }
             if (tp != null) {
                 String tl = tp.toLowerCase(Locale.US);
                 if (tl.contains("sleep") || tl.contains("standby") || tl.contains("poweroff")
@@ -1002,7 +1058,6 @@ public class Main extends Activity {
                     testKmh = "nan".equals(k) || !testKmhOn ? Float.NaN : Float.parseFloat(k);
                 }
                 else if (v.startsWith("video-modo:")) { if (videoCard != null) videoMode(videoCard, Integer.parseInt(v.substring(11))); }
-                else if (v.startsWith("video-aviso:")) { prefs.edit().putString("video_moving", v.endsWith("cover") ? "cover" : "ask").apply(); }
                 else if ("video-elegir".equals(v)) { if (videoCard != null) pickVideo(videoCard); }
                 // 2.35 r3: selector en los almacenamientos («video-elegir:arriba») o en una carpeta («video-elegir:/ruta»)
                 else if (v.startsWith("video-elegir:")) { String a = v.substring(13); if (videoCard != null) pickVideo(videoCard, "arriba".equals(a) ? "" : a); }
@@ -1011,7 +1066,6 @@ public class Main extends Activity {
                 // controles a la vista (con la línea de tiempo) y saltar a un segundo
                 else if ("video-controles".equals(v)) { if (videoCard != null) videoCard.showControls(); }
                 else if (v.startsWith("video-ir:")) { if (videoCard != null) videoCard.seekTest(Integer.parseInt(v.substring(9)) * 1000); }
-                else if ("video-cuidado".equals(v)) { if (videoCard != null) confirmVideoMoving(videoCard); }
                 else if ("video-diag".equals(v)) { showVideoDiag(); }
                 else if (v.startsWith("explorar:")) { if (liveMap != null) { if (v.endsWith("1")) liveMap.explore(); else liveMap.follow(); } }
                 else if (v.startsWith("explorar-zoom:")) { if (liveMap != null) { int d = Integer.parseInt(v.substring(14)); for (int k = 0; k < Math.abs(d); k++) liveMap.zoomBy(d > 0 ? 1 : -1); } }
@@ -1485,6 +1539,32 @@ public class Main extends Activity {
             for (android.app.ActivityManager.RunningAppProcessInfo p : ps)
                 if (p.processName != null && (p.processName.equals(pkg) || p.processName.startsWith(pkg + ":"))) return true;
         } catch (Throwable ignored) { }
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            List<android.app.ActivityManager.RunningServiceInfo> svcs = am.getRunningServices(120);
+            if (svcs != null) {
+                for (android.app.ActivityManager.RunningServiceInfo si : svcs) {
+                    if (si != null && si.service != null && pkg.equals(si.service.getPackageName())) return true;
+                }
+            }
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
+    private boolean isServiceRunning(String pkg, String className) {
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
+            List<android.app.ActivityManager.RunningServiceInfo> svcs = am.getRunningServices(120);
+            if (svcs != null) {
+                for (android.app.ActivityManager.RunningServiceInfo si : svcs) {
+                    if (si != null && si.service != null
+                            && pkg.equals(si.service.getPackageName())
+                            && (className == null || className.equals(si.service.getClassName()))) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Throwable ignored) { }
         return false;
     }
 
@@ -1524,6 +1604,21 @@ public class Main extends Activity {
             else if (lastFix == 0) setGps(false, 0);
             if (++usbTick % 5 == 0) guardUsb();
             if (bt != null && bt.isConnected() && (++btPoll % 3 == 0 || curTitle == null)) bt.refresh();
+            // Sincronizar estado de audio activo (Open Headunit / Android Auto) para icono ▶/⏸ y estado
+            try {
+                AudioManager amTick = (AudioManager) getSystemService(AUDIO_SERVICE);
+                boolean audioNow = amTick != null && amTick.isMusicActive();
+                if (audioNow != lastAudioActive) {
+                    lastAudioActive = audioNow;
+                    if (SystemClock.elapsedRealtime() - hurManualStateAt >= 1800) {
+                        hurLocalPlaying = audioNow;
+                        if (curOrigin == null || "aa".equals(curOrigin) || Projection.isProjectionSource(curSource)) {
+                            playingState = audioNow;
+                        }
+                    }
+                    if (trackTv != null && curTitle == null && curArtist == null) renderTrack();
+                }
+            } catch (Throwable ignored) { }
             // Android 5+: suena música sin canción y sin permiso → el reproductor lo dice (y se quita solo)
             if (trackTv != null && curTitle == null && curArtist == null && wantsNotifAccess() != notifHint) renderTrack();
             // permiso dado pero el sistema no conectó el lector (algunas pantallas): pedirlo otra vez cada minuto
@@ -1538,10 +1633,10 @@ public class Main extends Activity {
             if (usbTick % 3 == 0) updateStatusIcons();
             if (ParkiaStore.isActive(Main.this)) renderAutopilotParkia();
             if (usbTick % 2 == 0) maybeQuickSyncParkia();
-            if (++themeTick % 30 == 0) {
-                int was = themeKey();
-                applyTheme();
-                if (was != themeKey()) { applyAccent(); rebuild(); }
+            if (++themeTick % 5 == 0) {
+                syncThemeIfChanged(false);
+            }
+            if (themeTick % 30 == 0) {
                 maybeWeather();
             }
             h.postDelayed(this, 2000);
@@ -1549,7 +1644,10 @@ public class Main extends Activity {
     };
 
     private final BroadcastReceiver timeReceiver = new BroadcastReceiver() {
-        public void onReceive(Context c, Intent i) { updateClock(); }
+        public void onReceive(Context c, Intent i) {
+            updateClock();
+            syncThemeIfChanged(false);
+        }
     };
 
     private final BroadcastReceiver pkgReceiver = new BroadcastReceiver() {
@@ -1765,6 +1863,14 @@ public class Main extends Activity {
         updateStatusIcons();
         showWeather();
         if (settingsCat >= 0) showSettings(settingsCat);
+        if (welcome != null) {
+            welcome.bringToFront();
+            if (apRoad != null) apRoad.onPause();
+        }
+        if (wakeSplashView != null) {
+            wakeSplashView.bringToFront();
+            if (apRoad != null) apRoad.onPause();
+        }
     }
 
     /**
@@ -1995,6 +2101,8 @@ public class Main extends Activity {
         float leftBase = 10 * s - timeTv.getPaint().getFontMetrics().ascent;
         alignToBase(weatherBox, weatherTv, 20 * s, 14 * s, 32 * s, leftBase);
         alignToBase(greetTv, greetTv, 0, 14 * s, 32 * s, leftBase);
+        FrameLayout ledStd = buildKeyLightsBtn(40, 22, CIRCLE, 0);
+        place(board, ledStd, ox + (noDock ? 864 : 914) + ex, 12, 40, 40);
         if (noDock) {
             View appsBtn = circleIcon("apps", 40, 22, CIRCLE);
             place(board, appsBtn, ox + 914 + ex, 12, 40, 40);
@@ -2635,6 +2743,7 @@ public class Main extends Activity {
         kmh.setPadding((int) (8 * s), 0, 0, 0);
         sv.addView(speedTv);
         sv.addView(kmh);
+        attachSpeedTestLongPress(sv);
         placeWrap(box, sv, 16, 34);
         carGauge = null;
         if (speedo > 0) {
@@ -2647,6 +2756,7 @@ public class Main extends Activity {
             // Velocímetro centrado, lo más grande que quepa; debajo (afuera del velocímetro) la barrita del mantenimiento
             float bh = 118 + gx, barH = 32, gaugeH = oilHome ? bh - barH - 8 : bh - 6;
             carGauge.setCompact(true);
+            attachSpeedTestLongPress(carGauge);
             place(box, carGauge, 4, 3, 268, gaugeH);
             g.setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
             gpsTv.setTextSize(TypedValue.COMPLEX_UNIT_PX, gpsTv.getTextSize() * 10f / 11f);
@@ -3727,10 +3837,13 @@ public class Main extends Activity {
                 new VideoCard.Host() {
                     public void videoMode(VideoCard v, int mode) { Main.this.videoMode(v, mode); }
                     public void pickVideo(VideoCard v) { Main.this.pickVideo(v); }
-                    public void confirmMoving(VideoCard v) { Main.this.confirmVideoMoving(v); }
+                    public void onVideoStateChanged() { if (centerPager != null) centerPager.refreshKeepAlive(); }
                 });
             vp.addView(videoCard, new FrameLayout.LayoutParams(-1, -1));
             centerPager.addPage(vp);
+            centerPager.setKeepAlive(1, new CenterPager.KeepAlive() {
+                public boolean isKeepAlive() { return videoCard != null && videoCard.isKeepAlivePlaying(); }
+            });
             }
         }
         // fondo decorativo mientras no hay GPS; encima, el mapa en vivo (Faro: sin dibujo de relleno, el área queda limpia)
@@ -4814,6 +4927,7 @@ public class Main extends Activity {
         {"obd", "Vehículo (OBD-II)", "car_repair"},
         {"parkia", "Parqueo", "local_parking"},
         {"theme", "Modo oscuro / claro", "dark_mode"},
+        {"theme_auto", "Tema automático (A)", "auto_theme"},
         {"settings", "Ajustes", "settings"}, {"apps", "Apps", "apps"},
     };
 
@@ -4831,8 +4945,33 @@ public class Main extends Activity {
     }
 
     private String dockFnIcon(String id) {
-        if ("theme".equals(id)) return LIGHT ? "dark_mode" : "light_mode";
+        if ("theme".equals(id)) {
+            if (isAutoThemeMode()) return "auto_theme";
+            return LIGHT ? "light_mode" : "dark_mode";
+        }
+        if ("theme_auto".equals(id)) return "auto_theme";
         return dockFn(id)[2];
+    }
+
+    private boolean isAutoThemeMode() {
+        if (prefs == null) return false;
+        String m = prefs.getString("theme", "dark");
+        return "auto".equals(m) || "system".equals(m);
+    }
+
+    private String savedAutoThemeMode() {
+        if (prefs == null) return "auto";
+        String m = prefs.getString("theme_auto_mode", "auto");
+        return "system".equals(m) ? "system" : "auto";
+    }
+
+    private void activateAutoThemeMode() {
+        String target = savedAutoThemeMode();
+        prefs.edit().putString("theme", target).apply();
+        applyThemeNow();
+        applyAccent();
+        rebuild();
+        toast("system".equals(target) ? "Modo automático (Sistema) activado" : "Modo automático activado");
     }
 
     private boolean hasDockThemeFn() {
@@ -4858,26 +4997,54 @@ public class Main extends Activity {
     }
 
     private void toggleDarkLightMode() {
-        String next = LIGHT ? "dark" : "light";
-        prefs.edit().putString("theme", next).apply();
+        String cur = prefs.getString("theme", "dark");
+        SharedPreferences.Editor ed = prefs.edit();
+        String next;
+        if ("light".equals(cur)) {
+            next = "dark";
+        } else if ("dark".equals(cur)) {
+            next = savedAutoThemeMode();
+        } else {
+            if ("auto".equals(cur) || "system".equals(cur)) ed.putString("theme_auto_mode", cur);
+            next = "light";
+        }
+        ed.putString("theme", next).apply();
         applyThemeNow();
         applyAccent();
         rebuild();
-        toast(LIGHT ? "Modo claro activado" : "Modo oscuro activado");
+        if ("light".equals(next)) toast("Modo claro activado");
+        else if ("dark".equals(next)) toast("Modo oscuro activado");
+        else toast("system".equals(next) ? "Modo automático (Sistema) activado" : "Modo automático activado");
     }
 
     private void dockThemeBtnMenu() {
         new TB(this, dlg())
-            .setTitle("Botón de modo oscuro / claro")
+            .setTitle("Tema: claro / oscuro / automático")
             .setItems(new String[]{
-                LIGHT ? "Cambiar a modo oscuro" : "Cambiar a modo claro",
+                "Modo claro (Sol)",
+                "Modo oscuro (Luna)",
+                "Modo automático (A)",
                 "Ajustes de apariencia",
                 "Ocultar este botón de la barra"
             }, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     if (w == 0) {
-                        toggleDarkLightMode();
+                        String cur = prefs.getString("theme", "dark");
+                        SharedPreferences.Editor ed = prefs.edit();
+                        if ("auto".equals(cur) || "system".equals(cur)) ed.putString("theme_auto_mode", cur);
+                        ed.putString("theme", "light").apply();
+                        applyThemeNow(); applyAccent(); rebuild();
+                        toast("Modo claro activado");
                     } else if (w == 1) {
+                        String cur = prefs.getString("theme", "dark");
+                        SharedPreferences.Editor ed = prefs.edit();
+                        if ("auto".equals(cur) || "system".equals(cur)) ed.putString("theme_auto_mode", cur);
+                        ed.putString("theme", "dark").apply();
+                        applyThemeNow(); applyAccent(); rebuild();
+                        toast("Modo oscuro activado");
+                    } else if (w == 2) {
+                        activateAutoThemeMode();
+                    } else if (w == 3) {
                         showSettings(C_LOOK);
                     } else {
                         prefs.edit().putBoolean("dock_theme_btn", false).apply();
@@ -4907,7 +5074,8 @@ public class Main extends Activity {
         String t = dockTarget(i);
         if (t.startsWith("app:")) return labelOf(t.substring(4));
         String id = t.substring(3);
-        if ("theme".equals(id)) return LIGHT ? "Oscuro" : "Claro";
+        if ("theme".equals(id)) return isAutoThemeMode() ? "Auto" : (LIGHT ? "Claro" : "Oscuro");
+        if ("theme_auto".equals(id)) return "Auto";
         return "web".equals(id) ? "Navegador" : dockFn(id)[1];
     }
 
@@ -5035,12 +5203,14 @@ public class Main extends Activity {
         }
         for (int i = 0; i < n; i++) {
             final int idx = dockSlotForVisual(i, extraTheme);
-            final boolean isThemeBtn = idx < 0;
-            String t = isThemeBtn ? "fn:theme" : dockTarget(idx);
+            final boolean isThemeBtn = idx == -1;
+            final boolean isAutoThemeBtn = idx == -2;
+            final boolean isSpecialTheme = isThemeBtn || isAutoThemeBtn;
+            String t = isThemeBtn ? "fn:theme" : isAutoThemeBtn ? "fn:theme_auto" : dockTarget(idx);
             LinearLayout b = new LinearLayout(this);
             b.setOrientation(LinearLayout.VERTICAL);
             b.setGravity(Gravity.CENTER_HORIZONTAL);
-            Drawable appIc = isThemeBtn ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
+            Drawable appIc = isSpecialTheme ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
             if (appIc != null) {
                 FrameLayout f = new FrameLayout(this);
                 GradientDrawable g = new GradientDrawable();
@@ -5055,11 +5225,15 @@ public class Main extends Activity {
                 f.addView(iv, lp);
                 b.addView(f, new LinearLayout.LayoutParams((int) (cs * s), (int) (cs * s)));
             } else {
-                String id = isThemeBtn ? "theme" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
-                b.addView(circleIcon(dockFnIcon(id), cs, cs * 0.44f, CIRCLE), new LinearLayout.LayoutParams((int) (cs * s), (int) (cs * s)));
+                String id = isThemeBtn ? "theme" : isAutoThemeBtn ? "theme_auto" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
+                boolean autoHi = ("theme".equals(id) || "theme_auto".equals(id)) && isAutoThemeMode();
+                int bgCol = autoHi ? RED : CIRCLE;
+                b.addView(circleIcon(dockFnIcon(id), cs, cs * 0.44f, bgCol), new LinearLayout.LayoutParams((int) (cs * s), (int) (cs * s)));
             }
             if (dockLabels) {
-                TextView l = tv(isThemeBtn ? (LIGHT ? "Oscuro" : "Claro") : dockName(idx), lblSize, SOFT, false);
+                boolean autoHi = (isThemeBtn || isAutoThemeBtn) && isAutoThemeMode();
+                String lbl = isThemeBtn ? (autoHi ? "Auto" : (LIGHT ? "Claro" : "Oscuro")) : isAutoThemeBtn ? "Auto" : dockName(idx);
+                TextView l = tv(lbl, lblSize, autoHi ? RED : SOFT, autoHi);
                 l.setGravity(Gravity.CENTER_HORIZONTAL);
                 l.setSingleLine(true);
                 l.setEllipsize(android.text.TextUtils.TruncateAt.END);
@@ -5072,10 +5246,10 @@ public class Main extends Activity {
             else if (compactDock) { b.setGravity(Gravity.CENTER); place(board, b, x0 + slotW * i, dockTop + 4, itemW, boardH - dockTop - 8); }
             else place(board, b, x0 + slotW * i, dockTop + (dockLabels ? 18 : 6), itemW, dockLabels ? 110 : 132);
             b.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else runDock(idx); }
+                public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else if (isAutoThemeBtn) activateAutoThemeMode(); else runDock(idx); }
             });
             b.setOnLongClickListener(new View.OnLongClickListener() {
-                public boolean onLongClick(View v) { if (isThemeBtn) dockThemeBtnMenu(); else dockMenu(idx, null); return true; }
+                public boolean onLongClick(View v) { if (isSpecialTheme) dockThemeBtnMenu(); else dockMenu(idx, null); return true; }
             });
         }
     }
@@ -5784,6 +5958,10 @@ public class Main extends Activity {
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
+        FrameLayout ledFaro = buildKeyLightsBtn(32, 17, Faro.tile(LIGHT), LIGHT ? 0x14000000 : 0);
+        LinearLayout.LayoutParams lflp = new LinearLayout.LayoutParams((int) (32 * s), (int) (32 * s));
+        lflp.leftMargin = (int) (8 * s);
+        right.addView(ledFaro, lflp);
         FrameLayout gear = circleIcon("settings", 32, 18, 0);
         GradientDrawable gd = round(Faro.tile(LIGHT), 16);
         if (LIGHT) gd.setStroke(Math.max(1, (int) s), 0x14000000);
@@ -5845,6 +6023,7 @@ public class Main extends Activity {
             faroGauge.setTheme(LIGHT, TEXT, MUTED);
             faroGauge.setUnit(useMph());
             faroGauge.setMode(prefs.contains("speedo") ? prefs.getInt("speedo", 2) : 2);
+            attachSpeedTestLongPress(faroGauge);
             place(board, faroGauge, gx, gy, D, D);
         }
         // nombre del vehículo y el GPS (donde la referencia dice «Comfort»)
@@ -6139,9 +6318,11 @@ public class Main extends Activity {
         final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
         for (int i = 0; i < n; i++) {
             final int idx = dockSlotForVisual(i, extraTheme);
-            final boolean isThemeBtn = idx < 0;
-            String t = isThemeBtn ? "fn:theme" : dockTarget(idx);
-            Drawable appIc = isThemeBtn ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
+            final boolean isThemeBtn = idx == -1;
+            final boolean isAutoThemeBtn = idx == -2;
+            final boolean isSpecialTheme = isThemeBtn || isAutoThemeBtn;
+            String t = isThemeBtn ? "fn:theme" : isAutoThemeBtn ? "fn:theme_auto" : dockTarget(idx);
+            Drawable appIc = isSpecialTheme ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
             FrameLayout b = new FrameLayout(this);
             View inner;
             if (appIc != null) {
@@ -6150,17 +6331,19 @@ public class Main extends Activity {
                 iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 inner = iv;
             } else {
-                String id = isThemeBtn ? "theme" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
+                String id = isThemeBtn ? "theme" : isAutoThemeBtn ? "theme_auto" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
+                boolean autoSel = ("theme".equals(id) || "theme_auto".equals(id)) && isAutoThemeMode();
                 FrameLayout tile = new FrameLayout(this);
-                GradientDrawable d = round(Faro.tile(LIGHT), tsz * 0.26f);
-                if (LIGHT) d.setStroke(Math.max(1, (int) s), 0x14000000);
+                GradientDrawable d = round(autoSel ? RED : Faro.tile(LIGHT), tsz * 0.26f);
+                if (LIGHT && !autoSel) d.setStroke(Math.max(1, (int) s), 0x14000000);
                 tile.setBackground(d);
                 View g;
                 float gs;
                 if ("apps".equals(id)) { g = new Faro.Icon(this, Faro.I_APPS, Faro.pillIcon(LIGHT)); gs = tsz * 0.52f; }
                 else {
                     ImageView iv = icon(dockFnIcon(id), tsz * 0.5f);
-                    iv.setColorFilter(Faro.pillIcon(LIGHT));
+                    if (autoSel) iv.clearColorFilter();
+                    else iv.setColorFilter(Faro.pillIcon(LIGHT));
                     g = iv;
                     gs = tsz * 0.5f;
                 }
@@ -6173,8 +6356,8 @@ public class Main extends Activity {
             lp.gravity = Gravity.CENTER;
             b.addView(inner, lp);
             place(board, b, px + 8 + itemW * i, py, itemW, pillH);
-            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else runDock(idx); } });
-            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isThemeBtn) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else if (isAutoThemeBtn) activateAutoThemeMode(); else runDock(idx); } });
+            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isSpecialTheme) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
         }
     }
 
@@ -6462,6 +6645,10 @@ public class Main extends Activity {
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
+        FrameLayout ledCards = buildKeyLightsBtn(34, 18, Faro.tile(LIGHT), LIGHT ? 0x14000000 : 0x14FFFFFF);
+        LinearLayout.LayoutParams lclp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+        lclp.leftMargin = (int) (10 * s);
+        right.addView(ledCards, lclp);
         FrameLayout gear = circleIcon("settings", 34, 18, 0);
         GradientDrawable gd = round(Faro.tile(LIGHT), 17);
         gd.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
@@ -6477,10 +6664,12 @@ public class Main extends Activity {
 
     /** Un botón de la barra de apps: el ícono (el de la app o el de la función) y, si se quiere, su nombre debajo. */
     private View cardsDockItem(final int i, float isz, boolean label) {
-        final boolean isThemeBtn = i < 0;
-        String t = isThemeBtn ? "fn:theme" : dockTarget(i);
+        final boolean isThemeBtn = i == -1;
+        final boolean isAutoThemeBtn = i == -2;
+        final boolean isSpecialTheme = isThemeBtn || isAutoThemeBtn;
+        String t = isThemeBtn ? "fn:theme" : isAutoThemeBtn ? "fn:theme_auto" : dockTarget(i);
         boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
-        Drawable appIc = isThemeBtn ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
+        Drawable appIc = isSpecialTheme ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
         LinearLayout b = new LinearLayout(this);
         b.setOrientation(LinearLayout.VERTICAL);
         b.setGravity(Gravity.CENTER);
@@ -6493,23 +6682,26 @@ public class Main extends Activity {
             ic = iv;
             sz = isz * 1.18f;
         } else {
-            String id = isThemeBtn ? "theme" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(i));
+            String id = isThemeBtn ? "theme" : isAutoThemeBtn ? "theme_auto" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(i));
             if ("apps".equals(id)) ic = new Faro.Icon(this, Faro.I_APPS, Faro.pillIcon(LIGHT));
             else {
                 ImageView iv = icon(dockFnIcon(id), isz);
-                iv.setColorFilter(Faro.pillIcon(LIGHT));
+                boolean autoHi = ("theme".equals(id) || "theme_auto".equals(id)) && isAutoThemeMode();
+                iv.setColorFilter(autoHi ? RED : Faro.pillIcon(LIGHT));
                 ic = iv;
             }
         }
         b.addView(ic, new LinearLayout.LayoutParams((int) (sz * s), (int) (sz * s)));
         if (label) {
-            TextView tl = tv(isThemeBtn ? (LIGHT ? "Oscuro" : "Claro") : dockName(i), 10.5f, MUTED, false);
+            boolean autoHi = (isThemeBtn || isAutoThemeBtn) && isAutoThemeMode();
+            String lbl = isThemeBtn ? (autoHi ? "Auto" : (LIGHT ? "Claro" : "Oscuro")) : isAutoThemeBtn ? "Auto" : dockName(i);
+            TextView tl = tv(lbl, 10.5f, autoHi ? RED : MUTED, autoHi);
             tl.setGravity(Gravity.CENTER);
             tl.setPadding((int) (2 * s), (int) (5 * s), (int) (2 * s), 0);
             b.addView(tl, new LinearLayout.LayoutParams(-1, -2));
         }
-        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else runDock(i); } });
-        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isThemeBtn) dockThemeBtnMenu(); else dockMenu(i, null); return true; } });
+        b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else if (isAutoThemeBtn) activateAutoThemeMode(); else runDock(i); } });
+        b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isSpecialTheme) dockThemeBtnMenu(); else dockMenu(i, null); return true; } });
         return b;
     }
 
@@ -7314,6 +7506,10 @@ public class Main extends Activity {
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
+        FrameLayout ledCk = buildKeyLightsBtn(34, 18, Faro.tile(LIGHT), LIGHT ? 0x14000000 : 0x14FFFFFF);
+        LinearLayout.LayoutParams lcklp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+        lcklp.leftMargin = (int) (10 * s);
+        right.addView(ledCk, lcklp);
         FrameLayout gear = circleIcon("settings", 34, 18, 0);
         GradientDrawable gd = round(Faro.tile(LIGHT), 17);
         gd.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
@@ -7407,7 +7603,8 @@ public class Main extends Activity {
         ckGauge.setUnit(useMph());
         place(stage, ckGauge, ckGx - ckD / 2, ckCy - ckD / 2, ckD, ckD);
         if (!carSpeed) ckGauge.setAlpha(0.35f);
-        ckGauge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (ckWide) ckSetWide(false, true); } });   // el chico (vista Mapa) vuelve a Cabina
+        ckGauge.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (ckWide) ckSetWide(false, true); } });
+        attachSpeedTestLongPress(ckGauge);   // el chico (vista Mapa) vuelve a Cabina
         // tocar el mapa redondo lo agranda (en la vista Mapa, tocarlo entra a «Explorar» como siempre)
         ckTap = new View(this);
         place(stage, ckTap, ckMx - ckD / 2, ckCy - ckD / 2, ckD, ckD);
@@ -8072,8 +8269,8 @@ public class Main extends Activity {
         });
         pageMap.addView(liveMap, new FrameLayout.LayoutParams(-1, -1));
 
-        // Controles discretos del mapa (buscar, centrar, zoom + / −)
-        int mBtnBg = LIGHT ? 0xEEFFFFFF : 0xEB1A1E28;
+        // Controles discretos del mapa (buscar, centrar, zoom + / −) sincronizados con MAP_LIGHT
+        int mBtnBg = MAP_LIGHT ? 0xEEFFFFFF : 0xEB1A1E28;
         FrameLayout mNav = faroIconBtn(Faro.I_SEARCH, 36, 17, mBtnBg);
         place(pageMap, mNav, 10, 10, 36, 36);
         mNav.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
@@ -8184,11 +8381,14 @@ public class Main extends Activity {
             new VideoCard.Host() {
                 public void videoMode(VideoCard v, int mode) { Main.this.videoMode(v, mode); }
                 public void pickVideo(VideoCard v) { Main.this.pickVideo(v); }
-                public void confirmMoving(VideoCard v) { Main.this.confirmVideoMoving(v); }
+                public void onVideoStateChanged() { if (centerPager != null) centerPager.refreshKeepAlive(); }
             });
         videoCard.setExpansive(true);
         pageVideo.addView(videoCard, new FrameLayout.LayoutParams(-1, -1));
         centerPager.addPage(pageVideo);
+        centerPager.setKeepAlive(3, new CenterPager.KeepAlive() {
+            public boolean isKeepAlive() { return videoCard != null && videoCard.isKeepAlivePlaying(); }
+        });
 
         centerPager.setListener(new CenterPager.Listener() {
             public void onPage(int p) {
@@ -8430,7 +8630,7 @@ public class Main extends Activity {
             wifiSsidTv = tv("", 11f, MUTED, true);
             wifiSsidTv.setSingleLine(true);
             wifiSsidTv.setEllipsize(TextUtils.TruncateAt.END);
-            wifiSsidTv.setMaxWidth((int) (132 * s));
+            wifiSsidTv.setMaxWidth((int) (108 * s));
             wifiSsidTv.setPadding((int) (4 * s), 0, 0, 0);
             wifiSsidTv.setVisibility(View.GONE);
             wfBox.addView(wifiSsidTv);
@@ -8483,11 +8683,18 @@ public class Main extends Activity {
             }
         });
 
+        // Botón de luces de los botones táctiles del radio (tocar = color y encendido/apagado, mantener = encender/apagar rápido)
+        FrameLayout ledAp = buildKeyLightsBtn(36, 20, Autopilot.tile(LIGHT), Autopilot.pillEdge(LIGHT));
+        LinearLayout.LayoutParams ledlp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
+        ledlp.leftMargin = (int) (6 * s);
+        right.addView(ledAp, ledlp);
+
         if (noDock) {
-            // Botón de modo claro / oscuro justo al lado de Limpieza y Aplicaciones cuando el dock está oculto
-            FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 36, 20, 0);
-            GradientDrawable td = round(Autopilot.tile(LIGHT), 18);
-            td.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+            // Botón único de tema: cicla Sol (Claro) → Luna (Oscuro) → A (Automático)
+            final boolean autoModeOn = isAutoThemeMode();
+            FrameLayout themeBtn = circleIcon(dockFnIcon("theme"), 36, 20, autoModeOn ? RED : 0);
+            GradientDrawable td = round(autoModeOn ? RED : Autopilot.tile(LIGHT), 18);
+            if (!autoModeOn) td.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
             themeBtn.setBackground(td);
             LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams((int) (36 * s), (int) (36 * s));
             tlp.leftMargin = (int) (6 * s);
@@ -8572,7 +8779,9 @@ public class Main extends Activity {
             public void onClick(View v) {
                 if (curTitle == null && curArtist == null && notifHint && SDK >= 21) {
                     askNotifAccess();
-                } else if ("aa".equals(curOrigin) || (curSource != null && curSource.startsWith("Android Auto")) || projectionActive()) {
+                } else if ("CarPlay".equals(curSource) || ("CarPlay".equals(Projection.activeMode) && ("aa".equals(curOrigin) || projectionActive()))) {
+                    openCarPlay();
+                } else if ("aa".equals(curOrigin) || Projection.isProjectionSource(curSource) || projectionActive()) {
                     openAndroidAuto();
                 } else {
                     openMusicApp();
@@ -8590,35 +8799,173 @@ public class Main extends Activity {
 
     private void showMiniPlayerDiag() {
         StringBuilder sb = new StringBuilder();
-        sb.append("Apps Android Auto detectadas: ").append(Projection.describe(Projection.configured));
+        sb.append("Apps AA / CarPlay detectadas: ").append(Projection.describe(Projection.configured));
         if (Projection.activePkg != null) sb.append("\nPaquete activo: ").append(Projection.activePkg);
+        if (Projection.activeMode != null) sb.append(" (" + Projection.activeMode + ")");
         sb.append("\n\nAcceso a notificaciones: ").append(MediaListener.connected ? "ACTIVO ✓" : "APAGADO (requerido para carátula y controles)");
         sb.append("\nAccesibilidad: ").append(NotifArt.running ? "ACTIVO ✓" : "apagado");
         sb.append("\n\nSesiones multimedia: ").append(SDK >= 21 ? MediaWatcher.report() : "Android < 5");
         sb.append("\n\nNotificaciones activas: ").append(SDK >= 21 ? MediaListener.debugActiveNotifs() : "Android < 5");
-        sb.append("\n\nÚltimo Bluetooth AVRCP: ").append(NowPlaying.avrcpLast);
+        sb.append("\n\nÚltimo broadcast música: ").append(NowPlaying.lastAnyBroadcast);
+        sb.append("\nÚltimo broadcast AA/CarPlay: ").append(NowPlaying.lastVendorMedia)
+          .append(" (acciones descubiertas: ").append(NowPlaying.discoveredMediaActions).append(")");
+        sb.append("\nÚltimo Bluetooth AVRCP: ").append(NowPlaying.avrcpLast);
         sb.append("\nÚltima notificación leída: ").append(NotifArt.lastAt == 0 ? "ninguna"
                 : ("«" + NotifArt.lastTitle + "» — " + NotifArt.lastArtist
                     + " · carátula=" + (NotifArt.lastArt != null ? "sí" : "no")
                     + " · botones=" + (NotifArt.hasActions() ? "sí" : "no")));
+        sb.append("\nModo control Open Headunit: ").append(prefs != null ? prefs.getString("oh_ctrl_mode", "carkey") : "carkey");
+        sb.append("\nOpen Headunit AapService activo: ").append(hurSessionActive || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService") ? "sí" : "no");
+        sb.append("\n\nÚltimo control pulsado: ").append(lastMediaCmdLog);
+        sb.append("\n\n").append(ReglinkMedia.diagReport());
+        final String fullDiag = sb.toString();
         TB b = new TB(this, dlg()).raw().wide()
-                .setTitle("Diagnóstico Música / Android Auto")
-                .setMessage(sb.toString())
-                .setNegativeButton("Cerrar", null);
-        if (SDK >= 21 && !MediaListener.connected) {
-            b.setPositiveButton("Activar acceso notif.", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) { askNotifAccess(); }
-            });
-        } else {
-            b.setPositiveButton("Refrescar", new DialogInterface.OnClickListener() {
-                public void onClick(DialogInterface d, int w) {
-                    if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
-                    if (mediaWatcher != null) mediaWatcher.start();
-                    renderTrack();
-                }
-            });
-        }
+                .setTitle("Diagnóstico Música · AA / CarPlay")
+                .setMessage(fullDiag)
+                .setNeutralButton("Copiar todo", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        try {
+                            android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                            if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("StradaMediaDiag", fullDiag));
+                            toast("Diagnóstico copiado al portapapeles");
+                        } catch (Throwable ignored) { }
+                    }
+                })
+                .setNegativeButton("Cerrar", null)
+                .setPositiveButton("Herramientas…", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        final List<String> opts = new ArrayList<String>();
+                        opts.add("Probar ▶/⏸ ahora");
+                        opts.add("Cambiar y probar modo Open Headunit");
+                        opts.add("Inspeccionar app Android Auto / CarPlay");
+                        opts.add("Refrescar sesiones y carátula");
+                        final boolean needNotif = SDK >= 21 && !MediaListener.connected;
+                        final boolean needAcc = !NotifArt.running;
+                        final int idxNotif = needNotif ? opts.size() : -1;
+                        if (needNotif) opts.add("Activar acceso a notificaciones (nombre y carátula)");
+                        final int idxAcc = needAcc ? opts.size() : -1;
+                        if (needAcc) opts.add("Activar Accesibilidad (Carátula de Android Auto)");
+                        final int idxOhSet = installed(PKG_HUR) ? opts.size() : -1;
+                        if (idxOhSet >= 0) opts.add("Abrir ajustes de Open Headunit (Pista actual de AA)");
+                        new TB(Main.this, dlg()).raw().wide()
+                            .setTitle("Herramientas de control AA / CarPlay")
+                            .setItems(opts.toArray(new String[opts.size()]), new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d2, int which) {
+                                    if (which == 0) {
+                                        mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE).onClick(null);
+                                        toast("Comando ▶/⏸ enviado");
+                                    } else if (which == 1) {
+                                        showOpenHeadunitCtrlModePicker();
+                                    } else if (which == 2) {
+                                        showAaAppInspector();
+                                    } else if (which == 3) {
+                                        if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+                                        if (mediaWatcher != null) mediaWatcher.refresh();
+                                        NowPlaying.requestProjectionMediaInfo(Main.this);
+                                        renderTrack();
+                                        toast("Sesiones actualizadas");
+                                    } else if (which == idxNotif) {
+                                        askNotifAccess();
+                                    } else if (which == idxAcc) {
+                                        openAccessibility();
+                                    } else if (which == idxOhSet) {
+                                        try {
+                                            Intent oi = new Intent();
+                                            oi.setComponent(new ComponentName(PKG_HUR, "com.andrerinas.openheadunit.main.SettingsActivity"));
+                                            oi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                            startActivity(oi);
+                                        } catch (Throwable e) {
+                                            launchPkg(PKG_HUR);
+                                        }
+                                    }
+                                }
+                            })
+                            .setNegativeButton("Cancelar", null)
+                            .show();
+                    }
+                });
         b.show();
+    }
+
+    /** Permite elegir y probar en vivo cuál receptor controla Open Headunit sin disparar comandos duplicados. */
+    private void showOpenHeadunitCtrlModePicker() {
+        final String[] keys = {"carkey", "remote", "mediabtn", "reglink_key", "audio_key"};
+        final String cur = prefs != null ? prefs.getString("oh_ctrl_mode", "carkey") : "carkey";
+        String[] labels = {
+            (cur.equals("carkey") ? "✓ " : "") + "CarKey Open Headunit (com.eryanet.*)",
+            (cur.equals("remote") ? "✓ " : "") + "RemoteControlReceiver (MEDIA_BUTTON)",
+            (cur.equals("mediabtn") ? "✓ " : "") + "MediaButtonReceiver (AndroidX)",
+            (cur.equals("reglink_key") ? "✓ " : "") + "Tecla de volante Reglink (IKeyService)",
+            (cur.equals("audio_key") ? "✓ " : "") + "AudioManager (dispatchMediaKeyEvent)"
+        };
+        new TB(this, dlg()).raw().wide()
+            .setTitle("Modo de control Open Headunit (prueba ▶/⏸)")
+            .setItems(labels, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    String chosen = keys[w];
+                    if (prefs != null) prefs.edit().putString("oh_ctrl_mode", chosen).apply();
+                    String res = sendOpenHeadunitCmd(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, 0, chosen);
+                    lastMediaCmdLog = "TEST PLAY/PAUSE -> " + res;
+                    toast("Guardado y probado: " + chosen);
+                }
+            })
+            .setNegativeButton("Cerrar", null)
+            .show();
+    }
+
+    /** Selector para inspeccionar la app de Android Auto / CarPlay instalada y descubrir sus broadcasts/servicios. */
+    private void showAaAppInspector() {
+        final PackageManager pm = getPackageManager();
+        final List<android.content.pm.ApplicationInfo> list = new ArrayList<android.content.pm.ApplicationInfo>();
+        try {
+            List<android.content.pm.ApplicationInfo> all = pm.getInstalledApplications(0);
+            List<android.content.pm.ApplicationInfo> prio = new ArrayList<android.content.pm.ApplicationInfo>();
+            List<android.content.pm.ApplicationInfo> rest = new ArrayList<android.content.pm.ApplicationInfo>();
+            for (android.content.pm.ApplicationInfo ai : all) {
+                if (ai == null || ai.packageName == null || ai.packageName.equals(getPackageName())) continue;
+                String pn = ai.packageName.toLowerCase(Locale.US);
+                String lb = "";
+                try { lb = String.valueOf(pm.getApplicationLabel(ai)).toLowerCase(Locale.US); } catch (Throwable ignored) { }
+                boolean isAaOrOem = Projection.isProjection(ai.packageName)
+                        || pn.startsWith("com.reglink") || pn.contains("auto") || pn.contains("carplay")
+                        || pn.contains("link") || pn.contains("mirror") || pn.contains("headunit")
+                        || lb.contains("android auto") || lb.contains("carplay") || lb.contains("zlink")
+                        || lb.contains("tlink") || lb.contains("carlink") || lb.contains("auto");
+                boolean launchable = pm.getLaunchIntentForPackage(ai.packageName) != null;
+                if (isAaOrOem) prio.add(ai);
+                else if (launchable) rest.add(ai);
+            }
+            Comparator<android.content.pm.ApplicationInfo> cmp = new Comparator<android.content.pm.ApplicationInfo>() {
+                public int compare(android.content.pm.ApplicationInfo a, android.content.pm.ApplicationInfo b) {
+                    return String.valueOf(pm.getApplicationLabel(a)).compareToIgnoreCase(String.valueOf(pm.getApplicationLabel(b)));
+                }
+            };
+            Collections.sort(prio, cmp);
+            Collections.sort(rest, cmp);
+            list.addAll(prio);
+            list.addAll(rest);
+        } catch (Throwable ignored) { }
+        if (list.isEmpty()) { toast("No se encontraron apps para inspeccionar"); return; }
+        String[] items = new String[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            android.content.pm.ApplicationInfo ai = list.get(i);
+            items[i] = pm.getApplicationLabel(ai) + "\n" + ai.packageName;
+        }
+        new TB(this, dlg()).raw().wide()
+            .setTitle("Elige la app de Android Auto / CarPlay")
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    final String pkg = list.get(w).packageName;
+                    toast("Inspeccionando " + pkg + "…");
+                    ReglinkMedia.inspectMediaAppAsync(Main.this, pkg, new KeyLights.ReportCallback() {
+                        public void onReport(String title, String report, String saved) {
+                            showCopyableDiagDialog(title, report);
+                        }
+                    });
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
     }
 
     private void renderAutopilotWx() {
@@ -9449,37 +9796,53 @@ public class Main extends Activity {
         if (SDK >= 21) apLimit.setElevation(14f * s);
     }
 
-    /** Gesto táctil en el velocímetro (deslizar a la izquierda → abre modo Dual Cockpit RPM) y en RPM (deslizar a la derecha → vuelve). */
+    /** Gesto táctil en el velocímetro y RPM: deslizar abre/cierra Dual Cockpit, mantener presionado abre Test de velocidad y RPM. */
     private void attachAutopilotGaugeSwipe(final View v, final boolean isSpeedo) {
         v.setClickable(true);
         v.setOnTouchListener(new View.OnTouchListener() {
             float dx0, dy0;
-            boolean swiped;
+            boolean swiped, longFired;
+            final Runnable longRun = new Runnable() {
+                public void run() {
+                    if (swiped) return;
+                    longFired = true;
+                    try { v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); } catch (Throwable ignored) { }
+                    showSpeedRpmTestMenu();
+                }
+            };
             public boolean onTouch(View vw, MotionEvent ev) {
                 int a = ev.getActionMasked();
                 if (a == MotionEvent.ACTION_DOWN) {
-                    dx0 = ev.getRawX(); dy0 = ev.getRawY(); swiped = false;
+                    dx0 = ev.getRawX(); dy0 = ev.getRawY(); swiped = false; longFired = false;
+                    h.removeCallbacks(longRun);
+                    h.postDelayed(longRun, 600);
                     return true;
                 }
-                if (a == MotionEvent.ACTION_MOVE && !swiped) {
+                if (a == MotionEvent.ACTION_MOVE) {
                     float dx = ev.getRawX() - dx0;
                     float dy = ev.getRawY() - dy0;
-                    float thresh = 40f * s;
-                    if (Math.abs(dx) > thresh && Math.abs(dx) > Math.abs(dy) * 1.15f) {
-                        swiped = true;
-                        if (isSpeedo && dx < 0 && !apRpmMode) {
-                            setAutopilotRpmMode(true, true);
-                        } else if (dx > 0 && apRpmMode) {
-                            setAutopilotRpmMode(false, true);
+                    if (Math.abs(dx) > 18f * s || Math.abs(dy) > 18f * s) h.removeCallbacks(longRun);
+                    if (!swiped && !longFired) {
+                        float thresh = 40f * s;
+                        if (Math.abs(dx) > thresh && Math.abs(dx) > Math.abs(dy) * 1.15f) {
+                            swiped = true;
+                            if (isSpeedo && dx < 0 && !apRpmMode) {
+                                setAutopilotRpmMode(true, true);
+                            } else if (dx > 0 && apRpmMode) {
+                                setAutopilotRpmMode(false, true);
+                            }
                         }
                     }
                     return true;
                 }
-                if (a == MotionEvent.ACTION_UP && !swiped && !isSpeedo) {
-                    float dx = Math.abs(ev.getRawX() - dx0), dy = Math.abs(ev.getRawY() - dy0);
-                    if (dx < 18f * s && dy < 18f * s && (!obdOn() || Obd.status != Obd.LIVE)) {
-                        toast("Conecta tu escáner OBD2 en Ajustes → Tu vehículo para ver las RPM en vivo");
-                        openVehiclePanel();
+                if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                    h.removeCallbacks(longRun);
+                    if (a == MotionEvent.ACTION_UP && !swiped && !longFired && !isSpeedo && !speedRpmTestOn) {
+                        float dx = Math.abs(ev.getRawX() - dx0), dy = Math.abs(ev.getRawY() - dy0);
+                        if (dx < 18f * s && dy < 18f * s && (!obdOn() || Obd.status != Obd.LIVE)) {
+                            toast("Conecta tu escáner OBD2 en Ajustes → Tu vehículo para ver las RPM en vivo");
+                            openVehiclePanel();
+                        }
                     }
                 }
                 return true;
@@ -10100,6 +10463,10 @@ public class Main extends Activity {
             right.addView(apps, alp);
             apps.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
+        FrameLayout ledCb = buildKeyLightsBtn(34, 18, Faro.tile(LIGHT), LIGHT ? 0x14000000 : 0x14FFFFFF);
+        LinearLayout.LayoutParams lcblp = new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+        lcblp.leftMargin = (int) (10 * s);
+        right.addView(ledCb, lcblp);
         FrameLayout gear = circleIcon("settings", 34, 18, 0);
         GradientDrawable gd = round(Faro.tile(LIGHT), 17);
         gd.setStroke(Math.max(1, (int) s), LIGHT ? 0x14000000 : 0x14FFFFFF);
@@ -10436,9 +10803,11 @@ public class Main extends Activity {
         final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
         for (int i = 0; i < n; i++) {
             final int idx = dockSlotForVisual(i, extraTheme);
-            final boolean isThemeBtn = idx < 0;
-            String t = isThemeBtn ? "fn:theme" : dockTarget(idx);
-            Drawable appIc = isThemeBtn ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
+            final boolean isThemeBtn = idx == -1;
+            final boolean isAutoThemeBtn = idx == -2;
+            final boolean isSpecialTheme = isThemeBtn || isAutoThemeBtn;
+            String t = isThemeBtn ? "fn:theme" : isAutoThemeBtn ? "fn:theme_auto" : dockTarget(idx);
+            Drawable appIc = isSpecialTheme ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
             FrameLayout b = new FrameLayout(this);
             View inner;
             if (appIc != null) {
@@ -10447,14 +10816,14 @@ public class Main extends Activity {
                 iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 inner = iv;
             } else {
-                String id = isThemeBtn ? "theme" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
+                String id = isThemeBtn ? "theme" : isAutoThemeBtn ? "theme_auto" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
                 FrameLayout tile = new FrameLayout(this);
                 View g;
                 float gs;
                 if ("apps".equals(id)) { g = new Faro.Icon(this, Faro.I_APPS, Faro.pillIcon(LIGHT)); gs = tsz * 0.52f; }
                 else {
                     ImageView iv = icon(dockFnIcon(id), tsz * 0.54f);
-                    iv.setColorFilter(Faro.pillIcon(LIGHT));
+                    iv.setColorFilter((("theme".equals(id) || "theme_auto".equals(id)) && isAutoThemeMode()) ? RED : Faro.pillIcon(LIGHT));
                     g = iv;
                     gs = tsz * 0.54f;
                 }
@@ -10468,8 +10837,8 @@ public class Main extends Activity {
             b.addView(inner, lp);
             list.addView(b, vert ? new LinearLayout.LayoutParams((int) (thick * s), (int) (item * s))
                 : new LinearLayout.LayoutParams((int) (item * s), (int) (thick * s)));
-            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else runDock(idx); } });
-            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isThemeBtn) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else if (isAutoThemeBtn) activateAutoThemeMode(); else runDock(idx); } });
+            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isSpecialTheme) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
         }
         float content = n * item;
         float pad = 8;
@@ -10606,6 +10975,10 @@ public class Main extends Activity {
             place(board, appsBtn, bx, 12, 40, 40);
             appsBtn.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openDrawer(); } });
         }
+        bx -= 50;
+        FrameLayout ledAu = buildKeyLightsBtn(40, 21, 0, 0);
+        ledAu.setBackground(glass(20));
+        place(board, ledAu, bx, 12, 40, 40);
         place(board, right, bx - 10 - 560, 16, 560, 32);
     }
 
@@ -10881,9 +11254,11 @@ public class Main extends Activity {
         final boolean appStyle = "apps".equals(prefs.getString("dock_style", "circle"));
         for (int i = 0; i < n; i++) {
             final int idx = dockSlotForVisual(i, extraTheme);
-            final boolean isThemeBtn = idx < 0;
-            String t = isThemeBtn ? "fn:theme" : dockTarget(idx);
-            Drawable appIc = isThemeBtn ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
+            final boolean isThemeBtn = idx == -1;
+            final boolean isAutoThemeBtn = idx == -2;
+            final boolean isSpecialTheme = isThemeBtn || isAutoThemeBtn;
+            String t = isThemeBtn ? "fn:theme" : isAutoThemeBtn ? "fn:theme_auto" : dockTarget(idx);
+            Drawable appIc = isSpecialTheme ? null : t.startsWith("app:") ? appIcon(t.substring(4)) : appStyle ? fnAppIcon(t.substring(3)) : null;
             FrameLayout b = new FrameLayout(this);
             ImageView iv;
             float sz = ic;
@@ -10893,16 +11268,16 @@ public class Main extends Activity {
                 iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 sz = Math.min(itemW - 14, ic * 1.18f);
             } else {
-                String id = isThemeBtn ? "theme" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
+                String id = isThemeBtn ? "theme" : isAutoThemeBtn ? "theme_auto" : (t.startsWith("fn:") ? t.substring(3) : dockDefault(idx));
                 iv = icon(dockFnIcon(id), ic);
-                iv.setColorFilter(Prem.pillIcon(LIGHT));
+                iv.setColorFilter((("theme".equals(id) || "theme_auto".equals(id)) && isAutoThemeMode()) ? RED : Prem.pillIcon(LIGHT));
             }
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (sz * s), (int) (sz * s));
             lp.gravity = Gravity.CENTER;
             b.addView(iv, lp);
             place(board, b, px + 12 + itemW * i, py, itemW, pillH);
-            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else runDock(idx); } });
-            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isThemeBtn) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
+            b.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (isThemeBtn) toggleDarkLightMode(); else if (isAutoThemeBtn) activateAutoThemeMode(); else runDock(idx); } });
+            b.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { if (isSpecialTheme) dockThemeBtnMenu(); else dockMenu(idx, null); return true; } });
         }
     }
 
@@ -11183,9 +11558,11 @@ public class Main extends Activity {
         String t = dockTarget(i);
         if (t.startsWith("app:")) {
             try {
+                ComponentName cnDock = ComponentName.unflattenFromString(t.substring(4));
+                if (cnDock != null) pauseVideoIfMediaApp(cnDock.getPackageName(), dockName(i));
                 Intent it = new Intent(Intent.ACTION_MAIN);
                 it.addCategory(Intent.CATEGORY_LAUNCHER);
-                it.setComponent(ComponentName.unflattenFromString(t.substring(4)));
+                it.setComponent(cnDock);
                 it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
                 startActivity(it);
             } catch (Throwable e) {
@@ -11212,6 +11589,7 @@ public class Main extends Activity {
         else if ("obd".equals(id)) openVehiclePanel();
         else if ("parkia".equals(id)) openParkiaPanel();
         else if ("theme".equals(id)) toggleDarkLightMode();
+        else if ("theme_auto".equals(id)) activateAutoThemeMode();
         else openDrawer();
     }
 
@@ -11403,8 +11781,10 @@ public class Main extends Activity {
 
     private void openMusicApp() {
         if (notifHint && wantsNotifAccess()) { askNotifAccess(); return; }
+        if (videoCard != null) videoCard.pauseForExternalMedia();
         if (launchSaved("music_app")) return;
-        if ("Android Auto".equals(curSource) && launchPkg(PKG_HUR)) return;
+        if ("CarPlay".equals(curSource)) { openCarPlay(); return; }
+        if ("Android Auto".equals(curSource)) { openAndroidAuto(); return; }
         if ("Bluetooth".equals(curSource)) { ComponentName cn = btMusicApp(); if (cn != null && launchComponent(cn)) return; }
         String p = firstInstalled(MUSIC_PKGS);
         if (p != null && launchPkg(p)) return;
@@ -12086,8 +12466,56 @@ public class Main extends Activity {
             .show();
     }
 
+    private boolean isExternalAudioPlaying() {
+        if (Boolean.TRUE.equals(playingState)) return true;
+        if (projectionActive()) return true;
+        try {
+            AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (am != null && am.isMusicActive() && (videoCard == null || !videoCard.isPlayingNow())) return true;
+        } catch (Throwable ignored) { }
+        return false;
+    }
+
+    private boolean isMediaOrRadioPkg(String pkg) {
+        return isMediaOrRadioPkg(pkg, null);
+    }
+
+    private boolean isMediaOrRadioPkg(String pkg, String label) {
+        if (pkg == null || pkg.length() == 0 || pkg.equals(getPackageName())) return false;
+        String pl = pkg.toLowerCase(Locale.US);
+        String ll = label != null ? label.toLowerCase(Locale.US) : "";
+        if (PKG_HUR.equals(pkg)) return true;
+        for (String p : MUSIC_PKGS) if (p.equals(pkg)) return true;
+        for (String p : CARPLAY_PKGS) if (p.equals(pkg)) return true;
+        if (prefs != null) {
+            for (String k : new String[]{"music_app", "aa", "carplay", "conn_app", "radio"}) {
+                String saved = prefs.getString(k, null);
+                if (saved != null && saved.length() > 0 && (saved.equals(pkg) || saved.startsWith(pkg + "/"))) return true;
+            }
+        }
+        String[] kws = {
+            "spotify", "music", "musica", "música", "youtube", "vimeo", "netflix", "twitch",
+            "tiktok", "disney", "primevideo", "hbo", "vlc", "mxtech", "video", "radio",
+            "tunein", "deezer", "tidal", "soundcloud", "pandora", "audible", "podcast",
+            "poweramp", "musicolet", "androidauto", "headunit", "zlink", "tlink", "carlink",
+            "autokit", "speedplay", "carplay", "carbit", "easyconn", "projection", "iptv",
+            "kodi", "plex", "btmusic", "a2dp", "mediaplayer", "fmradio", "fmr"
+        };
+        for (String k : kws) {
+            if (pl.contains(k) || ll.contains(k)) return true;
+        }
+        return false;
+    }
+
+    private void pauseVideoIfMediaApp(String pkg, String label) {
+        if (videoCard != null && isMediaOrRadioPkg(pkg, label)) {
+            videoCard.pauseForExternalMedia();
+        }
+    }
+
     private boolean launchComponent(ComponentName cn) {
         try {
+            if (cn != null) pauseVideoIfMediaApp(cn.getPackageName(), null);
             Intent i = new Intent(Intent.ACTION_MAIN);
             i.addCategory(Intent.CATEGORY_LAUNCHER);
             i.setComponent(cn);
@@ -12176,6 +12604,51 @@ public class Main extends Activity {
     private Bitmap asset(String path) {
         Bitmap b = iconCache.get(path);
         if (b != null) return b;
+        if ("ic/auto_theme.png".equals(path)) {
+            b = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(b);
+            android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            ring.setColor(Color.WHITE);
+            ring.setStyle(android.graphics.Paint.Style.STROKE);
+            ring.setStrokeWidth(7f);
+            cv.drawCircle(48f, 48f, 38f, ring);
+            android.graphics.Paint tp = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            tp.setColor(Color.WHITE);
+            tp.setTypeface(Typeface.DEFAULT_BOLD);
+            tp.setTextAlign(android.graphics.Paint.Align.CENTER);
+            tp.setTextSize(50f);
+            float ty = 48f - (tp.descent() + tp.ascent()) * 0.5f;
+            cv.drawText("A", 48f, ty, tp);
+            iconCache.put(path, b);
+            return b;
+        }
+        if ("ic/key_lights.png".equals(path)) {
+            b = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas cv = new android.graphics.Canvas(b);
+            android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            p.setColor(Color.WHITE);
+            p.setStyle(android.graphics.Paint.Style.STROKE);
+            p.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            p.setStrokeJoin(android.graphics.Paint.Join.ROUND);
+            p.setStrokeWidth(6.5f);
+            // Bombilla superior
+            android.graphics.RectF bulb = new android.graphics.RectF(28f, 22f, 68f, 62f);
+            cv.drawArc(bulb, 130f, 280f, false, p);
+            cv.drawLine(35f, 57f, 38f, 68f, p);
+            cv.drawLine(61f, 57f, 58f, 68f, p);
+            cv.drawLine(38f, 68f, 58f, 68f, p);
+            cv.drawLine(40f, 77f, 56f, 77f, p);
+            cv.drawLine(44f, 85f, 52f, 85f, p);
+            // Rayos de luz alrededor
+            p.setStrokeWidth(5.5f);
+            cv.drawLine(48f, 8f, 48f, 14f, p);
+            cv.drawLine(16f, 42f, 10f, 42f, p);
+            cv.drawLine(80f, 42f, 86f, 42f, p);
+            cv.drawLine(23f, 19f, 18f, 14f, p);
+            cv.drawLine(73f, 19f, 78f, 14f, p);
+            iconCache.put(path, b);
+            return b;
+        }
         try {
             InputStream in = getAssets().open(path);
             b = BitmapFactory.decodeStream(in);
@@ -12305,25 +12778,516 @@ public class Main extends Activity {
         return Obd.RPM.value;
     }
 
+    // ───────────────────────── luces de botones táctiles del radio ─────────────────────────
+    private FrameLayout keyLightsBtn;
+    private ImageView keyLightsIc;
+    private int keyLightsTileBg, keyLightsTileStroke;
+
+    private FrameLayout buildKeyLightsBtn(float d, float ic, int tileBg, int strokeCol) {
+        FrameLayout f = new FrameLayout(this);
+        keyLightsBtn = f;
+        keyLightsTileBg = tileBg;
+        keyLightsTileStroke = strokeCol;
+        ImageView iv = icon("key_lights", ic);
+        keyLightsIc = iv;
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (ic * s), (int) (ic * s));
+        lp.gravity = Gravity.CENTER;
+        f.addView(iv, lp);
+        refreshKeyLightsBtn();
+        f.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { openKeyLightsDialog(); } });
+        f.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { toggleKeyLightsQuick(); return true; } });
+        return f;
+    }
+
+    private void refreshKeyLightsBtn() {
+        if (keyLightsBtn == null || keyLightsIc == null) return;
+        boolean on = KeyLights.isOn(prefs);
+        int col = KeyLights.getColor(prefs);
+        if (keyLightsTileBg != 0) {
+            GradientDrawable bg = round(keyLightsTileBg, 20);
+            int st = on ? ((col & 0x00FFFFFF) | 0xBB000000) : keyLightsTileStroke;
+            if (st != 0) bg.setStroke(Math.max(1, (int) (on ? 1.5f * s : s)), st);
+            keyLightsBtn.setBackground(bg);
+        }
+        if (on) {
+            boolean nearWhite = Color.red(col) > 220 && Color.green(col) > 220 && Color.blue(col) > 220;
+            keyLightsIc.setColorFilter(nearWhite ? (LIGHT ? 0xFFF59E0B : 0xFFFFFFFF) : col);
+            keyLightsIc.setAlpha(1f);
+        } else {
+            keyLightsIc.setColorFilter(MUTED);
+            keyLightsIc.setAlpha(0.45f);
+        }
+    }
+
+    private void toggleKeyLightsQuick() {
+        boolean nextOn = !KeyLights.isOn(prefs);
+        int col = KeyLights.getColor(prefs);
+        int br = KeyLights.getBrightness(prefs);
+        boolean rb = nextOn && KeyLights.isRainbow(prefs);
+        KeyLights.apply(this, prefs, nextOn, col, br, rb);
+        KeyLights.syncRainbow(this, prefs, new Runnable() { public void run() { refreshKeyLightsBtn(); } });
+        refreshKeyLightsBtn();
+        toast(nextOn ? "Luces de botones encendidas" : "Luces de botones apagadas");
+    }
+
+    private void openKeyLightsDialog() {
+        final boolean[] stOn = { KeyLights.isOn(prefs) };
+        final int[] stCol = { KeyLights.getColor(prefs) };
+        final int[] stBr = { KeyLights.getBrightness(prefs) };
+        final boolean[] stRb = { KeyLights.isRainbow(prefs) };
+
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        LinearLayout rootBox = new LinearLayout(this);
+        rootBox.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (18 * s);
+        rootBox.setPadding(pad, (int) (12 * s), pad, (int) (8 * s));
+        sv.addView(rootBox);
+
+        // Barra de vista previa + Encender/Apagar + Arcoíris
+        LinearLayout topRow = new LinearLayout(this);
+        topRow.setOrientation(LinearLayout.HORIZONTAL);
+        topRow.setGravity(Gravity.CENTER_VERTICAL);
+        final View previewDot = new View(this);
+        topRow.addView(previewDot, new LinearLayout.LayoutParams((int) (34 * s), (int) (34 * s)));
+        final TextView stateTv = tv("", 14, TEXT, true);
+        stateTv.setPadding((int) (10 * s), 0, (int) (8 * s), 0);
+        topRow.addView(stateTv, new LinearLayout.LayoutParams(0, -2, 1f));
+        final TextView pwrBtn = tv("", 13, Color.WHITE, true);
+        pwrBtn.setGravity(Gravity.CENTER);
+        pwrBtn.setPadding((int) (14 * s), (int) (8 * s), (int) (14 * s), (int) (8 * s));
+        topRow.addView(pwrBtn, new LinearLayout.LayoutParams(-2, -2));
+        final TextView rbBtn = tv("Arcoíris", 13, TEXT, true);
+        rbBtn.setGravity(Gravity.CENTER);
+        rbBtn.setPadding((int) (12 * s), (int) (8 * s), (int) (12 * s), (int) (8 * s));
+        LinearLayout.LayoutParams rblp = new LinearLayout.LayoutParams(-2, -2);
+        rblp.leftMargin = (int) (8 * s);
+        topRow.addView(rbBtn, rblp);
+        rootBox.addView(topRow, new LinearLayout.LayoutParams(-1, -2));
+
+        // Paleta de 12 colores (2 filas x 6)
+        TextView palLbl = tv("Colores rápidos", 12, MUTED, true);
+        palLbl.setPadding(0, (int) (14 * s), 0, (int) (8 * s));
+        rootBox.addView(palLbl);
+        final View[] swatches = new View[KeyLights.PRESETS.length];
+        final android.widget.SeekBar[] bars = new android.widget.SeekBar[4];
+        final TextView[] barVals = new TextView[4];
+        final boolean[] updating = { false };
+
+        final Runnable syncUi = new Runnable() {
+            public void run() {
+                int c = stCol[0] | 0xFF000000;
+                GradientDrawable pd = round(stOn[0] ? c : BTN, 17);
+                pd.setStroke(Math.max(1, (int) (1.5f * s)), LIGHT ? 0x33000000 : 0x44FFFFFF);
+                previewDot.setBackground(pd);
+                stateTv.setText(stOn[0]
+                        ? (stRb[0] ? "Encendidas · Arcoíris" : String.format(Locale.US, "Encendidas · #%06X", c & 0x00FFFFFF))
+                        : "Apagadas");
+                pwrBtn.setText(stOn[0] ? "Apagar" : "Encender");
+                pwrBtn.setBackground(round(stOn[0] ? 0xFF10B981 : 0xFF6B7280, 12));
+                rbBtn.setBackground(round(stRb[0] && stOn[0] ? RED : BTN, 12));
+                rbBtn.setTextColor(stRb[0] && stOn[0] ? Color.WHITE : TEXT);
+                for (int i = 0; i < swatches.length; i++) {
+                    if (swatches[i] == null) continue;
+                    boolean sel = stOn[0] && !stRb[0] && ((KeyLights.PRESETS[i] & 0x00FFFFFF) == (c & 0x00FFFFFF));
+                    GradientDrawable sd = round(KeyLights.PRESETS[i], 18);
+                    sd.setStroke(Math.max(1, (int) ((sel ? 3f : 1f) * s)), sel ? RED : (LIGHT ? 0x26000000 : 0x33FFFFFF));
+                    swatches[i].setBackground(sd);
+                }
+                updating[0] = true;
+                int[] vals = { Color.red(c), Color.green(c), Color.blue(c), stBr[0] };
+                for (int i = 0; i < 4; i++) {
+                    if (bars[i] != null) bars[i].setProgress(vals[i]);
+                    if (barVals[i] != null) barVals[i].setText(i == 3 ? (Math.round(vals[i] * 100f / 255f) + "%") : String.valueOf(vals[i]));
+                }
+                updating[0] = false;
+                refreshKeyLightsBtn();
+            }
+        };
+
+        final Runnable pushHw = new Runnable() {
+            public void run() {
+                KeyLights.apply(Main.this, prefs, stOn[0], stCol[0], stBr[0], stRb[0]);
+                KeyLights.syncRainbow(Main.this, prefs, new Runnable() { public void run() { refreshKeyLightsBtn(); } });
+                syncUi.run();
+            }
+        };
+
+        for (int row = 0; row < 2; row++) {
+            LinearLayout r = new LinearLayout(this);
+            r.setOrientation(LinearLayout.HORIZONTAL);
+            r.setGravity(Gravity.CENTER);
+            for (int col = 0; col < 6; col++) {
+                final int idx = row * 6 + col;
+                FrameLayout cell = new FrameLayout(this);
+                View sw = new View(this);
+                swatches[idx] = sw;
+                FrameLayout.LayoutParams slp = new FrameLayout.LayoutParams((int) (36 * s), (int) (36 * s));
+                slp.gravity = Gravity.CENTER;
+                cell.addView(sw, slp);
+                cell.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        stOn[0] = true;
+                        stRb[0] = false;
+                        stCol[0] = KeyLights.PRESETS[idx];
+                        pushHw.run();
+                    }
+                });
+                r.addView(cell, new LinearLayout.LayoutParams(0, (int) (46 * s), 1f));
+            }
+            rootBox.addView(r, new LinearLayout.LayoutParams(-1, -2));
+        }
+
+        // Sliders R, G, B y Brillo
+        TextView rgbLbl = tv("Color personalizado (RGB) y brillo", 12, MUTED, true);
+        rgbLbl.setPadding(0, (int) (10 * s), 0, (int) (4 * s));
+        rootBox.addView(rgbLbl);
+        String[] names = { "R", "G", "B", "Brillo" };
+        int[] tints = { 0xFFFF3B30, 0xFF22C55E, 0xFF3B82F6, TEXT };
+        for (int i = 0; i < 4; i++) {
+            final int ch = i;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView lb = tv(names[i], 12.5f, tints[i], true);
+            row.addView(lb, new LinearLayout.LayoutParams((int) (46 * s), -2));
+            android.widget.SeekBar sb = new android.widget.SeekBar(this);
+            sb.setMax(255);
+            bars[i] = sb;
+            row.addView(sb, new LinearLayout.LayoutParams(0, -2, 1f));
+            TextView vt = tv("0", 12, MUTED, true);
+            vt.setGravity(Gravity.RIGHT);
+            barVals[i] = vt;
+            row.addView(vt, new LinearLayout.LayoutParams((int) (44 * s), -2));
+            sb.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+                public void onProgressChanged(android.widget.SeekBar sbar, int val, boolean fromUser) {
+                    if (!fromUser || updating[0]) return;
+                    stOn[0] = true;
+                    stRb[0] = false;
+                    if (ch == 3) stBr[0] = Math.max(15, val);
+                    else {
+                        int r = ch == 0 ? val : Color.red(stCol[0]);
+                        int g = ch == 1 ? val : Color.green(stCol[0]);
+                        int b = ch == 2 ? val : Color.blue(stCol[0]);
+                        stCol[0] = Color.rgb(r, g, b);
+                    }
+                    pushHw.run();
+                }
+                public void onStartTrackingTouch(android.widget.SeekBar sbar) { }
+                public void onStopTrackingTouch(android.widget.SeekBar sbar) { }
+            });
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+            rlp.topMargin = (int) (4 * s);
+            rootBox.addView(row, rlp);
+        }
+
+        pwrBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                stOn[0] = !stOn[0];
+                pushHw.run();
+            }
+        });
+        rbBtn.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                stRb[0] = !stRb[0];
+                if (stRb[0]) stOn[0] = true;
+                pushHw.run();
+            }
+        });
+        syncUi.run();
+
+        TB dlgB = new TB(this, dlg()).wide()
+                .setTitle("Luces de botones táctiles")
+                .setView(sv)
+                .setPositiveButton("Listo", null)
+                .setNeutralButton("Diagnóstico", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) {
+                        showKeyLightsDiagMenu();
+                    }
+                });
+        if (KeyLights.nativeActivity() != null) {
+            dlgB.setNegativeButton("App del radio", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (!KeyLights.openNativeLightApp(Main.this)) toast("No se pudo abrir el control de fábrica");
+                }
+            });
+        }
+        dlgB.show();
+    }
+
+    private void showKeyLightsDiagMenu() {
+        String step2 = KeyLights.hasBeforeSnapshot() ? "2. Capturar DESPUÉS y comparar ✓" : "2. Capturar DESPUÉS y comparar";
+        new TB(this, dlg()).wide()
+            .setTitle("Diagnóstico de luces del radio")
+            .setItems(new String[]{
+                "Inspeccionar app que sí cambia las luces",
+                "1. Capturar estado ANTES (en vivo)",
+                step2,
+                "Ver resumen rápido LED"
+            }, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    if (w == 0) {
+                        pickAppToInspectKeyLights();
+                    } else if (w == 1) {
+                        toast("Capturando estado ANTES…");
+                        KeyLights.captureBeforeAsync(Main.this, new KeyLights.ReportCallback() {
+                            public void onReport(String title, String report, String saved) {
+                                showCopyableDiagDialog(title, report);
+                            }
+                        });
+                    } else if (w == 2) {
+                        toast("Comparando cambios…");
+                        KeyLights.captureAfterAndDiffAsync(Main.this, new KeyLights.ReportCallback() {
+                            public void onReport(String title, String report, String saved) {
+                                showCopyableDiagDialog(title, report);
+                            }
+                        });
+                    } else {
+                        showCopyableDiagDialog("Resumen rápido LED", KeyLights.diagReport(Main.this));
+                    }
+                }
+            })
+            .setNegativeButton("Cerrar", null)
+            .show();
+    }
+
+    private void pickAppToInspectKeyLights() {
+        final PackageManager pm = getPackageManager();
+        final List<android.content.pm.ApplicationInfo> list = new ArrayList<android.content.pm.ApplicationInfo>();
+        try {
+            List<android.content.pm.ApplicationInfo> all = pm.getInstalledApplications(0);
+            List<android.content.pm.ApplicationInfo> prio = new ArrayList<android.content.pm.ApplicationInfo>();
+            List<android.content.pm.ApplicationInfo> rest = new ArrayList<android.content.pm.ApplicationInfo>();
+            for (android.content.pm.ApplicationInfo ai : all) {
+                if (ai == null || ai.packageName == null || ai.packageName.equals(getPackageName())) continue;
+                String pn = ai.packageName.toLowerCase(Locale.US);
+                String lb = "";
+                try { lb = String.valueOf(pm.getApplicationLabel(ai)).toLowerCase(Locale.US); } catch (Throwable ignored) { }
+                boolean isLightOrOem = pn.startsWith("com.reglink") || pn.startsWith("com.autochips")
+                        || pn.startsWith("com.xyauto") || pn.startsWith("com.ts.") || pn.startsWith("com.syu.")
+                        || pn.startsWith("com.tw.") || pn.startsWith("com.hct.") || pn.startsWith("com.atc.")
+                        || pn.contains("light") || pn.contains("lamp") || pn.contains("led") || pn.contains("color")
+                        || pn.contains("carsetting") || lb.contains("luz") || lb.contains("luces") || lb.contains("color")
+                        || lb.contains("led") || lb.contains("lámpara") || lb.contains("lampara") || lb.contains("lamp")
+                        || lb.contains("botón") || lb.contains("boton") || lb.contains("tecla") || lb.contains("ajuste");
+                boolean launchable = pm.getLaunchIntentForPackage(ai.packageName) != null;
+                if (isLightOrOem) prio.add(ai);
+                else if (launchable) rest.add(ai);
+            }
+            Comparator<android.content.pm.ApplicationInfo> cmp = new Comparator<android.content.pm.ApplicationInfo>() {
+                public int compare(android.content.pm.ApplicationInfo a, android.content.pm.ApplicationInfo b) {
+                    return String.valueOf(pm.getApplicationLabel(a)).compareToIgnoreCase(String.valueOf(pm.getApplicationLabel(b)));
+                }
+            };
+            Collections.sort(prio, cmp);
+            Collections.sort(rest, cmp);
+            list.addAll(prio);
+            list.addAll(rest);
+        } catch (Throwable ignored) { }
+        if (list.isEmpty()) { toast("No se encontraron apps para inspeccionar"); return; }
+        String[] items = new String[list.size()];
+        for (int i = 0; i < list.size(); i++) {
+            android.content.pm.ApplicationInfo ai = list.get(i);
+            items[i] = pm.getApplicationLabel(ai) + "\n" + ai.packageName;
+        }
+        new TB(this, dlg()).raw().wide()
+            .setTitle("Elige la app que sí cambia las luces")
+            .setItems(items, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    final String pkg = list.get(w).packageName;
+                    toast("Inspeccionando " + pkg + "…");
+                    KeyLights.inspectAppAsync(Main.this, pkg, new KeyLights.ReportCallback() {
+                        public void onReport(String title, String report, String saved) {
+                            showCopyableDiagDialog(title, report);
+                        }
+                    });
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void showCopyableDiagDialog(String title, final String report) {
+        if (isFinishing()) return;
+        new TB(this, dlg()).raw().wide()
+            .setTitle(title)
+            .setMessage(report)
+            .setPositiveButton("Cerrar", null)
+            .setNeutralButton("Copiar todo", new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    try {
+                        android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                        if (cm != null) cm.setPrimaryClip(android.content.ClipData.newPlainText("StradaDiag", report));
+                        toast("Informe copiado al portapapeles");
+                    } catch (Throwable ignored) { }
+                }
+            })
+            .show();
+    }
+
+    // ───────────────────────── test interactivo de velocidad y RPM ─────────────────────────
+    private boolean speedRpmTestOn, speedRpmTestLoop, speedRpmTestDecel, speedRpmTestAutoDual;
+    private long speedRpmTestStart;
+    private float speedRpmTestKmh, speedRpmTestRpm;
+
+    private void attachSpeedTestLongPress(View v) {
+        if (v == null) return;
+        v.setLongClickable(true);
+        v.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View vw) {
+                showSpeedRpmTestMenu();
+                return true;
+            }
+        });
+    }
+
+    private void showSpeedRpmTestMenu() {
+        if (speedRpmTestOn) {
+            new TB(this, dlg())
+                .setTitle("Test de velocidad y RPM activo")
+                .setItems(new String[]{"Detener test"}, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { stopSpeedRpmTest(true); }
+                })
+                .setNegativeButton("Seguir", null)
+                .show();
+            return;
+        }
+        new TB(this, dlg())
+            .setTitle("Marcador de velocidad y RPM")
+            .setItems(new String[]{
+                "Ejecutar test de velocidad y RPM (1 ciclo)",
+                "Ejecutar test en bucle continuo"
+            }, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int w) {
+                    startSpeedRpmTest(w == 1);
+                }
+            })
+            .setNegativeButton("Cancelar", null)
+            .show();
+    }
+
+    private void startSpeedRpmTest(boolean loop) {
+        speedRpmTestOn = true;
+        speedRpmTestLoop = loop;
+        speedRpmTestStart = SystemClock.elapsedRealtime();
+        speedRpmTestKmh = 0f;
+        speedRpmTestRpm = 850f;
+        speedRpmTestDecel = false;
+        speedRpmTestAutoDual = false;
+        if (premium && Prem.autopilot() && apRpm != null && !apRpmMode) {
+            speedRpmTestAutoDual = true;
+            setAutopilotRpmMode(true, true);
+        }
+        toast(loop ? "Test continuo iniciado (mantén presionado para detener)" : "Test de velocidad y RPM iniciado");
+        h.removeCallbacks(speedRpmTestTick);
+        h.post(speedRpmTestTick);
+    }
+
+    private void stopSpeedRpmTest(boolean showToast) {
+        if (!speedRpmTestOn) return;
+        speedRpmTestOn = false;
+        speedRpmTestLoop = false;
+        speedRpmTestDecel = false;
+        h.removeCallbacks(speedRpmTestTick);
+        if (speedRpmTestAutoDual) {
+            speedRpmTestAutoDual = false;
+            if (premium && Prem.autopilot() && apRpmMode) setAutopilotRpmMode(false, true);
+        }
+        showSpeed();
+        showRpm();
+        if (showToast) toast("Test de velocidad y RPM finalizado");
+    }
+
+    private static float lerp(float a, float b, float t) {
+        t = Math.max(0f, Math.min(1f, t));
+        return a + (b - a) * t;
+    }
+
+    private final Runnable speedRpmTestTick = new Runnable() {
+        public void run() {
+            if (!speedRpmTestOn) return;
+            float sec = (SystemClock.elapsedRealtime() - speedRpmTestStart) / 1000f;
+            if (sec >= 18.5f) {
+                if (speedRpmTestLoop) {
+                    speedRpmTestStart = SystemClock.elapsedRealtime();
+                    sec = 0f;
+                } else {
+                    stopSpeedRpmTest(true);
+                    return;
+                }
+            }
+            float kmh, rpm;
+            boolean decel = false;
+            if (sec < 0.7f) {
+                kmh = 0f;
+                rpm = lerp(850f, 3200f, sec / 0.7f);
+            } else if (sec < 1.5f) {
+                kmh = 0f;
+                rpm = lerp(3200f, 900f, (sec - 0.7f) / 0.8f);
+            } else if (sec < 4.5f) {
+                float f = (sec - 1.5f) / 3.0f;
+                kmh = lerp(0f, 48f, f);
+                rpm = lerp(900f, 5900f, f);
+            } else if (sec < 4.85f) {
+                float f = (sec - 4.5f) / 0.35f;
+                kmh = lerp(48f, 51f, f);
+                rpm = lerp(5900f, 3100f, f);
+            } else if (sec < 7.85f) {
+                float f = (sec - 4.85f) / 3.0f;
+                kmh = lerp(51f, 98f, f);
+                rpm = lerp(3100f, 6300f, f);
+            } else if (sec < 8.2f) {
+                float f = (sec - 7.85f) / 0.35f;
+                kmh = lerp(98f, 101f, f);
+                rpm = lerp(6300f, 3600f, f);
+            } else if (sec < 11.5f) {
+                float f = (sec - 8.2f) / 3.3f;
+                kmh = lerp(101f, 152f, f);
+                rpm = lerp(3600f, 6650f, f);
+            } else if (sec < 11.85f) {
+                float f = (sec - 11.5f) / 0.35f;
+                kmh = lerp(152f, 155f, f);
+                rpm = lerp(6650f, 4300f, f);
+            } else if (sec < 13.8f) {
+                float f = (sec - 11.85f) / 1.95f;
+                kmh = lerp(155f, 180f, f);
+                rpm = lerp(4300f, 6800f, f);
+            } else if (sec < 17.5f) {
+                decel = true;
+                float f = (sec - 13.8f) / 3.7f;
+                kmh = lerp(180f, 0f, f);
+                rpm = lerp(6800f, 850f, f);
+            } else {
+                kmh = 0f;
+                rpm = 850f;
+            }
+            speedRpmTestKmh = kmh;
+            speedRpmTestRpm = rpm;
+            speedRpmTestDecel = decel;
+            showSpeed();
+            showRpm();
+            h.postDelayed(this, 25);
+        }
+    };
+
     private void showRpm() {
-        float r = obdRpm();
+        float r = speedRpmTestOn ? speedRpmTestRpm : obdRpm();
         if (carGauge != null) carGauge.setRpm(r);
         if (mapGauge != null) mapGauge.setRpm(r);
         if (faroGauge != null) faroGauge.setRpm(r);
         if (ckGauge != null) ckGauge.setRpm(r);
         if (carbRpm != null) carbRpm.set(r);
-        if (apPower != null && !Float.isNaN(r)) apPower.setValue(r / 7000f, r >= 5500f);
-        if (apRpm != null) apRpm.setRpm(autopilotObdRpm(), obdOn() && Obd.status == Obd.LIVE);
+        if (apPower != null && !Float.isNaN(r)) apPower.setValue(r / 7000f, speedRpmTestOn && speedRpmTestDecel ? 0.65f : 0f, r >= 5500f);
+        if (apRpm != null) apRpm.setRpm(speedRpmTestOn ? speedRpmTestRpm : autopilotObdRpm(), speedRpmTestOn || (obdOn() && Obd.status == Obd.LIVE));
     }
 
     private void showSpeed() {
-        float ob = obdKmh();
+        float ob = speedRpmTestOn ? Float.NaN : obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
-        boolean ok = fromObd || lastOk;
-        float kmh = fromObd ? ob : lastKmh;
+        boolean ok = speedRpmTestOn || fromObd || lastOk;
+        float kmh = speedRpmTestOn ? speedRpmTestKmh : (fromObd ? ob : lastKmh);
         float conv = useMph() ? kmh * 0.621371f : kmh;
-        if (!fromObd) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
+        if (!fromObd && !speedRpmTestOn) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
         if (idleView != null) {
             float iv = conv;
             if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
@@ -12350,13 +13314,13 @@ public class Main extends Activity {
             int turnD = autopilotTurnDir();
             int rawLim = (Nav.active != null && Nav.curSpeedLimitKmh > 0) ? Nav.curSpeedLimitKmh : apStreetLimit;
             int lim = rawLim > 0 ? (useMph() ? Math.max(5, (int) (Math.round((rawLim / 1.60934) / 5.0) * 5)) : rawLim) : 0;
-            boolean overLim = ok && lim > 0 && disp > lim + 3;
+            boolean overLim = speedRpmTestOn ? (kmh >= 120f) : (ok && lim > 0 && disp > lim + 3);
             apRoad.setDrivingState(kmh < 2 ? 0 : kmh, ok, turnD, overLim);
             if (apGearBar != null) apGearBar.setState(ok && kmh >= 2f, turnD);
             if (apSteer != null) apSteer.setActive(ok);
             if (apLimit != null) apLimit.setLimit(lim, overLim);
             if (apSpeedo != null) apSpeedo.setSpeed(disp, ok, useMph(), overLim);
-            if (apPower != null && Float.isNaN(obdRpm())) {
+            if (apPower != null && !speedRpmTestOn && Float.isNaN(obdRpm())) {
                 float maxSp = useMph() ? 110f : 180f;
                 apPower.setValue(ok ? disp / maxSp : 0f, apRoad.getDecelFraction(), overLim);
             }
@@ -12374,49 +13338,97 @@ public class Main extends Activity {
         updateMapTag();
     }
 
+    private volatile String lastMediaCmdLog = "sin pulsar aún";
+
     private View.OnClickListener mediaClick(final int code) {
         return new View.OnClickListener() {
             public void onClick(View v) {
                 int which = code == KeyEvent.KEYCODE_MEDIA_NEXT ? 1 : code == KeyEvent.KEYCODE_MEDIA_PREVIOUS ? -1 : 0;
                 boolean done = false;
                 boolean aaMode = "aa".equals(curOrigin)
-                        || (curSource != null && curSource.startsWith("Android Auto"))
+                        || Projection.isProjectionSource(curSource)
                         || projectionActive();
+                StringBuilder tr = new StringBuilder();
+                tr.append(which > 0 ? "NEXT" : which < 0 ? "PREV" : "PLAY/PAUSE")
+                  .append(" (aaMode=").append(aaMode).append(", orig=").append(curOrigin).append(", src=").append(curSource).append("): ");
 
-                if (aaMode) {
+                boolean hurInstalled = installed(PKG_HUR);
+                boolean hurActive = hurInstalled && (PKG_HUR.equals(Projection.activePkg)
+                        || hurSessionActive
+                        || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService")
+                        || aaMode);
+
+                if (aaMode || hurSessionActive) {
+                    boolean wasPlayingBefore = isEffectivePlaying();
                     if (mediaWatcher != null) {
-                        try { done = mediaWatcher.commandProjection(which); } catch (Throwable ignored) { }
+                        try { done = mediaWatcher.commandProjection(which, wasPlayingBefore); } catch (Throwable ignored) { }
+                        tr.append("mwProj=").append(done).append(which == 0 ? (wasPlayingBefore ? "(pause)" : "(play)") : "").append(' ');
+                        if (done) {
+                            boolean nextPlaying = which == 0 ? !wasPlayingBefore : true;
+                            hurLocalPlaying = nextPlaying;
+                            hurManualStateAt = SystemClock.elapsedRealtime();
+                            playingState = nextPlaying;
+                            updatePlayIcon();
+                        }
                     }
                     if (!done) {
                         try { done = NotifArt.sendAction(which); } catch (Throwable ignored) { }
+                        tr.append("notif=").append(done).append(' ');
                     }
-                    if (!done && mediaWatcher != null && mediaWatcher.hasSession()) {
-                        try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
-                    }
-                    if (!done && bt != null) {
-                        try {
-                            done = bt.command(which);
-                            if (done) h.postDelayed(new Runnable() { public void run() { if (bt != null) bt.refresh(); } }, 650);
-                        } catch (Throwable ignored) { }
+                    if (!done && hurActive) {
+                        String ohRes = sendOpenHeadunitCmd(code, which, null);
+                        tr.append(ohRes).append(' ');
+                        done = true;
                     }
                     if (!done) {
                         sendProjectionVendorCmd(code, which);
                         sendMediaKey(code);
+                        tr.append("vendor+key ");
+                        if (bt != null && bt.isConnected()) {
+                            try {
+                                bt.command(which);
+                                tr.append("bt ");
+                                h.postDelayed(new Runnable() { public void run() { if (bt != null) bt.refresh(); } }, 650);
+                            } catch (Throwable ignored) { }
+                        }
                     }
                 } else {
                     if (mediaWatcher != null && "ms".equals(curOrigin)) {
                         try { done = mediaWatcher.command(which); } catch (Throwable ignored) { }
+                        tr.append("mw=").append(done).append(' ');
                     }
-                    if (!done && which == 0) done = startMusicApp();
+                    if (!done && which == 0 && !ReglinkMedia.isPlaying()) {
+                        done = startMusicApp();
+                        if (done) tr.append("startApp=true ");
+                    }
                     if (!done && !sendBtCommand(code)) {
-                        // Si la app Android Auto está en segundo plano aunque no reporte metadatos, enviar también sus controles
-                        sendProjectionVendorCmd(code, which);
-                        sendMediaKey(code);
+                        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+                        boolean musicActive = am != null && am.isMusicActive();
+                        if (hurInstalled && musicActive && ReglinkMedia.getCurrentHubClient() == null) {
+                            String ohRes = sendOpenHeadunitCmd(code, which, null);
+                            tr.append("fallback-").append(ohRes).append(' ');
+                            done = true;
+                        }
+                        if (!done) {
+                            try { done = ReglinkMedia.sendCommand(Main.this, which); } catch (Throwable ignored) { }
+                            tr.append("reglink=").append(done).append(' ');
+                        }
+                        if (!done) {
+                            // Si Android Auto / CarPlay está corriendo en segundo plano sin sesión estándar, enviar sus controles
+                            sendProjectionVendorCmd(code, which);
+                            sendMediaKey(code);
+                            tr.append("vendor+key ");
+                        }
+                    } else if (!done) {
+                        tr.append("btCmd=true ");
                     }
                 }
+                lastMediaCmdLog = tr.toString().trim();
                 h.postDelayed(new Runnable() {
                     public void run() {
                         if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+                        if (mediaWatcher != null) try { mediaWatcher.refresh(); } catch (Throwable ignored) { }
+                        NowPlaying.requestProjectionMediaInfo(Main.this);
                         updatePlayIcon();
                     }
                 }, 480);
@@ -12424,15 +13436,121 @@ public class Main extends Activity {
         };
     }
 
-    /** Envía comandos estándar de control multimedia a ZLink/TLink/CarLink/Reglink y a la app Android Auto configurada. */
-    private void sendProjectionVendorCmd(int code, int which) {
+    private boolean hurLocalPlaying;
+    private boolean lastAudioActive;
+    private long hurManualStateAt;
+
+    /** Estado efectivo de reproducción (combina playingState, AudioManager y último comando manual en Open Headunit). */
+    private boolean isEffectivePlaying() {
+        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
+        boolean audioOn = am != null && am.isMusicActive();
+        if (SystemClock.elapsedRealtime() - hurManualStateAt < 1800) {
+            return hurLocalPlaying;
+        }
+        if (playingState != null) {
+            if (!playingState && audioOn && (curOrigin == null || "aa".equals(curOrigin) || Projection.isProjectionSource(curSource))) {
+                return true;
+            }
+            return playingState;
+        }
+        return audioOn || hurLocalPlaying;
+    }
+
+    /**
+     * Envía un único comando limpio directamente a Open Headunit (com.andrerinas.headunitrevived)
+     * usando el receptor exportado exacto (evita duplicados y usa pause/play explícitos para pausar y actualizar el icono).
+     */
+    private String sendOpenHeadunitCmd(int code, int which, String forceMode) {
+        String mode = forceMode != null ? forceMode : (prefs != null ? prefs.getString("oh_ctrl_mode", "carkey") : "carkey");
+        boolean wasPlaying = isEffectivePlaying();
+        boolean nextPlaying = which == 0 ? !wasPlaying : true;
+        int explicitCode = which == 0
+                ? (wasPlaying ? KeyEvent.KEYCODE_MEDIA_PAUSE : KeyEvent.KEYCODE_MEDIA_PLAY)
+                : code;
+
+        String res;
+        if ("remote".equals(mode)) {
+            sendMediaKeyToComponent(explicitCode, new ComponentName(PKG_HUR, "com.andrerinas.openheadunit.app.RemoteControlReceiver"));
+            res = "OH[remote:" + explicitCode + "]";
+        } else if ("mediabtn".equals(mode)) {
+            sendMediaKeyToComponent(explicitCode, new ComponentName(PKG_HUR, "androidx.media.session.MediaButtonReceiver"));
+            res = "OH[mediabtn:" + explicitCode + "]";
+        } else if ("reglink_key".equals(mode)) {
+            boolean ok = ReglinkMedia.sendHardwareKey(this, explicitCode);
+            if (!ok) sendMediaKey(explicitCode);
+            res = "OH[reglink_key=" + ok + ":" + explicitCode + "]";
+        } else if ("audio_key".equals(mode)) {
+            sendMediaKey(explicitCode);
+            res = "OH[audio_key:" + explicitCode + "]";
+        } else {
+            // CarKeyBroadcastReceiver exportado de Open Headunit: usar pause/play explícitos porque playorpause a menudo no pausa Spotify en AA
+            String act = which > 0 ? "com.eryanet.music.next"
+                    : which < 0 ? "com.eryanet.music.prev"
+                    : (wasPlaying ? "com.eryanet.media.pause" : "com.eryanet.media.play");
+            try {
+                Intent i = new Intent(act);
+                i.setComponent(new ComponentName(PKG_HUR, "com.andrerinas.openheadunit.connection.carkey.CarKeyBroadcastReceiver"));
+                i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
+                sendBroadcast(i);
+                res = "OH[carkey:" + act + "]";
+            } catch (Throwable e) {
+                sendMediaKeyToComponent(explicitCode, new ComponentName(PKG_HUR, "com.andrerinas.openheadunit.app.RemoteControlReceiver"));
+                res = "OH[carkey-err->remote]";
+            }
+        }
+        hurLocalPlaying = nextPlaying;
+        hurManualStateAt = SystemClock.elapsedRealtime();
+        playingState = nextPlaying;
+        if (curTitle == null && curArtist == null) renderTrack();
+        else updatePlayIcon();
+        return res;
+    }
+
+    private void sendMediaKeyToComponent(int code, ComponentName cn) {
         try {
-            // ZLink / TLink / CarLink comando estándar externo (REQ_SPEC_FUNC_CMD: 85=Play/Pause, 87=Next, 88=Prev)
-            Intent zl = new Intent("com.zjinnova.zlink");
-            zl.putExtra("command", "REQ_SPEC_FUNC_CMD");
-            zl.putExtra("specFuncCode", which > 0 ? 87 : which < 0 ? 88 : 85);
-            sendBroadcast(zl);
+            long t = SystemClock.uptimeMillis();
+            for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) {
+                Intent i = new Intent(Intent.ACTION_MEDIA_BUTTON);
+                i.setComponent(cn);
+                i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
+                i.putExtra(Intent.EXTRA_KEY_EVENT, new KeyEvent(t, t, a, code, 0));
+                sendOrderedBroadcast(i, null);
+            }
         } catch (Throwable ignored) { }
+    }
+
+    /** Envía comandos estándar de control multimedia a ZLink/TLink/CarLink/AutoKit/SpeedPlay y apps AA/CarPlay. */
+    private void sendProjectionVendorCmd(int code, int which) {
+        int zlCode = which > 0 ? 87 : which < 0 ? 88 : 85;
+        for (String act : new String[]{"com.zjinnova.zlink", "com.zjinnova.zlink5"}) {
+            try {
+                Intent zl = new Intent(act);
+                zl.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
+                zl.putExtra("command", "REQ_SPEC_FUNC_CMD");
+                zl.putExtra("specFuncCode", zlCode);
+                zl.putExtra("keyCode", zlCode);
+                sendBroadcast(zl);
+            } catch (Throwable ignored) { }
+        }
+        // AutoKit / Carlinkit (203=Play/Pause, 204=Next, 205=Prev)
+        try {
+            Intent ak = new Intent("cn.manstep.phonemirrorBox.AUTO_BOX_CONTROL_CMD_EVT");
+            ak.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
+            ak.putExtra("cn.manstep.phonemirrorBox.AUTO_BOX_CONTROL_CMD_EVT_INT", which > 0 ? 204 : which < 0 ? 205 : 203);
+            sendBroadcast(ak);
+        } catch (Throwable ignored) { }
+        // SpeedPlay / CarLink / TLink / CarLetter / AutoLink genéricos
+        String cmdName = which > 0 ? "next" : which < 0 ? "prev" : "playpause";
+        for (String act : new String[]{"com.suding.speedplay.action.MEDIA_CONTROL", "com.carlink.action.MEDIA_CONTROL",
+                "com.tlink.action.MEDIA_CONTROL", "com.carletter.car.action.MEDIA_CONTROL", "com.autolink.action.MEDIA_CONTROL"}) {
+            try {
+                Intent sp = new Intent(act);
+                sp.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
+                sp.putExtra("command", cmdName);
+                sp.putExtra("keycode", code);
+                sendBroadcast(sp);
+            } catch (Throwable ignored) { }
+        }
         try {
             String ap = Projection.activePkg;
             if (ap != null && ap.length() > 0) sendMediaKeyToPackage(code, ap);
@@ -12458,7 +13576,9 @@ public class Main extends Activity {
                 String lbl = String.valueOf(r.loadLabel(pm)).toLowerCase(java.util.Locale.US);
                 if (lbl.contains("android auto") || lbl.contains("carplay") || lbl.contains("zlink")
                         || lbl.contains("tlink") || lbl.contains("carlink") || lbl.contains("headunit")
-                        || lbl.contains("autokit") || lbl.contains("speedplay")) {
+                        || lbl.contains("autokit") || lbl.contains("speedplay") || lbl.contains("carletter")
+                        || lbl.contains("phonelink") || lbl.contains("autolink") || lbl.contains("carkit")
+                        || lbl.contains("smartlink") || lbl.contains("cp/aa") || lbl.contains("aa/cp")) {
                     Projection.addConfigured(pkg);
                 }
             }
@@ -12468,11 +13588,30 @@ public class Main extends Activity {
     private void sendMediaKeyToPackage(int code, String pkg) {
         try {
             long t = SystemClock.uptimeMillis();
+            List<ResolveInfo> receivers = null;
+            try {
+                receivers = getPackageManager().queryBroadcastReceivers(new Intent(Intent.ACTION_MEDIA_BUTTON).setPackage(pkg), 0);
+            } catch (Throwable ignored) { }
+            if (receivers != null && !receivers.isEmpty()) {
+                ResolveInfo pick = receivers.get(0);
+                for (ResolveInfo r : receivers) {
+                    if (r != null && r.activityInfo != null && r.activityInfo.name != null
+                            && r.activityInfo.name.toLowerCase(Locale.US).contains("remotecontrol")) {
+                        pick = r;
+                        break;
+                    }
+                }
+                if (pick != null && pick.activityInfo != null) {
+                    sendMediaKeyToComponent(code, new ComponentName(pick.activityInfo.packageName, pick.activityInfo.name));
+                    return;
+                }
+            }
             for (int a : new int[]{KeyEvent.ACTION_DOWN, KeyEvent.ACTION_UP}) {
                 Intent i = new Intent(Intent.ACTION_MEDIA_BUTTON);
                 i.setPackage(pkg);
+                i.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES | 0x01000000);
                 i.putExtra(Intent.EXTRA_KEY_EVENT, new KeyEvent(t, t, a, code, 0));
-                sendBroadcast(i);
+                sendOrderedBroadcast(i, null);
             }
         } catch (Throwable ignored) { }
     }
@@ -12483,7 +13622,7 @@ public class Main extends Activity {
      * ahí ▶ es lo que pasa el sonido de la radio al Bluetooth.
      */
     private boolean startMusicApp() {
-        if (SDK < 21 || "Bluetooth".equals(curSource) || "Android Auto".equals(curSource)) return false;
+        if (SDK < 21 || "Bluetooth".equals(curSource) || Projection.isProjectionSource(curSource)) return false;
         if (mediaWatcher != null && mediaWatcher.hasSession()) return false;
         final AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         if (am.isMusicActive()) return false;
@@ -12562,8 +13701,7 @@ public class Main extends Activity {
 
     private void updatePlayIcon() {
         if (playIc == null) return;
-        AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
-        boolean on = playingState != null ? playingState : am.isMusicActive();
+        boolean on = isEffectivePlaying();
         playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
     }
@@ -12572,6 +13710,11 @@ public class Main extends Activity {
 
     private void showTrack(NowPlaying.Track t) {
         long now = SystemClock.elapsedRealtime();
+        if ("bc".equals(t.origin) && "Música".equals(t.source)
+                && (hurSessionActive || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService") || aaRunning())) {
+            t.source = Projection.sourceLabel(PKG_HUR, "Android Auto");
+            t.origin = "aa";
+        }
         if ("bt".equals(t.origin) && t.positionMs >= 0) { btPosMs = t.positionMs; btPosAt = now; }
         // Pantalla HCN con una canción local sonando (issue #5): el celular conectado por Bluetooth manda su canción
         // aunque esté en pausa; no reemplaza la del equipo. Al cambiar de fuente, el equipo borra el archivo y entra.
@@ -12587,9 +13730,9 @@ public class Main extends Activity {
         // Al quitar el cable, la canción de Bluetooth (cada 2 s) puede llegar antes que checkAaGone: antes cambiaba la
         // etiqueta a «Bluetooth» y la carátula de Android Auto se quedaba (Andrés, 16 nov.). Primero se hace la
         // desconexión completa (carátula fuera, registro, app Bluetooth) y después sigue lo de Bluetooth.
-        if ("bt".equals(t.origin) && "Android Auto".equals(curSource) && !"rcc".equals(curOrigin) && !aaRunning())
+        if ("bt".equals(t.origin) && Projection.isProjectionSource(curSource) && !"rcc".equals(curOrigin) && !aaRunning())
             checkAaGone(false);
-        boolean aaOwns = "rcc".equals(curOrigin) || ("Android Auto".equals(curSource) && aaRunning());
+        boolean aaOwns = "rcc".equals(curOrigin) || (Projection.isProjectionSource(curSource) && aaRunning());
         // La canción vino de la notificación de Open Headunit (celular solo por cable, sin Bluetooth): lo que mande
         // Bluetooth con otro título es de otro celular o lo que la app Bluetooth recordaba. No lo reemplaza.
         // Excepción: Android Auto en pausa y el Bluetooth sí está sonando otra cosa.
@@ -12607,8 +13750,8 @@ public class Main extends Activity {
                 t.source = null;
                 t.artist = null;
                 hasContent = false;
-            } else if ("Android Auto".equals(curSource)) {
-                // Canción nueva: la notificación de Open Headunit suele llegar un instante después.
+            } else if (Projection.isProjectionSource(curSource)) {
+                // Canción nueva: la notificación de Android Auto / CarPlay suele llegar un instante después.
                 // Se mantiene «Android Auto» unos segundos; si no llega, pasa a Bluetooth.
                 t.source = null;
                 aaWaitTitle = t.title;
@@ -12638,7 +13781,7 @@ public class Main extends Activity {
             // ¿La notificación de Open Headunit ya trae la carátula de esta canción?
             if (!t.artSet && NotifArt.lastArt != null && textsMatch(NotifArt.lastTexts, t.title) && aaRunning()) {
                 curArt = NotifArt.lastArt;
-                t.source = "Android Auto";
+                t.source = Projection.sourceLabel(NotifArt.lastPkg, NotifArt.lastSourceHint);
                 aaWaitTitle = null;
                 h.removeCallbacks(aaWait);
             }
@@ -12658,6 +13801,7 @@ public class Main extends Activity {
         }
         if (t.playing != null) {
             playingState = t.playing;
+            if (Boolean.TRUE.equals(t.playing) && videoCard != null) videoCard.pauseForExternalMedia();
         }
         posBaseMs = pos;
         posBaseAt = now;
@@ -12689,7 +13833,10 @@ public class Main extends Activity {
                     || !Projection.any.isEmpty()
                     || Projection.mediaToken != null
                     || (mediaWatcher != null && mediaWatcher.hasProjectionSession())
-                    || (NotifArt.lastAt > 0 && now - NotifArt.lastAt < 30000);
+                    || (NotifArt.lastAt > 0 && now - NotifArt.lastAt < 600000
+                        && NotifArt.lastPkg != null && Projection.isProjection(NotifArt.lastPkg))
+                    || (NowPlaying.lastVendorMediaAt > 0 && now - NowPlaying.lastVendorMediaAt < 600000)
+                    || ("aa".equals(curOrigin) && Boolean.TRUE.equals(playingState));
             if (!alive) {
                 synchronized (Projection.configured) {
                     for (String pkg : Projection.configured) {
@@ -12697,12 +13844,15 @@ public class Main extends Activity {
                     }
                 }
             }
+            if (!alive && (hurSessionActive || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService"))) {
+                alive = true;
+            }
             if (!alive) {
                 boolean hur = processRunning(PKG_HUR);
                 if (hur) {
                     int usb = aaUsbState();
                     if (usb == 1) { aaUsbSeen = true; alive = true; }
-                    else if (usb == 0) alive = !aaUsbSeen && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 15000;
+                    else if (usb == 0) alive = !aaUsbSeen && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 600000;
                     else alive = true;
                 }
             }
@@ -12732,7 +13882,7 @@ public class Main extends Activity {
      * activado, abre un instante la app de música Bluetooth para que el sonido vuelva al Bluetooth.
      */
     private void checkAaGone(boolean now) {
-        if (!"Android Auto".equals(curSource) || "rcc".equals(curOrigin)) return;
+        if (!Projection.isProjectionSource(curSource) || "rcc".equals(curOrigin)) return;
         if (now) aaCheckedAt = 0;
         if (aaRunning()) return;
         BtBridge.log("Android Auto se desconectó");
@@ -12795,24 +13945,31 @@ public class Main extends Activity {
     private void applyAaNotif(Bitmap art, java.util.List<String> texts) {
         long now = SystemClock.elapsedRealtime();
         String nt = NotifArt.lastTitle;
-        boolean fresh = nt != null && NotifArt.lastAt > 0 && now - NotifArt.lastAt < 15000;
+        boolean notifActive = !Projection.any.isEmpty() || !Projection.media.isEmpty()
+                || (NotifArt.lastPkg != null && Projection.isProjection(NotifArt.lastPkg));
+        if (notifActive) aaCheckedAt = 0;
+        boolean fresh = nt != null && NotifArt.lastAt > 0 && (now - NotifArt.lastAt < 180000 || notifActive);
         boolean match = curTitle != null && (sameTitle(nt, curTitle) || textsMatch(texts, curTitle));
         boolean msIsProj = "ms".equals(curOrigin) && (mediaWatcher != null && mediaWatcher.isCurrentProjection());
         boolean msIdle = "ms".equals(curOrigin) && Boolean.FALSE.equals(playingState);
+        String projLabel = Projection.sourceLabel(NotifArt.lastPkg, NotifArt.lastSourceHint);
         if (!match) {
             if (!fresh || "rcc".equals(curOrigin) || ("ms".equals(curOrigin) && !msIsProj && !msIdle) || !aaRunning()) return;
-            BtBridge.log("Android Auto: " + nt);
+            BtBridge.log(projLabel + ": " + nt);
             curOrigin = "aa";
             curTitle = nt;
             curArtist = NotifArt.lastArtist;
-            curSource = "Android Auto";
+            curSource = projLabel;
             curArt = art;
             durMs = NotifArt.lastDurMs > 0 ? NotifArt.lastDurMs : -1;
             posBaseMs = Math.max(0, NotifArt.lastPosMs);
             posBaseAt = now;
             posKnown = NotifArt.lastPosMs >= 0;
-            if (posKnown) posSrc = "Android Auto";
-            if (NotifArt.lastPlaying != null) playingState = NotifArt.lastPlaying;
+            if (posKnown) posSrc = projLabel;
+            if (NotifArt.lastPlaying != null) {
+                playingState = NotifArt.lastPlaying;
+                if (Boolean.TRUE.equals(NotifArt.lastPlaying) && videoCard != null) videoCard.pauseForExternalMedia();
+            }
             aaWaitTitle = null;
             h.removeCallbacks(aaWait);
             renderTrack();
@@ -12828,12 +13985,12 @@ public class Main extends Activity {
         }
         if (aaWaitTitle != null && sameTitle(aaWaitTitle, curTitle)) { aaWaitTitle = null; h.removeCallbacks(aaWait); }
         if (art != null) curArt = art;
-        curSource = "Android Auto";
+        curSource = projLabel;
         if (own && fresh) {
             // Sin Bluetooth, el tiempo y el estado también salen de la notificación.
             if (curArtist == null && NotifArt.lastArtist != null) curArtist = NotifArt.lastArtist;
             if (NotifArt.lastDurMs > 0) durMs = NotifArt.lastDurMs;
-            if (NotifArt.lastPosMs >= 0) { posBaseMs = NotifArt.lastPosMs; posBaseAt = now; posKnown = true; posSrc = "Android Auto"; }
+            if (NotifArt.lastPosMs >= 0) { posBaseMs = NotifArt.lastPosMs; posBaseAt = now; posKnown = true; posSrc = projLabel; }
             if (NotifArt.lastPlaying != null) playingState = NotifArt.lastPlaying;
         } else if (fresh) {
             aaFixPos(now);
@@ -13061,20 +14218,39 @@ public class Main extends Activity {
         if (trackTv == null) return;
         if (curTitle == null && curArtist == null) {
             notifHint = wantsNotifAccess();
-            trackTv.setText(I18n.t(notifHint ? "Música sonando" : "Nada sonando"));
-            if (artistTv != null) artistTv.setText(I18n.t(notifHint ? "Toca para ver la canción" : "Radio, Bluetooth o USB"));
+            boolean effPlay = isEffectivePlaying();
+            boolean hurHere = hurSessionActive || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService")
+                    || (installed(PKG_HUR) && (effPlay || aaRunning()));
+            boolean compactMini = artistTv != null && artistTv.getVisibility() == View.GONE;
+            if (notifHint) {
+                trackTv.setText(I18n.t(compactMini ? "Toca: activar acceso notif." : "Música sonando"));
+                if (artistTv != null) artistTv.setText(I18n.t("Toca para ver la canción"));
+            } else if (hurHere) {
+                trackTv.setText(I18n.t(effPlay ? "Android Auto · Reproduciendo" : "Android Auto · En pausa"));
+                if (artistTv != null) artistTv.setText(I18n.t("Activa «Pista actual de AA» en Open Headunit"));
+            } else if (effPlay) {
+                trackTv.setText(I18n.t("Reproduciendo"));
+                if (artistTv != null) artistTv.setText(I18n.t("Radio, Bluetooth o USB"));
+            } else {
+                trackTv.setText(I18n.t("Nada sonando"));
+                if (artistTv != null) artistTv.setText(I18n.t("Radio, Bluetooth o USB"));
+            }
             if (sourceTv != null) sourceTv.setText("");
             if (timePosTv != null) timePosTv.setText("");
             if (playerArt != null) { playerArt.setArt(null); playerArt.setProgress(-1); }
             if (faroBar != null) faroBar.set(-1);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
         } else {
-            boolean aaOff = curSource != null && curSource.toLowerCase(ES).contains("headunit")
-                    && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist));
+            boolean aaOff = (Projection.isProjectionSource(curSource) || (curSource != null && curSource.toLowerCase(ES).contains("headunit")))
+                    && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist)
+                        || "Android Auto".equalsIgnoreCase(curTitle) || "Open Headunit".equalsIgnoreCase(curTitle));
             String displayTitle = curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : "");
-            if (artistTv != null && artistTv.getVisibility() == View.GONE && curArtist != null && curArtist.length() > 0
-                    && curTitle != null && !curTitle.contains(curArtist)) {
-                displayTitle = curTitle + " · " + curArtist;
+            if (artistTv != null && artistTv.getVisibility() == View.GONE) {
+                if (aaOff) {
+                    displayTitle = I18n.t("Activa «Pista actual de AA» en Open Headunit");
+                } else if (curArtist != null && curArtist.length() > 0 && curTitle != null && !curTitle.contains(curArtist)) {
+                    displayTitle = curTitle + " · " + curArtist;
+                }
             }
             trackTv.setText(displayTitle);
             if (artistTv != null) artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
@@ -13083,8 +14259,7 @@ public class Main extends Activity {
             updateProgress();
         }
         if (playIc != null) {
-            boolean on = playingState != null ? playingState
-                    : ((AudioManager) getSystemService(AUDIO_SERVICE)).isMusicActive();
+            boolean on = isEffectivePlaying();
             playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
             if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
         }
@@ -13114,7 +14289,7 @@ public class Main extends Activity {
                     }});
                 }
             });
-        }}, 3000);
+        }}, 1000);
         return null;
     }
 
@@ -13298,12 +14473,14 @@ public class Main extends Activity {
 
     private void rebuild() {
         if (root == null) return;
+        boolean hadDrawer = drawer != null;
         root.removeCallbacks(pendingBuildRun);
         int cw = root.getWidth(), ch = root.getHeight();
         if (cw > 0 && ch > 0) {
             builtW = 0;
             builtH = 0;
             build(cw, ch);
+            if (hadDrawer) openDrawer();
         }
     }
 
@@ -13918,6 +15095,7 @@ public class Main extends Activity {
     }
 
     private void openCarPlay() {
+        if (videoCard != null) videoCard.pauseForExternalMedia();
         if (launchSaved("carplay")) return;
         String p = nativeProjectionApp();
         if (p != null && launchPkg(p)) return;
@@ -13934,10 +15112,27 @@ public class Main extends Activity {
 
     static int dlg() { return LIGHT ? AlertDialog.THEME_DEVICE_DEFAULT_LIGHT : AlertDialog.THEME_DEVICE_DEFAULT_DARK; }
 
+    private boolean syncThemeIfChanged(boolean forceNow) {
+        if (root == null || prefs == null) return false;
+        int was = themeKey();
+        if (forceNow) applyThemeNow();
+        else applyTheme();
+        if (was != themeKey()) {
+            applyAccent();
+            rebuild();
+            return true;
+        }
+        return false;
+    }
+
     private void applyTheme() {
+        boolean prevMapLight = MAP_LIGHT;
         String mode = prefs.getString("theme", "dark");
         LIGHT = !themeDark(mode);
         MAP_LIGHT = mapLight();
+        if (MAP_LIGHT != prevMapLight) {
+            try { LiveMapView.clearThemeCache(); } catch (Throwable ignored) { }
+        }
         if (LIGHT) {
             BG = 0xFFE9ECF1; CARD = 0xFFFFFFFF; INNER = 0xFFF1F3F7; BTN = 0xFFE2E6EC; DOCK = 0xFFDDE1E8;
             TEXT = 0xFF14161B; MUTED = 0xFF6B7280; SOFT = 0xFF3A404C; CIRCLE = 0xFFFFFFFF; ICON = 0xFF2B303A;
@@ -15200,7 +16395,9 @@ public class Main extends Activity {
                 : "Auto: por horario. Sistema: sigue el modo oscuro de la pantalla (algunas lo cambian al encender las luces)",
             new String[]{"Oscuro", "Claro", "Auto", "Sistema"},
             Math.max(0, java.util.Arrays.asList(themes).indexOf(t)), new IntCb() { public void on(int i) {
-                prefs.edit().putString("theme", themes[i]).apply();
+                SharedPreferences.Editor ed = prefs.edit().putString("theme", themes[i]);
+                if ("auto".equals(themes[i]) || "system".equals(themes[i])) ed.putString("theme_auto_mode", themes[i]);
+                ed.apply();
                 applyThemeNow(); applyAccent(); rebuild(); showSettings(settingsCat);
             }});
         if ("auto".equals(t)) {
@@ -15682,9 +16879,6 @@ public class Main extends Activity {
             String vd = prefs.getString("video_dir", "");
             row(mo, "Carpeta de videos", "Toca para elegir. Si no eliges una, busca en toda la memoria y en las USB", vd.length() > 0 ? new File(vd).getName() : I18n.t("Todas"),
                 new Runnable() { public void run() { pickVideoDir(); } });
-            segmented(mo, "Video en movimiento", "Sobre 5 km/h. La ley prohíbe ver video mientras se conduce",
-                new String[]{"Preguntar", "Tapar siempre"}, "cover".equals(prefs.getString("video_moving", "ask")) ? 1 : 0, new IntCb() { public void on(int i) {
-                    prefs.edit().putString("video_moving", i == 1 ? "cover" : "ask").apply(); showSettings(settingsCat); }});
             row(mo, "Diagnóstico del video", "Formato de cada video y lo que decodifica la pantalla", null, new Runnable() { public void run() { showVideoDiag(); } });
         }
         segmented(mo, "El mapa apunta", "Según tu dirección: gira con el carro mientras te mueves", new String[]{"Norte arriba", "Según tu dirección"},
@@ -16034,17 +17228,6 @@ public class Main extends Activity {
 
     /** El selector de videos abierto (para los ganchos de prueba). */
     private VideoPicker videoPicker;
-
-    /**
-     * En movimiento, «Sí, seguir viendo»: aviso de cuidado al manejar. Solo si lo confirma se ve el video (hasta que el
-     * carro se detenga); la decisión queda en manos del conductor, avisado.
-     */
-    private void confirmVideoMoving(final VideoCard v) {
-        new TB(this, dlg()).setTitle("Cuidado al manejar")
-            .setMessage("Mantén la vista en el camino. Ver video mientras manejas es peligroso y en muchos países está prohibido. Si sigues, lo haces bajo tu responsabilidad.")
-            .setPositiveButton("Seguir viendo", new DialogInterface.OnClickListener() { public void onClick(DialogInterface d, int w) { v.acceptMoving(); } })
-            .setNegativeButton("Cancelar", null).show();
-    }
 
     /** Elegir la carpeta de videos entre las que tienen videos (memoria y USB), o «Todas». */
     private void pickVideoDir() {
@@ -16690,8 +17873,44 @@ public class Main extends Activity {
 
     private Welcome welcome;
     private Welcome.Voice welcomeVoice;
+    private boolean welcomeStarting;
+    private long welcomePlayGen;
+    private boolean pendingBootAppAfterWelcome;
     /** Una sola vez por arranque del equipo (aunque Android vuelva a crear la actividad). */
     private static boolean welcomeBootDone;
+
+    private boolean isWelcomeStartingOrPlaying() {
+        return welcome != null && !welcome.isEnded() && (welcomeStarting || !welcome.isArmed());
+    }
+
+    /** Monta de inmediato una cortina negra de bienvenida encima de todo (0 % CPU) para impedir que se vea el launcher antes. */
+    private void armWelcomeCurtain() {
+        if (isFinishing()) return;
+        try { getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK)); } catch (Throwable ignored) { }
+        if (root != null) root.setBackgroundColor(Color.BLACK);
+        if (apRoad != null) apRoad.onPause();
+        if (welcome != null) {
+            if (!welcomeStarting && welcome.isArmed()) {
+                welcome.bringToFront();
+                return;
+            }
+            if (isWelcomeStartingOrPlaying()) {
+                welcome.bringToFront();
+                return;
+            }
+        }
+        try {
+            Welcome w = new Welcome(this, greetingText(), welcomeDurMs());
+            w.setArmed(true);
+            addContentView(w, new ViewGroup.LayoutParams(-1, -1));
+            w.bringToFront();
+            Welcome old = welcome;
+            welcome = w;
+            if (old != null && old != w) {
+                try { ((ViewGroup) old.getParent()).removeView(old); } catch (Throwable ignored) { }
+            }
+        } catch (Throwable ignored) { }
+    }
 
     private boolean welcomeOn() {
         return prefs != null && prefs.getBoolean("welcome_on", false);
@@ -16763,6 +17982,8 @@ public class Main extends Activity {
         ed.apply();
 
         if (reason == null || !welcomeOn()) return;
+        // Montar la cortina negra de bienvenida SIN DEMORA dentro de onCreate() para que jamás parpadee el launcher antes
+        armWelcomeCurtain();
         if (isScreenOff() || isDisplayOff()) {
             accWaitingWake = true;
             accPowerCut = true;
@@ -16770,19 +17991,29 @@ public class Main extends Activity {
         } else {
             lastAccWelcomeFiredAt = curEl;
             h.removeCallbacks(accWelcomeRun);
-            h.postDelayed(accWelcomeRun, 180L);
+            showWelcome(-1);
         }
     }
 
-    /** Muestra la bienvenida encima de todo con bajo consumo (pausa 3D de fondo, audio asíncrono y watchdog). */
+    /** Muestra la bienvenida encima de todo sincronizando exactamente t0 de la imagen con el inicio real del audio. */
     private void showWelcome(long freeze) {
-        removeWelcome();
+        if (freeze < 0 && isWelcomeStartingOrPlaying()) {
+            if (welcome != null) welcome.bringToFront();
+            return;
+        }
+        final long myGen = ++welcomePlayGen;
+        h.removeCallbacks(welcomeRemoveRun);
         hideWakeSplash(false);
         if (apRoad != null) apRoad.onPause();
-        long dur = freeze >= 0 ? Welcome.DUR : welcomeDurMs();
+        try { getWindow().setBackgroundDrawable(new ColorDrawable(Color.BLACK)); } catch (Throwable ignored) { }
+        if (root != null) root.setBackgroundColor(Color.BLACK);
+
+        final long dur = freeze >= 0 ? Welcome.DUR : welcomeDurMs();
         String g = greetingText();
         final Welcome w = new Welcome(this, g, dur);
         w.freezeAt = freeze;
+        if (freeze < 0) w.setArmed(true);
+
         boolean hasCustomAudio = SplashAudio.exists(this, SplashAudio.WELCOME);
         // Solo iniciar motor TTS si NO hay audio personalizado de bienvenida (evita choque de audio y picos de CPU en Oreo)
         if (freeze < 0 && !hasCustomAudio && prefs.getBoolean("welcome_voice", true)) {
@@ -16793,33 +18024,66 @@ public class Main extends Activity {
             w.onImpact = new Runnable() { public void run() { v.speak(); } };
         }
         w.onEnd = new Runnable() { public void run() { if (welcome == w) removeWelcome(); } };
+
+        final Welcome oldW = welcome;
         welcome = w;
         try {
             addContentView(w, new ViewGroup.LayoutParams(-1, -1));
             w.bringToFront();
-            if (freeze < 0 && hasCustomAudio) {
-                SplashAudio.play(this, SplashAudio.WELCOME);
+            // Retirar la cortina previa DESPUÉS de montar w encima: cero cuadros intermedios con el launcher visible
+            if (oldW != null && oldW != w) {
+                try { ((ViewGroup) oldW.getParent()).removeView(oldW); } catch (Throwable ignored) { }
             }
             if (freeze < 0) {
-                h.removeCallbacks(welcomeRemoveRun);
-                h.postDelayed(welcomeRemoveRun, dur + 2500L);
+                welcomeStarting = true;
+                final boolean[] begun = {false};
+                final Runnable beginSynced = new Runnable() {
+                    public void run() {
+                        if (begun[0] || welcome != w || welcomePlayGen != myGen || isFinishing()) return;
+                        begun[0] = true;
+                        welcomeStarting = false;
+                        w.bringToFront();
+                        w.startAnimation();
+                        // Watchdog contado ESTRICTAMENTE desde que empezó la animación + audio
+                        h.removeCallbacks(welcomeRemoveRun);
+                        h.postDelayed(welcomeRemoveRun, dur + 2500L);
+                    }
+                };
+                if (hasCustomAudio) {
+                    SplashAudio.playSynced(this, SplashAudio.WELCOME, beginSynced);
+                    // Respaldo de seguridad si el HAL de audio tardara demasiado: nunca quedar en negro
+                    h.postDelayed(beginSynced, 2200L);
+                } else {
+                    w.post(beginSynced);
+                }
             }
         } catch (Throwable e) {
+            welcomeStarting = false;
             welcome = null;
+            if (root != null) root.setBackgroundColor(BG);
+            try { getWindow().setBackgroundDrawable(new ColorDrawable(BG)); } catch (Throwable ignored) { }
             if (resumed && apRoad != null && (centerPager == null || centerPager.page() == 0)) apRoad.onResume();
         }
     }
 
     private void removeWelcome() {
+        welcomePlayGen++;
+        welcomeStarting = false;
         h.removeCallbacks(welcomeRemoveRun);
         SplashAudio.stopIfSlot(SplashAudio.WELCOME);
         Welcome w = welcome;
         welcome = null;
+        if (root != null) root.setBackgroundColor(BG);
+        try { getWindow().setBackgroundDrawable(new ColorDrawable(BG)); } catch (Throwable ignored) { }
         if (w != null) {
             try { ((ViewGroup) w.getParent()).removeView(w); } catch (Throwable ignored) { }
         }
         if (resumed && wakeSplashView == null && apRoad != null && (centerPager == null || centerPager.page() == 0)) {
             apRoad.onResume();
+        }
+        if (pendingBootAppAfterWelcome) {
+            pendingBootAppAfterWelcome = false;
+            runBootApp(300L);
         }
     }
 
@@ -17257,15 +18521,28 @@ public class Main extends Activity {
         h.removeCallbacks(wakeSplashRemoveRun);
         wakeSplashArmed = false;
         wakeUnlockedAt = 0;
-        if (wakeSplashView != null) {
+        final WakeSplash.SplashView v = wakeSplashView;
+        if (v != null) {
             if (apRoad != null) apRoad.onPause();
-            long dur = wakeSplashDurMs();
-            wakeSplashView.bringToFront();
-            wakeSplashView.start(dur);
+            final long dur = wakeSplashDurMs();
+            v.bringToFront();
+            final boolean[] begun = {false};
+            final Runnable beginWake = new Runnable() {
+                public void run() {
+                    if (begun[0] || wakeSplashView != v || isFinishing()) return;
+                    begun[0] = true;
+                    v.bringToFront();
+                    v.start(dur);
+                    h.removeCallbacks(wakeSplashRemoveRun);
+                    h.postDelayed(wakeSplashRemoveRun, dur + 1800L);
+                }
+            };
             if (SplashAudio.exists(this, SplashAudio.WAKE)) {
-                SplashAudio.play(this, SplashAudio.WAKE);
+                SplashAudio.playSynced(this, SplashAudio.WAKE, beginWake);
+                h.postDelayed(beginWake, 2200L);
+            } else {
+                v.post(beginWake);
             }
-            h.postDelayed(wakeSplashRemoveRun, dur + 1800L);
         }
     }
 
@@ -17491,7 +18768,7 @@ public class Main extends Activity {
         public void run() {
             if (isFinishing()) return;
             if (welcomeOn()) {
-                showWelcome(-1);
+                if (!isWelcomeStartingOrPlaying()) showWelcome(-1);
             }
             runBootApp(1500);
         }
@@ -17829,6 +19106,8 @@ public class Main extends Activity {
         if (delta >= 800L) {
             logAccEvent("DeepSleep(+" + (delta / 1000L) + "s)");
             try { prefs.edit().putString("acc_last_ev", "SuspendRAM(" + (delta / 1000L) + "s)").apply(); } catch (Throwable ignored) { }
+            if (isWelcomeStartingOrPlaying()) return;
+            if (welcomeOn()) armWelcomeCurtain();
             accWaitingWake = true;
             accPowerCut = true;
             accWelcomePending = true;
@@ -18115,10 +19394,18 @@ public class Main extends Activity {
         persistSleepSnapshot();
         logAccEvent("ACC_OFF:" + tag);
         try { prefs.edit().putBoolean("acc_was_off", true).putString("acc_last_ev", "OFF:" + tag).apply(); } catch (Throwable ignored) { }
-        removeWelcome();
+        welcomePlayGen++;
+        welcomeStarting = false;
+        h.removeCallbacks(welcomeRemoveRun);
         hideWakeSplash(false);
         SplashAudio.stop();
+        stopSpeedRpmTest(false);
+        KeyLights.stopRainbow();
+        if (videoCard != null) videoCard.onPauseForBackground(false);
         if (apRoad != null) apRoad.onPause();
+        // Dejar la cortina negra armada ANTES de dormir la pantalla: al encender ACC jamás se alcanza a ver el launcher
+        if (welcomeOn()) armWelcomeCurtain();
+        else removeWelcome();
         // Precargar en segundo plano para mostrar al instante al volver los 12V ACC
         Welcome.preloadAsync(this);
     }
@@ -18131,6 +19418,7 @@ public class Main extends Activity {
             accWaitingWake = false;
             screenOffAt = 0;
             try { prefs.edit().putBoolean("acc_was_off", false).apply(); } catch (Throwable ignored) { }
+            if (welcome != null && welcome.isArmed() && !welcomeStarting) removeWelcome();
             return;
         }
         try { prefs.edit().putString("acc_last_ev", "ON:" + tag).apply(); } catch (Throwable ignored) { }
@@ -18150,12 +19438,23 @@ public class Main extends Activity {
         persistSleepSnapshot();
         try { prefs.edit().putBoolean("acc_was_off", false).apply(); } catch (Throwable ignored) { }
         powerBtnOff = false;
-        // Antirrebote corto (1.5 s) para evitar disparos duplicados del mismo encendido, sin bloquear pruebas rápidas
-        if (now - lastAccWelcomeFiredAt < 1500L) return;
+        // Nunca interrumpir ni reiniciar una bienvenida que ya está preparándose o reproduciéndose
+        if (isWelcomeStartingOrPlaying()) return;
+        long debounceMs = Math.max(2500L, welcomeDurMs() + 1000L);
+        if (now - lastAccWelcomeFiredAt < debounceMs) {
+            if (welcome != null && welcome.isArmed() && !welcomeStarting) removeWelcome();
+            return;
+        }
         lastAccWelcomeFiredAt = now;
         h.removeCallbacks(accWelcomeRun);
-        // Pausa breve (120 ms) para que la pantalla y el HAL de audio de Android Oreo terminen de despertar sin trabarse
-        h.postDelayed(accWelcomeRun, 120L);
+        if (welcomeOn()) {
+            // Cubrir de inmediato sin demora de 120 ms (la sincronización de audio gestiona el despertar del HAL Oreo)
+            armWelcomeCurtain();
+            showWelcome(-1);
+            runBootApp(1500);
+        } else {
+            h.postDelayed(accWelcomeRun, 120L);
+        }
     }
 
     private final BroadcastReceiver screenReceiver = new BroadcastReceiver() {
@@ -18283,7 +19582,7 @@ public class Main extends Activity {
     private void runBootApp(long delay) {
         final String comp = prefs.getString("boot_app", "");
         if (comp.length() == 0 || !prefs.getBoolean("setup_done", false)) return;
-        if (welcome != null) delay = Math.max(delay, welcome.remaining() + 400);   // 2.38: primero termina la bienvenida
+        if (welcome != null) { pendingBootAppAfterWelcome = true; return; }   // 2.38: lanzar solo al terminar la bienvenida
         h.postDelayed(new Runnable() { public void run() {
             if (isFinishing()) return;
             final ComponentName cn = ComponentName.unflattenFromString(comp);
@@ -18803,7 +20102,10 @@ public class Main extends Activity {
         if (c == null) return false;
         try {
             ComponentName cn0 = ComponentName.unflattenFromString(c);
-            if (cn0 != null) markUsed(cn0.getPackageName());
+            if (cn0 != null) {
+                pauseVideoIfMediaApp(cn0.getPackageName(), null);
+                markUsed(cn0.getPackageName());
+            }
             Intent i = new Intent(Intent.ACTION_MAIN);
             i.addCategory(Intent.CATEGORY_LAUNCHER);
             i.setComponent(ComponentName.unflattenFromString(c));
@@ -18817,6 +20119,9 @@ public class Main extends Activity {
     }
 
     private void launch(ResolveInfo r) {
+        String lbl = null;
+        try { lbl = String.valueOf(r.loadLabel(getPackageManager())); } catch (Throwable ignored) { }
+        pauseVideoIfMediaApp(r.activityInfo.packageName, lbl);
         Intent i = new Intent(Intent.ACTION_MAIN);
         i.addCategory(Intent.CATEGORY_LAUNCHER);
         i.setComponent(new ComponentName(r.activityInfo.packageName, r.activityInfo.name));
@@ -18902,6 +20207,7 @@ public class Main extends Activity {
     }
 
     private boolean launchPkg(String pkg) {
+        pauseVideoIfMediaApp(pkg, null);
         Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
         if (i == null) return false;
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
@@ -19097,6 +20403,7 @@ public class Main extends Activity {
 
     private void openSlot(int idx) {
         String key = SLOTS[idx][0];
+        if ("radio".equals(key) && videoCard != null) videoCard.pauseForExternalMedia();
         if (launchSaved(key)) return;
         if ("settings".equals(key)) {
             openSystemSettings();
@@ -19145,6 +20452,7 @@ public class Main extends Activity {
     }
 
     private void openAndroidAuto() {
+        if (videoCard != null) videoCard.pauseForExternalMedia();
         if (launchSaved("aa")) return;
         String chosen = prefs.getString("conn_app", null);
         if (chosen != null && launchPkg(chosen)) return;

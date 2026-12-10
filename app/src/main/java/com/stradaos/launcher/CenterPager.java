@@ -25,6 +25,9 @@ public class CenterPager extends FrameLayout {
 
     interface Listener { void onPage(int page); }
 
+    /** Permite mantener una página (Video) con su superficie viva en segundo plano sin mostrarla ni robar toques. */
+    interface KeepAlive { boolean isKeepAlive(); }
+
     /**
      * Sport Cockpit (2.40): en la página 0, un deslizamiento puede quedarse adentro de la página (pasar de Cabina a
      * Mapa agrandando el mapa) en vez de cambiar de página. dir: +1 = deslizar a la izquierda (siguiente), -1 = a la
@@ -47,6 +50,8 @@ public class CenterPager extends FrameLayout {
     private int gateDir, lastDir;
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG), shade = new Paint(Paint.ANTI_ALIAS_FLAG);
     private long dotsUntil;
+    private int keepAlivePage = -1;
+    private KeepAlive keepAliveCheck;
 
     public CenterPager(Context c, float scale) {
         super(c);
@@ -61,6 +66,48 @@ public class CenterPager extends FrameLayout {
     void setListener(Listener l) { listener = l; }
 
     void setGate(Gate g) { gate = g; }
+
+    void setKeepAlive(int pageIdx, KeepAlive check) {
+        keepAlivePage = pageIdx;
+        keepAliveCheck = check;
+    }
+
+    void refreshKeepAlive() {
+        int n = getChildCount();
+        if (dragging || settling) return;
+        for (int i = 0; i < n; i++) {
+            if (i != page) applyPageVisibility(getChildAt(i), i, false);
+        }
+    }
+
+    private boolean shouldKeepAlive(int i) {
+        return i == keepAlivePage && keepAliveCheck != null && keepAliveCheck.isKeepAlive();
+    }
+
+    private void applyPageVisibility(View v, int i, boolean shown) {
+        if (shown) {
+            v.setVisibility(VISIBLE);
+            v.setAlpha(1f);
+            v.setScaleX(1f);
+            v.setScaleY(1f);
+            if (android.os.Build.VERSION.SDK_INT >= 21) v.setTranslationZ(0f);
+        } else if (shouldKeepAlive(i)) {
+            v.setVisibility(VISIBLE);
+            v.setTranslationX(0f);
+            v.setPivotX(0f);
+            v.setPivotY(0f);
+            v.setScaleX(0.02f);
+            v.setScaleY(0.02f);
+            v.setAlpha(0.01f);
+            if (android.os.Build.VERSION.SDK_INT >= 21) v.setTranslationZ(-2f);
+        } else {
+            v.setVisibility(INVISIBLE);
+            v.setAlpha(1f);
+            v.setScaleX(1f);
+            v.setScaleY(1f);
+            if (android.os.Build.VERSION.SDK_INT >= 21) v.setTranslationZ(0f);
+        }
+    }
 
     /** Sport Cockpit: los puntitos cuentan las vistas (Cabina, Mapa, Video) y no las páginas; y van más arriba. */
     private int vCount, vIndex;
@@ -89,7 +136,7 @@ public class CenterPager extends FrameLayout {
             View v = getChildAt(i);
             v.animate().cancel();
             v.setTranslationX(0);
-            v.setVisibility(i == page ? VISIBLE : INVISIBLE);
+            applyPageVisibility(v, i, i == page);
         }
         showDots();
         if (listener != null) listener.onPage(page);
@@ -120,9 +167,9 @@ public class CenterPager extends FrameLayout {
         int o = other();
         for (int i = 0; i < n; i++) {
             View v = getChildAt(i);
-            if (i == page) { v.setVisibility(VISIBLE); v.setTranslationX(dx); }
-            else if (i == o) { v.setVisibility(VISIBLE); v.setTranslationX(dx + (dx < 0 ? w : -w)); }
-            else v.setVisibility(INVISIBLE);
+            if (i == page) { applyPageVisibility(v, i, true); v.setTranslationX(dx); }
+            else if (i == o) { applyPageVisibility(v, i, true); v.setTranslationX(dx + (dx < 0 ? w : -w)); }
+            else applyPageVisibility(v, i, false);
         }
     }
 
@@ -135,11 +182,13 @@ public class CenterPager extends FrameLayout {
         settling = true;
         long dur = 240;
         if (go) {
+            final int prevPage = page;
             cur.animate().translationX(dx < 0 ? -w : w).setDuration(dur);
             nxt.animate().translationX(0).setDuration(dur).withEndAction(new Runnable() { public void run() {
                 settling = false;
-                cur.setVisibility(INVISIBLE);
                 cur.setTranslationX(0);
+                applyPageVisibility(cur, prevPage, false);
+                applyPageVisibility(nxt, o, true);
                 page = o;
                 lastDir = dx < 0 ? 1 : -1;
                 showDots();
@@ -149,8 +198,8 @@ public class CenterPager extends FrameLayout {
             cur.animate().translationX(0).setDuration(dur);
             nxt.animate().translationX(dx < 0 ? w : -w).setDuration(dur).withEndAction(new Runnable() { public void run() {
                 settling = false;
-                nxt.setVisibility(INVISIBLE);
                 nxt.setTranslationX(0);
+                applyPageVisibility(nxt, o, false);
             }});
         }
         dragging = false;

@@ -30,10 +30,15 @@ final class SplashAudio {
 
     private static final java.util.concurrent.ExecutorService EXEC = java.util.concurrent.Executors
             .newSingleThreadExecutor();
+    private static final android.os.Handler UI = new android.os.Handler(android.os.Looper.getMainLooper());
     private static final Object LOCK = new Object();
     private static volatile long playGen;
     private static MediaPlayer activePlayer;
     private static String activeSlot;
+    private static AudioManager activeAm;
+    private static final AudioManager.OnAudioFocusChangeListener FOCUS_LS = new AudioManager.OnAudioFocusChangeListener() {
+        public void onAudioFocusChange(int focusChange) { }
+    };
 
     private SplashAudio() {
     }
@@ -244,11 +249,24 @@ final class SplashAudio {
     }
 
     @SuppressWarnings("deprecation")
-
     static boolean play(Context c, final String slot) {
+        return playSynced(c, slot, null);
+    }
+
+    /**
+     * Prepara y arranca el audio con AudioFocus transitorio y hasta 5 reintentos si el HAL de audio
+     * de Android Oreo aún está despertando de reposo ACC. Invoca {@code onReadyUi} en el hilo UI en
+     * el instante exacto en que {@code MediaPlayer.start()} comienza a sonar (o si falla/no hay archivo),
+     * garantizando sincronización 1:1 con la animación de bienvenida.
+     */
+    @SuppressWarnings("deprecation")
+    static boolean playSynced(Context c, final String slot, final Runnable onReadyUi) {
         final File f = file(c, slot);
-        if (f == null)
+        if (f == null) {
+            if (onReadyUi != null) UI.post(onReadyUi);
             return false;
+        }
+        final Context app = c.getApplicationContext();
         final long gen;
         synchronized (LOCK) {
             gen = ++playGen;
@@ -257,17 +275,26 @@ final class SplashAudio {
         EXEC.execute(new Runnable() {
             public void run() {
                 stopNow(gen);
-                if (gen != playGen)
-                    return;
-                if (!startNow(f, slot, gen) && gen == playGen) {
-                    // En radios Android Oreo recién salidas de reposo ACC, el HAL de audio puede
-                    // tardar ~250 ms
-                    try {
-                        Thread.sleep(260);
-                    } catch (Throwable ignored) {
+                if (gen != playGen) return;
+                requestFocus(app);
+                // Reintentos escalonados (~1.6 s máx) para radios Oreo recién salidas de reposo ACC
+                final long[] delays = {0L, 220L, 340L, 450L, 550L};
+                boolean started = false;
+                for (int attempt = 0; attempt < delays.length && gen == playGen; attempt++) {
+                    if (delays[attempt] > 0L) {
+                        try { Thread.sleep(delays[attempt]); } catch (InterruptedException ignored) { break; }
                     }
-                    if (gen == playGen)
-                        startNow(f, slot, gen);
+                    if (gen != playGen) return;
+                    if (startNow(app, f, slot, gen, attempt == 0)) {
+                        started = true;
+                        break;
+                    }
+                }
+                if (!started && gen == playGen) {
+                    abandonFocus();
+                }
+                if (gen == playGen && onReadyUi != null) {
+                    UI.post(onReadyUi);
                 }
             }
         });
@@ -275,7 +302,29 @@ final class SplashAudio {
     }
 
     @SuppressWarnings("deprecation")
-    private static boolean startNow(File f, final String slot, final long gen) {
+    private static void requestFocus(Context app) {
+        if (app == null) return;
+        try {
+            AudioManager am = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return;
+            synchronized (LOCK) { activeAm = am; }
+            am.requestAudioFocus(FOCUS_LS, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
+        } catch (Throwable ignored) { }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void abandonFocus() {
+        AudioManager am;
+        synchronized (LOCK) {
+            am = activeAm;
+            activeAm = null;
+        }
+        if (am == null) return;
+        try { am.abandonAudioFocus(FOCUS_LS); } catch (Throwable ignored) { }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean startNow(final Context app, final File f, final String slot, final long gen, final boolean allowErrorRetry) {
         MediaPlayer mp = null;
         FileInputStream fis = null;
         try {
@@ -294,6 +343,7 @@ final class SplashAudio {
             fis = null;
 
             final MediaPlayer ref = mp;
+            final long startedAt = android.os.SystemClock.elapsedRealtime();
             mp.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 public void onCompletion(MediaPlayer p) {
                     EXEC.execute(new Runnable() {
@@ -307,19 +357,27 @@ final class SplashAudio {
                 public boolean onError(MediaPlayer p, int what, int extra) {
                     EXEC.execute(new Runnable() {
                         public void run() {
+                            boolean wasCurrent;
+                            synchronized (LOCK) { wasCurrent = (activePlayer == ref && gen == playGen); }
                             releaseIfCurrent(ref);
+                            // Si el HAL de audio murió justo al iniciar tras despertar de ACC, reintentar 1 vez
+                            if (wasCurrent && allowErrorRetry && (android.os.SystemClock.elapsedRealtime() - startedAt) < 1200L) {
+                                try { Thread.sleep(280L); } catch (Throwable ignored) { }
+                                if (gen == playGen) {
+                                    requestFocus(app);
+                                    startNow(app, f, slot, gen, false);
+                                }
+                            }
                         }
                     });
                     return true;
                 }
             });
             mp.prepare();
+            mp.setVolume(1f, 1f);
             synchronized (LOCK) {
                 if (gen != playGen) {
-                    try {
-                        mp.release();
-                    } catch (Throwable ignored) {
-                    }
+                    try { mp.release(); } catch (Throwable ignored) { }
                     return true;
                 }
                 activePlayer = mp;
@@ -328,19 +386,10 @@ final class SplashAudio {
             mp.start();
             return true;
         } catch (Throwable ignored) {
-            try {
-                if (fis != null)
-                    fis.close();
-            } catch (Throwable ignored2) {
-            }
-            try {
-                if (mp != null)
-                    mp.release();
-            } catch (Throwable ignored2) {
-            }
+            try { if (fis != null) fis.close(); } catch (Throwable ignored2) { }
+            try { if (mp != null) mp.release(); } catch (Throwable ignored2) { }
             synchronized (LOCK) {
-                if (gen == playGen && activePlayer == null)
-                    activeSlot = null;
+                if (gen == playGen && activePlayer == null) activeSlot = null;
             }
             return false;
         }
@@ -348,16 +397,19 @@ final class SplashAudio {
 
 
     private static void releaseIfCurrent(MediaPlayer mp) {
+        boolean releasedCurrent = false;
         synchronized (LOCK) {
             if (activePlayer == mp) {
                 activePlayer = null;
                 activeSlot = null;
+                releasedCurrent = true;
             }
         }
         try {
             mp.release();
         } catch (Throwable ignored) {
         }
+        if (releasedCurrent) abandonFocus();
     }
 
 
@@ -369,17 +421,18 @@ final class SplashAudio {
             if (keepGen < 0)
                 activeSlot = null;
         }
-        if (mp == null)
-            return;
-        try {
-            if (mp.isPlaying())
-                mp.stop();
-        } catch (Throwable ignored) {
+        if (mp != null) {
+            try {
+                if (mp.isPlaying())
+                    mp.stop();
+            } catch (Throwable ignored) {
+            }
+            try {
+                mp.release();
+            } catch (Throwable ignored) {
+            }
         }
-        try {
-            mp.release();
-        } catch (Throwable ignored) {
-        }
+        if (keepGen < 0) abandonFocus();
     }
 
 

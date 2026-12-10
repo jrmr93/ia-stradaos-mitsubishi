@@ -15,14 +15,19 @@ import android.graphics.Shader;
 import android.graphics.SurfaceTexture;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -88,21 +93,18 @@ public class VideoCard extends FrameLayout {
         /** Lista para elegir un video ({@link #files()}, {@link #playAt}). */
         void pickVideo(VideoCard v);
 
-        /**
-         * «Sí, seguir viendo» en movimiento: aviso de cuidado; si lo confirma,
-         * {@link #acceptMoving()}.
-         */
-        void confirmMoving(VideoCard v);
+        /** Cambió el estado de reproducción (pausa / reproducción) para actualizar el carrusel. */
+        void onVideoStateChanged();
     }
 
     static final String[] EXT = { ".mp4", ".m4v", ".mkv", ".webm", ".3gp", ".mov", ".avi", ".ts" };
-    private static final float MOVING_KMH = 5;
-    /** Detenido este tiempo, el próximo arranque vuelve a mostrar el aviso. */
-    private static final long STOP_RESET_MS = 5000;
 
     private final SharedPreferences prefs;
     private final Speed speed;
     private final Host host;
+    private final AudioManager audioMgr;
+    private Object audioFocusReq;
+    private boolean hasAudioFocus, pausedByTransientFocus, ducked;
     private TextView fullBtn;
     /**
      * Íconos de pausa/reproducir y de pantalla completa/cerrar (cambian según el
@@ -201,32 +203,61 @@ public class VideoCard extends FrameLayout {
     private final Timeline line;
     /** Capa del tamaño del video con el título y los controles. */
     private final FrameLayout ui;
-    private final FrameLayout cover;
-    private final TextView coverText, coverSub, coverAsk;
-    private final LinearLayout coverBtns;
-    /**
-     * El video difuminado detrás de la tapa, del tamaño y en el lugar del video
-     * (Android 4–11). Son dos: cada cuadro
-     * nuevo aparece sobre el anterior con un fundido, así no se ve a saltos aunque
-     * se copie pocas veces.
-     */
-    private final android.widget.ImageView blurImg, blurImg2;
-    /**
-     * Android 12+: el video mismo se difumina en vivo (RenderEffect), sin copias.
-     */
-    private static final boolean LIVE_BLUR = android.os.Build.VERSION.SDK_INT >= 31;
-    /**
-     * Cada cuánto se copia un cuadro para el difuminado (se ajusta solo según lo
-     * que tarda la pantalla).
-     */
-    private int blurMs = 125;
-    private boolean blurFront, liveBlurOn, liveBlurFailed;
-    private boolean declined;
     private final Handler h = new Handler(Looper.getMainLooper());
     private List<File> list = new ArrayList<File>();
     private int at = -1, resumeMs;
-    private boolean paused, warnAccepted, scanning, active, loaded;
-    private long stoppedSince;
+    private boolean paused, scanning, active, visiblePage, loaded;
+
+    private final AudioManager.OnAudioFocusChangeListener focusListener = new AudioManager.OnAudioFocusChangeListener() {
+        public void onAudioFocusChange(final int change) {
+            h.post(new Runnable() {
+                public void run() {
+                    if (change == AudioManager.AUDIOFOCUS_LOSS) {
+                        pauseForExternalMedia();
+                    } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+                        if (!paused && mp != null && prepared) {
+                            try {
+                                if (mp.isPlaying()) {
+                                    mp.pause();
+                                    pausedByTransientFocus = true;
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    } else if (change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK) {
+                        if (mp != null && prepared) {
+                            try {
+                                mp.setVolume(0.25f, 0.25f);
+                                ducked = true;
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    } else if (change == AudioManager.AUDIOFOCUS_GAIN) {
+                        if (ducked && mp != null && prepared) {
+                            try {
+                                mp.setVolume(1f, 1f);
+                            } catch (Throwable ignored) {
+                            }
+                            ducked = false;
+                        }
+                        if (pausedByTransientFocus) {
+                            pausedByTransientFocus = false;
+                            if (active && !paused && mp != null && prepared) {
+                                try {
+                                    mp.start();
+                                    if (visiblePage && line.dur > 0) {
+                                        h.removeCallbacks(timeTick);
+                                        h.post(timeTick);
+                                    }
+                                } catch (Throwable ignored) {
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    };
 
     public VideoCard(Context c, float scale, SharedPreferences p, Speed sp, Host hs) {
         super(c);
@@ -234,13 +265,14 @@ public class VideoCard extends FrameLayout {
         prefs = p;
         speed = sp;
         host = hs;
-        // sin fondo: alrededor del video (y en sus bordes desvanecidos) se ve el fondo
-        // del tema
+        audioMgr = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         tex = makeTexture();
-        videoBox = new Feather(c);
+        videoBox = new Feather(c, 14f * scale);
         videoBox.addView(tex, new LayoutParams(-1, -1));
         addView(videoBox, new LayoutParams(-1, -1, Gravity.CENTER));
         edge = new GlowEdge(c, Main.LIGHT, scale);
+        if (android.os.Build.VERSION.SDK_INT >= 16)
+            edge.setLayerType(LAYER_TYPE_HARDWARE, null);
         addView(edge, new LayoutParams(-1, -1, Gravity.CENTER));
 
         // Controles dentro del video (título arriba, botones abajo al centro), no en el
@@ -316,26 +348,19 @@ public class VideoCard extends FrameLayout {
                 controls(true);
             }
         });
-        // toque: pantalla completa dentro de StradaOS (sigue desde el mismo segundo);
-        // mantener: abrir en VLC (solo detenido:
-        // en VLC no hay tapa que valga)
+        // toque: pantalla completa dentro de StradaOS; mantener: abrir en VLC u otra app
         fb.setOnClickListener(new OnClickListener() {
             public void onClick(View v) {
                 if (host != null)
                     host.videoMode(VideoCard.this, mode == 2 ? 0 : 2);
-                else if (stopped())
+                else
                     fullscreen();
                 controls(true);
             }
         });
         fb.setOnLongClickListener(new OnLongClickListener() {
             public boolean onLongClick(View v) {
-                if (stopped())
-                    fullscreen();
-                else {
-                    title.setText(I18n.t("Solo se muestra con el carro detenido"));
-                    controls(true);
-                }
+                fullscreen();
                 return true;
             }
         });
@@ -371,80 +396,66 @@ public class VideoCard extends FrameLayout {
         empty.setGravity(Gravity.CENTER);
         empty.setPadding(Math.round(24 * s), 0, Math.round(24 * s), 0);
         addView(empty, new LayoutParams(-1, -1, Gravity.CENTER));
-
-        // tapa para cuando el auto avanza (también con los bordes desvanecidos):
-        // oscura, con el video muy difuminado detrás
-        cover = new FrameLayout(c);
-        cover.setBackgroundColor(0xFF0B0C0E);
-        cover.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (declined) {
-                    declined = false;
-                    refresh();
-                } // dijo «No» y tocó: vuelve a preguntar
-            }
-        });
-        blurImg = new android.widget.ImageView(c);
-        blurImg.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
-        cover.addView(blurImg, new LayoutParams(0, 0, Gravity.CENTER));
-        blurImg2 = new android.widget.ImageView(c);
-        blurImg2.setScaleType(android.widget.ImageView.ScaleType.FIT_XY);
-        cover.addView(blurImg2, new LayoutParams(0, 0, Gravity.CENTER));
-        View scrim = new View(c);
-        scrim.setBackgroundColor(0x8C000000);
-        cover.addView(scrim, new LayoutParams(-1, -1));
-        LinearLayout cv = new LinearLayout(c);
-        cv.setOrientation(LinearLayout.VERTICAL);
-        cv.setGravity(Gravity.CENTER);
-        coverText = text(17, Color.WHITE, true);
-        coverText.setGravity(Gravity.CENTER);
-        coverText.setPadding(Math.round(20 * s), 0, Math.round(20 * s), 0);
-        coverSub = text(13, 0xFFB8BEC6, false);
-        coverSub.setGravity(Gravity.CENTER);
-        coverSub.setPadding(Math.round(20 * s), Math.round(6 * s), Math.round(20 * s), 0);
-        coverSub.setVisibility(GONE);
-        coverText.setShadowLayer(6 * s, 0, 0, Color.BLACK);
-        coverAsk = text(15, Color.WHITE, false);
-        coverAsk.setGravity(Gravity.CENTER);
-        coverAsk.setPadding(Math.round(20 * s), Math.round(16 * s), Math.round(20 * s), 0);
-        coverAsk.setText(I18n.t("¿Quieres seguir viendo el video?"));
-        coverBtns = new LinearLayout(c);
-        coverBtns.setGravity(Gravity.CENTER);
-        TextView yes = button(I18n.t("Sí")), no = button(I18n.t("No"));
-        yes.setTextSize(0, 16 * s);
-        no.setTextSize(0, 16 * s);
-        yes.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                if (host != null)
-                    host.confirmMoving(VideoCard.this);
-                else
-                    acceptMoving();
-            }
-        });
-        no.setOnClickListener(new OnClickListener() {
-            public void onClick(View v) {
-                declined = true;
-                refresh();
-            }
-        });
-        for (TextView b : new TextView[] { yes, no }) {
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(Math.round(96 * s), Math.round(44 * s));
-            bp.setMargins(Math.round(6 * s), 0, Math.round(6 * s), 0);
-            coverBtns.addView(b, bp);
-        }
-        cv.addView(coverText, new LinearLayout.LayoutParams(-2, -2));
-        cv.addView(coverSub, new LinearLayout.LayoutParams(-2, -2));
-        cv.addView(coverAsk, new LinearLayout.LayoutParams(-2, -2));
-        LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(-2, -2);
-        ol.topMargin = Math.round(12 * s);
-        cv.addView(coverBtns, ol);
-        cover.addView(cv, new LayoutParams(-1, -1, Gravity.CENTER));
-        cover.setVisibility(GONE);
-        Feather coverBox = new Feather(c);
-        coverBox.addView(cover, new LayoutParams(-1, -1));
-        addView(coverBox, new LayoutParams(-1, -1));
-
         empty.setVisibility(GONE);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        if (!visiblePage && mode == 0)
+            return false;
+        return super.dispatchTouchEvent(ev);
+    }
+
+    private void requestAudioFocus() {
+        if (audioMgr == null)
+            return;
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                if (audioFocusReq == null) {
+                    AudioAttributes aa = new AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+                            .build();
+                    audioFocusReq = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+                            .setAudioAttributes(aa)
+                            .setAcceptsDelayedFocusGain(false)
+                            .setOnAudioFocusChangeListener(focusListener, h)
+                            .build();
+                }
+                int r = audioMgr.requestAudioFocus((AudioFocusRequest) audioFocusReq);
+                hasAudioFocus = (r == AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+            } else {
+                int r = audioMgr.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC,
+                        AudioManager.AUDIOFOCUS_GAIN);
+                hasAudioFocus = (r == AudioManager.AUDIOFOCUS_REQUEST_GRANTED);
+            }
+            pausedByTransientFocus = false;
+            ducked = false;
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void abandonAudioFocus() {
+        if (audioMgr == null || !hasAudioFocus)
+            return;
+        hasAudioFocus = false;
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 26 && audioFocusReq != null) {
+                audioMgr.abandonAudioFocusRequest((AudioFocusRequest) audioFocusReq);
+            } else {
+                audioMgr.abandonAudioFocus(focusListener);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void notifyHostState() {
+        if (host != null) {
+            try {
+                host.onVideoStateChanged();
+            } catch (Throwable ignored) {
+            }
+        }
     }
 
     /**
@@ -453,6 +464,7 @@ public class VideoCard extends FrameLayout {
      */
     private TextureView makeTexture() {
         final TextureView t = new TextureView(getContext());
+        t.setOpaque(true);
         t.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
             private Surface mine;
 
@@ -461,7 +473,7 @@ public class VideoCard extends FrameLayout {
                     return;
                 mine = new Surface(st);
                 surface = mine;
-                if (current != null && active)
+                if (current != null && active && !paused)
                     open(current);
             }
 
@@ -469,8 +481,6 @@ public class VideoCard extends FrameLayout {
             }
 
             public boolean onSurfaceTextureDestroyed(SurfaceTexture st) {
-                // la pantalla se fue al fondo o la tarjeta se quitó: se guarda dónde iba y se
-                // suelta el reproductor
                 if (t == tex) {
                     if (mp != null) {
                         resumeMs = position();
@@ -488,8 +498,12 @@ public class VideoCard extends FrameLayout {
             public void onSurfaceTextureUpdated(SurfaceTexture st) {
                 if (t != tex)
                     return;
-                if (frames++ == 0)
+                if (frames == 0) {
+                    frames = 1;
                     firstFrame();
+                } else if (frames < 10) {
+                    frames++;
+                }
             }
         });
         if (texMatrix != null)
@@ -513,36 +527,77 @@ public class VideoCard extends FrameLayout {
     }
 
     /**
-     * Página activa del carrusel (o la tarjeta sola): la primera vez busca los
-     * videos; al volver sigue desde donde iba.
-     * Inactiva: guarda el segundo, suelta el reproductor y deja de revisar la
-     * velocidad.
+     * Página visible del carrusel: la primera vez busca y arranca los videos; al cambiar a otro
+     * menú del inicio, el video sigue reproduciéndose sin pausa ni recarga (solo se detiene la
+     * actualización visual de la barra de tiempo para ahorrar CPU).
      */
     void setActive(boolean on) {
-        if (on == active)
-            return;
-        active = on;
-        h.removeCallbacks(tick);
+        visiblePage = on;
         if (on) {
+            active = true;
             if (!loaded) {
                 loaded = true;
                 load();
-            } else if (current != null && surface != null)
+            } else if (mp == null && current != null && surface != null && !held && !paused) {
                 open(current);
-            h.post(tick);
+            } else if (mp != null && prepared) {
+                int d = videoDuration(mp);
+                if (d > 0) {
+                    line.set(position(), d);
+                    updateTimelineLayout(bar.getVisibility() == VISIBLE);
+                    line.setVisibility(VISIBLE);
+                    h.removeCallbacks(timeTick);
+                    if (!paused)
+                        h.post(timeTick);
+                }
+            }
+            if (vw > 0 && vh > 0)
+                fit(vw, vh);
         } else {
-            if (at >= 0) {
+            if (at >= 0 && mp != null && prepared) {
                 resumeMs = position();
                 prefs.edit().putInt("video_pos", resumeMs).apply();
             }
-            closePlayer();
             h.removeCallbacks(hideControls);
             h.removeCallbacks(timeTick);
+            h.removeCallbacks(grabThumb);
         }
+        notifyHostState();
     }
 
     boolean isActive() {
         return active;
+    }
+
+    boolean isKeepAlivePlaying() {
+        return active && loaded && !paused && current != null && (mp != null || pending != null);
+    }
+
+    boolean isPlayingNow() {
+        try {
+            return mp != null && prepared && mp.isPlaying();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** Pausa el video porque se abrió o comenzó a sonar otra app (Spotify, Android Auto, CarPlay, Radio, etc.). */
+    void pauseForExternalMedia() {
+        if (at >= 0 && mp != null && prepared) {
+            resumeMs = position();
+            prefs.edit().putInt("video_pos", resumeMs).apply();
+        }
+        paused = true;
+        pausedByTransientFocus = false;
+        try {
+            if (mp != null && prepared && mp.isPlaying())
+                mp.pause();
+        } catch (Throwable ignored) {
+        }
+        playIco.set(CtlIcon.PLAY);
+        h.removeCallbacks(timeTick);
+        abandonAudioFocus();
+        notifyHostState();
     }
 
     private TextView text(float sp, int color, boolean bold) {
@@ -843,10 +898,12 @@ public class VideoCard extends FrameLayout {
         tries = 0;
         h.removeCallbacks(pictureCheck);
         empty.setVisibility(GONE);
-        // superficie nueva para cada video: sin el último cuadro del anterior y sin
-        // arrastrar un fallo
-        if (frames > 0 || current != null)
-            newTexture();
+        // En Android 5+ se reutiliza la misma superficie si sigue válida (transición más rápida y sin fugas EGL).
+        // En Android 4.x o si no hay superficie válida, se crea una nueva.
+        if (android.os.Build.VERSION.SDK_INT < 21 || surface == null || !surface.isValid()) {
+            if (frames > 0 || current != null)
+                newTexture();
+        }
         open(f);
     }
 
@@ -905,6 +962,15 @@ public class VideoCard extends FrameLayout {
                 m.setDataSource(fdStream.getFD());
             } else
                 m.setDataSource(f.getAbsolutePath());
+            if (android.os.Build.VERSION.SDK_INT >= 21) {
+                m.setAudioAttributes(new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+                        .build());
+            } else {
+                m.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            }
+            m.setScreenOnWhilePlaying(true);
             m.setSurface(surface);
             m.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
                 public void onPrepared(MediaPlayer p) {
@@ -918,15 +984,19 @@ public class VideoCard extends FrameLayout {
                         m.seekTo(resumeMs);
                         resumeMs = 0;
                     }
-                    if (!paused)
+                    if (!paused) {
+                        requestAudioFocus();
                         m.start();
+                    }
+                    notifyHostState();
                     int d = videoDuration(m);
                     line.set(start, d);
                     updateTimelineLayout(bar.getVisibility() == VISIBLE);
                     if (d > 0) {
                         line.setVisibility(VISIBLE);
                         h.removeCallbacks(timeTick);
-                        h.post(timeTick);
+                        if (visiblePage && !paused)
+                            h.post(timeTick);
                     }
                     VideoLog.log(I18n.t("Preparado") + " " + m.getVideoWidth() + "×" + m.getVideoHeight() + " · "
                             + VideoPicker.time(d)
@@ -1018,21 +1088,26 @@ public class VideoCard extends FrameLayout {
     private void firstFrame() {
         failStreak = 0;
         h.removeCallbacks(pictureCheck);
-        if (current != null) {
-            final File mark = badMark(current);
+        thumbTries = 0;
+        h.removeCallbacks(grabThumb);
+        if (visiblePage && current != null) {
+            final File f = current;
             new Thread(new Runnable() {
                 public void run() {
                     try {
+                        File mark = badMark(f);
                         if (mark.exists())
                             mark.delete();
+                        boolean hasThumb = new File(new File(getContext().getCacheDir(), "vthumbs"),
+                                VideoPicker.Thumbs.key(f) + ".jpg").exists();
+                        if (!hasThumb) {
+                            h.postDelayed(grabThumb, 2500);
+                        }
                     } catch (Throwable ignored) {
                     }
                 }
-            }, "StradaVideoMark").start();
+            }, "StradaVideoThumbChk").start();
         }
-        thumbTries = 0;
-        h.removeCallbacks(grabThumb);
-        h.postDelayed(grabThumb, 2500);
         if (empty.getVisibility() == VISIBLE && !list.isEmpty() && !scanning)
             empty.setVisibility(GONE);
         VideoLog.log(I18n.t("Primer cuadro") + " · " + (android.os.SystemClock.uptimeMillis() - openAt) + " ms");
@@ -1040,27 +1115,18 @@ public class VideoCard extends FrameLayout {
 
     private int thumbTries;
 
-    /**
-     * 2.35 r7: miniatura tomada del video que suena, si el selector no la tiene. En
-     * el Picanto (Android 4.2, un solo
-     * decodificador) sacar un cuadro aparte no funciona con ningún video; así, los
-     * que se ven una vez ya quedan con
-     * miniatura. Se toma a los 2,5 s (no el primer cuadro, que suele ser negro) y,
-     * si sale casi negra, se reintenta.
-     */
     private final Runnable grabThumb = new Runnable() {
         public void run() {
             final File f = current;
-            if (f == null || mp == null || !prepared || frames < 5 || tex == null || vw <= 0 || vh <= 0 || !active)
-                return;
-            if (new File(new File(getContext().getCacheDir(), "vthumbs"), VideoPicker.Thumbs.key(f) + ".jpg").exists())
+            if (f == null || mp == null || !prepared || frames < 5 || tex == null || vw <= 0 || vh <= 0
+                    || !visiblePage || paused)
                 return;
             Bitmap b = null;
             try {
-                int w = 192, hh = Math.max(1, Math.round(192f * vh / vw));
-                if (hh > 340) {
-                    hh = 340;
-                    w = Math.max(1, Math.round(340f * vw / vh));
+                int w = 160, hh = Math.max(1, Math.round(160f * vh / vw));
+                if (hh > 280) {
+                    hh = 280;
+                    w = Math.max(1, Math.round(280f * vw / vh));
                 }
                 b = tex.getBitmap(w, hh);
             } catch (Throwable ignored) {
@@ -1069,7 +1135,7 @@ public class VideoCard extends FrameLayout {
                 return;
             if (dark(b)) {
                 b.recycle();
-                if (++thumbTries < 4)
+                if (++thumbTries < 2)
                     h.postDelayed(this, 3000);
                 return;
             }
@@ -1221,6 +1287,7 @@ public class VideoCard extends FrameLayout {
             }
             fdStream = null;
         }
+        abandonAudioFocus();
     }
 
     /**
@@ -1313,7 +1380,7 @@ public class VideoCard extends FrameLayout {
                             updateTimelineLayout(bar.getVisibility() == VISIBLE);
                             line.setVisibility(VISIBLE);
                             h.removeCallbacks(timeTick);
-                            if (active)
+                            if (visiblePage && !paused)
                                 h.post(timeTick);
                         }
                     }
@@ -1378,13 +1445,6 @@ public class VideoCard extends FrameLayout {
         ul.height = l.height;
         ul.gravity = Gravity.CENTER;
         ui.setLayoutParams(ul);
-        for (View bi : new View[] { blurImg, blurImg2 }) {
-            LayoutParams gl = (LayoutParams) bi.getLayoutParams();
-            gl.width = l.width;
-            gl.height = l.height;
-            gl.gravity = Gravity.CENTER;
-            bi.setLayoutParams(gl);
-        }
     }
 
     /**
@@ -1445,17 +1505,17 @@ public class VideoCard extends FrameLayout {
         h.removeCallbacks(timeTick);
         if (on)
             h.postDelayed(hideControls, 5000);
-        if (active && (on || line.dur > 0))
+        if (visiblePage && !paused && (on || line.dur > 0))
             timeTick.run();
     }
 
     /**
-     * Mantiene al día la línea de tiempo (completa o barra inferior delgada)
-     * mientras el video reproduce.
+     * Mantiene al día la línea de tiempo solo cuando la página de video es visible
+     * y está reproduciendo (cada 1 s en modo compacto, 500 ms con controles).
      */
     private final Runnable timeTick = new Runnable() {
         public void run() {
-            if (!active)
+            if (!visiblePage || paused)
                 return;
             try {
                 if (mp != null && prepared) {
@@ -1471,7 +1531,7 @@ public class VideoCard extends FrameLayout {
                 }
             } catch (Throwable ignored) {
             }
-            h.postDelayed(this, 400);
+            h.postDelayed(this, bar.getVisibility() == VISIBLE ? 500 : 1000);
         }
     };
 
@@ -1507,6 +1567,8 @@ public class VideoCard extends FrameLayout {
         bigIcon.inward = m == 1;
         bigIcon.invalidate();
         fullIco.set(m == 2 ? CtlIcon.CLOSE : CtlIcon.FULL);
+        edge.setVisibility(m == 2 ? GONE : VISIBLE);
+        videoBox.setCornerRadius(m == 2 ? 0f : 14f * s);
         if (vw > 0)
             post(new Runnable() {
                 public void run() {
@@ -1582,24 +1644,6 @@ public class VideoCard extends FrameLayout {
         controls(true);
     }
 
-    /**
-     * Revisa ya la velocidad y la tapa (sin duplicar la revisión de cada segundo).
-     */
-    private void refresh() {
-        h.removeCallbacks(tick);
-        if (active)
-            tick.run();
-    }
-
-    /**
-     * Confirmó el aviso de cuidado: el video se ve hasta que el carro se detenga.
-     */
-    void acceptMoving() {
-        warnAccepted = true;
-        declined = false;
-        setCovered(false);
-    }
-
     void next() {
         if (!list.isEmpty() && active) {
             resumeMs = 0;
@@ -1608,19 +1652,12 @@ public class VideoCard extends FrameLayout {
     }
 
     void prev() {
-        if (!list.isEmpty()) {
+        if (!list.isEmpty() && active) {
             resumeMs = 0;
             play(step(at, -1));
         }
     }
 
-    /**
-     * 2.35 r7: el siguiente (o anterior) que no se marcó como «no se pudo
-     * reproducir en esta pantalla»: en el Picanto
-     * cada video que no abre costaba 3–5 s de aviso en cada vuelta. Si todos están
-     * marcados, el de al lado. Desde
-     * «Elegir video» se puede volver a probar cualquiera.
-     */
     private int step(int from, int dir) {
         int n = list.size();
         for (int k = 1; k < n; k++) {
@@ -1631,10 +1668,6 @@ public class VideoCard extends FrameLayout {
         return from + dir;
     }
 
-    /**
-     * Marca de «no se pudo reproducir en esta pantalla» (en la caché de las
-     * miniaturas; la lee también el selector).
-     */
     private File badMark(File f) {
         return badMark(getContext(), f);
     }
@@ -1645,16 +1678,28 @@ public class VideoCard extends FrameLayout {
 
     void toggle() {
         paused = !paused;
+        pausedByTransientFocus = false;
         try {
             if (mp != null && prepared) {
-                if (paused)
+                if (paused) {
                     mp.pause();
-                else
+                    abandonAudioFocus();
+                    h.removeCallbacks(timeTick);
+                } else {
+                    requestAudioFocus();
                     mp.start();
+                    if (visiblePage && line.dur > 0) {
+                        h.removeCallbacks(timeTick);
+                        h.post(timeTick);
+                    }
+                }
+            } else if (!paused && active && current != null && surface != null && !held) {
+                open(current);
             }
         } catch (Throwable ignored) {
         }
         playIco.set(paused ? CtlIcon.PLAY : CtlIcon.PAUSE);
+        notifyHostState();
     }
 
     /**
@@ -1695,6 +1740,14 @@ public class VideoCard extends FrameLayout {
 
     /** La pantalla de inicio se va al fondo: se guarda dónde iba. */
     void onPause() {
+        onPauseForBackground(false);
+    }
+
+    void onPauseForBackground(boolean externalMedia) {
+        if (externalMedia) {
+            pauseForExternalMedia();
+            return;
+        }
         if (at >= 0 && active)
             prefs.edit().putInt("video_pos", position()).apply();
         try {
@@ -1702,92 +1755,79 @@ public class VideoCard extends FrameLayout {
                 mp.pause();
         } catch (Throwable ignored) {
         }
+        h.removeCallbacks(timeTick);
+        abandonAudioFocus();
     }
 
     void onResume() {
         try {
-            if (active && !paused && mp != null && prepared)
-                mp.start();
+            if (active && !paused) {
+                if (mp != null && prepared) {
+                    requestAudioFocus();
+                    mp.start();
+                    if (visiblePage && line.dur > 0) {
+                        h.removeCallbacks(timeTick);
+                        h.post(timeTick);
+                    }
+                } else if (mp == null && current != null && surface != null && !held) {
+                    open(current);
+                }
+            }
         } catch (Throwable ignored) {
         }
+        notifyHostState();
     }
 
     /**
      * La tarjeta se reemplaza (cambio de tema o de ajustes): suelta el reproductor.
      */
     void release() {
-        h.removeCallbacks(tick);
-        h.removeCallbacks(blurTick);
         h.removeCallbacks(hideControls);
         h.removeCallbacks(timeTick);
         h.removeCallbacks(pendingOpen);
-        onPause();
+        h.removeCallbacks(pictureCheck);
+        h.removeCallbacks(grabThumb);
+        onPauseForBackground(false);
         closePlayer();
         active = false;
+        visiblePage = false;
     }
 
     /**
-     * Contenedor con los bordes desvanecidos: lo de adentro se dibuja en una capa y
-     * una máscara (opaca al centro,
-     * transparente en el borde, con una curva suave) le recorta la transparencia.
-     * Así el video no termina en un corte recto.
+     * Contenedor optimizado por hardware para el video: en Android 5+ recorta las
+     * esquinas redondeadas con ViewOutlineProvider (cero saveLayer, cero FBO por cuadro).
      */
     static class Feather extends FrameLayout {
-        private Bitmap mask;
-        private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        private float radius;
 
-        Feather(Context c) {
+        Feather(Context c, float cornerRadius) {
             super(c);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-        }
-
-        @Override
-        protected void onSizeChanged(int w, int hh, int ow, int oh) {
-            super.onSizeChanged(w, hh, ow, oh);
-            mask = build(w, hh);
-        }
-
-        @Override
-        protected void dispatchDraw(Canvas c) {
-            if (mask == null) {
-                super.dispatchDraw(c);
-                return;
+            this.radius = cornerRadius;
+            if (android.os.Build.VERSION.SDK_INT >= 21) {
+                setOutlineProvider(new ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, android.graphics.Outline outline) {
+                        int w = view.getWidth(), hh = view.getHeight();
+                        if (w <= 0 || hh <= 0)
+                            return;
+                        if (radius > 0.5f)
+                            outline.setRoundRect(0, 0, w, hh, radius);
+                        else
+                            outline.setRect(0, 0, w, hh);
+                    }
+                });
+                setClipToOutline(cornerRadius > 0.5f);
             }
-            // noinspection deprecation (la versión sin banderas es API 21; StradaOS corre
-            // desde 4.1)
-            int sc = c.saveLayer(0, 0, getWidth(), getHeight(), null, Canvas.ALL_SAVE_FLAG);
-            super.dispatchDraw(c);
-            c.drawBitmap(mask, 0, 0, paint);
-            c.restoreToCount(sc);
         }
 
-        /**
-         * Opaca al centro y transparente en los bordes: el difuminado ocupa el 8 % del
-         * lado corto.
-         */
-        static Bitmap build(int w, int hh) {
-            if (w <= 0 || hh <= 0)
-                return null;
-            float f = 0.08f * Math.min(w, hh);
-            Bitmap b = Bitmap.createBitmap(w, hh, Bitmap.Config.ALPHA_8);
-            Canvas c = new Canvas(b);
-            // curva suave (no lineal) para que no se note dónde empieza el difuminado
-            int[] col = { 0x00000000, 0x30000000, 0x90000000, 0xE0000000, 0xFF000000, 0xFF000000, 0xE0000000,
-                    0x90000000, 0x30000000, 0x00000000 };
-            float fx = f / w, fy = f / hh;
-            Paint p = new Paint();
-            p.setShader(new LinearGradient(0, 0, w, 0, col, stops(fx), Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, hh, p);
-            Paint q = new Paint();
-            q.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            q.setShader(new LinearGradient(0, 0, 0, hh, col, stops(fy), Shader.TileMode.CLAMP));
-            c.drawRect(0, 0, w, hh, q);
-            return b;
-        }
-
-        private static float[] stops(float f) {
-            return new float[] { 0, f * 0.25f, f * 0.55f, f * 0.8f, f, 1 - f, 1 - f * 0.8f, 1 - f * 0.55f,
-                    1 - f * 0.25f, 1 };
+        void setCornerRadius(float r) {
+            if (Math.abs(radius - r) < 0.5f)
+                return;
+            radius = r;
+            if (android.os.Build.VERSION.SDK_INT >= 21) {
+                setClipToOutline(r > 0.5f);
+                invalidateOutline();
+            }
         }
     }
 
@@ -1881,7 +1921,7 @@ public class VideoCard extends FrameLayout {
         }
 
         int pos, dur;
-        private int drag = -1;
+        private int drag = -1, lastDrawnSec = -1, lastDrawnPx = -1;
         private boolean compact;
         private long seekAt, lastLiveSeek;
         private final float s;
@@ -1889,9 +1929,9 @@ public class VideoCard extends FrameLayout {
         private final RectF rect = new RectF();
         private final Paint pill = new Paint(Paint.ANTI_ALIAS_FLAG), pillEdge = new Paint(Paint.ANTI_ALIAS_FLAG),
                 track = new Paint(Paint.ANTI_ALIAS_FLAG), fill = new Paint(Paint.ANTI_ALIAS_FLAG),
-                halo = new Paint(Paint.ANTI_ALIAS_FLAG), knob = new Paint(Paint.ANTI_ALIAS_FLAG),
-                txt = new Paint(Paint.ANTI_ALIAS_FLAG), tipBg = new Paint(Paint.ANTI_ALIAS_FLAG),
-                tipTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+                halo = new Paint(Paint.ANTI_ALIAS_FLAG), knobShadow = new Paint(Paint.ANTI_ALIAS_FLAG),
+                knob = new Paint(Paint.ANTI_ALIAS_FLAG), txt = new Paint(Paint.ANTI_ALIAS_FLAG),
+                tipBg = new Paint(Paint.ANTI_ALIAS_FLAG), tipTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         Timeline(Context c, float s, L l) {
             super(c);
@@ -1902,24 +1942,23 @@ public class VideoCard extends FrameLayout {
             pillEdge.setStyle(Paint.Style.STROKE);
             pillEdge.setStrokeWidth(Math.max(1f, s));
             track.setColor(0x55FFFFFF);
+            knobShadow.setColor(0x66000000);
             knob.setColor(Color.WHITE);
-            knob.setShadowLayer(3.5f * s, 0, 0, 0x99000000);
             txt.setColor(Color.WHITE);
             txt.setTextSize(12.5f * s);
             txt.setTypeface(Typeface.DEFAULT_BOLD);
-            txt.setShadowLayer(2.5f * s, 0, 0, Color.BLACK);
             tipBg.setColor(0xE614171C);
             tipTxt.setColor(Color.WHITE);
             tipTxt.setTextSize(12f * s);
             tipTxt.setTypeface(Typeface.DEFAULT_BOLD);
             tipTxt.setTextAlign(Paint.Align.CENTER);
-            if (android.os.Build.VERSION.SDK_INT < 28)
-                setLayerType(LAYER_TYPE_SOFTWARE, null); // sombras en Android 4–8
         }
 
         void setCompact(boolean on) {
             if (compact != on) {
                 compact = on;
+                lastDrawnSec = -1;
+                lastDrawnPx = -1;
                 invalidate();
             }
         }
@@ -1929,14 +1968,20 @@ public class VideoCard extends FrameLayout {
         }
 
         /**
-         * Posición y duración del reproductor (mientras arrastra, o justo después de
-         * saltar, la posición no se pisa).
+         * Posición y duración del reproductor (omite invalidate si no cambió ni el segundo ni el píxel).
          */
         void set(int p, int d) {
+            boolean durChanged = dur != d;
             dur = d;
             if (drag < 0 && android.os.SystemClock.uptimeMillis() - seekAt > 900)
                 pos = p;
-            invalidate();
+            int sec = pos / 1000;
+            int px = (d > 0 && getWidth() > 0) ? Math.round((pos / (float) d) * getWidth()) : -1;
+            if (durChanged || drag >= 0 || (!compact && sec != lastDrawnSec) || Math.abs(px - lastDrawnPx) >= 2) {
+                lastDrawnSec = sec;
+                lastDrawnPx = px;
+                invalidate();
+            }
         }
 
         private float labelW() {
@@ -1973,6 +2018,7 @@ public class VideoCard extends FrameLayout {
                 c.drawRoundRect(rect, th, th, track);
                 rect.right = Math.max(x0, x);
                 c.drawRoundRect(rect, th, th, fill);
+                c.drawCircle(x, cy, 7f * s, knobShadow);
                 c.drawCircle(x, cy, 5.5f * s, knob);
                 return;
             }
@@ -2001,7 +2047,9 @@ public class VideoCard extends FrameLayout {
                 halo.setColor((Main.RED & 0x00FFFFFF) | 0x55000000);
                 c.drawCircle(x, cy, 15.5f * s, halo);
             }
-            c.drawCircle(x, cy, (drag >= 0 ? 11f : 8.5f) * s, knob);
+            float kr = (drag >= 0 ? 11f : 8.5f) * s;
+            c.drawCircle(x, cy, kr + 1.5f * s, knobShadow);
+            c.drawCircle(x, cy, kr, knob);
 
             float ty = cy - (txt.descent() + txt.ascent()) / 2f;
             txt.setTextAlign(Paint.Align.LEFT);
@@ -2103,185 +2151,4 @@ public class VideoCard extends FrameLayout {
         } catch (Throwable ignored) {
         }
     }
-
-    // ───────────────────────── en movimiento ─────────────────────────
-
-    /**
-     * ¿Se sabe que el carro está detenido? (velocidad conocida y de 5 km/h o menos)
-     */
-    private boolean stopped() {
-        float v = speed != null ? speed.kmh() : Float.NaN;
-        return !Float.isNaN(v) && v <= MOVING_KMH;
-    }
-
-    /**
-     * La tapa es opaca, pero sus bordes se desvanecen: mientras está puesta, el
-     * video queda casi transparente para que
-     * no se asome por ahí. No se oculta del todo: el reproductor necesita que
-     * alguien siga tomando sus cuadros (si no,
-     * en algunas radios se traba también el audio).
-     *
-     * Android 12+: en vez de copias, el video mismo se difumina en vivo (fluido) y
-     * la tapa queda transparente con el
-     * oscurecido encima; el difuminado es tan fuerte que no se distingue nada.
-     */
-    private void setCovered(boolean on) {
-        boolean was = cover.getVisibility() == VISIBLE;
-        cover.setVisibility(on ? VISIBLE : GONE);
-        edge.setVisibility(on ? INVISIBLE : VISIBLE);
-        h.removeCallbacks(blurTick);
-        if (LIVE_BLUR && !liveBlurFailed) {
-            if (on && !liveBlurOn) {
-                try {
-                    VideoBlur31.on(videoBox, 34 * s);
-                    liveBlurOn = true;
-                } catch (Throwable t) {
-                    liveBlurFailed = true;
-                }
-            } else if (!on && liveBlurOn) {
-                try {
-                    VideoBlur31.off(videoBox);
-                } catch (Throwable ignored) {
-                }
-                liveBlurOn = false;
-            }
-            if (!liveBlurFailed) {
-                cover.setBackgroundColor(on ? Color.TRANSPARENT : 0xFF0B0C0E);
-                videoBox.setAlpha(1f);
-                return;
-            }
-            // si el sistema no lo deja, se usa lo de Android 4–11 (sin mostrar el video)
-            cover.setBackgroundColor(0xFF0B0C0E);
-        }
-        videoBox.setAlpha(on ? 0.02f : 1f);
-        if (on) {
-            if (!was) {
-                blurImg.animate().cancel();
-                blurImg2.animate().cancel();
-                blurImg.setAlpha(1f);
-                blurImg2.setAlpha(0f);
-                blurFront = false;
-                blurTick.run();
-            } else
-                h.postDelayed(blurTick, blurMs);
-        }
-    }
-
-    /**
-     * El video difuminado de la tapa (Android 4–11): una copia chiquita del cuadro
-     * de ahora (32 px de ancho), agrandada
-     * al doble y pasada dos veces por un difuminado de caja; la ImageView la estira
-     * al tamaño del video. Unas 8 veces
-     * por segundo, con un fundido entre una y otra para que se vea fluido. Si en la
-     * pantalla tarda mucho (radios
-     * lentas), copia menos seguido (hasta 3 por segundo); si va sobrado, hasta 12.
-     */
-    private final Runnable blurTick = new Runnable() {
-        public void run() {
-            if (!active || cover.getVisibility() != VISIBLE)
-                return;
-            long t0 = android.os.SystemClock.uptimeMillis();
-            try {
-                if (vw > 0 && vh > 0 && mp != null && tex.isAvailable()) {
-                    int w0 = 32, h0 = Math.max(4, Math.round(32f * vh / vw));
-                    Bitmap small = tex.getBitmap(w0, h0);
-                    if (small != null) {
-                        Bitmap big = Bitmap.createScaledBitmap(small, w0 * 2, h0 * 2, true);
-                        if (big != small)
-                            small.recycle();
-                        boxBlur(big, 3);
-                        boxBlur(big, 3);
-                        // fundido del cuadro anterior al nuevo, sin cambiar el orden (el oscurecido y
-                        // el texto siguen
-                        // encima): si se ve la de arriba, el nuevo va abajo y la de arriba se
-                        // desvanece; si no, el nuevo va
-                        // arriba y aparece
-                        if (blurFront) {
-                            blurImg.setImageBitmap(big);
-                            blurImg2.animate().alpha(0f).setDuration(blurMs).start();
-                        } else {
-                            blurImg2.setImageBitmap(big);
-                            blurImg2.animate().cancel();
-                            blurImg2.setAlpha(0f);
-                            blurImg2.animate().alpha(1f).setDuration(blurMs).start();
-                        }
-                        blurFront = !blurFront;
-                    }
-                }
-            } catch (Throwable ignored) {
-            }
-            long took = android.os.SystemClock.uptimeMillis() - t0;
-            if (took > 30)
-                blurMs = Math.min(330, blurMs + 40);
-            else if (took < 12)
-                blurMs = Math.max(85, blurMs - 10);
-            h.postDelayed(this, blurMs);
-        }
-    };
-
-    /**
-     * Difuminado de caja (horizontal y vertical) en el lugar; para bitmaps
-     * chiquitos.
-     */
-    static void boxBlur(Bitmap b, int r) {
-        int w = b.getWidth(), hh = b.getHeight();
-        int[] px = new int[w * hh], out = new int[w * hh];
-        b.getPixels(px, 0, w, 0, 0, w, hh);
-        for (int pass = 0; pass < 2; pass++) {
-            boolean horiz = pass == 0;
-            int lines = horiz ? hh : w, len = horiz ? w : hh;
-            for (int L = 0; L < lines; L++) {
-                for (int i = 0; i < len; i++) {
-                    int rs = 0, gs = 0, bs = 0, n = 0;
-                    for (int k = Math.max(0, i - r); k <= Math.min(len - 1, i + r); k++) {
-                        int c = px[horiz ? L * w + k : k * w + L];
-                        rs += (c >> 16) & 255;
-                        gs += (c >> 8) & 255;
-                        bs += c & 255;
-                        n++;
-                    }
-                    out[horiz ? L * w + i : i * w + L] = 0xFF000000 | ((rs / n) << 16) | ((gs / n) << 8) | (bs / n);
-                }
-            }
-            int[] t = px;
-            px = out;
-            out = t;
-        }
-        b.setPixels(px, 0, w, 0, 0, w, hh);
-    }
-
-    private final Runnable tick = new Runnable() {
-        public void run() {
-            if (!active)
-                return;
-            float v = speed != null ? speed.kmh() : Float.NaN;
-            boolean unknown = Float.isNaN(v), moving = unknown || v > MOVING_KMH;
-            long now = android.os.SystemClock.elapsedRealtime();
-            if (!moving) {
-                if (stoppedSince == 0)
-                    stoppedSince = now;
-            } else
-                stoppedSince = 0;
-            // detenido unos segundos: el próximo arranque vuelve a avisar (no solo la
-            // primera vez)
-            if (stoppedSince != 0 && now - stoppedSince > STOP_RESET_MS) {
-                warnAccepted = false;
-                declined = false;
-            }
-            boolean ask = !"cover".equals(prefs.getString("video_moving", "ask"));
-            if (moving && !list.isEmpty()) {
-                coverText.setText(I18n.t(unknown ? "Solo se muestra con el carro detenido"
-                        : "Imagen en pausa mientras manejas · el audio sigue"));
-                coverSub.setText(I18n.t("Sin GPS ni escáner no se sabe si el carro va andando"));
-                coverSub.setVisibility(unknown ? VISIBLE : GONE);
-                boolean showAsk = ask && !declined;
-                coverAsk.setVisibility(showAsk ? VISIBLE : GONE);
-                coverBtns.setVisibility(showAsk ? VISIBLE : GONE);
-                setCovered(!(ask && warnAccepted));
-            } else {
-                setCovered(false);
-            }
-            h.postDelayed(this, 1000);
-        }
-    };
 }

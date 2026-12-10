@@ -48,6 +48,19 @@ public class MediaWatcher {
         }
     }
 
+    /** Vuelve a leer las sesiones activas y reemite el estado actual (al volver desde Android Auto / CarPlay). */
+    public void refresh() {
+        try {
+            if (msm == null) msm = (MediaSessionManager) ctx.getSystemService(Context.MEDIA_SESSION_SERVICE);
+            if (msm != null) {
+                ComponentName cn = new ComponentName(ctx, MediaListener.class);
+                pick(msm.getActiveSessions(cn));
+                return;
+            }
+        } catch (Throwable ignored) { }
+        if (current != null) emit();
+    }
+
     public void stop() {
         try { if (msm != null) msm.removeOnActiveSessionsChangedListener(sessions); } catch (Throwable ignored) { }
         if (current != null) try { current.unregisterCallback(cb); } catch (Throwable ignored) { }
@@ -186,8 +199,9 @@ public class MediaWatcher {
             t.artSet = true;
         } else {
             String pkg = current.getPackageName();
-            if (Projection.isProjection(pkg)) {
-                t.source = "Android Auto";
+            boolean isProj = Projection.isProjection(pkg);
+            if (isProj) {
+                t.source = Projection.sourceLabel(pkg, NotifArt.lastSourceHint);
                 Projection.activePkg = pkg;
             } else {
                 try {
@@ -200,6 +214,7 @@ public class MediaWatcher {
                 t.title = m.getString(MediaMetadata.METADATA_KEY_TITLE);
                 if (t.title == null) t.title = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
                 t.artist = m.getString(MediaMetadata.METADATA_KEY_ARTIST);
+                if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST);
                 if (t.artist == null) t.artist = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
                 long d = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
@@ -208,18 +223,43 @@ public class MediaWatcher {
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
                 if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
                 if (art == null) art = artFromUri(m);
-                if (art == null && Projection.isProjection(pkg) && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
+                if (art == null && isProj && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
                     art = NotifArt.lastArt;
                 }
                 t.art = art;
-                t.artSet = art != null || !Projection.isProjection(pkg);
+                t.artSet = art != null || !isProj;
+            }
+            // Algunas apps de Android Auto / CarPlay publican MediaSession vacía y ponen título/carátula solo en la notificación
+            if (isProj) {
+                if ((t.title == null || t.title.trim().length() == 0) && NotifArt.lastTitle != null) {
+                    t.title = NotifArt.lastTitle;
+                }
+                if ((t.artist == null || t.artist.trim().length() == 0) && NotifArt.lastArtist != null) {
+                    t.artist = NotifArt.lastArtist;
+                }
+                if (t.art == null && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
+                    t.art = NotifArt.lastArt;
+                    t.artSet = true;
+                }
             }
             PlaybackState st = current.getPlaybackState();
             if (st != null) {
-                t.playing = st.getState() == PlaybackState.STATE_PLAYING || st.getState() == PlaybackState.STATE_BUFFERING;
+                int s = st.getState();
+                boolean stubProj = isProj && s == PlaybackState.STATE_STOPPED
+                        && (t.title == null || "Android Auto".equalsIgnoreCase(t.title.trim())
+                            || "Open Headunit".equalsIgnoreCase(t.title.trim())
+                            || "Conectado".equalsIgnoreCase(t.artist != null ? t.artist.trim() : "")
+                            || "Connected".equalsIgnoreCase(t.artist != null ? t.artist.trim() : ""));
+                if (stubProj) {
+                    // Open Headunit sin «Pista actual de AA» siempre reporta STATE_STOPPED (1) aunque esté sonando:
+                    // no forzar playing=false para no bloquear el botón Pausa ni el icono ▶/⏸.
+                    t.playing = null;
+                } else {
+                    t.playing = s == PlaybackState.STATE_PLAYING || s == PlaybackState.STATE_BUFFERING;
+                }
                 long pos = st.getPosition();
-                if (pos >= 0) {
-                    if (t.playing && st.getLastPositionUpdateTime() > 0)
+                if (pos >= 0 && !stubProj) {
+                    if (Boolean.TRUE.equals(t.playing) && st.getLastPositionUpdateTime() > 0)
                         pos += (long) ((SystemClock.elapsedRealtime() - st.getLastPositionUpdateTime()) * st.getPlaybackSpeed());
                     t.positionMs = pos;
                 }
@@ -254,49 +294,90 @@ public class MediaWatcher {
         return null;
     }
 
-    private boolean sendToController(MediaController c, int which) {
+    private boolean sendToController(MediaController c, int which, boolean requireExplicitAction, Boolean overridePlaying) {
         if (c == null) return false;
+        PlaybackState st = null;
+        long acts = 0L;
+        try {
+            st = c.getPlaybackState();
+            if (st != null) acts = st.getActions();
+        } catch (Throwable ignored) { }
+
+        boolean explicitSupport;
+        if (which == 1) explicitSupport = (acts & PlaybackState.ACTION_SKIP_TO_NEXT) != 0;
+        else if (which == -1) explicitSupport = (acts & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0;
+        else explicitSupport = (acts & (PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE)) != 0;
+
+        boolean wantPause = false;
+        if (which == 0) {
+            int s = st != null ? st.getState() : PlaybackState.STATE_NONE;
+            if (s == PlaybackState.STATE_PLAYING || s == PlaybackState.STATE_BUFFERING) {
+                wantPause = true;
+            } else if (s == PlaybackState.STATE_PAUSED) {
+                wantPause = false;
+            } else {
+                // Sesión en STATE_STOPPED (1) o STATE_NONE (0), típico de Open Headunit sin «Pista actual de AA»:
+                // usar el estado real de audio/toggle en lugar de enviar siempre play().
+                wantPause = Boolean.TRUE.equals(overridePlaying);
+            }
+        }
+
+        boolean sentTc = false;
         try {
             MediaController.TransportControls tc = c.getTransportControls();
             if (tc != null) {
                 if (which == 1) tc.skipToNext();
                 else if (which == -1) tc.skipToPrevious();
                 else {
-                    PlaybackState st = c.getPlaybackState();
-                    if (st != null && st.getState() == PlaybackState.STATE_PLAYING) tc.pause(); else tc.play();
+                    if (wantPause) tc.pause();
+                    else tc.play();
                 }
-                return true;
+                sentTc = true;
             }
         } catch (Throwable ignored) { }
+
+        // Si la sesión de proyección declara explícitamente soportar la acción, evitamos disparar duplicados.
+        if (sentTc && explicitSupport) return true;
+
+        boolean sentKey = false;
         try {
             int code = which == 1 ? android.view.KeyEvent.KEYCODE_MEDIA_NEXT
                     : which == -1 ? android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS
-                    : android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE;
+                    : (wantPause ? android.view.KeyEvent.KEYCODE_MEDIA_PAUSE : android.view.KeyEvent.KEYCODE_MEDIA_PLAY);
             long t = SystemClock.uptimeMillis();
             boolean ok1 = c.dispatchMediaButtonEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_DOWN, code, 0));
             boolean ok2 = c.dispatchMediaButtonEvent(new android.view.KeyEvent(t, t, android.view.KeyEvent.ACTION_UP, code, 0));
-            return ok1 || ok2;
-        } catch (Throwable ignored) {
-            return false;
-        }
+            sentKey = ok1 || ok2;
+        } catch (Throwable ignored) { }
+
+        // Si requireExplicitAction=true y la sesión no declaró explícitamente soportar esta acción
+        // (sesión vacía/stub de ZLink/TLink/CarPlay), devolvemos false para permitir que actúen
+        // NotifArt, ReglinkMedia y los comandos del fabricante.
+        if (requireExplicitAction && !explicitSupport) return false;
+        return sentTc || sentKey;
     }
 
     /** Envía el control directamente a la sesión multimedia de Android Auto / CarPlay si existe. */
     public boolean commandProjection(int which) {
+        return commandProjection(which, null);
+    }
+
+    /** Envía el control a la sesión de proyección usando overridePlaying cuando PlaybackState está en STATE_STOPPED. */
+    public boolean commandProjection(int which, Boolean overridePlaying) {
         if (current != null && Projection.isProjection(current.getPackageName())) {
-            if (sendToController(current, which)) return true;
+            if (sendToController(current, which, true, overridePlaying)) return true;
         }
         for (MediaController m : all) {
             try {
-                if (Projection.isProjection(m.getPackageName()) && sendToController(m, which)) return true;
+                if (Projection.isProjection(m.getPackageName()) && sendToController(m, which, true, overridePlaying)) return true;
             } catch (Throwable ignored) { }
         }
         MediaController fromTok = controllerFromProjectionToken();
-        return fromTok != null && sendToController(fromTok, which);
+        return fromTok != null && sendToController(fromTok, which, true, overridePlaying);
     }
 
     /** Controles: 1 siguiente, -1 anterior, 0 play/pausa. Devuelve false si no hay sesión. */
     public boolean command(int which) {
-        return sendToController(current, which);
+        return sendToController(current, which, false, null);
     }
 }

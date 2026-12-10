@@ -56,6 +56,7 @@ public class NotifArt extends AccessibilityService {
     static long lastPosMs = -1, lastDurMs = -1;
     static Boolean lastPlaying;
     static volatile String lastPkg;
+    static volatile String lastSourceHint;
     private static volatile android.app.PendingIntent lastPrevIntent, lastPlayPauseIntent, lastNextIntent;
 
     private static final String[] PREV_KW = {"prev", "previous", "anterior", "atrás", "atras", "back", "rew", "rewind", "上一"};
@@ -151,6 +152,42 @@ public class NotifArt extends AccessibilityService {
         ingestNotification(ctx, pkg, n, null);
     }
 
+    static boolean looksLikeMediaNotification(Notification n) {
+        if (n == null) return false;
+        try {
+            if (Build.VERSION.SDK_INT >= 21) {
+                if (n.extras != null && n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return true;
+                if (Notification.CATEGORY_TRANSPORT.equals(n.category)) return true;
+            }
+            String[] acts = actionTitles(n);
+            int hits = 0;
+            for (String a : acts) {
+                if (a == null) continue;
+                String low = a.trim().toLowerCase(Locale.ROOT);
+                if (labelState(low) != 0 || matchesAny(low, PREV_KW) || matchesAny(low, NEXT_KW)) hits++;
+            }
+            return hits >= 2;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean isGenericStatusTitle(String s) {
+        if (s == null) return true;
+        String x = s.trim().toLowerCase(Locale.ROOT);
+        if (x.length() < 2) return true;
+        String[] bad = {
+            "android auto", "carplay", "apple carplay", "zlink", "tlink", "carlink", "autokit",
+            "speedplay", "open headunit", "headunit", "conectado", "connected", "conectando",
+            "connecting", "esperando", "waiting", "desconectado", "disconnected", "usb",
+            "en ejecución", "running", "servicio", "service", "modo coche", "car mode"
+        };
+        for (String b : bad) {
+            if (x.equals(b) || x.startsWith(b + " ") || x.endsWith(" " + b)) return true;
+        }
+        return false;
+    }
+
     static void ingestNotification(android.content.Context ctx, String pkg, Notification n, List<String> eventTexts) {
         if (ctx == null || n == null || pkg == null || pkg.length() == 0) return;
         boolean isProj = Projection.isProjection(pkg);
@@ -160,35 +197,54 @@ public class NotifArt extends AccessibilityService {
                 hasMediaSess = n.extras.containsKey(Notification.EXTRA_MEDIA_SESSION);
             }
         } catch (Throwable ignored) { }
-        if (!isProj && !hasMediaSess) return;
+        boolean looksMedia = hasMediaSess || looksLikeMediaNotification(n);
+        if (!isProj && !looksMedia) return;
         try {
             List<String> texts = new ArrayList<String>();
             Parsed pr = new Parsed();
             if (eventTexts != null) texts.addAll(eventTexts);
-            collectStatic(ctx, n.contentView, texts, pr);
-            try { collectStatic(ctx, n.bigContentView, texts, pr); } catch (Throwable ignored) { }
+            collectStatic(ctx, pkg, n.contentView, texts, pr);
+            try { collectStatic(ctx, pkg, n.bigContentView, texts, pr); } catch (Throwable ignored) { }
             if (n.tickerText != null) texts.add(n.tickerText.toString());
             readExtras(n, pr);
-            Bitmap art = extractArt(ctx, n);
-            String[] act = extractActions(n);
+            Bitmap art = extractArt(ctx, pkg, n);
+            String[] act = actionTitles(n);
 
             boolean progress = false;
             for (String t : texts) if (PROGRESS_FULL.matcher(t.trim()).matches()) progress = true;
             if (pr.sub != null && PROGRESS.matcher(pr.sub.trim()).matches()) progress = true;
-            // Descartar avisos que no son de música (ej. estado de conexión USB) salvo que traigan carátula, sesión o controles
-            if (art == null && !progress && !hasMediaSess && act.length < 2 && pr.buttons.size() < 2) return;
 
-            parse(pr, texts, act);
+            String candTitle = pr.title;
+            boolean hasMediaButtons = hasMediaActionButtons(act) || hasMediaActionButtons(pr.buttons.toArray(new String[pr.buttons.size()]));
+            boolean hasRealSong = candTitle != null && !isGenericStatusTitle(candTitle)
+                    && (art != null || !pr.others.isEmpty() || looksMedia || progress || hasMediaButtons);
+
+            // Ignorar notificaciones genéricas de servicio de Open Headunit ("Open Headunit", "Conectado"...)
+            // para NO sobreescribir la canción real, la carátula ni los PendingIntents de los botones.
+            if (candTitle != null && isGenericStatusTitle(candTitle) && !hasMediaButtons && !progress && art == null) return;
+            // Descartar avisos que no son de música salvo que traigan canción real, carátula, sesión o controles multimedia
+            if (art == null && !progress && !looksMedia && !hasMediaButtons && !hasRealSong) return;
+
+            if (!parseAndStore(pr, texts, act, art != null || looksMedia || hasMediaButtons)) return;
+            if (looksMedia || hasMediaButtons) {
+                extractActions(n);
+            }
             if (art != null) lastArt = art;
             lastTexts = texts;
             lastPkg = pkg;
-            if (isProj) Projection.activePkg = pkg;
+            StringBuilder hintBuf = new StringBuilder(pkg);
+            for (String s : texts) if (s != null) hintBuf.append(' ').append(s);
+            lastSourceHint = hintBuf.toString();
+            if (isProj) {
+                Projection.activePkg = pkg;
+                Projection.sourceLabel(pkg, lastSourceHint);
+            }
             lastAt = android.os.SystemClock.elapsedRealtime();
             if (listener != null) listener.onAaNotification(art != null ? art : lastArt, texts);
         } catch (Throwable ignored) { }
     }
 
-    private static Bitmap extractArt(android.content.Context ctx, Notification n) {
+    private static Bitmap extractArt(android.content.Context ctx, String pkg, Notification n) {
         if (n == null) return null;
         try {
             if (n.largeIcon != null && !n.largeIcon.isRecycled()) return n.largeIcon;
@@ -216,7 +272,56 @@ public class NotifArt extends AccessibilityService {
                 }
             }
         } catch (Throwable ignored) { }
-        return null;
+        // Respaldo: muchas apps de Android Auto / CarPlay ponen la carátula en un ImageView dentro de RemoteViews
+        Bitmap rvArt = extractRemoteArt(ctx, pkg, n.bigContentView);
+        if (rvArt == null) rvArt = extractRemoteArt(ctx, pkg, n.contentView);
+        return rvArt;
+    }
+
+    private static android.content.Context pkgCtx(android.content.Context ctx, String pkg) {
+        if (ctx == null || pkg == null || pkg.equals(ctx.getPackageName())) return ctx;
+        try {
+            return ctx.createPackageContext(pkg, android.content.Context.CONTEXT_IGNORE_SECURITY);
+        } catch (Throwable ignored) {
+            return ctx;
+        }
+    }
+
+    private static Bitmap extractRemoteArt(android.content.Context ctx, String pkg, RemoteViews rv) {
+        if (ctx == null || rv == null) return null;
+        try {
+            android.content.Context use = pkgCtx(ctx, pkg);
+            FrameLayout parent = new FrameLayout(use);
+            View v = rv.apply(use, parent);
+            Bitmap[] best = new Bitmap[1];
+            int[] bestArea = new int[1];
+            findLargestImage(v, best, bestArea);
+            return best[0];
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static void findLargestImage(View v, Bitmap[] best, int[] bestArea) {
+        if (v instanceof android.widget.ImageView) {
+            if (v instanceof android.widget.ImageButton) return;
+            try {
+                android.graphics.drawable.Drawable d = ((android.widget.ImageView) v).getDrawable();
+                Bitmap b = drawableToBitmap(d);
+                if (b != null && !b.isRecycled()) {
+                    int w = b.getWidth(), h = b.getHeight();
+                    int area = w * h;
+                    // Descartar íconos pequeños de botones (<= 48px) y elegir la carátula más grande
+                    if (w >= 48 && h >= 48 && area > bestArea[0]) {
+                        bestArea[0] = area;
+                        best[0] = b;
+                    }
+                }
+            } catch (Throwable ignored) { }
+        } else if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) findLargestImage(g.getChildAt(i), best, bestArea);
+        }
     }
 
     private static Bitmap drawableToBitmap(android.graphics.drawable.Drawable d) {
@@ -291,11 +396,12 @@ public class NotifArt extends AccessibilityService {
         }
     }
 
-    private static void collectStatic(android.content.Context ctx, RemoteViews rv, List<String> out, Parsed pr) {
+    private static void collectStatic(android.content.Context ctx, String pkg, RemoteViews rv, List<String> out, Parsed pr) {
         if (rv == null || ctx == null) return;
         try {
-            FrameLayout parent = new FrameLayout(ctx);
-            View v = rv.apply(ctx, parent);
+            android.content.Context use = pkgCtx(ctx, pkg);
+            FrameLayout parent = new FrameLayout(use);
+            View v = rv.apply(use, parent);
             walkStatic(v, out, pr);
         } catch (Throwable ignored) { }
     }
@@ -404,7 +510,17 @@ public class NotifArt extends AccessibilityService {
         return 0;
     }
 
-    private static void parse(Parsed pr, List<String> texts, String[] act) {
+    private static boolean hasMediaActionButtons(String[] acts) {
+        if (acts == null) return false;
+        for (String a : acts) {
+            if (a == null) continue;
+            String low = a.trim().toLowerCase(Locale.ROOT);
+            if (labelState(low) != 0 || matchesAny(low, PREV_KW) || matchesAny(low, NEXT_KW)) return true;
+        }
+        return false;
+    }
+
+    private static boolean parseAndStore(Parsed pr, List<String> texts, String[] act, boolean allowGenericWithMedia) {
         String title = pr.title;
         String prog = null;
         if (pr.sub != null && PROGRESS.matcher(pr.sub.trim()).matches()) prog = pr.sub.trim();
@@ -420,6 +536,10 @@ public class NotifArt extends AccessibilityService {
             if (x.equalsIgnoreCase(title.trim())) continue;
             artist = x;
             break;
+        }
+        // Nunca sobreescribir una canción real con una notificación de estado genérica ("Open Headunit" / "Conectado")
+        if (title != null && isGenericStatusTitle(title) && (!allowGenericWithMedia || (artist == null && prog == null))) {
+            return false;
         }
         long pos = -1, dur = -1;
         if (prog != null) {
@@ -439,6 +559,7 @@ public class NotifArt extends AccessibilityService {
         lastPosMs = pos;
         lastDurMs = dur;
         lastPlaying = st == 1 ? Boolean.TRUE : st == 2 ? Boolean.FALSE : null;
+        return true;
     }
 
     @Override

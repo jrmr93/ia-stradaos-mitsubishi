@@ -21,6 +21,8 @@ final class Projection {
     /** Paquete de la app de proyección más reciente y su MediaSession.Token (guardado como Object para Android 4.x). */
     static volatile String activePkg;
     static volatile Object mediaToken;
+    /** Modo detectado: "CarPlay" o "Android Auto" (null = automático). */
+    static volatile String activeMode;
 
     static void addConfigured(String pkg) {
         if (pkg == null) return;
@@ -34,15 +36,41 @@ final class Projection {
         if (pkg == null) return false;
         String p = pkg.toLowerCase(java.util.Locale.US);
         if (configured.contains(p)) return true;
-        if (p.equals(Main.PKG_HUR) || p.equals("gb.xxy.hr")) return true;
+        if (p.equals(Main.PKG_HUR) || p.equals("gb.xxy.hr") || p.equals("com.google.android.projection.gearhead")) return true;
         for (String k : new String[]{"zlink", "carlink", "autokit", "carplay", "phonemirror", "phonelink",
-                "speedplay", "tlink", "headunit", "carletter", "androidauto", "android.projection",
-                "carauto", "easyconn", "carbit", "zjinnova"})
+                "speedplay", "tlink", "headunit", "carletter", "androidauto", "android.auto", "android.projection",
+                "carauto", "easyconn", "carbit", "zjinnova", "autolink", "carkit", "carlife", "hicar",
+                "smartlink", "mirrorlink", "suding", "manstep"})
             if (p.contains(k)) return true;
         return false;
     }
 
-    static void clear() { any.clear(); media.clear(); activePkg = null; mediaToken = null; }
+    static boolean isCarPlayHint(String text) {
+        if (text == null) return false;
+        String l = text.toLowerCase(java.util.Locale.US);
+        return l.contains("carplay") || l.contains("apple car") || l.contains("iphone") || l.contains("ios_car");
+    }
+
+    static String sourceLabel(String pkg, String hint) {
+        if (isCarPlayHint(hint) || isCarPlayHint(pkg)) {
+            activeMode = "CarPlay";
+            return "CarPlay";
+        }
+        if (hint != null && hint.toLowerCase(java.util.Locale.US).contains("android auto")) {
+            activeMode = "Android Auto";
+            return "Android Auto";
+        }
+        if (activeMode != null) return activeMode;
+        return "Android Auto";
+    }
+
+    static boolean isProjectionSource(String src) {
+        if (src == null) return false;
+        String l = src.toLowerCase(java.util.Locale.US);
+        return l.startsWith("android auto") || l.startsWith("carplay");
+    }
+
+    static void clear() { any.clear(); media.clear(); activePkg = null; mediaToken = null; activeMode = null; }
 
     static String describe(Set<String> s) {
         synchronized (s) { return s.isEmpty() ? "ninguna" : s.toString(); }

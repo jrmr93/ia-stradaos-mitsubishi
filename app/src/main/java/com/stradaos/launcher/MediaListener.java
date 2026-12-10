@@ -11,8 +11,13 @@ public class MediaListener extends NotificationListenerService {
     private static volatile MediaListener instance;
 
     static boolean isMedia(StatusBarNotification n) {
-        try { return n.getNotification().extras.containsKey(Notification.EXTRA_MEDIA_SESSION); }
-        catch (Throwable e) { return false; }
+        try {
+            Notification nf = n.getNotification();
+            if (nf == null) return false;
+            if (nf.extras != null && nf.extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return true;
+            if (Build.VERSION.SDK_INT >= 21 && Notification.CATEGORY_TRANSPORT.equals(nf.category)) return true;
+            return false;
+        } catch (Throwable e) { return false; }
     }
 
     /** 2.30 (#50): anota las apps de Android Auto / CarPlay y cualquier notificación multimedia con carátula, sesión y controles. */
@@ -21,13 +26,14 @@ public class MediaListener extends NotificationListenerService {
         String p = n.getPackageName();
         boolean isProj = Projection.isProjection(p);
         boolean media = isMedia(n);
-        if (!isProj && !media) return;
         Notification notif = n.getNotification();
+        boolean hasMediaControls = notif != null && NotifArt.looksLikeMediaNotification(notif);
+        if (!isProj && !media && !hasMediaControls) return;
         if (isProj) {
             Projection.any.add(p);
             Projection.activePkg = p;
         }
-        if (media) {
+        if (media || (isProj && hasMediaControls)) {
             if (isProj) Projection.media.add(p);
             try {
                 if (Build.VERSION.SDK_INT >= 21 && notif != null && notif.extras != null) {

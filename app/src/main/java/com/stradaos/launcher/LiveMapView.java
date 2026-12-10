@@ -67,6 +67,7 @@ public class LiveMapView extends View {
     private static final long TRAFFIC_TTL_MS = 240000L; // refresco cada 4 minutos
     static volatile int trafficGen;
     public static void clearTrafficCache() { trafficGen++; mem.evictAll(); }
+    public static void clearThemeCache() { mem.evictAll(); }
 
     // ── mapa sin conexión (archivo .map), compartido entre vistas ──
     static OfflineMap fileMap;

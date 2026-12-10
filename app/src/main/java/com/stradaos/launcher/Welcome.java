@@ -221,7 +221,33 @@ final class Welcome extends View {
     private Bitmap src, logo;
     private boolean customLogo;
     private long t0 = -1, outA;
-    private boolean impacted, ended;
+    private boolean armed, impacted, ended;
+
+    /** Deja la vista en negro absoluto encima del launcher (0 % CPU) hasta sincronizar con el audio/encendido. */
+    void setArmed(boolean on) {
+        armed = on;
+        if (on) {
+            t0 = -1;
+            ended = false;
+            impacted = false;
+            outA = holdDur;
+        }
+        invalidate();
+    }
+
+    boolean isArmed() { return armed; }
+    boolean isEnded() { return ended; }
+
+    /** Arranca el cronómetro exacto (t0 = ahora) sincronizado con el inicio real del audio. */
+    void startAnimation() {
+        armed = false;
+        ended = false;
+        impacted = false;
+        outA = holdDur;
+        t0 = SystemClock.uptimeMillis();
+        setVisibility(VISIBLE);
+        invalidate();
+    }
 
     private final Paint dimP = text(0xFF202227), litP = text(Color.WHITE), fullP = text(Color.WHITE);
     private final Paint gDimP = text(0xFF1F2126), gLitP = text(Color.WHITE), gFullP = text(0xFFD3D6DD);
@@ -356,8 +382,7 @@ final class Welcome extends View {
 
     @Override
     public boolean onTouchEvent(MotionEvent e) {
-        if (e.getAction() == MotionEvent.ACTION_UP)
-            skip();
+        // Absorbe toques accidentales (o el toque de despertar pantalla) para respetar siempre el tiempo configurado
         return true;
     }
 
@@ -366,6 +391,7 @@ final class Welcome extends View {
      * suena.
      */
     void skip() {
+        if (armed || ended) return;
         long now = SystemClock.uptimeMillis();
         if (freezeAt >= 0) {
             freezeAt = -1;
@@ -388,6 +414,8 @@ final class Welcome extends View {
     long remaining() {
         if (ended)
             return 0;
+        if (armed)
+            return holdDur + outDur + 1200L;
         long t = t0 < 0 ? 0 : SystemClock.uptimeMillis() - t0;
         return Math.max(0, outA + outDur - t);
     }
@@ -414,6 +442,10 @@ final class Welcome extends View {
     @Override
     protected void onDraw(Canvas c) {
         if (W <= 0) return;
+        if (armed && freezeAt < 0) {
+            c.drawColor(Color.BLACK);
+            return;
+        }
         long now = SystemClock.uptimeMillis();
         if (t0 < 0) t0 = now;
         float t = freezeAt >= 0 ? freezeAt : now - t0;

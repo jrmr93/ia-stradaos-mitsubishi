@@ -894,13 +894,13 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             "  // Calzada sutil en tono cerámico-gris (claro) o pizarra limpia (oscuro)\n" +
             "  vec3 asph = mix(vec3(0.11, 0.13, 0.17), vec3(0.81, 0.83, 0.86), uLightMode);\n" +
             "  asph *= (1.0 - au * 0.06);\n" +
-            "  // Líneas de borde elegantes y definidas\n" +
+            "  // Líneas de borde elegantes y definidas (mayor contraste solo en modo claro)\n" +
             "  float edge = smoothstep(0.84, 0.91, au) * smoothstep(1.0, 0.95, au);\n" +
-            "  vec3 edgeCol = mix(vec3(0.42, 0.47, 0.56), vec3(0.46, 0.49, 0.55), uLightMode);\n" +
-            "  vec3 col = mix(asph, edgeCol, edge * 0.90);\n" +
+            "  vec3 edgeCol = mix(vec3(0.42, 0.47, 0.56), vec3(0.22, 0.27, 0.36), uLightMode);\n" +
+            "  vec3 col = mix(asph, edgeCol, edge * mix(0.90, 0.96, uLightMode));\n" +
             "  if (vFlag > 0.5) {\n" +
-            "    float centerLine = (1.0 - smoothstep(0.022, 0.050, au)) * step(0.45, fract(vUV.y / 7.5));\n" +
-            "    col = mix(col, mix(vec3(0.55, 0.60, 0.70), vec3(0.95, 0.96, 0.98), uLightMode), centerLine * 0.45);\n"
+            "    float centerLine = (1.0 - smoothstep(0.022, 0.052, au)) * step(0.45, fract(vUV.y / 7.5));\n" +
+            "    col = mix(col, mix(vec3(0.55, 0.60, 0.70), vec3(0.20, 0.25, 0.35), uLightMode), centerLine * mix(0.45, 0.88, uLightMode));\n"
             +
             "  }\n" +
             "  float fog = clamp(1.0 - exp(-pow(vDist * 0.0145, 2.0)), 0.0, 1.0);\n" +
@@ -933,37 +933,39 @@ final class AutopilotGL extends TextureView implements TextureView.SurfaceTextur
             "void main() {\n" +
             "  float au = abs(vUV.x);\n" +
             "  float z = vUV.y;\n" +
-            "  // Superficie de carril ultra limpia (muy sutil sobre el fondo cerámico/oscuro)\n" +
+            "  // Superficie de carril ultra limpia (ligeramente más definida en claro para resaltar señalización)\n" +
             "  float inside = 1.0 - smoothstep(0.92, 0.99, au);\n" +
-            "  vec3 surfCol = mix(vec3(0.10, 0.125, 0.165), vec3(0.84, 0.855, 0.885), uLightMode);\n" +
-            "  // Rieles laterales largos discontinuos como en la referencia (gris grafito en claro, plata-azul en oscuro)\n"
+            "  vec3 surfCol = mix(vec3(0.10, 0.125, 0.165), vec3(0.80, 0.825, 0.865), uLightMode);\n" +
+            "  // Rieles laterales largos discontinuos (grafito-pizarra oscuro en claro, plata-azul intacto en oscuro)\n"
             +
             "  float dRail = abs(au - 0.95);\n" +
             "  float railLine = exp(-pow(dRail * 34.0, 2.0));\n" +
             "  // Tramos largos con pequeña pausa periódica (fiel a las líneas de la imagen adjunta)\n" +
             "  float railDash = smoothstep(0.14, 0.20, fract((z + uScroll) / 22.0));\n" +
             "  vec3 railCol = uOverspeed > 0.5 ? vec3(0.92, 0.28, 0.26)\n" +
-            "               : mix(vec3(0.56, 0.63, 0.75), vec3(0.42, 0.45, 0.51), uLightMode);\n" +
-            "  // Guiones interiores sutiles en vías de 3+ carriles\n" +
+            "               : mix(vec3(0.56, 0.63, 0.75), vec3(0.16, 0.21, 0.30), uLightMode);\n" +
+            "  // Guiones interiores de división de carril (alta legibilidad en modo claro, igual en oscuro)\n" +
             "  float dashPhase = step(0.52, fract((z + uScroll) / 14.0));\n" +
-            "  float innerDash = (uLanes > 2.5 ? exp(-pow(abs(au - 0.36) * 32.0, 2.0)) : 0.0) * dashPhase * 0.42;\n" +
-            "  // Pasos peatonales sutiles antes de cruces detectados\n" +
+            "  float innerDash = (uLanes > 2.5 ? exp(-pow(abs(au - 0.36) * 30.0, 2.0)) : 0.0) * dashPhase * mix(0.42, 0.88, uLightMode);\n" +
+            "  // Pasos peatonales / paso cebra (nítidos en modo claro, igual en oscuro)\n" +
             "  float cw = 0.0;\n" +
             "  if (au < 0.84) {\n" +
             "    float stripes = step(0.45, fract((vUV.x + 1.0) * 3.0));\n" +
             "    float c0 = step(abs(z - uCrossZ.x), 1.15);\n" +
             "    float c1 = step(abs(z - uCrossZ.y), 1.15);\n" +
             "    float c2 = step(abs(z - uCrossZ.z), 1.15);\n" +
-            "    cw = max(c0, max(c1, c2)) * stripes * 0.40;\n" +
+            "    cw = max(c0, max(c1, c2)) * stripes * mix(0.40, 0.92, uLightMode);\n" +
             "  }\n" +
-            "  vec3 markCol = mix(vec3(0.75, 0.80, 0.88), vec3(0.96, 0.97, 0.99), uLightMode);\n" +
-            "  vec3 col = mix(surfCol, markCol, clamp(innerDash + cw, 0.0, 0.72));\n" +
+            "  vec3 markCol = mix(vec3(0.75, 0.80, 0.88), vec3(0.18, 0.23, 0.33), uLightMode);\n" +
+            "  float markAmt = clamp(innerDash + cw, 0.0, mix(0.72, 0.95, uLightMode));\n" +
+            "  vec3 col = mix(surfCol, markCol, markAmt);\n" +
             "  float railMask = railLine * (0.25 + 0.75 * railDash);\n" +
             "  col = mix(col, railCol, clamp(railMask * 1.15, 0.0, 1.0));\n" +
             "  float fog = clamp(1.0 - exp(-pow(vDist * 0.0155, 2.0)), 0.0, 1.0);\n" +
             "  float rearFade = smoothstep(-9.0, -3.5, z);\n" +
-            "  float baseAlpha = inside * mix(0.48, 0.42, uLightMode);\n" +
-            "  float alpha = clamp(max(baseAlpha, railMask * 0.95), 0.0, 1.0) * (1.0 - fog) * rearFade;\n" +
+            "  float baseAlpha = inside * mix(0.48, 0.56, uLightMode);\n" +
+            "  float markAlpha = markAmt * uLightMode * 0.92;\n" +
+            "  float alpha = clamp(max(max(baseAlpha, markAlpha), railMask * 0.95), 0.0, 1.0) * (1.0 - fog) * rearFade;\n" +
             "  gl_FragColor = vec4(mix(col, uFogColor, fog * 0.75), alpha);\n" +
             "}\n";
 
