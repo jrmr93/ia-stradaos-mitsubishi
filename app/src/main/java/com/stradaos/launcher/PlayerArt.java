@@ -16,7 +16,7 @@ public class PlayerArt extends View {
     private final Paint ring = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint prog = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint knob = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Paint art = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint art = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
     private final Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF box = new RectF();
     private Bitmap bitmap, placeholder;

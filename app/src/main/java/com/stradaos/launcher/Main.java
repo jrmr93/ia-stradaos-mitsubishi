@@ -1610,7 +1610,7 @@ public class Main extends Activity {
                 boolean audioNow = amTick != null && amTick.isMusicActive();
                 if (audioNow != lastAudioActive) {
                     lastAudioActive = audioNow;
-                    if (SystemClock.elapsedRealtime() - hurManualStateAt >= 1800) {
+                    if (SystemClock.elapsedRealtime() - hurManualStateAt >= 900) {
                         hurLocalPlaying = audioNow;
                         if (curOrigin == null || "aa".equals(curOrigin) || Projection.isProjectionSource(curSource)) {
                             playingState = audioNow;
@@ -1619,6 +1619,7 @@ public class Main extends Activity {
                     if (trackTv != null && curTitle == null && curArtist == null) renderTrack();
                 }
             } catch (Throwable ignored) { }
+            if (mediaWatcher != null) mediaWatcher.pollChanges();
             // Android 5+: suena música sin canción y sin permiso → el reproductor lo dice (y se quita solo)
             if (trackTv != null && curTitle == null && curArtist == null && wantsNotifAccess() != notifHint) renderTrack();
             // permiso dado pero el sistema no conectó el lector (algunas pantallas): pedirlo otra vez cada minuto
@@ -1839,6 +1840,7 @@ public class Main extends Activity {
         if (apRpmAnim != null) { try { apRpmAnim.cancel(); } catch (Throwable ignored) { } apRpmAnim = null; }
         apGearBar = null; apRail = null; apSteer = null; apLimit = null; apPower = null; apSpeedo = null;
         apRpm = null; apStatusRow = null; apMiniBox = null; ap3dFade = null; ap3dHeader = null; apNavCancelBtn = null; apMapModePill = null; apMapModeDot = null; apMapModeTv = null; apMapModePill2 = null; apMapModeDot2 = null; apMapModeTv2 = null; apCarInner = null; apCarFade = null; apMapBtns = null;
+        apBigPlayerInner = null; apBigPlayerFade = null; apBigArt = null; apBigTitleTv = null; apBigArtistTv = null; apBigSourceTv = null; apBigTimeTv = null; apBigPlayIc = null; apBigBar = null;
         wifiSsidTv = null; hotspotIc = null; lastWifiSt = -99; lastBtSt = -99; lastWifiSsid = null; lastApParkiaTxt = null; lastApParkiaCol = -1; lastApParkiaBarW = -1;
         apWxIc = null; apWxTv = null; apTripTv = null; apBattTv = null; apParkiaTv = null; apOilBarBg = null; apOilBar = null; apParkiaBarBg = null; apParkiaBar = null; apOilIc = null; apParkiaIc = null;
         apCarOdoTv = null; apCarOdoSubTv = null; apCarOilLeftTv = null; apCarOilNextTv = null; apCarOilDetailTv = null; apCarOilPctTv = null; apCarOilBarBg = null; apCarOilBar = null; apCarOilIc = null; apCarMaintList = null;
@@ -8013,10 +8015,14 @@ public class Main extends Activity {
     private Autopilot.ArcSpeedo apSpeedo;
     private Autopilot.ArcRpm apRpm;
     private LinearLayout apStatusRow, ap3dHeader, apMapModePill, apMapModePill2;
-    private FrameLayout apMiniBox, apCarInner;
-    private View ap3dFade, apMapModeDot, apMapModeDot2, apCarFade;
+    private FrameLayout apMiniBox, apCarInner, apBigPlayerInner;
+    private View ap3dFade, apMapModeDot, apMapModeDot2, apCarFade, apBigPlayerFade;
     private View[] apMapBtns;
-    private float apCarBaseW;
+    private float apCarBaseW, apBigPlayerBaseW;
+    private PlayerArt apBigArt;
+    private TextView apBigTitleTv, apBigArtistTv, apBigSourceTv, apBigTimeTv;
+    private ImageView apBigPlayIc;
+    private Faro.Timeline apBigBar;
     private TextView apMapModeTv, apMapModeTv2, apNavCancelBtn;
     private boolean apRpmMode;
     private float apRpmMorph;
@@ -8390,6 +8396,10 @@ public class Main extends Activity {
             public boolean isKeepAlive() { return videoCard != null && videoCard.isKeepAlivePlaying(); }
         });
 
+        // Página 4: Reproductor de música grande con carátula, título, artista y controles amplios
+        FrameLayout pageBigPlayer = buildAutopilotBigPlayerPage(lw, lh);
+        centerPager.addPage(pageBigPlayer);
+
         centerPager.setListener(new CenterPager.Listener() {
             public void onPage(int p) {
                 prefs.edit().putInt("ap_stage_page", p).apply();
@@ -8400,10 +8410,12 @@ public class Main extends Activity {
                 if (p == 1 && liveMap != null) liveMap.follow();
                 if (p == 2) renderAutopilotCarPage();
                 if (videoCard != null && videoBig == null) videoCard.setActive(p == 3);
+                if (p == 4) renderTrack();
+                syncAutopilotMiniPlayerVisibility(true);
             }
         });
         int savedPage = prefs.getInt("ap_stage_page", 0);
-        if (savedPage < 0 || savedPage > 3) savedPage = 0;
+        if (savedPage < 0 || savedPage > 4) savedPage = 0;
         centerPager.setPage(savedPage);
 
         apRoad.bindCluster(null, apSteer);
@@ -8499,7 +8511,9 @@ public class Main extends Activity {
             buildAutopilotMiniPlayer(rx + 6, ry + spH + stripH + 8, rw - 12, plH);
         } else {
             trackTv = null; artistTv = null; sourceTv = null; timePosTv = null; playerArt = null; playIc = null;
+            renderTrack();
         }
+        syncAutopilotMiniPlayerVisibility(false);
 
         // Capa superior fija: Velocímetro (derecha) + Cuentarrevoluciones espejo OBD2 (izquierda) + Señal de límite
         // Al agregarse después de centerPager, siempre flotan encima sin necesidad de bringToFront() durante animaciones.
@@ -8719,6 +8733,209 @@ public class Main extends Activity {
         premTopRow = right;
         float rightX = brandX + bwLogo + 6;
         place(board, right, rightX, y, Math.max(120, xr - rightX), apTopH);
+    }
+
+    /** Muestra u oculta el reproductor pequeño: se oculta en la página del reproductor grande (página 4) o en modo Dual Cockpit RPM. */
+    private void syncAutopilotMiniPlayerVisibility(boolean animate) {
+        final View mini = apMiniBox;
+        if (mini == null) return;
+        boolean onBigPlayer = centerPager != null && centerPager.page() == 4;
+        final boolean hide = apRpmMode || onBigPlayer;
+        mini.animate().cancel();
+        if (hide) {
+            if (animate && mini.getVisibility() == View.VISIBLE) {
+                mini.animate().alpha(0f).translationY(14f * s).setDuration(180L).withEndAction(new Runnable() {
+                    public void run() {
+                        boolean stillHide = apRpmMode || (centerPager != null && centerPager.page() == 4);
+                        if (stillHide) mini.setVisibility(View.GONE);
+                    }
+                }).start();
+            } else {
+                mini.setAlpha(0f);
+                mini.setTranslationY(0f);
+                mini.setVisibility(View.GONE);
+            }
+        } else {
+            boolean wasHidden = mini.getVisibility() != View.VISIBLE;
+            mini.setVisibility(View.VISIBLE);
+            if (animate && wasHidden) {
+                mini.setAlpha(0f);
+                mini.setTranslationY(14f * s);
+                mini.animate().alpha(1f).translationY(0f).setDuration(220L).start();
+            } else {
+                mini.setAlpha(1f);
+                mini.setTranslationY(0f);
+            }
+        }
+    }
+
+    /** Página 4 del carrusel Autopilot: reproductor multimedia grande con carátula, título, artista y controles amplios. */
+    private FrameLayout buildAutopilotBigPlayerPage(float lw, float lh) {
+        FrameLayout outer = new FrameLayout(this);
+        FrameLayout page = new FrameLayout(this);
+        apBigPlayerInner = page;
+        apBigPlayerBaseW = lw;
+        place(outer, page, 0, 0, lw, lh);
+
+        float padL = 14, padR = vertical ? 14 : 28, padT = 10, padB = 20;
+        float uw = Math.max(180, lw - padL - padR);
+        float uh = Math.max(160, lh - padT - padB);
+
+        // Tarjeta contenedora con bordes suaves y contraste para modo claro y oscuro
+        FrameLayout panel = new FrameLayout(this);
+        GradientDrawable pBg = round(Autopilot.pill(LIGHT), 20);
+        pBg.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        panel.setBackground(pBg);
+        place(page, panel, padL, padT, uw, uh);
+
+        float inPad = 16;
+        float iw = Math.max(140, uw - inPad * 2f);
+        float ih = Math.max(130, uh - inPad * 2f);
+
+        View.OnClickListener openSourceClick = new View.OnClickListener() {
+            public void onClick(View v) {
+                if (curTitle == null && curArtist == null && notifHint && SDK >= 21) {
+                    askNotifAccess();
+                } else if ("CarPlay".equals(curSource) || ("CarPlay".equals(Projection.activeMode) && ("aa".equals(curOrigin) || projectionActive()))) {
+                    openCarPlay();
+                } else if ("aa".equals(curOrigin) || Projection.isProjectionSource(curSource) || projectionActive()) {
+                    openAndroidAuto();
+                } else {
+                    openMusicApp();
+                }
+            }
+        };
+        View.OnLongClickListener diagLongClick = new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                showMiniPlayerDiag();
+                return true;
+            }
+        };
+
+        float ctrlH = Math.max(50, Math.min(64, ih * 0.23f));
+        float barGap = 12;
+        float barH = 4;
+        float heroH = Math.max(84, ih - ctrlH - barGap - barH - 12);
+
+        boolean landscapeCard = !vertical && iw >= 310;
+
+        // Carátula grande redondeada
+        float artSz = landscapeCard
+                ? Math.max(96, Math.min(heroH, iw * 0.42f))
+                : Math.max(88, Math.min(heroH * 0.56f, iw * 0.52f));
+        FrameLayout artWrap = new FrameLayout(this);
+        GradientDrawable aw = round(Autopilot.tile(LIGHT), 20);
+        aw.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        artWrap.setBackground(aw);
+        apBigArt = new PlayerArt(this, s, asset("ic/music_note.png"));
+        apBigArt.setTile(Autopilot.tile(LIGHT));
+        place(artWrap, apBigArt, 3, 3, artSz - 6, artSz - 6);
+        artWrap.setOnClickListener(openSourceClick);
+        artWrap.setOnLongClickListener(diagLongClick);
+
+        // Columna de textos grandes (fuente, título, artista, tiempo/estado)
+        LinearLayout infoCol = new LinearLayout(this);
+        infoCol.setOrientation(LinearLayout.VERTICAL);
+        infoCol.setGravity(landscapeCard ? Gravity.CENTER_VERTICAL : Gravity.CENTER);
+        infoCol.setOnClickListener(openSourceClick);
+        infoCol.setOnLongClickListener(diagLongClick);
+
+        apBigSourceTv = tv("", 10.5f, LIGHT ? 0xFF1D4ED8 : 0xFF60A5FA, true);
+        GradientDrawable srcBg = round(LIGHT ? 0x1A2563EB : 0x2660A5FA, 10);
+        apBigSourceTv.setBackground(srcBg);
+        apBigSourceTv.setPadding((int) (10 * s), (int) (3 * s), (int) (10 * s), (int) (3 * s));
+        apBigSourceTv.setSingleLine(true);
+        apBigSourceTv.setVisibility(View.GONE);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-2, -2);
+        slp.bottomMargin = (int) (8 * s);
+        infoCol.addView(apBigSourceTv, slp);
+
+        apBigTitleTv = tv("Esperando reproducción", landscapeCard ? 21f : 18f, TEXT, true);
+        apBigTitleTv.setMaxLines(2);
+        apBigTitleTv.setEllipsize(TextUtils.TruncateAt.END);
+        apBigTitleTv.setGravity(landscapeCard ? Gravity.START : Gravity.CENTER_HORIZONTAL);
+        infoCol.addView(apBigTitleTv, new LinearLayout.LayoutParams(-1, -2));
+
+        apBigArtistTv = tv("", landscapeCard ? 14.5f : 13f, MUTED, false);
+        apBigArtistTv.setSingleLine(true);
+        apBigArtistTv.setEllipsize(TextUtils.TruncateAt.END);
+        apBigArtistTv.setGravity(landscapeCard ? Gravity.START : Gravity.CENTER_HORIZONTAL);
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, -2);
+        alp.topMargin = (int) (4 * s);
+        infoCol.addView(apBigArtistTv, alp);
+
+        apBigTimeTv = tv("", 12f, MUTED, false);
+        apBigTimeTv.setSingleLine(true);
+        apBigTimeTv.setGravity(landscapeCard ? Gravity.START : Gravity.CENTER_HORIZONTAL);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-1, -2);
+        tlp.topMargin = (int) (8 * s);
+        infoCol.addView(apBigTimeTv, tlp);
+
+        if (landscapeCard) {
+            float artY = inPad + (heroH - artSz) * 0.5f;
+            place(panel, artWrap, inPad, artY, artSz, artSz);
+            float infoX = inPad + artSz + 18;
+            float infoW = Math.max(100, iw - artSz - 18);
+            place(panel, infoCol, infoX, inPad, infoW, heroH);
+        } else {
+            float artX = inPad + (iw - artSz) * 0.5f;
+            place(panel, artWrap, artX, inPad, artSz, artSz);
+            float infoY = inPad + artSz + 8;
+            float infoH = Math.max(54, heroH - artSz - 8);
+            place(panel, infoCol, inPad, infoY, iw, infoH);
+        }
+
+        // Barra de progreso grande
+        float ctrlY = inPad + ih - ctrlH;
+        float barY = ctrlY - barGap - barH;
+        apBigBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF3A4150 : 0xFF56B8FF);
+        place(panel, apBigBar, inPad + 2, barY, iw - 4, barH);
+
+        // Barra grande de controles ⏮  ⏸/▶  ⏭
+        LinearLayout ctrl = new LinearLayout(this);
+        ctrl.setOrientation(LinearLayout.HORIZONTAL);
+        ctrl.setGravity(Gravity.CENTER);
+        GradientDrawable ctrlBg = round(Autopilot.tile(LIGHT), 16);
+        ctrlBg.setStroke(Math.max(1, (int) s), Autopilot.pillEdge(LIGHT));
+        ctrl.setBackground(ctrlBg);
+        place(panel, ctrl, inPad, ctrlY, iw, ctrlH);
+
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, ctrlH, 24, 0);
+        ctrl.addView(prev, new LinearLayout.LayoutParams(0, -1, 1f));
+        prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
+
+        FrameLayout playWrap = new FrameLayout(this);
+        FrameLayout playBtn = new FrameLayout(this);
+        float pillSz = Math.min(ctrlH - 10, 50);
+        GradientDrawable pCircle = round(LIGHT ? 0x181D4ED8 : 0x2A60A5FA, pillSz * 0.5f);
+        playBtn.setBackground(pCircle);
+        apBigPlayIc = new ImageView(this);
+        apBigPlayIc.setImageBitmap(asset("ic/play_arrow.png"));
+        apBigPlayIc.setColorFilter(TEXT);
+        FrameLayout.LayoutParams bplp = new FrameLayout.LayoutParams((int) (26 * s), (int) (26 * s));
+        bplp.gravity = Gravity.CENTER;
+        playBtn.addView(apBigPlayIc, bplp);
+        FrameLayout.LayoutParams pwl = new FrameLayout.LayoutParams((int) (pillSz * 1.45f * s), (int) (pillSz * s));
+        pwl.gravity = Gravity.CENTER;
+        playWrap.addView(playBtn, pwl);
+        ctrl.addView(playWrap, new LinearLayout.LayoutParams(0, -1, 1f));
+        playWrap.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
+
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, ctrlH, 24, 0);
+        ctrl.addView(next, new LinearLayout.LayoutParams(0, -1, 1f));
+        next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
+
+        // Degradado suave en el borde derecho para fundirse con el velocímetro en modo normal
+        if (!vertical) {
+            View fade = new View(this);
+            int bg = Autopilot.base(LIGHT);
+            fade.setBackground(new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, new int[]{bg & 0x00FFFFFF, bg}));
+            apBigPlayerFade = fade;
+            place(outer, fade, lw - 24, 0, 24, lh);
+        } else {
+            apBigPlayerFade = null;
+        }
+        return outer;
     }
 
     /** Minireproductor estilo referencia: carátula cuadrada redondeada a la izquierda, título arriba y barra ⏮ ⏸ ⏭ debajo. */
@@ -10049,6 +10266,29 @@ public class Main extends Activity {
         if (apCarFade != null) {
             apCarFade.setAlpha(on ? 0f : 1f);
         }
+        if (apBigPlayerInner != null) {
+            FrameLayout.LayoutParams blp = (FrameLayout.LayoutParams) apBigPlayerInner.getLayoutParams();
+            if (blp != null) {
+                if (on && !vertical && apBigPlayerBaseW > 1f) {
+                    float centerW = Math.max(160f, bw - 2f * gW - 6f);
+                    float sc = Math.min(1f, centerW / apBigPlayerBaseW);
+                    blp.leftMargin = Math.round(((bw - apBigPlayerBaseW) * 0.5f) * s);
+                    apBigPlayerInner.setLayoutParams(blp);
+                    apBigPlayerInner.setPivotX(apBigPlayerBaseW * 0.5f * s);
+                    apBigPlayerInner.setPivotY(bh * 0.5f * s);
+                    apBigPlayerInner.setScaleX(sc);
+                    apBigPlayerInner.setScaleY(sc);
+                } else {
+                    blp.leftMargin = 0;
+                    apBigPlayerInner.setLayoutParams(blp);
+                    apBigPlayerInner.setScaleX(1f);
+                    apBigPlayerInner.setScaleY(1f);
+                }
+            }
+        }
+        if (apBigPlayerFade != null) {
+            apBigPlayerFade.setAlpha(on ? 0f : 1f);
+        }
         if (videoCard != null && videoBig == null) {
             FrameLayout.LayoutParams vlp = (FrameLayout.LayoutParams) videoCard.getLayoutParams();
             if (vlp != null) {
@@ -10071,8 +10311,8 @@ public class Main extends Activity {
                 videoBig.bringToFront();
             }
         }
-        for (final View sv : new View[]{apStatusRow, apMiniBox}) {
-            if (sv == null) continue;
+        if (apStatusRow != null) {
+            final View sv = apStatusRow;
             sv.animate().cancel();
             if (on) {
                 if (animate) sv.animate().alpha(0f).translationY(18f * s).setDuration(180L).withEndAction(new Runnable() { public void run() { if (apRpmMode) sv.setVisibility(View.GONE); } }).start();
@@ -10087,6 +10327,7 @@ public class Main extends Activity {
                 }
             }
         }
+        syncAutopilotMiniPlayerVisibility(animate);
     }
 
     private void autopilotCarMenu() {
@@ -13424,14 +13665,10 @@ public class Main extends Activity {
                     }
                 }
                 lastMediaCmdLog = tr.toString().trim();
-                h.postDelayed(new Runnable() {
-                    public void run() {
-                        if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
-                        if (mediaWatcher != null) try { mediaWatcher.refresh(); } catch (Throwable ignored) { }
-                        NowPlaying.requestProjectionMediaInfo(Main.this);
-                        updatePlayIcon();
-                    }
-                }, 480);
+                h.removeCallbacks(fastMediaRefresh);
+                h.postDelayed(fastMediaRefresh, 180);
+                h.postDelayed(fastMediaRefresh, 550);
+                h.postDelayed(fastMediaRefresh, 1100);
             }
         };
     }
@@ -13440,11 +13677,20 @@ public class Main extends Activity {
     private boolean lastAudioActive;
     private long hurManualStateAt;
 
+    private final Runnable fastMediaRefresh = new Runnable() {
+        public void run() {
+            if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
+            if (mediaWatcher != null) try { mediaWatcher.pollChanges(); } catch (Throwable ignored) { }
+            NowPlaying.requestProjectionMediaInfo(Main.this);
+            updatePlayIcon();
+        }
+    };
+
     /** Estado efectivo de reproducción (combina playingState, AudioManager y último comando manual en Open Headunit). */
     private boolean isEffectivePlaying() {
         AudioManager am = (AudioManager) getSystemService(AUDIO_SERVICE);
         boolean audioOn = am != null && am.isMusicActive();
-        if (SystemClock.elapsedRealtime() - hurManualStateAt < 1800) {
+        if (SystemClock.elapsedRealtime() - hurManualStateAt < 900) {
             return hurLocalPlaying;
         }
         if (playingState != null) {
@@ -13700,9 +13946,10 @@ public class Main extends Activity {
     }
 
     private void updatePlayIcon() {
-        if (playIc == null) return;
         boolean on = isEffectivePlaying();
-        playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
+        Bitmap ic = asset(on ? "ic/pause.png" : "ic/play_arrow.png");
+        if (playIc != null) playIc.setImageBitmap(ic);
+        if (apBigPlayIc != null) apBigPlayIc.setImageBitmap(ic);
         if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
     }
 
@@ -13790,7 +14037,11 @@ public class Main extends Activity {
         if (t.artist != null) curArtist = t.artist;
         if (t.source != null) curSource = t.source;
         if (t.durationMs > 0) durMs = t.durationMs;
-        if (t.artSet) curArt = t.art;
+        if (t.artSet) {
+            if (newTrack || t.art == null && curArt == null || isBetterArt(t.art, curArt)) {
+                curArt = t.art;
+            }
+        }
         long pos = currentPos();
         if (t.positionMs >= 0) {
             // Con Android Auto, el tiempo bueno es el de la notificación de Open Headunit: si otra fuente (Bluetooth)
@@ -13800,12 +14051,21 @@ public class Main extends Activity {
             else { pos = t.positionMs; posKnown = true; posSrc = String.valueOf(t.origin); }
         }
         if (t.playing != null) {
+            hurManualStateAt = 0;
+            hurLocalPlaying = t.playing;
             playingState = t.playing;
             if (Boolean.TRUE.equals(t.playing) && videoCard != null) videoCard.pauseForExternalMedia();
         }
         posBaseMs = pos;
         posBaseAt = now;
         renderTrack();
+    }
+
+    /** true si la carátula candidata tiene igual o mayor resolución que la actual (evita bajar calidad con miniaturas de notificación). */
+    private static boolean isBetterArt(Bitmap cand, Bitmap cur) {
+        if (cand == null || cand.isRecycled()) return false;
+        if (cur == null || cur.isRecycled()) return true;
+        return (long) cand.getWidth() * cand.getHeight() >= (long) cur.getWidth() * cur.getHeight();
     }
 
     /** Misma canción aunque una fuente la mande recortada o con otras mayúsculas. */
@@ -13984,14 +14244,14 @@ public class Main extends Activity {
             return;
         }
         if (aaWaitTitle != null && sameTitle(aaWaitTitle, curTitle)) { aaWaitTitle = null; h.removeCallbacks(aaWait); }
-        if (art != null) curArt = art;
+        if (isBetterArt(art, curArt)) curArt = art;
         curSource = projLabel;
         if (own && fresh) {
             // Sin Bluetooth, el tiempo y el estado también salen de la notificación.
             if (curArtist == null && NotifArt.lastArtist != null) curArtist = NotifArt.lastArtist;
             if (NotifArt.lastDurMs > 0) durMs = NotifArt.lastDurMs;
             if (NotifArt.lastPosMs >= 0) { posBaseMs = NotifArt.lastPosMs; posBaseAt = now; posKnown = true; posSrc = projLabel; }
-            if (NotifArt.lastPlaying != null) playingState = NotifArt.lastPlaying;
+            if (NotifArt.lastPlaying != null) { hurManualStateAt = 0; hurLocalPlaying = NotifArt.lastPlaying; playingState = NotifArt.lastPlaying; }
         } else if (fresh) {
             aaFixPos(now);
         }
@@ -14215,36 +14475,56 @@ public class Main extends Activity {
     }
 
     private void renderTrack() {
-        if (trackTv == null) return;
+        if (trackTv == null && apBigTitleTv == null) return;
         if (curTitle == null && curArtist == null) {
             notifHint = wantsNotifAccess();
             boolean effPlay = isEffectivePlaying();
             boolean hurHere = hurSessionActive || isServiceRunning(PKG_HUR, "com.andrerinas.openheadunit.aap.AapService")
                     || (installed(PKG_HUR) && (effPlay || aaRunning()));
             boolean compactMini = artistTv != null && artistTv.getVisibility() == View.GONE;
+            String bigT, bigSub, bigSrc = "";
             if (notifHint) {
-                trackTv.setText(I18n.t(compactMini ? "Toca: activar acceso notif." : "Música sonando"));
+                if (trackTv != null) trackTv.setText(I18n.t(compactMini ? "Toca: activar acceso notif." : "Música sonando"));
                 if (artistTv != null) artistTv.setText(I18n.t("Toca para ver la canción"));
+                bigT = I18n.t("Música sonando");
+                bigSub = I18n.t("Toca para activar acceso a notificaciones");
             } else if (hurHere) {
-                trackTv.setText(I18n.t(effPlay ? "Android Auto · Reproduciendo" : "Android Auto · En pausa"));
+                if (trackTv != null) trackTv.setText(I18n.t(effPlay ? "Android Auto · Reproduciendo" : "Android Auto · En pausa"));
                 if (artistTv != null) artistTv.setText(I18n.t("Activa «Pista actual de AA» en Open Headunit"));
+                bigSrc = "ANDROID AUTO";
+                bigT = I18n.t(effPlay ? "Reproduciendo" : "En pausa");
+                bigSub = I18n.t("Activa «Pista actual de AA» en Open Headunit");
             } else if (effPlay) {
-                trackTv.setText(I18n.t("Reproduciendo"));
+                if (trackTv != null) trackTv.setText(I18n.t("Reproduciendo"));
                 if (artistTv != null) artistTv.setText(I18n.t("Radio, Bluetooth o USB"));
+                bigT = I18n.t("Reproduciendo");
+                bigSub = I18n.t("Radio, Bluetooth o USB");
             } else {
-                trackTv.setText(I18n.t("Nada sonando"));
+                if (trackTv != null) trackTv.setText(I18n.t("Nada sonando"));
                 if (artistTv != null) artistTv.setText(I18n.t("Radio, Bluetooth o USB"));
+                bigT = I18n.t("Nada sonando");
+                bigSub = I18n.t("Radio, Bluetooth o USB");
             }
             if (sourceTv != null) sourceTv.setText("");
             if (timePosTv != null) timePosTv.setText("");
             if (playerArt != null) { playerArt.setArt(null); playerArt.setProgress(-1); }
             if (faroBar != null) faroBar.set(-1);
             if (cdPosTv != null) { cdPosTv.setText(""); cdDurTv.setText(""); }
+            if (apBigTitleTv != null) apBigTitleTv.setText(bigT);
+            if (apBigArtistTv != null) apBigArtistTv.setText(bigSub);
+            if (apBigSourceTv != null) {
+                apBigSourceTv.setText(bigSrc);
+                apBigSourceTv.setVisibility(bigSrc.length() > 0 ? View.VISIBLE : View.GONE);
+            }
+            if (apBigTimeTv != null) apBigTimeTv.setText("");
+            if (apBigArt != null) { apBigArt.setArt(null); apBigArt.setProgress(-1); }
+            if (apBigBar != null) apBigBar.set(-1);
         } else {
             boolean aaOff = (Projection.isProjectionSource(curSource) || (curSource != null && curSource.toLowerCase(ES).contains("headunit")))
                     && ("Conectado".equalsIgnoreCase(curArtist) || "Connected".equalsIgnoreCase(curArtist)
                         || "Android Auto".equalsIgnoreCase(curTitle) || "Open Headunit".equalsIgnoreCase(curTitle));
-            String displayTitle = curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : "");
+            String rawTitle = curTitle != null ? curTitle : (curSource != null ? I18n.t(curSource) : "");
+            String displayTitle = rawTitle;
             if (artistTv != null && artistTv.getVisibility() == View.GONE) {
                 if (aaOff) {
                     displayTitle = I18n.t("Activa «Pista actual de AA» en Open Headunit");
@@ -14252,17 +14532,32 @@ public class Main extends Activity {
                     displayTitle = curTitle + " · " + curArtist;
                 }
             }
-            trackTv.setText(displayTitle);
-            if (artistTv != null) artistTv.setText(aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : ""));
-            if (sourceTv != null) sourceTv.setText(curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "");
-            if (playerArt != null) playerArt.setArt(curArt != null || aaOff ? curArt : onlineCover());
+            String displayArtist = aaOff ? I18n.t("Activa «Pista actual de AA» en Open Headunit") : (curArtist != null ? curArtist : "");
+            String displaySrc = curSource != null ? I18n.t(curSource).toUpperCase(I18n.loc) : "";
+            Bitmap artBmp = curArt;
+            if (!aaOff) {
+                boolean lowRes = curArt == null || curArt.isRecycled() || Math.min(curArt.getWidth(), curArt.getHeight()) < 180;
+                if (lowRes) {
+                    Bitmap hd = onlineCover();
+                    if (isBetterArt(hd, artBmp)) artBmp = hd;
+                }
+            }
+
+            if (trackTv != null) trackTv.setText(displayTitle);
+            if (artistTv != null) artistTv.setText(displayArtist);
+            if (sourceTv != null) sourceTv.setText(displaySrc);
+            if (playerArt != null) playerArt.setArt(artBmp);
+
+            if (apBigTitleTv != null) apBigTitleTv.setText(rawTitle);
+            if (apBigArtistTv != null) apBigArtistTv.setText(displayArtist);
+            if (apBigSourceTv != null) {
+                apBigSourceTv.setText(displaySrc);
+                apBigSourceTv.setVisibility(displaySrc.length() > 0 ? View.VISIBLE : View.GONE);
+            }
+            if (apBigArt != null) apBigArt.setArt(artBmp);
             updateProgress();
         }
-        if (playIc != null) {
-            boolean on = isEffectivePlaying();
-            playIc.setImageBitmap(asset(on ? "ic/pause.png" : "ic/play_arrow.png"));
-            if (ckDot != null) ckDot.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
-        }
+        updatePlayIcon();
     }
 
     /**
@@ -14277,19 +14572,19 @@ public class Main extends Activity {
         if (k.equals(coverAsked)) return null;
         coverAsked = k;
         h.postDelayed(new Runnable() { public void run() {
-            if (curArt != null || curTitle == null || curArtist == null || !k.equals(CoverFetch.key(curArtist, curTitle))) return;
+            boolean hasHd = curArt != null && !curArt.isRecycled() && Math.min(curArt.getWidth(), curArt.getHeight()) >= 180;
+            if (hasHd || curTitle == null || curArtist == null || !k.equals(CoverFetch.key(curArtist, curTitle))) return;
             CoverFetch.fetch(Main.this, curArtist, curTitle, new CoverFetch.Listener() {
                 public void onCover(final String key, final Bitmap art) {
                     if (art == null) return;
                     h.post(new Runnable() { public void run() {
-                        // queda con su canción: solo se muestra mientras suene esa y la fuente no traiga carátula
                         coverKey = key;
                         coverArt = art;
                         renderTrack();
                     }});
                 }
             });
-        }}, 1000);
+        }}, 250);
         return null;
     }
 
@@ -14327,27 +14622,39 @@ public class Main extends Activity {
             cdPosTv.setText(has && posKnown ? fmt(currentPos()) : "");
             cdDurTv.setText(has ? fmt(durMs) : "");
         }
-        if (playerArt == null || (curTitle == null && curArtist == null)) return;
+        if ((playerArt == null && apBigArt == null) || (curTitle == null && curArtist == null)) return;
         if (durMs > 0 && posKnown) {
             long p = currentPos();
-            playerArt.setProgress(p / (float) durMs);
-            if (timePosTv != null) timePosTv.setText(fmt(p) + "  /  " + fmt(durMs));
-            if (faroBar != null) faroBar.set(p / (float) durMs);
+            float frac = p / (float) durMs;
+            String txt = fmt(p) + "  /  " + fmt(durMs);
+            if (playerArt != null) playerArt.setProgress(frac);
+            if (timePosTv != null) timePosTv.setText(txt);
+            if (faroBar != null) faroBar.set(frac);
+            if (apBigArt != null) apBigArt.setProgress(frac);
+            if (apBigTimeTv != null) apBigTimeTv.setText(txt);
+            if (apBigBar != null) apBigBar.set(frac);
         } else if (durMs > 0) {
-            playerArt.setProgress(-1);
-            if (timePosTv != null) timePosTv.setText(fmt(durMs));
+            String txt = fmt(durMs);
+            if (playerArt != null) playerArt.setProgress(-1);
+            if (timePosTv != null) timePosTv.setText(txt);
             if (faroBar != null) faroBar.set(-1);
+            if (apBigArt != null) apBigArt.setProgress(-1);
+            if (apBigTimeTv != null) apBigTimeTv.setText(txt);
+            if (apBigBar != null) apBigBar.set(-1);
         } else {
-            playerArt.setProgress(-1);
+            if (playerArt != null) playerArt.setProgress(-1);
             if (timePosTv != null) timePosTv.setText("");
             if (faroBar != null) faroBar.set(-1);
+            if (apBigArt != null) apBigArt.setProgress(-1);
+            if (apBigTimeTv != null) apBigTimeTv.setText("");
+            if (apBigBar != null) apBigBar.set(-1);
         }
     }
 
     private final Runnable progressTick = new Runnable() {
         public void run() {
             updateProgress();
-            h.postDelayed(this, Boolean.TRUE.equals(playingState) ? 1000 : 4000);
+            h.postDelayed(this, isEffectivePlaying() ? 1000 : 1500);
         }
     };
 

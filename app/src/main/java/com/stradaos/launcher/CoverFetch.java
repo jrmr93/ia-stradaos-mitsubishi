@@ -88,16 +88,11 @@ public class CoverFetch {
             } catch (Throwable e) { dzEarlyErr = brief(e); }
         }
         plainUsed = false;
-        try { b = musicBrainz(t, a, dir, f); mbAnswered = true; mb = b != null ? "sí" : "sin portada"; }
-        catch (Throwable e) { err = e; mb = brief(e); }
-        if (plainUsed) mb += " (sin cifrar)";
-        if (b != null) { lastInfo = title + ": descargada de Cover Art Archive" + (plainUsed ? " (sin cifrar)" : ""); return b; }
-        plainUsed = false;
         try { b = itunes(t, a, dir, f); itAnswered = true; it = b != null ? "sí" : "sin portada"; }
-        catch (Throwable e) { if (err == null) err = e; it = brief(e); }
+        catch (Throwable e) { err = e; it = brief(e); }
         if (plainUsed) it += " (sin cifrar)";
         if (b != null) { lastInfo = title + ": descargada de iTunes" + (plainUsed ? " (sin cifrar)" : ""); return b; }
-        // 2.36 r2: Deezer, tercera fuente (su API y sus imágenes responden también sin cifrar)
+        // 2.36 r2: Deezer (rápido, sin pausa de rate-limit)
         boolean dzAnswered = false;
         String dz;
         plainUsed = false;
@@ -107,6 +102,11 @@ public class CoverFetch {
         catch (Throwable e) { if (err == null) err = e; dz = brief(e); }
         if (plainUsed) dz += " (sin cifrar)";
         if (b != null) { lastInfo = title + ": descargada de Deezer" + (plainUsed ? " (sin cifrar)" : ""); return b; }
+        plainUsed = false;
+        try { b = musicBrainz(t, a, dir, f); mbAnswered = true; mb = b != null ? "sí" : "sin portada"; }
+        catch (Throwable e) { if (err == null) err = e; mb = brief(e); }
+        if (plainUsed) mb += " (sin cifrar)";
+        if (b != null) { lastInfo = title + ": descargada de Cover Art Archive" + (plainUsed ? " (sin cifrar)" : ""); return b; }
         if (mbAnswered && itAnswered && dzAnswered) {
             // las tres respondieron y no hay portada: se anota (sin internet no se llega aquí)
             save(dir, none, new byte[0]);

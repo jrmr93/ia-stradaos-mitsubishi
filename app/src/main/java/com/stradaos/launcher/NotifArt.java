@@ -225,11 +225,18 @@ public class NotifArt extends AccessibilityService {
             // Descartar avisos que no son de música salvo que traigan canción real, carátula, sesión o controles multimedia
             if (art == null && !progress && !looksMedia && !hasMediaButtons && !hasRealSong) return;
 
+            String prevTitle = lastTitle;
             if (!parseAndStore(pr, texts, act, art != null || looksMedia || hasMediaButtons)) return;
             if (looksMedia || hasMediaButtons) {
                 extractActions(n);
             }
-            if (art != null) lastArt = art;
+            if (art != null) {
+                boolean sameSong = prevTitle != null && lastTitle != null && prevTitle.equalsIgnoreCase(lastTitle);
+                if (!sameSong || lastArt == null || lastArt.isRecycled()
+                        || (long) art.getWidth() * art.getHeight() >= (long) lastArt.getWidth() * lastArt.getHeight()) {
+                    lastArt = art;
+                }
+            }
             lastTexts = texts;
             lastPkg = pkg;
             StringBuilder hintBuf = new StringBuilder(pkg);
@@ -244,38 +251,46 @@ public class NotifArt extends AccessibilityService {
         } catch (Throwable ignored) { }
     }
 
+    private static Bitmap pickLargerArt(Bitmap cur, Bitmap cand) {
+        if (cand == null || cand.isRecycled()) return cur;
+        if (cur == null || cur.isRecycled()) return cand;
+        return (long) cand.getWidth() * cand.getHeight() > (long) cur.getWidth() * cur.getHeight() ? cand : cur;
+    }
+
     private static Bitmap extractArt(android.content.Context ctx, String pkg, Notification n) {
         if (n == null) return null;
-        try {
-            if (n.largeIcon != null && !n.largeIcon.isRecycled()) return n.largeIcon;
-        } catch (Throwable ignored) { }
-        try {
-            if (Build.VERSION.SDK_INT >= 23 && n.getLargeIcon() != null) {
-                Bitmap b = drawableToBitmap(n.getLargeIcon().loadDrawable(ctx));
-                if (b != null) return b;
-            }
-        } catch (Throwable ignored) { }
+        Bitmap best = null;
+        // Buscar primero las fuentes de MAYOR resolución (EXTRA_LARGE_ICON_BIG / EXTRA_PICTURE) y quedarse con la más grande
         try {
             android.os.Bundle ex = Build.VERSION.SDK_INT >= 19 ? n.extras : null;
             if (ex != null) {
                 for (String key : new String[]{
                         Notification.EXTRA_LARGE_ICON_BIG,
-                        Notification.EXTRA_LARGE_ICON,
-                        Notification.EXTRA_PICTURE
+                        Notification.EXTRA_PICTURE,
+                        Notification.EXTRA_LARGE_ICON
                 }) {
                     Object o = ex.get(key);
-                    if (o instanceof Bitmap && !((Bitmap) o).isRecycled()) return (Bitmap) o;
-                    if (Build.VERSION.SDK_INT >= 23 && o instanceof android.graphics.drawable.Icon) {
-                        Bitmap b = drawableToBitmap(((android.graphics.drawable.Icon) o).loadDrawable(ctx));
-                        if (b != null) return b;
+                    if (o instanceof Bitmap && !((Bitmap) o).isRecycled()) best = pickLargerArt(best, (Bitmap) o);
+                    else if (Build.VERSION.SDK_INT >= 23 && o instanceof android.graphics.drawable.Icon) {
+                        best = pickLargerArt(best, drawableToBitmap(((android.graphics.drawable.Icon) o).loadDrawable(ctx)));
                     }
                 }
             }
         } catch (Throwable ignored) { }
+        try {
+            if (Build.VERSION.SDK_INT >= 23 && n.getLargeIcon() != null) {
+                best = pickLargerArt(best, drawableToBitmap(n.getLargeIcon().loadDrawable(ctx)));
+            }
+        } catch (Throwable ignored) { }
+        try {
+            if (n.largeIcon != null && !n.largeIcon.isRecycled()) best = pickLargerArt(best, n.largeIcon);
+        } catch (Throwable ignored) { }
         // Respaldo: muchas apps de Android Auto / CarPlay ponen la carátula en un ImageView dentro de RemoteViews
-        Bitmap rvArt = extractRemoteArt(ctx, pkg, n.bigContentView);
-        if (rvArt == null) rvArt = extractRemoteArt(ctx, pkg, n.contentView);
-        return rvArt;
+        if (best == null || (best.getWidth() < 200 && best.getHeight() < 200)) {
+            best = pickLargerArt(best, extractRemoteArt(ctx, pkg, n.bigContentView));
+            best = pickLargerArt(best, extractRemoteArt(ctx, pkg, n.contentView));
+        }
+        return best;
     }
 
     private static android.content.Context pkgCtx(android.content.Context ctx, String pkg) {

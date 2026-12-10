@@ -26,6 +26,36 @@ public class MediaWatcher {
      *  se puso en segundo plano), el reproductor pasa a ella aunque la lista de sesiones no haya cambiado. */
     private final List<MediaController> all = new ArrayList<MediaController>();
     private final List<MediaController.Callback> allCb = new ArrayList<MediaController.Callback>();
+    private String lastSig = "";
+
+    /** Comprobación rápida y ligera del estado/metadatos actuales sin re-registrar listeners (evita demoras en Android 8.x). */
+    public void pollChanges() {
+        try {
+            if (current == null) {
+                if (msm != null) {
+                    List<MediaController> list = msm.getActiveSessions(new ComponentName(ctx, MediaListener.class));
+                    if (list != null && !list.isEmpty()) pick(list);
+                }
+                return;
+            }
+            MediaMetadata m = current.getMetadata();
+            PlaybackState st = current.getPlaybackState();
+            String title = m != null ? m.getString(MediaMetadata.METADATA_KEY_TITLE) : null;
+            if (title == null && m != null) title = m.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
+            String artist = m != null ? m.getString(MediaMetadata.METADATA_KEY_ARTIST) : null;
+            int s = st != null ? st.getState() : -1;
+            long pos = st != null ? st.getPosition() / 2000L : -1;
+            Bitmap b = m != null ? m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART) : null;
+            if (b == null && m != null) b = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            String sig = current.getPackageName() + "|" + title + "|" + artist + "|" + s + "|" + (b != null ? b.getWidth() + "x" + b.getHeight() : "0");
+            if (!sig.equals(lastSig)) {
+                lastSig = sig;
+                emit();
+            } else if (pos >= 0 && s == PlaybackState.STATE_PLAYING && st != null && st.getLastPositionUpdateTime() > 0) {
+                // sin cambios de pista/estado, no reemitir innecesariamente
+            }
+        } catch (Throwable ignored) { }
+    }
 
     public MediaWatcher(Context c, NowPlaying.Listener l) {
         ctx = c.getApplicationContext();
@@ -219,12 +249,14 @@ public class MediaWatcher {
                 t.album = m.getString(MediaMetadata.METADATA_KEY_ALBUM);
                 long d = m.getLong(MediaMetadata.METADATA_KEY_DURATION);
                 if (d > 0) t.durationMs = d;
-                Bitmap art = m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
-                if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_ART);
-                if (art == null) art = m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-                if (art == null) art = artFromUri(m);
-                if (art == null && isProj && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
-                    art = NotifArt.lastArt;
+                Bitmap art = pickLarger(null, m.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART));
+                art = pickLarger(art, m.getBitmap(MediaMetadata.METADATA_KEY_ART));
+                art = pickLarger(art, m.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON));
+                if (art == null || (art.getWidth() < 240 && art.getHeight() < 240)) {
+                    art = pickLarger(art, artFromUri(m));
+                }
+                if (isProj && NotifArt.lastArt != null && !NotifArt.lastArt.isRecycled()) {
+                    art = pickLarger(art, NotifArt.lastArt);
                 }
                 t.art = art;
                 t.artSet = art != null || !isProj;
@@ -266,6 +298,12 @@ public class MediaWatcher {
             }
         }
         listener.onTrack(t);
+    }
+
+    private static Bitmap pickLarger(Bitmap cur, Bitmap cand) {
+        if (cand == null || cand.isRecycled()) return cur;
+        if (cur == null || cur.isRecycled()) return cand;
+        return (long) cand.getWidth() * cand.getHeight() > (long) cur.getWidth() * cur.getHeight() ? cand : cur;
     }
 
     private Bitmap artFromUri(MediaMetadata m) {
