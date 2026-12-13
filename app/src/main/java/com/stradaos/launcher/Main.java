@@ -8968,6 +8968,7 @@ public class Main extends Activity {
         float barY = hh - barH - 4;
         LinearLayout ctrl = new LinearLayout(this);
         ctrl.setGravity(Gravity.CENTER);
+        ctrl.setClickable(true);
         ctrl.setBackground(round(Autopilot.tile(LIGHT), 10));
         place(card, ctrl, tx, barY, tw, barH);
 
@@ -8992,7 +8993,8 @@ public class Main extends Activity {
         faroBar = new Faro.Timeline(this, s, Faro.track(LIGHT), LIGHT ? 0xFF3A4150 : 0xFF56B8FF);
         place(card, faroBar, tx + 2, barY - 4, tw - 4, 2.5f);
 
-        card.setOnClickListener(new View.OnClickListener() {
+        // Abrir la app activa/predeterminada SOLO al tocar la portada del círculo (nunca en los controles)
+        artWrap.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (curTitle == null && curArtist == null && notifHint && SDK >= 21) {
                     askNotifAccess();
@@ -9005,12 +9007,14 @@ public class Main extends Activity {
                 }
             }
         });
-        card.setOnLongClickListener(new View.OnLongClickListener() {
+        View.OnLongClickListener diagLp = new View.OnLongClickListener() {
             public boolean onLongClick(View v) {
                 showMiniPlayerDiag();
                 return true;
             }
-        });
+        };
+        artWrap.setOnLongClickListener(diagLp);
+        trackTv.setOnLongClickListener(diagLp);
         renderTrack();
     }
 
@@ -9116,7 +9120,7 @@ public class Main extends Activity {
             (cur.equals("audio_key") ? "✓ " : "") + "AudioManager (dispatchMediaKeyEvent)"
         };
         new TB(this, dlg()).raw().wide()
-            .setTitle("Modo de control Open Headunit (prueba ▶/⏸)")
+            .setTitle("Modo de control Open Headunit (▶/⏸)")
             .setItems(labels, new DialogInterface.OnClickListener() {
                 public void onClick(DialogInterface d, int w) {
                     String chosen = keys[w];
@@ -11655,17 +11659,7 @@ public class Main extends Activity {
                 .setPositiveButton(I18n.t("Cerrar"), null)
                 .show();
         }});
-        if (getPackageName().endsWith(".debug") && !free) {
-            // solo en StradaOS Prueba: probar el desbloqueo de verdad (con el ID y el código de esta pantalla)
-            final boolean t = prefs.getBoolean("lic_test", false);
-            TextView tt = tv(t ? "Prueba: volver a aplicar sin código" : "Prueba: desbloquear como en la versión normal", 11, RED, true);
-            multiLine(tt);
-            tt.setPadding((int) (2 * s), (int) (6 * s), 0, 0);
-            cell.addView(tt);
-            tt.setOnClickListener(new View.OnClickListener() { public void onClick(View v) {
-                prefs.edit().putBoolean("lic_test", !t).apply();
-                showSettings(C_STYLE); }});
-        }
+
         return cell;
     }
 
@@ -17781,7 +17775,7 @@ public class Main extends Activity {
             }});
         if (clwBt) {
             row(b, "Escuchar el Bluetooth", "En esta pantalla, toca ▶ en el inicio: StradaOS pasa el sonido a Bluetooth (por ejemplo, si venías de la radio)", null, null);
-            toggle(b, "Pasar a Bluetooth al dar play en el celular (en prueba)", "Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular",
+            toggle(b, "Pasar a Bluetooth al dar play en el celular", "Abre un instante «Audio Bluetooth» y vuelve. En algunas pantallas no detecta el play del celular",
                 prefs.getBoolean("bt_auto3", false), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("bt_auto3", i == 1).apply(); showSettings(settingsCat);
                 }});
@@ -17909,13 +17903,7 @@ public class Main extends Activity {
         row(out, "Abrir el launcher de fábrica", "Sale de StradaOS sin desinstalarlo", null, new Runnable() { public void run() { openFactoryLauncher(); } });
         row(out, "Desactivar StradaOS", "Si la pantalla quedó atrapada en StradaOS: se apaga solo, sin ventanas de Android", null, new Runnable() { public void run() { confirmDisableSelf(); } });
         row(out, "Desinstalar StradaOS", "Android pide confirmar", null, new Runnable() { public void run() { uninstallSelf(); } });
-        if (getPackageName().endsWith(".debug")) {
-            LinearLayout sm = section(body, "Versión de prueba");
-            choice(sm, "Simular pantalla", "Para probar otros tamaños en una tablet o celular", new String[]{"Real", "1024×600", "1280×720", "1920×720", "2000×1200", "1280×480", "768×1024", "1080×1920"},
-                prefs.getInt("sim_screen", 0), new IntCb() { public void on(int i) {
-                    prefs.edit().putInt("sim_screen", i).apply(); rebuild(); showSettings(settingsCat);
-                }});
-        }
+
         LinearLayout c = section(body, "Equipo");
         row(c, "Ajustes del equipo", "Los ajustes de la pantalla (los de la marca si los tiene)", null, new Runnable() { public void run() {
             openSystemSettings();
@@ -19956,7 +19944,7 @@ public class Main extends Activity {
         compatLine(b, "Inicio, mapa, clima, velocímetro", "Android 4.1+", true, null);
         compatLine(b, "Pista y carátula por Bluetooth", "Android 4.1+", true, clwBt ? "app Bluetooth de fábrica detectada" : "depende de la marca");
         compatLine(b, "Botón ▶ del inicio pasa el sonido a Bluetooth", "Pantallas Clinkway / Autochips", clwBt, clwBt ? "funciona aunque vengas de la radio" : "en otras marcas: «Abrir la app de música Bluetooth al conectar»");
-        compatLine(b, "Pasar a Bluetooth al dar play en el celular (en prueba)", "Pantallas Clinkway / Autochips", clwBt, clwBt ? (btAutoOn() ? "activado" : "desactivado; en algunas pantallas no detecta el play del celular") : null);
+        compatLine(b, "Pasar a Bluetooth al dar play en el celular", "Pantallas Clinkway / Autochips", clwBt, clwBt ? (btAutoOn() ? "activado" : "desactivado; en algunas pantallas no detecta el play del celular") : null);
         boolean fy = fytOn();
         compatLine(b, "Tema según las luces, batería y temperatura exterior", "Pantallas FYT (com.syu.ms)", fy,
             fy ? (Fyt.lights(this) >= 0 ? "luces detectadas" : "esta pantalla no informa las luces")
@@ -22097,11 +22085,7 @@ public class Main extends Activity {
             toggle(ve, "Usar la velocidad del escáner", "Con el escáner conectado, el inicio muestra la velocidad del carro en vez de la del GPS: más exacta y sin retraso",
                 prefs.getBoolean("obd_speed", true), new IntCb() { public void on(int i) {
                     prefs.edit().putBoolean("obd_speed", i == 1).apply(); showSpeed(); showSettings(C_VEHICLE); }});
-            // Solo en StradaOS Prueba: ver el velocímetro con el auto simulado, para probar sin escáner
-            if (getPackageName().endsWith(".debug"))
-                toggle(ve, "Prueba: usar también el auto simulado", "Solo en StradaOS Prueba. Elige «Auto simulado» en Conexión y mira el inicio",
-                    prefs.getBoolean("obd_speed_demo", false), new IntCb() { public void on(int i) {
-                        prefs.edit().putBoolean("obd_speed_demo", i == 1).apply(); showSpeed(); showSettings(C_VEHICLE); }});
+
             LinearLayout pn = section(body, "Panel del vehículo");
             final String[] sides = {"auto", "left", "right"};
             segmented(pn, "Lado del panel", "Automático: del lado del reproductor (el del conductor)", new String[]{"Automático", "Izquierda", "Derecha"},
