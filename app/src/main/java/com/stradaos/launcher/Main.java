@@ -150,9 +150,11 @@ public class Main extends Activity {
     private ImageView weatherIc;
     private LinearLayout weatherBox;
     private double wLat = Double.NaN, wLon = Double.NaN;
+    private double weatherLat = Double.NaN, weatherLon = Double.NaN;
     /** Última ubicación conocida para calcular el amanecer y el atardecer del tema automático (#33). */
     private double sunLat = Double.NaN, sunLon = Double.NaN;
-    private long weatherAt;
+    private long weatherAt, netWeatherAt;
+    private boolean weatherFetching, lastNetOnline;
     private Weather.Now weatherNow;
     private LinearLayout panelWx, panelWxHours;
     private ImageView panelWxIc;
@@ -332,6 +334,7 @@ public class Main extends Activity {
             sf.addAction("com.reglink.action.GO_HOME");
             sf.addAction(android.net.wifi.WifiManager.WIFI_STATE_CHANGED_ACTION);
             sf.addAction(android.net.wifi.WifiManager.NETWORK_STATE_CHANGED_ACTION);
+            sf.addAction(android.net.ConnectivityManager.CONNECTIVITY_ACTION);
             sf.addAction("android.net.wifi.WIFI_AP_STATE_CHANGED");
             sf.addAction("android.net.wifi.p2p.CONNECTION_STATE_CHANGE");
             sf.addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED);
@@ -681,6 +684,7 @@ public class Main extends Activity {
         if (SDK >= 21) try { MediaListener.refreshProjection(); } catch (Throwable ignored) { }
         NowPlaying.requestProjectionMediaInfo(this);
         guardUsb();
+        onInternetDetected(false);
         maybeWeather();
         h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); } }, 350);
         h.postDelayed(new Runnable() { public void run() { autoChecks(); } }, 4000);
@@ -2740,7 +2744,7 @@ public class Main extends Activity {
 
         LinearLayout sv = new LinearLayout(this);
         sv.setBaselineAligned(true);
-        speedTv = tv("0", 56, TEXT, true);
+        speedTv = tv("0", 68, TEXT, true);
         TextView kmh = tv(useMph() ? "mph" : "km/h", 15, MUTED, false);
         kmh.setPadding((int) (8 * s), 0, 0, 0);
         sv.addView(speedTv);
@@ -4519,11 +4523,18 @@ public class Main extends Activity {
         if (apRoad != null) {
             apRoad.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 1.5f ? l.getBearing() : Float.NaN, kmh);
         }
+        // Actualizar clima y ciudad aunque el tema actual no muestre el mapa (Autopilot, Faro, Carbono, Cockpit…)
+        boolean movedFar = movedFarFromWeather() && (SystemClock.elapsedRealtime() - weatherAt >= 2 * 60 * 1000L);
+        boolean needLive = weatherNow != null && weatherNow.cachedAt > 0 && hasInternet()
+                && (SystemClock.elapsedRealtime() - weatherAt >= 15 * 1000L);
+        if (firstLoc || weatherNow == null || movedFar || needLive) {
+            if (movedFar || needLive) weatherAt = 0;
+            maybeWeather();
+        }
         if (liveMap == null) return;
         liveMap.setPosition(l.getLatitude(), l.getLongitude(), l.hasBearing() && kmh > 4 ? l.getBearing() : Float.NaN, kmh);
         liveMap.setVisibility(View.VISIBLE);
         updateMapTag();
-        if (firstLoc || weatherNow == null) maybeWeather();
     }
 
     /** km/h o mph: lo elegido, o mph en EE. UU., Reino Unido, Liberia y Birmania. */
@@ -5731,7 +5742,7 @@ public class Main extends Activity {
         LinearLayout sv = new LinearLayout(this);
         sv.setBaselineAligned(true);
         sv.setGravity(Gravity.CENTER);
-        speedTv = tv("0", vertical ? 52 : 60, TEXT, true);
+        speedTv = tv("0", vertical ? 64 : 74, TEXT, true);
         TextView unit = tv(useMph() ? "mph" : "km/h", 14, MUTED, false);
         unit.setPadding((int) (6 * s), 0, 0, 0);
         sv.addView(speedTv);
@@ -6249,19 +6260,20 @@ public class Main extends Activity {
     /** Reproductor horizontal: anterior, reproducir y siguiente; carátula; canción y artista; la línea de tiempo. */
     private void buildFaroPlayer(float x, float y, float w, float hh) {
         final FrameLayout card = faroCard(x, y, w, hh);
-        float cy = hh / 2, x0 = 14;
-        FrameLayout prev = faroIconBtn(Faro.I_PREV, 44, 22, 0), next = faroIconBtn(Faro.I_NEXT, 44, 22, 0);
+        float cy = hh / 2, x0 = 10;
+        float sideBtn = Math.min(58, hh - 8), playBtnSz = Math.min(64, hh - 4);
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, sideBtn, 30, 0), next = faroIconBtn(Faro.I_NEXT, sideBtn, 30, 0);
         FrameLayout play = new FrameLayout(this);
         playIc = new ImageView(this);
         playIc.setImageBitmap(asset("ic/play_arrow.png"));
         playIc.setColorFilter(TEXT);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (34 * s), (int) (34 * s));
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (44 * s), (int) (44 * s));
         plp.gravity = Gravity.CENTER;
         play.addView(playIc, plp);
-        place(card, prev, x0, cy - 22, 44, 44);
-        place(card, play, x0 + 48, cy - 24, 48, 48);
-        place(card, next, x0 + 100, cy - 22, 44, 44);
-        float ax = x0 + 100 + 44 + 16, as = hh - 20;
+        place(card, prev, x0, cy - sideBtn / 2, sideBtn, sideBtn);
+        place(card, play, x0 + sideBtn + 2, cy - playBtnSz / 2, playBtnSz, playBtnSz);
+        place(card, next, x0 + sideBtn + playBtnSz + 4, cy - sideBtn / 2, sideBtn, sideBtn);
+        float ax = x0 + sideBtn * 2 + playBtnSz + 18, as = hh - 20;
         playerArt = new PlayerArt(this, s, asset("ic/music_note.png"));
         playerArt.setTile(LIGHT ? 0x14000000 : 0x1FFFFFFF);
         place(card, playerArt, ax, (hh - as) / 2, as, as);
@@ -8900,19 +8912,19 @@ public class Main extends Activity {
         ctrl.setBackground(ctrlBg);
         place(panel, ctrl, inPad, ctrlY, iw, ctrlH);
 
-        FrameLayout prev = faroIconBtn(Faro.I_PREV, ctrlH, 24, 0);
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, ctrlH, 32, 0);
         ctrl.addView(prev, new LinearLayout.LayoutParams(0, -1, 1f));
         prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
 
         FrameLayout playWrap = new FrameLayout(this);
         FrameLayout playBtn = new FrameLayout(this);
-        float pillSz = Math.min(ctrlH - 10, 50);
+        float pillSz = Math.min(ctrlH - 6, 56);
         GradientDrawable pCircle = round(LIGHT ? 0x181D4ED8 : 0x2A60A5FA, pillSz * 0.5f);
         playBtn.setBackground(pCircle);
         apBigPlayIc = new ImageView(this);
         apBigPlayIc.setImageBitmap(asset("ic/play_arrow.png"));
         apBigPlayIc.setColorFilter(TEXT);
-        FrameLayout.LayoutParams bplp = new FrameLayout.LayoutParams((int) (26 * s), (int) (26 * s));
+        FrameLayout.LayoutParams bplp = new FrameLayout.LayoutParams((int) (34 * s), (int) (34 * s));
         bplp.gravity = Gravity.CENTER;
         playBtn.addView(apBigPlayIc, bplp);
         FrameLayout.LayoutParams pwl = new FrameLayout.LayoutParams((int) (pillSz * 1.45f * s), (int) (pillSz * s));
@@ -8921,7 +8933,7 @@ public class Main extends Activity {
         ctrl.addView(playWrap, new LinearLayout.LayoutParams(0, -1, 1f));
         playWrap.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
 
-        FrameLayout next = faroIconBtn(Faro.I_NEXT, ctrlH, 24, 0);
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, ctrlH, 32, 0);
         ctrl.addView(next, new LinearLayout.LayoutParams(0, -1, 1f));
         next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
 
@@ -8963,16 +8975,16 @@ public class Main extends Activity {
         sourceTv = tv("", 10, MUTED, true);
         timePosTv = tv("", 10, MUTED, false);
 
-        // Barra píldora con ⏮  ⏸/▶  ⏭ debajo del título (exacto a la referencia)
-        float barH = Math.min(34, hh - 28);
-        float barY = hh - barH - 4;
+        // Barra píldora con ⏮  ⏸/▶  ⏭ debajo del título (botones más grandes para tocar en marcha)
+        float barH = Math.min(44, hh - 22);
+        float barY = hh - barH - 2;
         LinearLayout ctrl = new LinearLayout(this);
         ctrl.setGravity(Gravity.CENTER);
         ctrl.setClickable(true);
-        ctrl.setBackground(round(Autopilot.tile(LIGHT), 10));
+        ctrl.setBackground(round(Autopilot.tile(LIGHT), 12));
         place(card, ctrl, tx, barY, tw, barH);
 
-        FrameLayout prev = faroIconBtn(Faro.I_PREV, barH, 15, 0);
+        FrameLayout prev = faroIconBtn(Faro.I_PREV, barH, 22, 0);
         ctrl.addView(prev, new LinearLayout.LayoutParams(0, -1, 1f));
         prev.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PREVIOUS));
 
@@ -8980,13 +8992,13 @@ public class Main extends Activity {
         playIc = new ImageView(this);
         playIc.setImageBitmap(asset("ic/play_arrow.png"));
         playIc.setColorFilter(TEXT);
-        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (18 * s), (int) (18 * s));
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams((int) (26 * s), (int) (26 * s));
         plp.gravity = Gravity.CENTER;
         play.addView(playIc, plp);
         ctrl.addView(play, new LinearLayout.LayoutParams(0, -1, 1f));
         play.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
 
-        FrameLayout next = faroIconBtn(Faro.I_NEXT, barH, 15, 0);
+        FrameLayout next = faroIconBtn(Faro.I_NEXT, barH, 22, 0);
         ctrl.addView(next, new LinearLayout.LayoutParams(0, -1, 1f));
         next.setOnClickListener(mediaClick(KeyEvent.KEYCODE_MEDIA_NEXT));
 
@@ -10782,7 +10794,7 @@ public class Main extends Activity {
             place(card, lab, sx, sy, sw, 20);
             LinearLayout num = new LinearLayout(this);
             num.setGravity(Gravity.BOTTOM);
-            speedTv = tv("0", 58, TEXT, false);
+            speedTv = tv("0", 70, TEXT, false);
             speedTv.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
             speedTv.setIncludeFontPadding(false);
             num.addView(speedTv);
@@ -11365,7 +11377,7 @@ public class Main extends Activity {
         g.addView(gpsTv);
         LinearLayout sv = new LinearLayout(this);
         sv.setBaselineAligned(true);
-        speedTv = tv("0", oilHome ? 44 : 54, TEXT, true);
+        speedTv = tv("0", oilHome ? 54 : 66, TEXT, true);
         TextView unit = tv(useMph() ? "mph" : "km/h", 13, MUTED, false);
         unit.setPadding((int) (6 * s), 0, 0, 0);
         sv.addView(speedTv);
@@ -12967,6 +12979,7 @@ public class Main extends Activity {
     }
 
     private void stopGps() {
+        stopDigitalSpeedAnim();
         try { lm.removeUpdates(gpsListener); } catch (Exception ignored) { }
         try { lm.removeUpdates(netListener); } catch (Exception ignored) { }
     }
@@ -13515,48 +13528,108 @@ public class Main extends Activity {
         if (apRpm != null) apRpm.setRpm(speedRpmTestOn ? speedRpmTestRpm : autopilotObdRpm(), speedRpmTestOn || (obdOn() && Obd.status == Obd.LIVE));
     }
 
+    private final SpeedSmooth digitalSpeedSmooth = new SpeedSmooth();
+    private boolean digitalSpeedOk, digitalSpeedAnimOn;
+    private View digitalSpeedHost;
+
+    private final Runnable digitalSpeedTick = new Runnable() {
+        public void run() {
+            digitalSpeedAnimOn = false;
+            if (!digitalSpeedOk) return;
+            boolean more = digitalSpeedSmooth.step();
+            renderDigitalSpeed(true, digitalSpeedSmooth.displayInt(), useMph());
+            if (more) scheduleDigitalSpeedFrame();
+        }
+    };
+
+    private void stopDigitalSpeedAnim() {
+        digitalSpeedAnimOn = false;
+        h.removeCallbacks(digitalSpeedTick);
+        if (digitalSpeedHost != null) {
+            digitalSpeedHost.removeCallbacks(digitalSpeedTick);
+            digitalSpeedHost = null;
+        }
+    }
+
+    private void scheduleDigitalSpeedFrame() {
+        if (digitalSpeedAnimOn) return;
+        View host = null;
+        try {
+            android.view.Window win = getWindow();
+            if (win != null) host = win.getDecorView();
+        } catch (Throwable ignored) { }
+        digitalSpeedAnimOn = true;
+        digitalSpeedHost = host;
+        if (host != null && host.getWindowToken() != null && SDK >= 16)
+            host.postOnAnimation(digitalSpeedTick);
+        else
+            h.postDelayed(digitalSpeedTick, 16);
+    }
+
+    private void renderDigitalSpeed(boolean ok, int shown, boolean mph) {
+        String num = ok ? String.valueOf(shown) : "--";
+        if (idleView != null && idleSpeedTv != null && !num.contentEquals(idleSpeedTv.getText())) {
+            idleSpeedTv.setText(num);
+        }
+        if (speedTv != null && !num.contentEquals(speedTv.getText())) {
+            speedTv.setText(num);
+        }
+        if (topSpeedTv != null) {
+            String top = num + " " + (mph ? "mph" : "km/h");
+            if (!top.contentEquals(topSpeedTv.getText())) topSpeedTv.setText(top);
+        }
+    }
+
     private void showSpeed() {
         float ob = speedRpmTestOn ? Float.NaN : obdKmh();
         boolean fromObd = !Float.isNaN(ob);
         speedFromObd = fromObd;
         boolean ok = speedRpmTestOn || fromObd || lastOk;
         float kmh = speedRpmTestOn ? speedRpmTestKmh : (fromObd ? ob : lastKmh);
-        float conv = useMph() ? kmh * 0.621371f : kmh;
+        boolean mph = useMph();
+        float conv = mph ? kmh * 0.621371f : kmh;
         if (!fromObd && !speedRpmTestOn) conv = speedFix(conv);      // la corrección del velocímetro es para el GPS
+        float dispVal = kmh < 2 ? 0 : conv;
+        digitalSpeedOk = ok;
+        if (!ok) {
+            digitalSpeedSmooth.reset(0f);
+            stopDigitalSpeedAnim();
+            renderDigitalSpeed(false, 0, mph);
+        } else {
+            boolean anim = digitalSpeedSmooth.setTarget(dispVal);
+            renderDigitalSpeed(true, digitalSpeedSmooth.displayInt(), mph);
+            if (anim) scheduleDigitalSpeedFrame();
+        }
         if (idleView != null) {
-            float iv = conv;
-            if (idleSpeedTv != null) idleSpeedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : iv)) : "--");
-            if (idleGauge != null) idleGauge.setSpeed(kmh < 2 ? 0 : iv, ok);
+            if (idleGauge != null) idleGauge.setSpeed(dispVal, ok);
         }
         if (speedTv == null) return;
-        float v = conv;
-        speedTv.setText(ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--");
-        if (carGauge != null) carGauge.setSpeed(kmh < 2 ? 0 : v, ok);
-        if (mapGauge != null) mapGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+        if (carGauge != null) carGauge.setSpeed(dispVal, ok);
+        if (mapGauge != null) mapGauge.setSpeed(dispVal, ok);
         if (faroGauge != null) {
-            faroGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+            faroGauge.setSpeed(dispVal, ok);
             int lim = Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
+                ? (mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0;
             faroGauge.setLimit(lim);
         }
         if (ckGauge != null) {
-            ckGauge.setSpeed(kmh < 2 ? 0 : v, ok);
+            ckGauge.setSpeed(dispVal, ok);
             ckGauge.setLimit(Nav.active != null && Nav.curSpeedLimitKmh > 0
-                ? (useMph() ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
+                ? (mph ? Math.max(5, (int) (Math.round((Nav.curSpeedLimitKmh / 1.60934) / 5.0) * 5)) : Nav.curSpeedLimitKmh) : 0);
         }
         if (apRoad != null) {
-            float disp = kmh < 2 ? 0 : v;
+            float disp = dispVal;
             int turnD = autopilotTurnDir();
             int rawLim = (Nav.active != null && Nav.curSpeedLimitKmh > 0) ? Nav.curSpeedLimitKmh : apStreetLimit;
-            int lim = rawLim > 0 ? (useMph() ? Math.max(5, (int) (Math.round((rawLim / 1.60934) / 5.0) * 5)) : rawLim) : 0;
+            int lim = rawLim > 0 ? (mph ? Math.max(5, (int) (Math.round((rawLim / 1.60934) / 5.0) * 5)) : rawLim) : 0;
             boolean overLim = speedRpmTestOn ? (kmh >= 120f) : (ok && lim > 0 && disp > lim + 3);
             apRoad.setDrivingState(kmh < 2 ? 0 : kmh, ok, turnD, overLim);
             if (apGearBar != null) apGearBar.setState(ok && kmh >= 2f, turnD);
             if (apSteer != null) apSteer.setActive(ok);
             if (apLimit != null) apLimit.setLimit(lim, overLim);
-            if (apSpeedo != null) apSpeedo.setSpeed(disp, ok, useMph(), overLim);
+            if (apSpeedo != null) apSpeedo.setSpeed(disp, ok, mph, overLim);
             if (apPower != null && !speedRpmTestOn && Float.isNaN(obdRpm())) {
-                float maxSp = useMph() ? 110f : 180f;
+                float maxSp = mph ? 110f : 180f;
                 apPower.setValue(ok ? disp / maxSp : 0f, apRoad.getDecelFraction(), overLim);
             }
             if (apRail != null) {
@@ -13566,7 +13639,6 @@ public class Main extends Activity {
             }
             updateAutopilotBattery();
         }
-        if (topSpeedTv != null) topSpeedTv.setText((ok ? String.valueOf(Math.round(kmh < 2 ? 0 : v)) : "--") + " " + (useMph() ? "mph" : "km/h"));
         int gs = ok ? 0 : gpsState();
         gpsTv.setText(fromObd ? "OBD" : ok ? "GPS" : I18n.t(gs == 1 ? "Sin permiso" : gs == 2 ? "GPS apagado" : "Buscando GPS"));
         gpsDot.setBackground(round(ok ? 0xFF3DDC84 : MUTED, 4));
@@ -15836,15 +15908,63 @@ public class Main extends Activity {
 
     // ───────────────────────── clima ─────────────────────────
 
+    private boolean hasInternet() {
+        try {
+            android.net.ConnectivityManager cm = connMgr();
+            if (cm == null) return false;
+            android.net.NetworkInfo ni = cm.getActiveNetworkInfo();
+            return ni != null && ni.isConnected();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private boolean movedFarFromWeather() {
+        if (Double.isNaN(wLat) || Double.isNaN(wLon)) return false;
+        if (Double.isNaN(weatherLat) || Double.isNaN(weatherLon)) return true;
+        return Math.abs(wLat - weatherLat) > 0.025 || Math.abs(wLon - weatherLon) > 0.025;
+    }
+
+    private void onInternetDetected(boolean forceRetry) {
+        if (!hasInternet()) { lastNetOnline = false; return; }
+        boolean cameOnline = !lastNetOnline;
+        lastNetOnline = true;
+        if (lastFix == 0 && lm != null) {
+            try {
+                Location nl = lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
+                if (validLoc(nl)) feedMap(nl);
+                lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 10000, 0, netListener);
+            } catch (Throwable ignored) { }
+        }
+        if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) return;
+        long now = SystemClock.elapsedRealtime();
+        boolean staleOrOffline = weatherNow == null || weatherNow.cachedAt > 0
+                || weatherNow.city == null || weatherNow.city.trim().length() == 0
+                || movedFarFromWeather()
+                || (now - weatherAt >= 10 * 60 * 1000L);
+        if (!staleOrOffline && !cameOnline && !forceRetry) return;
+        if (weatherFetching || now - netWeatherAt < 6000L) return;
+        netWeatherAt = now;
+        weatherAt = 0;
+        maybeWeather();
+    }
+
     private void maybeWeather() {
         if (!prefs.getBoolean("weather_on", true) || Double.isNaN(wLat)) { showWeather(); return; }
+        if (weatherFetching) return;
         if (SystemClock.elapsedRealtime() - weatherAt < 30 * 60 * 1000L && weatherNow != null) return;
+        weatherFetching = true;
         weatherAt = SystemClock.elapsedRealtime();
-        Weather.fetch(this, wLat, wLon, new Weather.Listener() {
+        final double reqLat = wLat, reqLon = wLon;
+        Weather.fetch(this, reqLat, reqLon, new Weather.Listener() {
             public void onWeather(final Weather.Now n, String err) {
                 h.post(new Runnable() { public void run() {
-                    if (n != null) weatherNow = n;
-                    // sin datos, o con el pronóstico guardado (#46): reintenta en 5 min para traer el de internet
+                    weatherFetching = false;
+                    if (n != null) {
+                        weatherNow = n;
+                        if (n.cachedAt == 0) { weatherLat = reqLat; weatherLon = reqLon; }
+                    }
+                    // sin datos, o con el pronóstico guardado (#46): reintenta en 5 min (o al instante al volver internet)
                     if (n == null || n.cachedAt > 0) weatherAt = SystemClock.elapsedRealtime() - 25 * 60 * 1000L;
                     showWeather();
                 }});
@@ -19775,7 +19895,7 @@ public class Main extends Activity {
                     lastWifiSt = -99;
                     updateStatusIcons();
                     if (ws == android.net.wifi.WifiManager.WIFI_STATE_ENABLED) {
-                        h.postDelayed(new Runnable() { public void run() { updateStatusIcons(); maybeSyncParkia(false); } }, 1200);
+                        h.postDelayed(new Runnable() { public void run() { updateStatusIcons(); maybeSyncParkia(false); onInternetDetected(true); } }, 1500);
                     }
                 }
                 return;
@@ -19785,7 +19905,19 @@ public class Main extends Activity {
                 updateStatusIcons();
                 android.net.NetworkInfo ni = i.getParcelableExtra(android.net.wifi.WifiManager.EXTRA_NETWORK_INFO);
                 if (ni != null && ni.isConnected()) {
-                    h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); } }, 500);
+                    h.postDelayed(new Runnable() { public void run() { lastWifiSt = -99; updateStatusIcons(); maybeSyncParkia(false); onInternetDetected(true); } }, 800);
+                    h.postDelayed(new Runnable() { public void run() { if (weatherNow == null || weatherNow.cachedAt > 0) onInternetDetected(true); } }, 4000);
+                }
+                return;
+            }
+            if (android.net.ConnectivityManager.CONNECTIVITY_ACTION.equals(act)) {
+                lastWifiSt = -99;
+                updateStatusIcons();
+                if (hasInternet()) {
+                    h.postDelayed(new Runnable() { public void run() { maybeSyncParkia(false); onInternetDetected(true); } }, 800);
+                    h.postDelayed(new Runnable() { public void run() { if (weatherNow == null || weatherNow.cachedAt > 0) onInternetDetected(true); } }, 4000);
+                } else {
+                    lastNetOnline = false;
                 }
                 return;
             }

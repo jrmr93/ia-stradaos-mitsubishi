@@ -401,12 +401,13 @@ final class Autopilot {
     // ───────────────────────── Velocímetro curvo en «L» (estilo exacto de la referencia) ─────────────────────────
 
     static final class ArcSpeedo extends View {
+        private static final int[] TICKS_KMH = {0, 25, 50, 60, 90, 120, 150};
+        private static final int[] TICKS_MPH = {0, 15, 30, 40, 60, 80, 100};
         private final float k;
         private final boolean light;
         private final int accent;
-        private float tgtSpeed, dispSpeed;
-        private boolean hasFix, useMph, overspeed, animating;
-        private long lastMs;
+        private final SpeedSmooth smooth = new SpeedSmooth();
+        private boolean hasFix, useMph, overspeed;
 
         private final Paint frameP = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint waveP = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -445,22 +446,6 @@ final class Autopilot {
                 invalidate();
             }
         }
-
-        private final Runnable tick = new Runnable() {
-            public void run() {
-                long now = SystemClock.uptimeMillis();
-                float dt = lastMs > 0 ? Math.min(0.08f, Math.max(0.005f, (now - lastMs) / 1000f)) : 0.016f;
-                lastMs = now;
-                dispSpeed += (tgtSpeed - dispSpeed) * Math.min(1f, dt * 9f);
-                boolean more = Math.abs(tgtSpeed - dispSpeed) > 0.15f;
-                if (!more) { dispSpeed = tgtSpeed; animating = false; }
-                invalidate();
-                if (more) {
-                    if (Build.VERSION.SDK_INT >= 16) postOnAnimation(this);
-                    else postDelayed(this, 16);
-                }
-            }
-        };
 
         ArcSpeedo(Context c, float scale, boolean light, int accent) {
             super(c);
@@ -505,21 +490,13 @@ final class Autopilot {
 
         void setSpeed(float speedVal, boolean ok, boolean mph, boolean over) {
             float v = ok ? Math.max(0f, speedVal) : 0f;
-            boolean changed = hasFix != ok || useMph != mph || overspeed != over || Math.abs(v - tgtSpeed) > 0.2f;
+            boolean stateChanged = hasFix != ok || useMph != mph || overspeed != over;
             hasFix = ok;
             useMph = mph;
             overspeed = over;
-            tgtSpeed = v;
-            if (!changed) return;
-            if (Math.abs(tgtSpeed - dispSpeed) > 0.15f) {
-                if (!animating) {
-                    animating = true;
-                    lastMs = SystemClock.uptimeMillis();
-                    if (Build.VERSION.SDK_INT >= 16) postOnAnimation(tick);
-                    else postDelayed(tick, 16);
-                }
-            } else {
-                dispSpeed = tgtSpeed;
+            if (smooth.setTarget(v)) {
+                postInvalidateOnAnimation();
+            } else if (stateChanged) {
                 invalidate();
             }
         }
@@ -636,6 +613,8 @@ final class Autopilot {
         }
 
         @Override protected void onDraw(Canvas c) {
+            if (smooth.step()) postInvalidateOnAnimation();
+            float dispSpeed = smooth.value();
             float w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
 
@@ -706,7 +685,7 @@ final class Autopilot {
             }
 
             // Escala calibrada 1:1 hasta 150: horizontal 0·25·50 | vertical 60·90·120·150 (o 0..100 mph)
-            int[] ticks = useMph ? new int[]{0, 15, 30, 40, 60, 80, 100} : new int[]{0, 25, 50, 60, 90, 120, 150};
+            int[] ticks = useMph ? TICKS_MPH : TICKS_KMH;
             float tickSz = Math.max(11f * k, Math.min(14.5f * k, h * 0.050f));
             tickTxtP.setTextSize(tickSz);
             Paint.FontMetrics tfm = tickTxtP.getFontMetrics();
@@ -730,17 +709,17 @@ final class Autopilot {
             }
 
             // Velocidad actual grande y centrada
-            String spStr = hasFix ? String.valueOf(Math.round(dispSpeed)) : "0";
+            String spStr = hasFix ? String.valueOf(smooth.displayInt()) : "0";
             float centerX = w * 0.41f;
-            float maxNumW = spStr.length() >= 3 ? w * 0.34f : w * 0.42f;
-            float speedSz = Math.max(64f * k, Math.min(142f * k, Math.min(h * 0.50f, maxNumW)));
+            float maxNumW = spStr.length() >= 3 ? w * 0.42f : w * 0.52f;
+            float speedSz = Math.max(82f * k, Math.min(176f * k, Math.min(h * 0.62f, maxNumW)));
             speedTxtP.setTextSize(speedSz);
             speedTxtP.setColor(light ? 0xFF1C2028 : 0xFFF4F6FA);
-            float spY = h * 0.53f;
+            float spY = h * 0.55f;
             c.drawText(spStr, centerX, spY, speedTxtP);
 
             unitTxtP.setTextSize(Math.max(13f * k, Math.min(19f * k, h * 0.068f)));
-            c.drawText(useMph ? "mph" : "km/h", centerX, spY + speedSz * 0.27f, unitTxtP);
+            c.drawText(useMph ? "mph" : "km/h", centerX, spY + speedSz * 0.24f, unitTxtP);
         }
     }
 

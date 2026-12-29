@@ -194,7 +194,10 @@ public class Weather {
         String manual = p.getString("city_manual", "").trim();
         if (manual.length() > 0) return manual;
         String key = String.format(Locale.US, "%.2f,%.2f", lat, lon);
-        if (key.equals(p.getString("city_key", ""))) return p.getString("city_name", null);
+        if (key.equals(p.getString("city_key", ""))) {
+            String cached = p.getString("city_name", "").trim();
+            if (cached.length() > 0) return cached;
+        }
         String name = null;
         try {
             if (Geocoder.isPresent()) {

@@ -371,12 +371,12 @@ final class Cockpit {
      * (navegación integrada) va abajo, en el hueco de la escala. Se acerca a la velocidad nueva cuadro a cuadro.
      */
     static final class Gauge extends View {
-        private static final float START = 150f, SWEEP = 240f, TAU = 0.42f;
+        private static final float START = 150f, SWEEP = 240f;
         private final float k;
         private boolean light, mph, ok;
         private int accent = Main.RED, text = 0xFFF2F3F5, muted = 0xFF8C919A;
-        private float max = 200, target, val;
-        private long last;
+        private float max = 200;
+        private final SpeedSmooth smooth = new SpeedSmooth();
         private int limit;
         private final Tach tach = new Tach();
         private final Paint face = new Paint(Paint.ANTI_ALIAS_FLAG), ring = new Paint(Paint.ANTI_ALIAS_FLAG),
@@ -417,12 +417,11 @@ final class Cockpit {
         void setRpm(float rpm) { if (tach.set(rpm)) postInvalidateOnAnimation(); }
 
         void setSpeed(float v, boolean hasFix) {
+            boolean okChanged = ok != hasFix;
             ok = hasFix;
             float t = hasFix ? Math.max(0, Math.min(max * 1.05f, v)) : 0;
-            if (t == target) { invalidate(); return; }
-            target = t;
-            if (last == 0) last = SystemClock.uptimeMillis() - 16;
-            postInvalidateOnAnimation();
+            if (smooth.setTarget(t)) postInvalidateOnAnimation();
+            else if (okChanged) invalidate();
         }
 
         private void requestFaces() {
@@ -441,13 +440,8 @@ final class Cockpit {
         }
 
         @Override protected void onDraw(Canvas c) {
-            long now = SystemClock.uptimeMillis();
-            if (last != 0) {
-                float dt = Math.min(0.1f, Math.max(0f, (now - last) / 1000f));
-                val += (target - val) * (1f - (float) Math.exp(-dt / TAU));
-                if (Math.abs(target - val) < 0.04f) { val = target; last = 0; }
-                else { last = now; postInvalidateOnAnimation(); }
-            }
+            if (smooth.step()) postInvalidateOnAnimation();
+            float val = smooth.value();
             if (tach.step()) postInvalidateOnAnimation();
             float w = getWidth(), h = getHeight(), cx = w / 2f, cy = h / 2f, R = Math.min(w, h) / 2f;
             if (R <= 0) return;
@@ -505,9 +499,9 @@ final class Cockpit {
 
             // número y unidad, centrados juntos
             boolean rpm = tach.visible();
-            String n = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
+            String n = ok ? String.valueOf(smooth.displayInt()) : "--";
             String u = mph ? "mph" : "km/h";
-            big.setTextSize(rf * 0.40f);
+            big.setTextSize(rf * 0.48f);
             big.setColor(text);
             unit.setTextSize(rf * 0.13f);
             unit.setColor(Aurora.a(text, 0.85f));

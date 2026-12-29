@@ -20,15 +20,16 @@ import android.view.View;
 public class Gauge extends View {
 
     private static final float START = 150f, SWEEP = 240f;   // de las 8 a las 4 del reloj
-    private static final float TAU = 0.42f;                  // segundos: cuanto más alto, más suave
 
     private final float k;                 // escala del lienzo de StradaOS (px por unidad)
     private int accent, ring, soft;
     private float max = 200, step = 20;
     private String unit = "km/h";
     private boolean number = true, ok = false, small = false;
-    private float target = 0, val = 0;
-    private long last = 0;
+    private final SpeedSmooth smooth = new SpeedSmooth();
+    private SweepGradient cachedSg;
+    private float cachedSgSweep = -1f, cachedSgCx = -1f, cachedSgCy = -1f;
+    private int cachedSgAccent;
 
     private final Paint pRing = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pFill = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -89,24 +90,18 @@ public class Gauge extends View {
 
     /** Velocidad ya en la unidad elegida. Sin GPS la aguja vuelve a cero y el número muestra «--». */
     public void setSpeed(float v, boolean hasFix) {
+        boolean okChanged = ok != hasFix;
         ok = hasFix;
         float t = hasFix ? Math.max(0, Math.min(max * 1.05f, v)) : 0;
-        if (t == target) { if (!hasFix) invalidate(); return; }
-        target = t;
-        if (last == 0) last = SystemClock.uptimeMillis() - 16;
-        postInvalidateOnAnimation();
+        if (smooth.setTarget(t)) postInvalidateOnAnimation();
+        else if (okChanged) invalidate();
     }
 
     @Override
     protected void onDraw(Canvas c) {
-        // ── animación: acercamiento exponencial, independiente de los fotogramas por segundo ──
-        long now = SystemClock.uptimeMillis();
-        if (last != 0) {
-            float dt = Math.min(0.1f, Math.max(0f, (now - last) / 1000f));
-            val += (target - val) * (1f - (float) Math.exp(-dt / TAU));
-            if (Math.abs(target - val) < 0.04f) { val = target; last = 0; }
-            else { last = now; postInvalidateOnAnimation(); }
-        }
+        // ── animación: resorte críticamente amortiguado a 60 FPS (sin tirones ni pausas entre lecturas GPS) ──
+        if (smooth.step()) postInvalidateOnAnimation();
+        float val = smooth.value();
 
         if (tach.step()) postInvalidateOnAnimation();
         float W = getWidth(), h = getHeight(), w = W;
@@ -148,13 +143,17 @@ public class Gauge extends View {
         pFill.setColor((ring & 0x00FFFFFF) | 0x10000000);
         c.drawArc(rect, START, SWEEP, false, pFill);
         if (sweepNow > 0.6f) {
-            float f = sweepNow / 360f;
-            int a0 = (accent & 0x00FFFFFF) | 0x10000000, a1 = (accent & 0x00FFFFFF) | 0x80000000, a2 = (accent & 0x00FFFFFF) | 0xF2000000;
-            SweepGradient sg = new SweepGradient(cx, cy, new int[]{a0, a1, a2, a2}, new float[]{0f, f * 0.55f, f, 1f});
-            rot.setRotate(START, cx, cy);
-            sg.setLocalMatrix(rot);
+            if (cachedSg == null || Math.abs(sweepNow - cachedSgSweep) >= 1.5f
+                    || cachedSgCx != cx || cachedSgCy != cy || cachedSgAccent != accent) {
+                float f = sweepNow / 360f;
+                int a0 = (accent & 0x00FFFFFF) | 0x10000000, a1 = (accent & 0x00FFFFFF) | 0x80000000, a2 = (accent & 0x00FFFFFF) | 0xF2000000;
+                cachedSg = new SweepGradient(cx, cy, new int[]{a0, a1, a2, a2}, new float[]{0f, f * 0.55f, f, 1f});
+                rot.setRotate(START, cx, cy);
+                cachedSg.setLocalMatrix(rot);
+                cachedSgSweep = sweepNow; cachedSgCx = cx; cachedSgCy = cy; cachedSgAccent = accent;
+            }
             pFill.setColor(0xFF000000);   // opaco: el color de la pista (casi transparente) atenuaba el degradado
-            pFill.setShader(sg);
+            pFill.setShader(cachedSg);
             c.drawArc(rect, START, sweepNow, false, pFill);
             pFill.setShader(null);
             // borde exterior encendido
@@ -202,10 +201,10 @@ public class Gauge extends View {
         pUnit.setTextSize(r * (small ? 0.16f : 0.12f));
         if (number) {
             pBig.setColor(ring);
-            pBig.setTextSize(r * (small ? 0.46f : 0.40f));
-            String s = ok ? String.valueOf(Math.round(val < 1.5f && target == 0 ? 0 : val)) : "--";
-            c.drawText(s, cx, cy + r * (small ? 0.16f : 0.14f), pBig);
-            c.drawText(unit, cx, cy - r * (small ? 0.24f : 0.26f), pUnit);
+            pBig.setTextSize(r * (small ? 0.54f : 0.48f));
+            String s = ok ? String.valueOf(smooth.displayInt()) : "--";
+            c.drawText(s, cx, cy + r * (small ? 0.18f : 0.16f), pBig);
+            c.drawText(unit, cx, cy - r * (small ? 0.27f : 0.28f), pUnit);
         } else {
             c.drawText(unit, cx, cy + r * 0.30f, pUnit);
             pBig.setColor(ring);
